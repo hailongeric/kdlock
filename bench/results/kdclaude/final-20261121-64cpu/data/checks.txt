@@ -1,0 +1,29 @@
+obj_stock: acquired set on 1 of 64 CPUs: [51]
+memcg_stock: acquired set on 0 of 64 CPUs: []
+virt_spin_lock_key enabled = 0
+/root/appgrid/complaints.txt:fr1 native complaints 0 fatal signals 0
+/root/appgrid/complaints.txt:fr2 native complaints 0 fatal signals 0
+/root/appgrid/complaints.txt:fr1 off complaints 0 fatal signals 0
+/root/appgrid/complaints.txt:fr2 off complaints 0 fatal signals 0
+/root/appgrid/complaints.txt:fl1 on complaints 0 fatal signals 0
+/root/appgrid/complaints.txt:fl2 on complaints 0 fatal signals 0
+/root/appgrid/complaints.txt:fr1 on complaints 0 fatal signals 0
+/root/appgrid/complaints.txt:fr2 on complaints 0 fatal signals 0
+/root/plainprof/complaints.txt:fr1 native complaints 0 fatal signals 0
+/root/plainprof/complaints.txt:fr2 native complaints 0 fatal signals 0
+/root/plainprof/complaints.txt:fr1 off complaints 0 fatal signals 0
+/root/plainprof/complaints.txt:fr2 off complaints 0 fatal signals 0
+/root/plainprof/complaints.txt:fl1 on complaints 0 fatal signals 0
+/root/plainprof/complaints.txt:fl2 on complaints 0 fatal signals 0
+/root/plainprof/complaints.txt:fr1 on complaints 0 fatal signals 0
+/root/plainprof/complaints.txt:fr2 on complaints 0 fatal signals 0
+/root/paperres/complaints.txt:fr1 native complaints 0 fatal signals 0
+/root/paperres/complaints.txt:fr2 native complaints 0 fatal signals 0
+/root/paperres/complaints.txt:fr1 off complaints 0 fatal signals 0
+/root/paperres/complaints.txt:fr2 off complaints 0 fatal signals 0
+/root/paperres/complaints.txt:fl1 on complaints 0 fatal signals 0
+/root/paperres/complaints.txt:fl1-fsm on complaints 0 fatal signals 0
+/root/paperres/complaints.txt:fl2 on complaints 0 fatal signals 0
+/root/paperres/complaints.txt:fl2-fsm on complaints 0 fatal signals 0
+/root/paperres/complaints.txt:fr1 on complaints 0 fatal signals 0
+/root/paperres/complaints.txt:fr2 on complaints 0 fatal signals 0
