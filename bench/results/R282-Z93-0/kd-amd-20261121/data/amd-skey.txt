@@ -1,0 +1,1 @@
+virt_spin_lock_key enabled = 0

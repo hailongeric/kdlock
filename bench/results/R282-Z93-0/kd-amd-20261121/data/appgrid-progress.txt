@@ -1,0 +1,32 @@
+a1 native start 21:00:49 7.0.0-38-kdnat21 workers: 1 16 32 48 64 80 94
+a1 native wis 21:00:50
+a1 native psearchy 21:14:33
+a1 native done 21:19:26
+a2 native start 21:19:26 7.0.0-38-kdnat21 workers: 1 16 32 48 64 80 94
+a2 native wis 21:19:27
+a2 native psearchy 21:33:08
+a2 native done 21:37:55
+o1 off start 21:48:27 7.0.0-38-kdall26 workers: 1 16 32 48 64 80 94
+o1 off wis 21:48:28
+o1 off psearchy 22:02:04
+o1 off done 22:06:57
+o2 off start 22:06:58 7.0.0-38-kdall26 workers: 1 16 32 48 64 80 94
+o2 off wis 22:06:58
+o2 off psearchy 22:20:32
+o2 off done 22:25:19
+learn1 on start 22:25:29 7.0.0-38-kdall26 workers: 16 48 94
+learn1 on wis 22:25:30
+learn1 on psearchy 22:31:21
+learn1 on done 22:32:00
+learn2 on start 22:32:11 7.0.0-38-kdall26 workers: 16 48 94
+learn2 on wis 22:32:11
+learn2 on psearchy 22:38:02
+learn2 on done 22:38:32
+n1 on start 22:38:43 7.0.0-38-kdall26 workers: 1 16 32 48 64 80 94
+n1 on wis 22:38:43
+n1 on psearchy 22:52:29
+n1 on done 22:57:18
+n2 on start 22:57:28 7.0.0-38-kdall26 workers: 1 16 32 48 64 80 94
+n2 on wis 22:57:28
+n2 on psearchy 23:11:12
+n2 on done 23:16:05

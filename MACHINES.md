@@ -17,6 +17,8 @@ the source to the cloud host the same day.)
 | B = `380G10` | internal 10.176.26.33, user `eric` | former source host; its repository `/home/eric/vm/vm-shared/kdlock` (branch `master`, remote `github.com/hailongeric/kdlock`) is frozen at the migration commit | `ssh kd-b` (reverse tunnel to 127.0.0.1:3333) |
 | A = `Super-Server` | internal 10.176.26.71, user `eric` | test host: runs the QEMU VM `kdclaude` | `ssh kd-a` (reverse tunnel to 127.0.0.1:3334) |
 | VM = `kdclaude` | QEMU guest on A, 64 vCPUs / 24 GiB, user `root` | every build, module, daemon, test and timing runs here | `ssh kd-vm` (through `kd-a` to A's 127.0.0.1:2223) |
+| AMD = `R282-Z93-0` | internal 10.176.26.38, user `eric`; 2 x AMD EPYC 7K62 (48 cores per socket, SMT off), 512 GB, Ubuntu 22.04, QEMU 6.2 | second test host (from 2026-11-21): runs `kdamd`, a copy of `kdclaude` | `ssh kd-amd` (reverse tunnel to 127.0.0.1:3335); before the tunnel: `ssh -J kd-a eric@10.176.26.38` |
+| AMD VM = `kdamd` | QEMU guest on the AMD host, 96 vCPUs (2 nodes x 48) / 480 GiB, user `root`; its disks are copies of `kdclaude`'s, taken on 2026-11-21 with that guest powered off (kernels up to `kdall27`/`kdnat21`) | AMD measurements (`bench/results/R282-Z93-0/`) | `ssh kd-amdvm` (through `kd-amd` to its 127.0.0.1:2223) |
 
 * `kd-a`, `kd-b` and `kd-vm` are defined in `~/.ssh/config` on the cloud
   host; its `~/.ssh/id_ed25519` is accepted by both machines.
@@ -33,6 +35,21 @@ the source to the cloud host the same day.)
   the migration.
 * A and B reach each other on the internal network (on B:
   `ssh eric@10.176.26.71`).
+* The AMD host (added 2026-11-21): the cloud host's and A's public keys are
+  in its `~eric/.ssh/authorized_keys` (A copies to it over the LAN with
+  `ssh eric@10.176.26.38`). Its tunnel is `autossh -M 0 -N -R
+  127.0.0.1:3335:localhost:22 root@96.44.157.161`, started by
+  hand with `~/kdvm/scripts/tunnel.sh` (not started at boot); its key
+  is in the cloud host's `authorized_keys` restricted to forwarding that one
+  port. `kd-amd` and `kd-amdvm` are in the cloud host's `~/.ssh/config`.
+  Everything of the project there is under `~/kdvm`: `disks/` (the VM's two
+  qcow2 disks), `vm-shared/` (the 9p share, mounted in the guest at
+  `/root/host_fs`; `vm-shared/kdlock` is rsynced from the cloud host, not
+  from A), `scripts/run_kdvm.sh [start|monitor|pin|stop]` (pin after every
+  start; serial log `~/kdvm/qemu-serial.log`, monitor
+  `~/kdvm/qemu-monitor.sock`) and `scripts/setfreq.sh` (run with sudo after
+  a host reboot: acpi-cpufreq, boost off, every CPU at 2.6 GHz). Other
+  people use that host too: check `who` and the load before measuring.
 * The cloud host's public key was added to the VM's
   `/root/.ssh/authorized_keys` on 2026-11-19 (with the user's consent). If the
   VM disk is rolled back to an older snapshot the key is gone and `ssh kd-vm`

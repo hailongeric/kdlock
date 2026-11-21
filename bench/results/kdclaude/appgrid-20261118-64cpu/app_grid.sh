@@ -12,7 +12,8 @@
 #
 # Methods (README.md of this directory):
 #   wis       TCLock's will-it-scale copy, threads, -n 32 (cores per
-#             socket), 10 s per point; lock1 mmap1 (TCLock's set), mmap2
+#             socket; WIS_N overrides it, 48 on the AMD VM), 10 s per
+#             point; lock1 mmap1 (TCLock's set), mmap2
 #             brk1 page_fault1 page_fault2 page_fault3; /tmp on tmpfs
 #   fxmark    MWRM and MRDM on tmpfs, 30 s (TCLock's run-fxmark.py set)
 #   leveldb   TCLock's leveldb-1.20: fillseq with 1 thread into a tmpfs
@@ -90,7 +91,7 @@ b_wis() {
 	for t in lock1 mmap1 mmap2 brk1 page_fault1 page_fault2 page_fault3; do
 		for n in $WORKERS; do
 			s0=$(st)
-			r=$(timeout 120 setarch linux64 -R ./build/${t}_threads -t $n -s $WIS_S -n 32 2>&1 | grep "^average:" | cut -d: -f2)
+			r=$(timeout 120 setarch linux64 -R ./build/${t}_threads -t $n -s $WIS_S -n ${WIS_N:-32} 2>&1 | grep "^average:" | cut -d: -f2)
 			line "wis $t $n ${r:-0} ops/s | $s0| $(st)"
 		done
 	done

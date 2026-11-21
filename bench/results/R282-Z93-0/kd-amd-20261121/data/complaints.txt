@@ -1,0 +1,8 @@
+a1 native complaints 0 fatal signals 0
+a2 native complaints 0 fatal signals 0
+o1 off complaints 0 fatal signals 0
+o2 off complaints 0 fatal signals 0
+learn1 on complaints 0 fatal signals 0
+learn2 on complaints 0 fatal signals 0
+n1 on complaints 0 fatal signals 0
+n2 on complaints 0 fatal signals 0

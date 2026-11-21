@@ -1,0 +1,49 @@
+== check 21:48:27
+obj_stock: acquired set on 0 of 96 CPUs: []
+memcg_stock: acquired set on 0 of 96 CPUs: []
+delegated 22836606
+handback 337481
+done_in_region 0
+hb_region 0
+== o1 22:06:57
+obj_stock: acquired set on 0 of 96 CPUs: []
+memcg_stock: acquired set on 0 of 96 CPUs: []
+delegated 22836606
+handback 337481
+done_in_region 0
+hb_region 0
+== o2 22:25:19
+obj_stock: acquired set on 0 of 96 CPUs: []
+memcg_stock: acquired set on 0 of 96 CPUs: []
+delegated 22836606
+handback 337481
+done_in_region 0
+hb_region 0
+== learn1 22:32:00
+obj_stock: acquired set on 0 of 96 CPUs: []
+memcg_stock: acquired set on 0 of 96 CPUs: []
+delegated 24328789
+handback 359748
+done_in_region 0
+hb_region 20
+== learn2 22:38:32
+obj_stock: acquired set on 0 of 96 CPUs: []
+memcg_stock: acquired set on 0 of 96 CPUs: []
+delegated 70412255
+handback 369824
+done_in_region 0
+hb_region 133
+== n1 22:57:18
+obj_stock: acquired set on 0 of 96 CPUs: []
+memcg_stock: acquired set on 0 of 96 CPUs: []
+delegated 177790748
+handback 370514
+done_in_region 0
+hb_region 470
+== n2 23:16:05
+obj_stock: acquired set on 0 of 96 CPUs: []
+memcg_stock: acquired set on 0 of 96 CPUs: []
+delegated 281374700
+handback 371198
+done_in_region 0
+hb_region 755

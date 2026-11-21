@@ -1,0 +1,27 @@
+-rw-r--r-- 1 root root 462102 Nov 21 22:32 /root/appgrid/kdd-learn1.log
+-rw-r--r-- 1 root root  57068 Nov 21 22:57 /root/appgrid/kdd-n1.log
+-rw-r--r-- 1 root root   3361 Nov 21 23:16 /root/kds_amd.json
+== learn1
+       1  0xffffffff8157bde0 acct_collect+0x60
+       1  0xffffffff815d9204 taskstats_exit+0x94
+       1  0xffffffff818171f5 __slab_free+0x195
+       1  0xffffffff815d9435 taskstats_exit+0x2c5
+       1  0xffffffff817d7ef2 do_mprotect_pkey+0xf2
+== learn2
+       1  0xffffffff818e0b61 expand_files+0x281
+       1  0xffffffff818171f5 __slab_free+0x195
+       1  0xffffffff817f4232 unlink_file_vma_batch_final+0x42
+       1  0xffffffff8148ae24 sched_mm_cid_exit+0x54
+       1  0xffffffff8197db0b dquot_add_inodes+0x2b
+== n1
+       4  0xffffffff814445eb set_current_blocked+0x3b
+       3  0xffffffff818171f5 __slab_free+0x195
+       3  0xffffffff818852e4 folio_lruvec_lock_irqsave+0x64
+       2  0xffffffff81447508 signal_setup_done+0xd8
+       1  0xffffffff8188523f folio_lruvec_lock_irq+0x5f
+== n2
+       1  0xffffffff81447508 signal_setup_done+0xd8
+       1  0xffffffff8143223c do_exit+0x31c
+       1  0xffffffff817f0206 vma_link_file+0x46
+       1  0xffffffff81430bc3 release_task+0x93
+       1  0xffffffff817e4ecd unlink_anon_vmas+0x5d

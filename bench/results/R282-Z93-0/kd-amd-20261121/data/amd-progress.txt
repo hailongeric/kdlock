@@ -1,0 +1,14 @@
+native 21:00:49 start 7.0.0-38-kdnat21 96 cpus
+native 21:00:49 skey: virt_spin_lock_key enabled = 0 
+native 21:19:26 done a1
+native 21:37:55 done a2
+native 21:37:55 AMD_PASS_DONE
+kd 21:38:55 start 7.0.0-38-kdall26 96 cpus
+kd 21:48:27 check done: corr plain exit 0 240 points, 0 failed, 0 kernel complaints corr deleg exit 0 240 points, 0 failed, 0 kernel complaints complaints: complaints 0 KDC_DONE 
+kd 22:06:57 done o1
+kd 22:25:19 done o2
+kd 22:32:01 done learn1
+kd 22:38:32 done learn2
+kd 22:57:18 done n1
+kd 23:16:06 done n2
+kd 23:16:06 AMD_PASS_DONE
