@@ -1,0 +1,5 @@
+refused 4 sites outside the allow list:
+    1505  0xffffffff81570bdc futex_q_lock+0x1c
+    1093  0xffffffff81575330 futex_wake+0xf0
+      28  0xffffffff818ca4d0 filename_unlinkat+0x180
+      27  0xffffffff818c8c39 path_openat+0xc69

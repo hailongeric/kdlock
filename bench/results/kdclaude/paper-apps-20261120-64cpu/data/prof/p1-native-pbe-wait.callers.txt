@@ -1,0 +1,11 @@
+    81.82%  [k] osq_lock
+            |          
+             --81.62%--__mutex_lock.constprop.0
+                       __mutex_lock_slowpath
+                       mutex_lock
+                       ep_send_events
+                       do_epoll_wait
+                       __x64_sys_epoll_wait
+     0.91%  [k] mutex_spin_on_owner
+     0.54%  [k] native_queued_spin_lock_slowpath
+     0.32%  [k] __mutex_lock.constprop.0

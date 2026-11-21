@@ -1,0 +1,17 @@
+    71.00%  [k] kd_wait_sleepable
+            |          
+             --70.73%--kd_down_write_slow_killable
+                       kd_down_write_killable
+                       |          
+                       |--35.41%--ksys_mmap_pgoff
+                       |          __x64_sys_mmap
+                       |          x64_sys_call
+                       |          do_syscall_64
+                       |          
+                        --35.30%--__x64_sys_munmap
+                                  x64_sys_call
+                                  do_syscall_64
+                                  entry_SYSCALL_64_after_hwframe
+     2.97%  [k] kd_rwsem_spin_for
+     1.19%  [k] kd_mutex_sleep
+     0.03%  [k] kd_q_lock_slow

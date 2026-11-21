@@ -1,0 +1,5 @@
+refused 4 sites outside the allow list:
+     374  0xffffffff818c0dbb __start_renaming+0x5b
+       1  0xffffffff81c68b21 lockref_get_not_dead+0x61
+       1  0xffffffff818d701b dput.part.0+0xeb
+       1  0xffffffff818ca1ae filename_rmdir+0x17e

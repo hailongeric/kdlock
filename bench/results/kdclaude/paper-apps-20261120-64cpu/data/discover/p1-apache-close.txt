@@ -1,0 +1,7 @@
+refused 6 sites outside the allow list:
+      33  0xffffffff81791bb7 vm_mmap_pgoff+0xe7
+      33  0xffffffff817f59f8 __vm_munmap+0x88
+       1  0xffffffff81575330 futex_wake+0xf0
+       1  0xffffffff81570bdc futex_q_lock+0x1c
+       1  0xffffffff8143223c do_exit+0x31c
+       1  0xffffffff81430bc3 release_task+0x93

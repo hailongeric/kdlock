@@ -1,0 +1,20 @@
+     8.86%  [k] kd_q_lock_slow
+            |          
+            |--4.71%--kd_spin_lock
+            |          
+             --4.14%--kd_spin_lock_irqsave
+                       |          
+                        --3.86%--jbd2_log_wait_commit
+                                  jbd2_complete_transaction
+                                  ext4_fc_commit
+                                  ext4_sync_file
+                                  do_fsync
+     6.05%  [k] kd_wait_sleepable
+            |
+            ---kd_mutex_lock_slow_io
+               kd_mutex_lock_io
+               |          
+                --5.14%--add_transaction_credits
+                          start_this_handle
+                          jbd2__journal_start
+                          __ext4_journal_start_sb

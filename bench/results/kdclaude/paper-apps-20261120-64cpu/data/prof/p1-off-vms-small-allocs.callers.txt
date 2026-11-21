@@ -1,0 +1,10 @@
+    32.67%  [k] kd_wait_sleepable
+            |
+            ---kd_down_write_slow
+               kd_down_write
+               __mmap_region
+               mmap_region
+               do_mmap
+               vm_mmap_pgoff
+     1.28%  [k] kd_rwsem_spin_for
+     0.29%  [k] kd_q_lock_slow

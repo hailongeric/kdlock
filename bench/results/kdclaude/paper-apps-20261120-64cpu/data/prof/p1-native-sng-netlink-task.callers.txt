@@ -1,0 +1,11 @@
+    83.33%  [k] osq_lock
+            |          
+             --83.14%--__mutex_lock.constprop.0
+                       __mutex_lock_slowpath
+                       mutex_lock
+                       genl_rcv_msg
+                       netlink_rcv_skb
+                       genl_rcv
+     0.86%  [k] mutex_spin_on_owner
+     0.25%  [k] __mutex_lock.constprop.0
+     0.04%  [k] native_queued_spin_lock_slowpath

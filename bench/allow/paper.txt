@@ -1,0 +1,10 @@
+# Lock users added for the paper cases (bench/results/kdclaude/
+# paper-apps-20261120-64cpu), to be measured there; each stays only if its
+# cases gain and the checks stay clean.
+# mapping->i_pages, the page cache tree lock of one file (vm-scalability
+# mmap-pread-rand-mt: readahead adds pages, reclaim removes them)
+__filemap_add_folio
+__remove_mapping
+# unix_gc_lock (stress-ng sockfd: file descriptors passed over unix sockets)
+unix_add_edges
+unix_del_edges

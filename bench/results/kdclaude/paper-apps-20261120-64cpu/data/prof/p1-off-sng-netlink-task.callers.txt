@@ -1,0 +1,8 @@
+    96.61%  [k] kd_wait_sleepable
+            |
+            ---kd_mutex_lock_slow
+               kd_mutex_lock
+               netlink_rcv_skb
+               genl_rcv
+               netlink_unicast
+               netlink_sendmsg

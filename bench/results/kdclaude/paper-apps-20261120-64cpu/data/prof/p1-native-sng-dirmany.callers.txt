@@ -1,0 +1,27 @@
+    85.17%  [k] native_queued_spin_lock_slowpath
+            |          
+             --84.85%--_raw_spin_lock
+                       |          
+                       |--52.08%--shmem_get_inode
+                       |          shmem_mknod
+                       |          shmem_create
+                       |          path_openat
+                       |          do_file_open
+                       |          
+                       |--21.92%--shmem_evict_inode
+                       |          evict
+                       |          iput
+                       |          filename_unlinkat
+                       |          __x64_sys_unlink
+                       |          
+                       |--6.57%--evict
+                       |          iput
+                       |          filename_unlinkat
+                       |          __x64_sys_unlink
+                       |          x64_sys_call
+                       |          
+                        --4.28%--inode_sb_list_add
+                                  new_inode
+                                  shmem_get_inode
+                                  shmem_mknod
+                                  shmem_create

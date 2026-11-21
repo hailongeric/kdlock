@@ -1,0 +1,23 @@
+    56.18%  [k] native_queued_spin_lock_slowpath
+            |          
+            |--47.39%--_raw_spin_lock
+            |          unix_diag_dump
+            |          netlink_dump
+            |          |          
+            |          |--25.91%--__netlink_dump_start
+            |          |          unix_diag_handler_dump
+            |          |          sock_diag_rcv_msg
+            |          |          
+            |           --21.48%--netlink_recvmsg
+            |                     sock_recvmsg
+            |                     ____sys_recvmsg
+            |          
+             --6.89%--unix_diag_dump
+                       netlink_dump
+                       |          
+                        --4.28%--netlink_recvmsg
+                                  sock_recvmsg
+                                  ____sys_recvmsg
+                                  ___sys_recvmsg
+     0.18%  [k] queued_write_lock_slowpath
+     0.10%  [k] queued_read_lock_slowpath

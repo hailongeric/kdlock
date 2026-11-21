@@ -1,0 +1,16 @@
+    30.46%  [k] kd_wait_spin
+            |          
+            |--24.92%--unlink
+            |          
+             --5.54%--0x7432fb6a03a6
+                       open64
+                       stress_dirmany
+     5.89%  [k] kd_q_lock_slow
+            |          
+             --5.79%--kd_spin_lock
+                       |          
+                        --5.59%--new_inode
+                                  shmem_get_inode
+                                  shmem_mknod
+                                  shmem_create
+                                  path_openat

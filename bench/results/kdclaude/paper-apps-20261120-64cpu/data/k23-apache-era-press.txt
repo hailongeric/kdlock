@@ -1,0 +1,25 @@
+ap-190-1 | parked=17947946 era_gate=20670231 era_claim=993963 era_start=111682 | parked=18926760 era_gate=20670400 era_claim=993971 era_start=111686 
+ap-225-1 | parked=18926760 era_gate=20670400 era_claim=993971 era_start=111686 | parked=19908488 era_gate=20670447 era_claim=993973 era_start=111687 
+ap-noera-1 | parked=19908488 era_gate=20670447 era_claim=993973 era_start=111687 | parked=20020432 era_gate=20670447 era_claim=993973 era_start=111687 
+ap-190-2 | parked=20020432 era_gate=20670447 era_claim=993973 era_start=111687 | parked=21006467 era_gate=20670559 era_claim=993978 era_start=111690 
+ap-225-2 | parked=21006467 era_gate=20670559 era_claim=993978 era_start=111690 | parked=21990075 era_gate=20670579 era_claim=993979 era_start=111691 
+ap-noera-2 | parked=21990075 era_gate=20670579 era_claim=993979 era_start=111691 | parked=22089671 era_gate=20670579 era_claim=993979 era_start=111691 
+ap-190-1 off apache-keepalive 32 43703.33 req/s 
+ap-190-1 off apache-keepalive 48 43006.39 req/s 
+ap-190-1 off apache-keepalive 60 42236.65 req/s 
+ap-225-1 off apache-keepalive 32 44191.89 req/s 
+ap-225-1 off apache-keepalive 48 42465.24 req/s 
+ap-225-1 off apache-keepalive 60 42640.78 req/s 
+ap-noera-1 off apache-keepalive 32 32599.85 req/s 
+ap-noera-1 off apache-keepalive 48 25276.32 req/s 
+ap-noera-1 off apache-keepalive 60 22925.65 req/s 
+ap-190-2 off apache-keepalive 32 44864.24 req/s 
+ap-190-2 off apache-keepalive 48 42788.60 req/s 
+ap-190-2 off apache-keepalive 60 41892.13 req/s 
+ap-225-2 off apache-keepalive 32 43956.12 req/s 
+ap-225-2 off apache-keepalive 48 43124.17 req/s 
+ap-225-2 off apache-keepalive 60 42264.75 req/s 
+ap-noera-2 off apache-keepalive 32 32362.18 req/s 
+ap-noera-2 off apache-keepalive 48 25363.14 req/s 
+ap-noera-2 off apache-keepalive 60 22675.73 req/s 
+AP_PRESS_DONE

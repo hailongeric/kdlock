@@ -1,0 +1,20 @@
+    73.40%  [k] native_queued_spin_lock_slowpath
+            |          
+             --73.22%--_raw_spin_lock
+                       |          
+                       |--37.46%--inode_sb_list_add
+                       |          new_inode
+                       |          shmem_get_inode
+                       |          __shmem_file_setup
+                       |          |          
+                       |           --36.11%--shmem_zero_setup
+                       |          
+                        --35.76%--evict
+                                  iput
+                                  dentry_unlink_inode
+                                  __dentry_kill
+                                  finish_dput
+     0.03%  [k] rwsem_spin_on_owner
+     0.00%  [k] mutex_spin_on_owner
+     0.00%  [k] __mutex_lock.constprop.0
+     0.00%  [k] rwsem_down_write_slowpath

@@ -1,0 +1,5 @@
+refused 4 sites outside the allow list:
+    1295  0xffffffff817f0146 vma_link_file+0x46
+     167  0xffffffff817f405c unlink_file_vma_batch_add+0x5c
+       1  0xffffffff81817135 __slab_free+0x195
+       1  0xffffffff817f99c9 free_pcppages_bulk+0x39

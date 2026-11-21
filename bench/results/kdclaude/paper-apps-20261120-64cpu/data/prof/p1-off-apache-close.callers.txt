@@ -1,0 +1,25 @@
+    21.41%  [k] kd_wait_sleepable
+            |          
+             --21.41%--kd_down_write_slow_killable
+                       kd_down_write_killable
+                       |          
+                       |--11.05%--__x64_sys_munmap
+                       |          x64_sys_call
+                       |          do_syscall_64
+                       |          entry_SYSCALL_64_after_hwframe
+                       |          
+                        --10.33%--ksys_mmap_pgoff
+                                  __x64_sys_mmap
+                                  x64_sys_call
+                                  do_syscall_64
+     6.95%  [k] kd_q_lock_slow
+            |          
+             --4.85%--kd_spin_lock_bh
+                       |          
+                        --4.83%--inet_hash_connect
+                                  tcp_v4_connect
+                                  __inet_stream_connect
+                                  inet_stream_connect
+                                  __sys_connect_file
+     1.54%  [k] kd_rwsem_spin_for
+     0.53%  [k] kd_mutex_sleep

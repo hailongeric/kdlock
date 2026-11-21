@@ -1,0 +1,2 @@
+refused 1 sites outside the allow list:
+    1280  0xffffffff81933a08 ep_send_events+0x78

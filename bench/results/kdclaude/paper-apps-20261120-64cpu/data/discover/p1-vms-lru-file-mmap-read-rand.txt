@@ -1,0 +1,14 @@
+refused 13 sites outside the allow list:
+     827  0xffffffff817b08d7 __list_lru_walk_one+0xb7
+     304  0xffffffff81885224 folio_lruvec_lock_irqsave+0x64
+     250  0xffffffff8177b576 evict_folios+0x646
+     211  0xffffffff8177afd2 evict_folios+0xa2
+      78  0xffffffff8177261f __remove_mapping+0x5f
+      37  0xffffffff817b031e list_lru_add+0x8e
+      11  0xffffffff817ff503 __rmqueue_pcplist+0x283
+       2  0xffffffff817f99c9 free_pcppages_bulk+0x39
+       1  0xffffffff818020d4 get_page_from_freelist+0x4e4
+       1  0xffffffff817f97f9 free_one_page+0x59
+       1  0xffffffff817b009b list_lru_del+0x8b
+       1  0xffffffff81781f18 balance_pgdat+0x918
+       1  0xffffffff8177287d lru_gen_rotate_memcg+0x3d

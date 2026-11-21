@@ -1,0 +1,2 @@
+     1.82%  [k] kd_q_lock_slow
+     0.06%  [k] kd_wait_spin

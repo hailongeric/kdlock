@@ -1,0 +1,33 @@
+build 0 modinst 0 install 0 1 BUILDK_DONE build 0 modinst 0 install 0 1 BUILDK_DONE 0
+BUILD_DONE
+K24_STARTED
+7.0.0-38-kdall24
+api test: 0 failed checks
+240 points, 0 failed, 0 kernel complaints
+api test: 0 failed checks
+240 points, 0 failed, 0 kernel complaints
+      1 All ww mutex selftests passed
+6
+KDC_DONE
+ap60-1 off apache-keepalive 60 42659.52 req/s 
+ap60-2 off apache-keepalive 60 43109.48 req/s 
+ap60-3 off apache-keepalive 60 43147.19 req/s 
+ap60-4 off apache-keepalive 60 42928.01 req/s 
+ap60-5 off apache-keepalive 60 43048.71 req/s 
+ap60-6 off apache-keepalive 60 43123.27 req/s 
+k24 off wis lock1 48 6677594 ops/s 
+k24 off wis lock1 60 6238248 ops/s 
+k24 off wis mmap1 48 336037 ops/s 
+k24 off wis mmap1 60 340093 ops/s 
+k24 off wis mmap2 48 371207 ops/s 
+k24 off wis mmap2 60 365031 ops/s 
+k24 off wis brk1 48 768563 ops/s 
+k24 off wis brk1 60 736205 ops/s 
+k24 off wis page_fault1 48 4168295 ops/s 
+k24 off wis page_fault1 60 4474597 ops/s 
+k24 off wis page_fault2 48 3308152 ops/s 
+k24 off wis page_fault2 60 3652638 ops/s 
+k24 off wis page_fault3 48 12574741 ops/s 
+k24 off wis page_fault3 60 12493310 ops/s 
+
+[exited with code 0]

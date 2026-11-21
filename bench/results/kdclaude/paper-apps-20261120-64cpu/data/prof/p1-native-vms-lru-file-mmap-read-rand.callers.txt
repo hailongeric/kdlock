@@ -1,0 +1,37 @@
+    60.74%  [k] native_queued_spin_lock_slowpath
+            |          
+            |--30.73%--_raw_spin_lock_irq
+            |          |          
+            |           --30.66%--evict_folios
+            |                     try_to_shrink_lruvec
+            |                     shrink_one
+            |                     shrink_node
+            |                     |          
+            |                      --29.39%--do_try_to_free_pages
+            |          
+             --29.11%--_raw_spin_lock_irqsave
+                       |          
+                       |--17.53%--folio_lruvec_lock_irqsave
+                       |          |          
+                       |           --17.52%--folio_batch_move_lru
+                       |                     |          
+                       |                     |--13.23%--__folio_batch_add_and_move
+                       |                     |          |          
+                       |                     |           --13.23%--folio_add_lru
+                       |                     |                     filemap_add_folio
+                       |                     |          
+                       |                      --4.29%--lru_add_drain_cpu
+                       |                                |          
+                       |                                 --4.29%--lru_add_drain
+                       |                                           shrink_node
+                       |          
+                        --10.50%--__rmqueue_pcplist
+                                  get_page_from_freelist
+                                  __alloc_frozen_pages_noprof
+                                  |          
+                                   --9.72%--alloc_pages_mpol
+                                             |          
+                                             |--6.08%--folio_alloc_noprof
+                                             |          
+                                              --3.63%--alloc_pages_noprof
+     0.00%  [k] mutex_spin_on_owner

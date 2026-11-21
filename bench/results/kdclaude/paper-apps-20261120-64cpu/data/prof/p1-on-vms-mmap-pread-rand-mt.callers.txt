@@ -1,0 +1,25 @@
+    94.21%  [k] kd_q_lock_slow
+            |          
+            |--70.37%--kd_spin_lock_irq
+            |          |          
+            |           --70.20%--filemap_add_folio
+            |                     |          
+            |                     |--63.05%--page_cache_ra_order
+            |                     |          |          
+            |                     |           --62.90%--filemap_fault
+            |                     |                     xfs_filemap_fault
+            |                     |                     __do_fault
+            |                     |          
+            |                      --7.15%--page_cache_ra_unbounded
+            |                                do_page_cache_ra
+            |                                page_cache_ra_order
+            |                                |          
+            |                                 --7.14%--filemap_fault
+            |          
+             --23.72%--kd_spin_lock
+                       |          
+                        --23.70%--shrink_folio_list
+                                  evict_folios
+                                  try_to_shrink_lruvec
+                                  shrink_one
+                                  shrink_node

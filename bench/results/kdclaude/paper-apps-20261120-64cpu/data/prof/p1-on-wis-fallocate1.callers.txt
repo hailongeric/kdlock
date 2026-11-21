@@ -1,0 +1,7 @@
+    85.23%  [k] kd_wait_spin
+            |
+            ---0x71737f0ac7c2
+               fallocate64
+               testcase
+               0
+     2.64%  [k] kd_q_lock_slow

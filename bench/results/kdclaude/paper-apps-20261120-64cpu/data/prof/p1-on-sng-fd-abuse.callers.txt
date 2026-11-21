@@ -1,0 +1,12 @@
+    40.50%  [k] kd_wait_spin
+            |          
+            |--26.07%--mmap
+            |          |          
+            |           --25.33%--stress_fd_vmslice
+            |                     |          
+            |                      --6.34%--0xcffffffff
+            |          
+             --14.44%--__munmap
+     2.05%  [k] kd_q_lock_slow
+     0.16%  [k] kd_rwsem_spin_for
+     0.02%  [k] kd_wait_sleepable

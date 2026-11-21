@@ -1,0 +1,15 @@
+    91.04%  [k] kd_q_lock_slow
+            |          
+             --91.04%--kd_spin_lock
+                       |          
+                       |--45.60%--unix_stream_sendmsg
+                       |          ____sys_sendmsg
+                       |          ___sys_sendmsg
+                       |          __sys_sendmsg
+                       |          __x64_sys_sendmsg
+                       |          
+                        --44.41%--unix_stream_read_generic
+                                  unix_stream_recvmsg
+                                  sock_recvmsg
+                                  ____sys_recvmsg
+                                  ___sys_recvmsg

@@ -1,0 +1,26 @@
+    29.01%  [k] kd_wait_spin
+            |          
+             --14.55%--kd_wait_spin
+                       |          
+                        --14.23%--close_range
+                                  0x7d160e361000
+    16.19%  [k] kd_q_lock_slow
+            |          
+             --13.74%--kd_spin_lock_irqsave
+                       |          
+                       |--8.94%--__page_cache_release.part.0
+                       |          folios_put_refs
+                       |          |          
+                       |           --8.94%--__folio_batch_release
+                       |                     shmem_undo_range
+                       |                     |          
+                       |                     |--5.33%--shmem_evict_inode
+                       |                     |          
+                       |                      --3.61%--shmem_fallocate
+                       |          
+                        --4.32%--folio_batch_move_lru
+                                  lru_add_drain_cpu
+                                  __folio_batch_release
+                                  shmem_undo_range
+                                  |          
+                                   --4.30%--shmem_fallocate

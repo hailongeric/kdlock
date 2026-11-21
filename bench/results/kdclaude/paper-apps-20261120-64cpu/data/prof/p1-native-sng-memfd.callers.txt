@@ -1,0 +1,24 @@
+    52.95%  [k] native_queued_spin_lock_slowpath
+            |          
+            |--46.14%--_raw_spin_lock
+            |          |          
+            |          |--23.05%--evict
+            |          |          iput
+            |          |          dentry_unlink_inode
+            |          |          __dentry_kill
+            |          |          finish_dput
+            |          |          
+            |           --22.95%--inode_sb_list_add
+            |                     new_inode
+            |                     shmem_get_inode
+            |                     __shmem_file_setup
+            |                     shmem_file_setup
+            |          
+             --6.38%--_raw_spin_lock_irqsave
+                       |          
+                        --5.96%--folio_lruvec_lock_irqsave
+                                  |          
+                                   --3.76%--__page_cache_release.part.0
+                                             folios_put_refs
+                                             __folio_batch_release
+                                             shmem_undo_range

@@ -1,0 +1,4 @@
+refused 3 sites outside the allow list:
+   19286  0xffffffff8177261f __remove_mapping+0x5f
+    2442  0xffffffff8174fe41 __filemap_add_folio+0x181
+      89  0xffffffff81772629 __remove_mapping+0x69

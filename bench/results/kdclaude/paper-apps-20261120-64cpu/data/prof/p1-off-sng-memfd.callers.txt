@@ -1,0 +1,22 @@
+    49.40%  [k] kd_q_lock_slow
+            |          
+            |--42.71%--kd_spin_lock
+            |          |          
+            |          |--21.25%--new_inode
+            |          |          shmem_get_inode
+            |          |          __shmem_file_setup
+            |          |          shmem_file_setup
+            |          |          memfd_alloc_file
+            |          |          
+            |           --21.24%--iput
+            |                     dentry_unlink_inode
+            |                     __dentry_kill
+            |                     finish_dput
+            |                     dput.part.0
+            |          
+             --6.68%--kd_spin_lock_irqsave
+                       |          
+                        --3.92%--__page_cache_release.part.0
+                                  folios_put_refs
+                                  __folio_batch_release
+                                  shmem_undo_range

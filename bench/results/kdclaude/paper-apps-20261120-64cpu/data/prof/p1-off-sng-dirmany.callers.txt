@@ -1,0 +1,15 @@
+    14.14%  [k] kd_q_lock_slow
+            |          
+             --14.08%--kd_spin_lock
+                       |          
+                       |--7.76%--new_inode
+                       |          shmem_get_inode
+                       |          shmem_mknod
+                       |          shmem_create
+                       |          path_openat
+                       |          
+                        --6.32%--iput
+                                  filename_unlinkat
+                                  __x64_sys_unlink
+                                  x64_sys_call
+                                  do_syscall_64

@@ -1,0 +1,9 @@
+    96.31%  [k] native_queued_spin_lock_slowpath
+            |          
+             --96.27%--_raw_spin_lock
+                       |          
+                        --95.74%--dquot_add_space
+                                  __dquot_alloc_space
+                                  shmem_inode_acct_blocks
+                                  shmem_alloc_and_add_folio
+                                  shmem_get_folio_gfp

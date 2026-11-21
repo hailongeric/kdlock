@@ -1,0 +1,18 @@
+    70.71%  [k] kd_q_lock_slow
+            |          
+             --70.57%--kd_spin_lock
+                       |          
+                       |--36.70%--new_inode
+                       |          shmem_get_inode
+                       |          __shmem_file_setup
+                       |          |          
+                       |           --35.34%--shmem_zero_setup
+                       |                     __mmap_region
+                       |          
+                        --33.85%--iput
+                                  dentry_unlink_inode
+                                  __dentry_kill
+                                  finish_dput
+                                  dput.part.0
+     0.05%  [k] kd_rwsem_spin_for
+     0.01%  [k] kd_wait_sleepable

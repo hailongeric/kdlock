@@ -1,0 +1,9 @@
+    96.34%  [k] kd_q_lock_slow
+            |          
+             --96.30%--kd_spin_lock
+                       |          
+                        --95.76%--__dquot_alloc_space
+                                  shmem_inode_acct_blocks
+                                  shmem_alloc_and_add_folio
+                                  shmem_get_folio_gfp
+                                  shmem_fallocate

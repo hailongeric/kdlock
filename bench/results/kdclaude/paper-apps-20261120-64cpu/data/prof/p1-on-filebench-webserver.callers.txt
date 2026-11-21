@@ -1,0 +1,20 @@
+    46.33%  [k] kd_q_lock_slow
+            |          
+             --46.33%--kd_spin_lock
+                       |          
+                        --46.10%--futex_wait_setup
+                                  __futex_wait
+                                  futex_wait
+                                  do_futex
+                                  __x64_sys_futex
+    41.96%  [k] kd_wait_spin
+            |
+            ---0x7ffff7ca0947
+               ipc_mutex_unlock
+               |          
+                --13.54%--fileset_entry_compare
+                          0x7fffef4b0f78
+                          0x7fffef4a7078
+                          0x7fffef4a3178
+     0.04%  [k] kd_rwsem_spin_for
+     0.01%  [k] kd_wait_sleepable

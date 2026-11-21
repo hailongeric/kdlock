@@ -1,0 +1,6 @@
+refused 5 sites outside the allow list:
+     314  0xffffffffc09994f6 unix_diag_dump+0x76
+     219  0xffffffff82433717 netlink_release+0x1c7
+       9  0xffffffff82430c77 netlink_table_grab.part.0+0x77
+       1  0xffffffff814c0e62 __wake_up+0x22
+       1  0xffffffff814c138b remove_wait_queue+0x1b

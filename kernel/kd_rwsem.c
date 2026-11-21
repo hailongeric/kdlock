@@ -601,7 +601,18 @@ static int __kd_down_write_sleep(struct kd_rwsem *sem, int why, unsigned int sta
 
 	might_sleep();
 	if (why != KD_WAIT_SLEEP_HELD) {
-		bool era = READ_ONCE(kd_rw_era_ns);
+		/*
+		 * Sampled like the queue heads' measurements (kd_rwsem_post()).
+		 * Reporting at every acquisition here while the heads report
+		 * at one in kd_rw_era_sample let the writers that slept decide
+		 * the averages: they find few readers and short waits, the
+		 * drain average fell under kd_rwsem_park_drain_ns, parking
+		 * ended, and whether it began again within a run was a matter
+		 * of chance (kdall23, Apache with one process of 60 threads
+		 * without the daemon: 0.76, 0.92 and 1.40 of native in three
+		 * passes of one kernel).
+		 */
+		bool era = READ_ONCE(kd_rw_era_ns) && kd_rw_era_sampled();
 		u64 t0 = 0;
 		long nr;
 

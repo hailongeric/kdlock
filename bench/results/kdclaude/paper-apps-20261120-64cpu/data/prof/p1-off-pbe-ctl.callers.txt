@@ -1,0 +1,9 @@
+    97.34%  [k] kd_wait_sleepable
+            |
+            ---kd_mutex_lock_slow
+               kd_mutex_lock
+               __x64_sys_epoll_ctl
+               x64_sys_call
+               do_syscall_64
+               entry_SYSCALL_64_after_hwframe
+     0.03%  [k] kd_q_lock_slow

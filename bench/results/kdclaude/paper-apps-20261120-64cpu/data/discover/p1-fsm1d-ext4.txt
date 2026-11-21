@@ -1,0 +1,6 @@
+refused 5 sites outside the allow list:
+     131  0xffffffff818c8c39 path_openat+0xc69
+       1  0xffffffff81a49a9f jbd2_journal_next_log_block+0x1f
+       1  0xffffffff818c5415 filename_create+0xb5
+       1  0xffffffff817e4e0d unlink_anon_vmas+0x5d
+       1  0xffffffff81885224 folio_lruvec_lock_irqsave+0x64

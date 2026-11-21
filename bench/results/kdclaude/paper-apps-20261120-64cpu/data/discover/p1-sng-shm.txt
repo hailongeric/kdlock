@@ -1,0 +1,14 @@
+refused 13 sites outside the allow list:
+    3514  0xffffffff8197cef3 dquot_add_space+0x33
+      18  0xffffffff8197d2de __dquot_free_space+0xfe
+       9  0xffffffff81885224 folio_lruvec_lock_irqsave+0x64
+       7  0xffffffff8197da4b dquot_add_inodes+0x2b
+       7  0xffffffff8197ccfc dquot_free_inode+0xec
+       2  0xffffffff817e0fb9 anon_vma_clone+0xd9
+       2  0xffffffff817e4d40 anon_vma_fork+0x150
+       1  0xffffffff817e49ed __put_anon_vma+0x8d
+       1  0xffffffff81429349 copy_process+0x1519
+       1  0xffffffff818ca4d0 filename_unlinkat+0x180
+       1  0xffffffff818c8c39 path_openat+0xc69
+       1  0xffffffff817e4e0d unlink_anon_vmas+0x5d
+       1  0xffffffff817f99c9 free_pcppages_bulk+0x39

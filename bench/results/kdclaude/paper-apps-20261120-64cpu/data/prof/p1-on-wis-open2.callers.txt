@@ -1,0 +1,20 @@
+    83.37%  [k] kd_wait_spin
+            |
+            ---0x7ba112cac7c2
+               |          
+               |--45.31%--__close
+               |          testcase
+               |          0x656c61637374696c
+               |          
+                --38.07%--open64
+                          testcase
+                          0x656c61637374696c
+     6.33%  [k] kd_q_lock_slow
+            |          
+             --6.32%--kd_spin_lock
+                       |          
+                        --6.31%--get_unused_fd_flags
+                                  do_sys_openat2
+                                  __x64_sys_openat
+                                  x64_sys_call
+                                  do_syscall_64

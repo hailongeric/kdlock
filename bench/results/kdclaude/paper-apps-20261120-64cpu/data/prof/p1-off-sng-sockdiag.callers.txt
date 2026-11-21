@@ -1,0 +1,14 @@
+    54.76%  [k] kd_q_lock_slow
+            |          
+             --54.47%--kd_spin_lock
+                       netlink_dump
+                       |          
+                       |--30.12%--netlink_recvmsg
+                       |          sock_recvmsg
+                       |          ____sys_recvmsg
+                       |          ___sys_recvmsg
+                       |          
+                        --24.35%--__netlink_dump_start
+                                  unix_diag_handler_dump
+                                  sock_diag_rcv_msg
+                                  netlink_rcv_skb

@@ -1,0 +1,37 @@
+    59.91%  [k] kd_q_lock_slow
+            |          
+            |--30.18%--kd_spin_lock_irq
+            |          |          
+            |           --29.89%--try_to_shrink_lruvec
+            |                     shrink_one
+            |                     shrink_node
+            |                     |          
+            |                      --28.68%--do_try_to_free_pages
+            |                                try_to_free_pages
+            |          
+             --29.37%--kd_spin_lock_irqsave
+                       |          
+                       |--16.85%--folio_batch_move_lru
+                       |          |          
+                       |          |--12.91%--__folio_batch_add_and_move
+                       |          |          folio_add_lru
+                       |          |          filemap_add_folio
+                       |          |          |          
+                       |          |           --12.88%--page_cache_ra_order
+                       |          |          
+                       |           --3.94%--lru_add_drain_cpu
+                       |                     lru_add_drain
+                       |                     shrink_node
+                       |                     do_try_to_free_pages
+                       |          
+                        --11.28%--get_page_from_freelist
+                                  __alloc_frozen_pages_noprof
+                                  |          
+                                   --10.33%--alloc_pages_mpol
+                                             |          
+                                             |--6.49%--folio_alloc_noprof
+                                             |          filemap_alloc_folio_noprof
+                                             |          
+                                              --3.83%--alloc_pages_noprof
+                                                        |          
+                                                         --3.82%--pte_alloc_one

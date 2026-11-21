@@ -1,0 +1,17 @@
+    82.12%  [k] osq_lock
+            |          
+             --82.06%--rwsem_down_write_slowpath
+                       down_write
+                       |          
+                       |--41.12%--filename_unlinkat
+                       |          __x64_sys_unlink
+                       |          x64_sys_call
+                       |          do_syscall_64
+                       |          
+                        --40.94%--path_openat
+                                  do_file_open
+                                  do_sys_openat2
+                                  __x64_sys_openat
+     1.25%  [k] rwsem_spin_on_owner
+     0.22%  [k] native_queued_spin_lock_slowpath
+     0.07%  [k] rwsem_down_write_slowpath

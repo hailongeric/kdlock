@@ -1,0 +1,43 @@
+    64.24%  [k] kd_q_lock_slow
+            |          
+            |--37.50%--kd_spin_lock_irq
+            |          |          
+            |          |--26.34%--try_to_shrink_lruvec
+            |          |          shrink_one
+            |          |          shrink_node
+            |          |          |          
+            |          |           --25.31%--do_try_to_free_pages
+            |          |                     try_to_free_pages
+            |          |          
+            |           --10.89%--list_lru_walk_one_irq
+            |                     scan_shadow_nodes
+            |                     do_shrink_slab
+            |                     shrink_slab
+            |                     shrink_one
+            |          
+             --26.32%--kd_spin_lock_irqsave
+                       |          
+                       |--15.15%--folio_batch_move_lru
+                       |          |          
+                       |          |--11.38%--__folio_batch_add_and_move
+                       |          |          folio_add_lru
+                       |          |          filemap_add_folio
+                       |          |          |          
+                       |          |           --11.36%--page_cache_ra_order
+                       |          |          
+                       |           --3.77%--lru_add_drain_cpu
+                       |                     lru_add_drain
+                       |                     shrink_node
+                       |                     do_try_to_free_pages
+                       |          
+                        --9.95%--get_page_from_freelist
+                                  __alloc_frozen_pages_noprof
+                                  |          
+                                   --9.23%--alloc_pages_mpol
+                                             |          
+                                             |--5.92%--folio_alloc_noprof
+                                             |          filemap_alloc_folio_noprof
+                                             |          
+                                              --3.29%--alloc_pages_noprof
+                                                        |          
+                                                         --3.29%--pte_alloc_one

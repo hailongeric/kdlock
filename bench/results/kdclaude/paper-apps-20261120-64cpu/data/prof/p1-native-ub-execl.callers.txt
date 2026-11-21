@@ -1,0 +1,41 @@
+    63.46%  [k] osq_lock
+            |          
+             --63.24%--rwsem_down_write_slowpath
+                       down_write
+                       |          
+                       |--29.49%--vma_prepare
+                       |          |          
+                       |          |--25.37%--__split_vma
+                       |          |          |          
+                       |          |          |--21.32%--vms_gather_munmap_vmas
+                       |          |          |          |          
+                       |          |          |           --21.28%--__mmap_region
+                       |          |          |          
+                       |          |           --4.05%--vma_modify
+                       |          |                     vma_modify_flags
+                       |          |          
+                       |           --4.12%--commit_merge
+                       |                     vma_expand
+                       |                     vma_merge_new_range
+                       |          
+                       |--16.97%--unlink_file_vma_batch_final
+                       |          free_pgtables
+                       |          |          
+                       |           --16.93%--unmap_region
+                       |                     |          
+                       |                      --16.85%--__mmap_region
+                       |          
+                       |--12.56%--vma_link_file
+                       |          __mmap_region
+                       |          mmap_region
+                       |          do_mmap
+                       |          
+                        --4.20%--unlink_file_vma_batch_add
+                                  free_pgtables
+                                  exit_mmap
+                                  __mmput
+     1.56%  [k] rwsem_spin_on_owner
+     0.44%  [k] native_queued_spin_lock_slowpath
+     0.27%  [k] rwsem_down_write_slowpath
+     0.01%  [k] mutex_spin_on_owner
+     0.00%  [k] __mutex_lock.constprop.0

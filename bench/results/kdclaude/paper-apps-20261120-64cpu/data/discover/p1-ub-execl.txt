@@ -1,0 +1,9 @@
+refused 8 sites outside the allow list:
+    1610  0xffffffff817f0146 vma_link_file+0x46
+    1584  0xffffffff817f0693 vma_prepare+0x63
+    1150  0xffffffff817f4172 unlink_file_vma_batch_final+0x42
+     109  0xffffffff817f405c unlink_file_vma_batch_add+0x5c
+      73  0xffffffff8179f849 pcpu_alloc_noprof+0x569
+       1  0xffffffff817d462e dup_mmap+0x32e
+       1  0xffffffff81817135 __slab_free+0x195
+       1  0xffffffff817e4e0d unlink_anon_vmas+0x5d

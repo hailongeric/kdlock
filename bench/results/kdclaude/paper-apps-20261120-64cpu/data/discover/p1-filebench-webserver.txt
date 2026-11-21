@@ -1,0 +1,6 @@
+refused 5 sites outside the allow list:
+    1521  0xffffffff81570bdc futex_q_lock+0x1c
+    1273  0xffffffff81575330 futex_wake+0xf0
+       8  0xffffffff81786831 shmem_file_write_iter+0x31
+       1  0xffffffff81430bc3 release_task+0x93
+       1  0xffffffff8143223c do_exit+0x31c

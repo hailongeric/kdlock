@@ -1,0 +1,3 @@
+refused 2 sites outside the allow list:
+       2  0xffffffff817e4e0d unlink_anon_vmas+0x5d
+       1  0xffffffff81818ae9 __refill_objects_node+0x4a9

@@ -1,0 +1,15 @@
+    96.93%  [k] native_queued_spin_lock_slowpath
+            |          
+             --96.93%--_raw_spin_lock
+                       |          
+                       |--48.57%--file_close_fd
+                       |          __x64_sys_close
+                       |          x64_sys_call
+                       |          do_syscall_64
+                       |          entry_SYSCALL_64_after_hwframe
+                       |          
+                        --48.35%--alloc_fd
+                                  get_unused_fd_flags
+                                  do_sys_openat2
+                                  __x64_sys_openat
+                                  x64_sys_call

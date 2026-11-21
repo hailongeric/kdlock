@@ -1,0 +1,17 @@
+    87.73%  [k] kd_q_lock_slow
+            |          
+             --87.73%--kd_spin_lock
+                       |          
+                       |--46.64%--futex_wait_setup
+                       |          __futex_wait
+                       |          futex_wait
+                       |          do_futex
+                       |          __x64_sys_futex
+                       |          
+                        --41.03%--do_futex
+                                  __x64_sys_futex
+                                  x64_sys_call
+                                  do_syscall_64
+                                  entry_SYSCALL_64_after_hwframe
+     0.06%  [k] kd_rwsem_spin_for
+     0.02%  [k] kd_wait_sleepable

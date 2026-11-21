@@ -1,0 +1,15 @@
+    96.95%  [k] kd_q_lock_slow
+            |          
+             --96.94%--kd_spin_lock
+                       |          
+                       |--48.57%--get_unused_fd_flags
+                       |          do_sys_openat2
+                       |          __x64_sys_openat
+                       |          x64_sys_call
+                       |          do_syscall_64
+                       |          
+                        --48.37%--__x64_sys_close
+                                  x64_sys_call
+                                  do_syscall_64
+                                  entry_SYSCALL_64_after_hwframe
+                                  0x7877860ac7c2

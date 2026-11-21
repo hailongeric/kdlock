@@ -1,0 +1,22 @@
+    94.10%  [k] native_queued_spin_lock_slowpath
+            |          
+            |--72.13%--_raw_spin_lock_irq
+            |          |          
+            |           --72.03%--__filemap_add_folio
+            |                     filemap_add_folio
+            |                     |          
+            |                     |--64.44%--page_cache_ra_order
+            |                     |          |          
+            |                     |           --64.24%--filemap_fault
+            |                     |                     xfs_filemap_fault
+            |                     |          
+            |                      --7.58%--page_cache_ra_unbounded
+            |                                do_page_cache_ra
+            |                                page_cache_ra_order
+            |          
+             --21.84%--_raw_spin_lock
+                       __remove_mapping
+                       shrink_folio_list
+                       evict_folios
+                       try_to_shrink_lruvec
+                       shrink_one

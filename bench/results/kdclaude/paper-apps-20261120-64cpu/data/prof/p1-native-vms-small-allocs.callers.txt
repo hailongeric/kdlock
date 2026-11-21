@@ -1,0 +1,11 @@
+    70.49%  [k] osq_lock
+            |          
+             --70.33%--rwsem_down_write_slowpath
+                       down_write
+                       vma_link_file
+                       __mmap_region
+                       mmap_region
+                       do_mmap
+     1.16%  [k] rwsem_spin_on_owner
+     0.22%  [k] native_queued_spin_lock_slowpath
+     0.09%  [k] rwsem_down_write_slowpath

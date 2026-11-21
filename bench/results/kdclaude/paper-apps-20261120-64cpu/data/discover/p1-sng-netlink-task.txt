@@ -1,0 +1,2 @@
+refused 1 sites outside the allow list:
+    1514  0xffffffff82437893 genl_rcv_msg+0x1d3

@@ -1,0 +1,6 @@
+refused 5 sites outside the allow list:
+    1881  0xffffffff8254434d unix_del_edges+0x1d
+    1852  0xffffffff82544116 unix_add_edges+0x26
+       4  0xffffffff817b009b list_lru_del+0x8b
+       2  0xffffffff818dc22c evict+0x7c
+       1  0xffffffff818b5734 chrdev_open+0x34

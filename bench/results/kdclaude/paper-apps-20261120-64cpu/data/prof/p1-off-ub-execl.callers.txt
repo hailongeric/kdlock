@@ -1,0 +1,25 @@
+    24.59%  [k] kd_wait_sleepable
+            |          
+             --24.57%--kd_down_write_slow
+                       kd_down_write
+                       |          
+                       |--10.49%--__split_vma
+                       |          |          
+                       |           --9.62%--vms_gather_munmap_vmas
+                       |                     |          
+                       |                      --9.00%--__mmap_region
+                       |                                mmap_region
+                       |          
+                       |--7.09%--free_pgtables
+                       |          |          
+                       |           --6.11%--unmap_region
+                       |                     |          
+                       |                      --5.51%--__mmap_region
+                       |                                mmap_region
+                       |          
+                        --5.52%--__mmap_region
+                                  mmap_region
+                                  do_mmap
+                                  vm_mmap_pgoff
+     1.23%  [k] kd_rwsem_spin_for
+     0.35%  [k] kd_q_lock_slow

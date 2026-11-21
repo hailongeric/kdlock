@@ -767,6 +767,22 @@ point (`data/k23-check.out`, `data/k23-runs.txt`,
   rebuilding the image, about 3 s each for the mm sites, once per newly
   seen miss.
 
+**kdall24: parked writers report like queue heads.** Apache with one
+process of 60 threads without the daemon was at 0.92 of native in
+kdall23's grid, 0.76 in the paper-case pass and 1.40 in a third pass of
+the same kernel (`data/../../paper-apps-20261120-64cpu/data/k23-apache-era-press.txt`:
+1.40-1.41 with either era threshold, 0.76 with the era measurements off,
+which is the rate without parking). The queue heads' measurements were
+sampled since kdall22, those of the writers that slept were not: the
+sleepers, who find few readers and short waits, decided the drain average,
+it fell under the parking threshold, and whether parking began again
+within a run was chance. kdall24 samples both. Six runs of Apache at 60
+threads without the daemon: 42.7-43.1 k requests per second (1.29 of
+kdnat18's 33.2 k), mmap1 1.96 / 2.06, brk1 1.84 / 2.01, mmap2 1.75 / 1.80
+at 48 / 60 threads (`data/k24-apache60-and-wis.txt`); correctness as for
+kdall23 (`data/k24-check.out`: locktorture 6 of 6, 240 + 240 points 0
+failed, no kernel complaint).
+
 ## 13. Files
 
 | file | what |

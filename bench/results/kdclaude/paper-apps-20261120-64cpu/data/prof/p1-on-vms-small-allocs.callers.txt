@@ -1,0 +1,7 @@
+    49.95%  [k] kd_wait_sleepable
+            |
+            ---mmap
+               allocate
+     0.38%  [k] kd_q_lock_slow
+     0.04%  [k] kd_rwsem_spin_for
+     0.00%  [k] kd_mutex_sleep

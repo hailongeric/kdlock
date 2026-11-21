@@ -1,0 +1,7 @@
+refused 6 sites outside the allow list:
+       4  0xffffffff81575330 futex_wake+0xf0
+       3  0xffffffff81570bdc futex_q_lock+0x1c
+       1  0xffffffff817cb54a __handle_mm_fault+0x56a
+       1  0xffffffff817de9cf pte_offset_map_lock+0x7f
+       1  0xffffffff817dbbc3 page_vma_mapped_walk+0x653
+       1  0xffffffff817cb7b9 __handle_mm_fault+0x7d9

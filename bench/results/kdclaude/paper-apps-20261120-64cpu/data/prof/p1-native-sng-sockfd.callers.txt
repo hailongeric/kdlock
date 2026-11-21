@@ -1,0 +1,15 @@
+    91.25%  [k] native_queued_spin_lock_slowpath
+            |          
+             --90.58%--_raw_spin_lock
+                       |          
+                       |--45.59%--unix_add_edges
+                       |          unix_stream_sendmsg
+                       |          ____sys_sendmsg
+                       |          ___sys_sendmsg
+                       |          __sys_sendmsg
+                       |          
+                        --44.53%--unix_del_edges
+                                  unix_stream_read_generic
+                                  unix_stream_recvmsg
+                                  sock_recvmsg
+                                  ____sys_recvmsg

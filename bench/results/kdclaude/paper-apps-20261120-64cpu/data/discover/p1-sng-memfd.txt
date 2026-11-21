@@ -1,0 +1,5 @@
+refused 4 sites outside the allow list:
+    1447  0xffffffff818da541 inode_sb_list_add+0x21
+    1259  0xffffffff818dc22c evict+0x7c
+       1  0xffffffff8190266a locked_inode_to_wb_and_lock_list+0x5a
+       1  0xffffffff818186ea __refill_objects_node+0xaa

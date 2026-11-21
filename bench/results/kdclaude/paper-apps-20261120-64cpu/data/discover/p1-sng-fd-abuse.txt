@@ -1,0 +1,9 @@
+refused 8 sites outside the allow list:
+    1536  0xffffffff818dc22c evict+0x7c
+    1532  0xffffffff818da541 inode_sb_list_add+0x21
+      18  0xffffffff817868f3 shmem_file_llseek+0x43
+      10  0xffffffff81786831 shmem_file_write_iter+0x31
+       2  0xffffffff817f0693 vma_prepare+0x63
+       1  0xffffffff817f0146 vma_link_file+0x46
+       1  0xffffffff817f4172 unlink_file_vma_batch_final+0x42
+       1  0xffffffff817b009b list_lru_del+0x8b
