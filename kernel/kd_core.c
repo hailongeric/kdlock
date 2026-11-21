@@ -881,7 +881,7 @@ static bool kd_xhead_offer(struct kd_node *me, void *root, const struct kd_famil
 	kd_xhead_unlock(b, flags);
 	if (i == KD_XHEAD_WAYS)
 		return false;
-	raw_cpu_inc(kd_cpu.stat[KD_STAT_XCHG_OFFER]);
+	kd_stat_cpu_inc(KD_STAT_XCHG_OFFER);
 	return true;
 }
 
@@ -918,7 +918,7 @@ static struct kd_node *kd_xhead_settle(void *root, const struct kd_family *f,
 void kd_release_decline(void *root, const struct kd_family *f)
 {
 	if (kd_xhead_settle(root, f, NULL, KD_N_HBACK))
-		raw_cpu_inc(kd_cpu.stat[KD_STAT_XCHG_DECLINED]);
+		kd_stat_cpu_inc(KD_STAT_XCHG_DECLINED);
 }
 
 /*
@@ -1448,7 +1448,7 @@ bool kd_q_lock_slow(struct kd_qlock *q, unsigned long site, u32 val)
 		return true;
 	if (kd_q_deleg_mode(q, val) && kd_can_offer(site))
 		return false;
-	raw_cpu_inc(kd_cpu.nodes[0].nplain);
+	kd_stat_plain_inc();
 	kd_mode_note(q, __kd_q_queue(q, true, val));
 	return true;
 }

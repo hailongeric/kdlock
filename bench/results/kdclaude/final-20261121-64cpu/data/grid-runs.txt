@@ -1,0 +1,207 @@
+fr1 native wis lock1 1 2668696 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native wis lock1 2 4935865 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native wis lock1 4 9739586 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native wis lock1 6 14709993 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native wis lock1 8 9748323 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native wis lock1 12 10521601 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native wis lock1 1 2570563 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native wis lock1 2 4893244 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native wis lock1 4 9794610 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native wis lock1 6 14164021 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native wis lock1 8 10139343 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native wis lock1 12 10190879 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native wis lock1 16 10546971 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native wis lock1 24 10830925 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native wis lock1 32 10612280 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native wis lock1 40 6817803 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native wis lock1 48 5719588 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native wis lock1 56 6006411 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native wis lock1 60 5539000 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native wis lock1 64 6192493 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native wis mmap1 1 501258 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native wis mmap1 2 365099 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native wis mmap1 4 352001 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native wis mmap1 6 322430 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native wis mmap1 8 298223 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native wis mmap1 12 302979 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native wis mmap1 16 303238 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native wis mmap1 24 301981 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native wis mmap1 32 298516 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native wis mmap1 40 194432 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native wis mmap1 48 175265 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native wis mmap1 56 171576 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native wis mmap1 60 169560 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native wis mmap1 64 159838 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native wis mmap2 1 404047 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native wis mmap2 2 358318 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native wis mmap2 4 351249 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native wis mmap2 6 353503 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native wis mmap2 8 298691 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native wis mmap2 12 318558 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native wis mmap2 16 331790 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native wis mmap2 24 355843 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native wis mmap2 32 348859 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native wis mmap2 40 230169 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native wis mmap2 48 210206 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native wis mmap2 56 200880 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native wis mmap2 60 200248 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native wis mmap2 64 191706 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native wis brk1 1 1037525 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native wis brk1 2 952105 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native wis brk1 4 863987 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native wis brk1 6 668910 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native wis brk1 8 745923 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native wis brk1 12 697901 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native wis brk1 16 691847 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native wis brk1 24 690309 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native wis brk1 32 713474 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native wis brk1 40 485540 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native wis brk1 48 425695 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native wis brk1 56 381738 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native wis brk1 60 383696 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native wis brk1 64 424216 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native wis page_fault1 1 583286 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native wis page_fault1 2 1082530 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native wis page_fault1 4 1912736 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native wis page_fault1 6 2494838 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native wis page_fault1 8 2747626 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native wis page_fault1 12 2909225 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native wis page_fault1 16 2859123 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native wis page_fault1 24 2795974 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native wis page_fault1 32 2756150 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native wis page_fault1 40 3489799 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native wis page_fault1 48 3910385 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native wis page_fault1 56 4083744 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native wis page_fault1 60 4128350 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native wis page_fault1 64 4161116 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native wis page_fault2 1 451758 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native wis page_fault2 2 873705 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native wis page_fault2 4 1489891 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native wis page_fault2 6 1782758 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native wis page_fault2 8 1893916 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native wis page_fault2 12 1975776 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native wis page_fault2 16 2018645 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native wis page_fault2 24 1969158 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native wis page_fault2 32 2070290 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native wis page_fault2 40 2679406 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native wis page_fault2 48 3160309 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native wis page_fault2 56 3519960 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native wis page_fault2 60 3536405 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native wis page_fault2 64 3578219 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native wis page_fault3 1 967428 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native wis page_fault3 2 1846960 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native wis page_fault3 4 3659609 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native wis page_fault3 6 5447180 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native wis page_fault3 8 7099353 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native wis page_fault3 12 10662454 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native wis page_fault3 16 12816877 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native wis page_fault3 24 12369755 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native wis page_fault3 32 12168290 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native wis page_fault3 40 11776283 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native wis page_fault3 48 11825071 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native wis page_fault3 56 11941868 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native wis page_fault3 60 11979605 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native wis page_fault3 64 11931028 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native fxmark MWRM 1 289237.328254 works/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native fxmark MWRM 2 371390.753612 works/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native fxmark MWRM 4 347127.517213 works/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native fxmark MWRM 6 350281.483981 works/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native fxmark MWRM 8 342597.524384 works/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native fxmark MWRM 12 336341.476283 works/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native fxmark MWRM 16 332160.481638 works/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native fxmark MWRM 24 330419.567236 works/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native fxmark MWRM 32 324951.704748 works/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native fxmark MWRM 40 275837.037837 works/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native fxmark MWRM 48 262928.282228 works/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native fxmark MWRM 56 257881.001558 works/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native fxmark MWRM 60 259464.819574 works/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native fxmark MWRM 64 252102.134019 works/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native fxmark MRDM 1 4038068.246704 works/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native fxmark MRDM 2 5028050.229874 works/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native fxmark MRDM 4 8285578.093147 works/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native fxmark MRDM 6 7905081.599664 works/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native fxmark MRDM 8 7156211.327368 works/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native fxmark MRDM 12 5422288.221382 works/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native fxmark MRDM 16 4340182.782129 works/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native fxmark MRDM 24 4485370.210051 works/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native fxmark MRDM 32 4296497.296495 works/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native fxmark MRDM 40 3453537.008382 works/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native fxmark MRDM 48 3367388.165059 works/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native fxmark MRDM 56 3259114.172394 works/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native fxmark MRDM 60 3332776.564552 works/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native fxmark MRDM 64 2882954.442009 works/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native metis wrmem 1 73.320042667 s exit=0 | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native metis wrmem 2 41.848837510 s exit=0 | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native metis wrmem 4 24.483136574 s exit=0 | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native metis wrmem 6 18.137423917 s exit=0 | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native metis wrmem 8 14.405742540 s exit=0 | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native metis wrmem 12 11.719175974 s exit=0 | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native metis wrmem 16 9.691648291 s exit=0 | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native metis wrmem 24 8.721508789 s exit=0 | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native metis wrmem 32 7.912410848 s exit=0 | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native metis wrmem 40 7.161070104 s exit=0 | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native metis wrmem 48 7.060753751 s exit=0 | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native metis wrmem 56 6.877391016 s exit=0 | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native metis wrmem 60 6.647764345 s exit=0 | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native metis wrmem 64 6.443962818 s exit=0 | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native psearchy pedsort 1 13.706933 jobs/hour 13.706933/core | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native psearchy pedsort 2 27.220318 jobs/hour 13.610159/core | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native psearchy pedsort 4 53.863412 jobs/hour 13.465853/core | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native psearchy pedsort 6 79.792962 jobs/hour 13.298827/core | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native psearchy pedsort 8 105.171192 jobs/hour 13.146399/core | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native psearchy pedsort 12 154.829880 jobs/hour 12.902490/core | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native psearchy pedsort 16 196.206032 jobs/hour 12.262877/core | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native psearchy pedsort 24 259.040016 jobs/hour 10.793334/core | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native psearchy pedsort 32 292.514176 jobs/hour 9.141068/core | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native psearchy pedsort 40 340.707920 jobs/hour 8.517698/core | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native psearchy pedsort 48 417.671472 jobs/hour 8.701489/core | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native psearchy pedsort 56 492.791376 jobs/hour 8.799846/core | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native psearchy pedsort 60 510.948420 jobs/hour 8.515807/core | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native psearchy pedsort 64 527.866560 jobs/hour 8.247915/core | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native apache single 1 15394.71 req/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native apache single 2 28273.77 req/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native apache single 4 50548.00 req/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native apache single 6 52664.09 req/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native apache single 8 49221.36 req/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native apache single 12 44118.49 req/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native apache single 16 40971.78 req/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native apache single 24 36035.43 req/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native apache single 32 35299.23 req/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native apache single 40 34207.62 req/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native apache single 48 33075.46 req/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native apache single 56 33381.49 req/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native apache single 60 33038.28 req/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native apache single 64 32957.88 req/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native apache default 0 148509.19 req/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr2 native wis lock1 1 2672063 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr2 native wis lock1 2 4987797 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr2 native wis lock1 4 9872066 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr2 native wis lock1 6 14666716 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr2 native wis lock1 8 10062895 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr2 native wis lock1 12 10111066 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr2 native wis lock1 16 9937596 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr2 native wis lock1 24 10403412 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr2 native wis lock1 32 9804241 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr2 native wis lock1 40 6601887 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr2 native wis lock1 48 5346944 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr2 native wis lock1 56 6011762 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr2 native wis lock1 60 6293005 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr2 native wis lock1 64 6055921 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr2 native wis mmap1 1 504596 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr2 native wis mmap1 2 374757 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr2 native wis mmap1 4 348425 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr2 native wis mmap1 6 328115 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr2 native wis mmap1 8 298690 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr2 native wis mmap1 12 300599 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr2 native wis mmap1 16 303197 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr2 native wis mmap1 24 300171 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr2 native wis mmap1 32 294917 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr2 native wis mmap1 40 202649 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr2 native wis mmap1 48 169472 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr2 native wis mmap1 56 164363 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr2 native wis mmap1 60 163748 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr2 native wis mmap1 64 152654 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr2 native wis mmap2 1 412376 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr2 native wis mmap2 2 351885 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr2 native wis mmap2 4 324312 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr2 native wis mmap2 6 351060 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 

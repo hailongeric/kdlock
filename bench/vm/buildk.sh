@@ -16,6 +16,13 @@ for f in /root/host_fs/kdlock/include/kdlock/*.h; do
 	cmp -s $f src/include/kdlock/$(basename $f) || { cp $f src/include/kdlock/; echo "copied inc $(basename $f)"; }
 done
 cd src
+# KD_CONFIG: arguments for scripts/config on the output directory's .config,
+# e.g. KD_CONFIG="--disable KDLOCK_STATS" (and "--enable" again afterwards:
+# the setting stays in the output directory).
+if [ -n "$KD_CONFIG" ]; then
+	./scripts/config --file ../$o/.config $KD_CONFIG && make O=../$o olddefconfig > ../config-$k.log 2>&1
+	echo "config: $KD_CONFIG -> $(grep KDLOCK_STATS ../$o/.config)"
+fi
 make O=../$o -j64 KERNELRELEASE=$r > ../build-$k.log 2>&1; e=$?; echo "build $e"
 grep -E "kdlock/.*(warning|error)" ../build-$k.log | head -5
 [ $e = 0 ] || { echo BUILDK_DONE; exit 1; }

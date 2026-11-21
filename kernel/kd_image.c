@@ -160,7 +160,7 @@ void kd_site_retry(struct kd_site *site)
 		 */
 		atomic_set(&site->miss_budget, KD_MISS_BUDGET);
 		smp_store_release(&site->entry, e);
-		raw_cpu_inc(kd_cpu.stat[KD_STAT_SITE_RETRY]);
+		kd_stat_cpu_inc(KD_STAT_SITE_RETRY);
 	}
 	raw_spin_unlock_irqrestore(&kd_site_switch, flags);
 }

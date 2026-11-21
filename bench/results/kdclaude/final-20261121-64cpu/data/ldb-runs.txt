@@ -1,0 +1,14 @@
+fr1 native leveldb ivm 1 18513 ops/s 54.024us/op | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native leveldb ivm 2 85450 ops/s 23.406us/op | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native leveldb ivm 4 134238 ops/s 29.798us/op | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native leveldb ivm 6 133436 ops/s 44.966us/op | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native leveldb ivm 8 127096 ops/s 62.945us/op | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native leveldb ivm 12 113333 ops/s 105.882us/op | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native leveldb ivm 16 102764 ops/s 155.697us/op | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native leveldb ivm 24 90352 ops/s 265.629us/op | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native leveldb ivm 32 80498 ops/s 397.528us/op | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native leveldb ivm 40 61347 ops/s 652.042us/op | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native leveldb ivm 48 56144 ops/s 854.963us/op | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native leveldb ivm 56 53919 ops/s 1038.613us/op | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native leveldb ivm 60 51867 ops/s 1156.845us/op | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+fr1 native leveldb ivm 64 52249 ops/s 1224.935us/op | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 

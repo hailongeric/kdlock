@@ -637,7 +637,8 @@ g_netx() {
 echo "# empty: refuse every site" > $O/tmp/empty.allow
 if [ $MODE = on ]; then
 	for a in ${ALLOW:-api torture mm lkp paper}; do [ -f $AL/$a.txt ] && cat $AL/$a.txt; done > $O/tmp/on.allow
-	d_start $O/kdd-$TAG.log /root/kds_paper.json $O/tmp/on.allow
+	# KD_STATE: another daemon state file.
+	d_start $O/kdd-$TAG.log ${KD_STATE:-/root/kds_paper.json} $O/tmp/on.allow
 fi
 c0=$(complaints); f0=$(fatal)
 echo "$TAG $MODE start $(date +%T) $(uname -r) ns: $NS dur: $DUR" >> $O/progress.txt

@@ -315,7 +315,22 @@ extern bool kd_adapt;
 extern unsigned int kd_deleg_enter, kd_deleg_enter_sleep, kd_deleg_exit;
 extern unsigned int kd_xchg;
 
+/*
+ * Event counters (debugfs kdlock_stats). CONFIG_KDLOCK_STATS=n compiles
+ * every one of them out, for measurements that are to carry no counting
+ * at all; what delegation does is then visible only in the rates. The
+ * counters are diagnostics: no decision reads them (the site account, the
+ * era averages and the report budgets are kept separately).
+ */
+#ifdef CONFIG_KDLOCK_STATS
 #define kd_stat_inc(kc, s)	((kc)->stat[s]++)
+#define kd_stat_cpu_inc(s)	raw_cpu_inc(kd_cpu.stat[s])
+#define kd_stat_plain_inc()	raw_cpu_inc(kd_cpu.nodes[0].nplain)
+#else
+#define kd_stat_inc(kc, s)	do { (void)(kc); } while (0)
+#define kd_stat_cpu_inc(s)	do { } while (0)
+#define kd_stat_plain_inc()	do { } while (0)
+#endif
 
 /*
  * Eras of the reader-writer families (kd_era.c). Low byte of the word: the

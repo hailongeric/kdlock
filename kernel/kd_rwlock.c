@@ -131,7 +131,7 @@ bool kd_write_lock_slow(struct kd_rwlock *rw, unsigned long site)
 	}
 	if (kd_can_offer(site))
 		return false;
-	raw_cpu_inc(kd_cpu.nodes[0].nplain);
+	kd_stat_plain_inc();
 	kd_write_lock_plain(rw);
 	return true;
 }

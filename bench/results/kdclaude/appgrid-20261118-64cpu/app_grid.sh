@@ -38,9 +38,10 @@ O=/root/appgrid; mkdir -p $O
 OUT=$O/runs.txt
 A=/root/appbench
 AL=/root/host_fs/kdlock/bench/allow
-ST=/root/kds_cmp.json
+ST=${KD_STATE:-/root/kds_cmp.json}
 WORKERS=${WORKERS:-"1 2 3 4 5 6 7 8 $(seq -s ' ' 12 4 64)"}
-WIS_S=10; FX_S=30; LDB_MS=30000; WRK_D=10s
+# Durations can be set from outside (the final-20261121 round runs shorter points).
+WIS_S=${WIS_S:-10}; FX_S=${FX_S:-30}; LDB_MS=${LDB_MS:-30000}; WRK_D=${WRK_D:-10s}
 if [ "${QUICK:-0}" = 1 ]; then
 	WORKERS="1 64"; WIS_S=2; FX_S=3; LDB_MS=3000; WRK_D=3s
 fi
@@ -67,9 +68,10 @@ pc() {	# pc WHEN: the per-CPU lock bytes now
 d_on() {
 	ps -e -o cmd | grep -q "^/root/kdvenv/bin/python -u kd_daemon.py" && { echo "a daemon is running"; exit 1; }
 	cat $AL/api.txt $AL/torture.txt $AL/mm.txt > /root/allow_cmp.txt
+	# KD_ALLOW: another allow file (and KD_STATE another state file, above).
 	(cd /root/host_fs/kdlock/jit || exit 1
 	 setsid nohup /root/kdvenv/bin/python -u kd_daemon.py --state $ST \
-		--allow /root/allow_cmp.txt -v >> $O/kdd-$TAG.log 2>&1 < /dev/null &
+		--allow ${KD_ALLOW:-/root/allow_cmp.txt} -v >> $O/kdd-$TAG.log 2>&1 < /dev/null &
 	 echo $! > /root/kdd_app.pid)
 	sleep 10
 }

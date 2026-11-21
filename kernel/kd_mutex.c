@@ -246,7 +246,7 @@ int kd_mutex_sleep(struct kd_mutex *m, unsigned int state, struct kd_ww_wait *ww
 				break;
 		}
 		kd_wait_unlock(m, flags);
-		raw_cpu_inc(kd_cpu.stat[KD_STAT_PARKED]);	/* approximate */
+		kd_stat_cpu_inc(KD_STAT_PARKED);	/* approximate */
 		schedule();
 		flags = kd_wait_lock(m);
 	}
@@ -521,7 +521,7 @@ static noinline void kd_mutex_handoff(struct kd_mutex *m)
 		 */
 	} else if (kd_q_trylock(&m->q)) {
 		atomic_andnot(KD_QF_HANDOFF << KD_QF_SHIFT, &m->q.val);
-		raw_cpu_inc(kd_cpu.stat[KD_STAT_HANDOFF]);
+		kd_stat_cpu_inc(KD_STAT_HANDOFF);
 		w->granted = true;
 		WRITE_ONCE(m->owner, w->task);
 	}
