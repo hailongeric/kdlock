@@ -164,9 +164,15 @@ class Daemon:
                 # An exit of kind "unlock" is no handback: the section
                 # completed, with the preempt count or IRQ-off still raised
                 # by its own code (done_in_region).
-                what = "completed inside a region at" if target & 0xff == KD_X_UNLOCK \
-                    else "handback at"
-                print("site %#x: %s %s, exit %#x" % (site, what, self._where(ip), target))
+                if target & 0xff == KD_X_UNLOCK:
+                    # Above the exit code: the preempt count's excess and
+                    # whether interrupts were off (kd_exec_one()).
+                    print("site %#x: completed inside a region at %s, exit %#x, preempt count +%#x, "
+                          "interrupts %s" % (site, self._where(ip), target & 0xffffffff,
+                                             (target >> 32) & 0xffff,
+                                             "off" if (target >> 48) & 1 else "on"))
+                else:
+                    print("site %#x: handback at %s, exit %#x" % (site, self._where(ip), target))
             return
         if site in self.failed:
             return

@@ -147,8 +147,33 @@ result READMEs it points to are the maintained record.
   A native pass run in the boot in which a stuck pass had been killed gave
   wrong rates; measure only in a fresh boot after killing a workload.
 
+* **Applications that delegation speeds up, for the paper** (2026-11-20/21,
+  `bench/results/kdclaude/paper-apps-20261120-64cpu/`, its section 5 has
+  the table; user request: on/native, network and file systems, 4-60
+  workers). Ahead with the daemon: one file read at random through mmap
+  1.85 at 32 workers (page cache tree lock, `bench/allow/paper.txt`),
+  fs_mark in one tmpfs directory 1.8-1.9 from 16 workers, epoll ctl 2.3,
+  vm-scalability small-allocs 2.4, unix fd passing 1.8, open2 and
+  fallocate1 1.8, execl 1.7, plus mmap1, brk1, Apache from the grid.
+  Not: netperf, memcached, UDP (no kernel lock contention), filebench
+  (futex), ext4 and xfs metadata (the create path sleeps), Psearchy at the
+  size that fits.
+* **Kernel since the lkp round** (`../plain-20261119-64cpu` README section
+  12): rwsem write handover without shared lines and `kd_rw_era_press` 190
+  (fio on one file 0.85 -> 1.1-1.2 of native without the daemon; mmap1 and
+  brk1 across the nodes kept at 1.9-2.0), site account at 15% handed back,
+  report budgets given back, parked writers sampled (Apache at 60 threads),
+  `done_in_region` counted by the section's sum. The seccomp SIGSYS and the
+  page_fault2 segfault were the test programs' own races.
+
 ## 4. What is next, in order
 
+00. **Learning** is the weak part of the delegated numbers: a rare path
+   that the learning runs did not reach leaves a site at 5-15% of misses,
+   where it is neither served nor switched off (fs_mark on tmpfs: 1.32
+   instead of 1.9 of native); a rebuild of a large image takes 3-8 s; the
+   state file is per kernel build. Measure with a converged state and say
+   so.
 0. **Left from the plain-path round:** lock1 at 16 threads scatters around
    0.91-1.03 of native between rounds and boots (not explained; the other
    thread counts are at 0.93-1.05); page_fault2 at 60 threads with the

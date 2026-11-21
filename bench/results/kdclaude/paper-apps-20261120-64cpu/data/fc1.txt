@@ -1,0 +1,33 @@
+fc1 learn 1 32 448437.5 | delegated+508543 handback+289 hb_region+5 offered+535783 hb_frontier+284 hb_miss+5
+fc1 learn 2 32 459136.8 | delegated+504842 handback+218 hb_region+7 offered+527954 hb_frontier+211 hb_miss+7 site_retry+1
+fc1 learn 3 32 461814.0 | delegated+507850 handback+106 hb_region+1 offered+518793 hb_frontier+105 hb_miss+1
+fc1 learn 4 32 465879.0 | delegated+506985 handback+143 hb_region+6 offered+526384 hb_frontier+137 hb_miss+6 site_retry+1
+fc1 learn 5 32 461119.2 | delegated+506403 handback+188 hb_region+1 offered+524103 hb_frontier+187 hb_miss+1
+fc1 learn 6 32 471864.2 | delegated+506595 handback+35 hb_region+4 offered+509101 hb_frontier+31 hb_miss+4
+fc1 learn 7 32 464493.5 | delegated+507568 handback+82 hb_region+3 offered+517664 hb_frontier+79 hb_miss+3 site_retry+1
+fc1 learn 8 32 469194.2 | delegated+505677 handback+195 offered+535599 hb_frontier+195
+fc1 learn 9 32 459680.5 | delegated+507876 handback+62 hb_region+2 offered+510485 hb_frontier+61 hb_miss+1
+fc1 learn 10 32 460546.8 | delegated+507099 handback+24 hb_region+1 offered+509632 hb_frontier+24
+fc1 learn 11 32 467255.0 | delegated+506422 handback+197 offered+534300 hb_frontier+197 site_retry+1
+fc1 learn 12 32 467674.0 | delegated+505961 handback+130 hb_region+8 offered+517367 hb_frontier+130
+fc1 on1 4 280468.2 | delegated+33575 offered+56615
+fc1 on1 8 308653.8 | delegated+117025 handback+4 hb_region+2 offered+125160 hb_frontier+4
+fc1 on1 16 464562.8 | delegated+251463 handback+10 hb_region+1 offered+253697 hb_frontier+10
+fc1 on1 32 466457.0 | delegated+507496 handback+177 offered+525688 hb_frontier+177 site_retry+1
+fc1 on1 60 448485.0 | delegated+956234 handback+219 hb_region+3 offered+975808 hb_frontier+219
+fc1 on2 4 300106.2 | delegated+30050 handback+585 offered+52584 hb_frontier+585
+fc1 on2 8 308590.0 | delegated+118835 handback+2 offered+126394 hb_frontier+2
+fc1 on2 16 464910.8 | delegated+250480 handback+86 offered+263930 hb_frontier+86 site_retry+1
+fc1 on2 32 455211.2 | delegated+506025 handback+221 offered+526559 hb_frontier+221
+fc1 on2 60 479500.5 | delegated+955101 handback+96 hb_region+6 offered+957741 hb_frontier+96
+fc1 off1 4 290047.0
+fc1 off1 8 362590.0
+fc1 off1 16 380319.8
+fc1 off1 32 373843.5
+fc1 off1 60 363114.5
+fc1 off2 4 291224.0
+fc1 off2 8 359460.5
+fc1 off2 16 384257.2
+fc1 off2 32 374840.0
+fc1 off2 60 275442.5
+FSM_CONV_DONE fc1

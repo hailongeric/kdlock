@@ -177,3 +177,209 @@ contended at this size.
 at 16-32). Not the workload: kdall23's parking of writers began in some
 runs and not in others (`../plain-20261119-64cpu/README.md`); fixed in
 kdall24, section 3.
+
+## 3. Second pass: kdall24 (`32b786c2`), tags p2, p2x and fc1
+
+`run_kd2.sh` in one boot of kdall24: the 20 cases that contend on native
+(`set2.sh`), off, two learning passes, a third for fs_mark (60 s), on with
+the allow lists as before; then (tag p2x) with `bench/allow/paper.txt`
+added, two learning passes and "on" for the cases it is for. Native is the
+first pass's (kdnat20; kdnat21 has the same native code).
+`data/p2-summary.md`:
+
+| case | | 4 | 8 | 16 | 32 | 60 | delegated, handbacks, done_in_region |
+|---|---|---|---|---|---|---|---|
+| fsm1d-tmpfs | off/native | 1.04 | 1.39 | 1.46 | 1.53 | 1.52 | |
+| | on/native | 0.91 | 1.06 | 1.31 | 1.39 | 1.32 | 1627563, 249307, 0 |
+| fsm1d-ext4 | off/native | 1.26 | 1.19 | 1.20 | 1.16 | - | |
+| | on/native | 1.11 | 1.02 | 1.19 | 1.13 | - | 0, 0, 0 |
+| fsm1d-xfs | off/native | 1.25 | 1.02 | 1.20 | 1.03 | 1.01 | |
+| | on/native | 1.22 | 1.05 | 1.18 | 1.05 | 1.01 | 0, 542, 0 |
+| apache-keepalive | off/native | 1.01 | 1.02 | 1.21 | 1.25 | 1.31 | |
+| | on/native | 0.98 | 1.07 | 1.20 | 1.21 | 1.25 | 36, 3604, 0 |
+| pbe-wait | off/native | 0.92 | 0.95 | 1.05 | 1.05 | 1.43 | |
+| | on/native | 0.98 | 1.01 | 1.02 | 1.03 | 1.42 | 69, 0, 0 |
+| pbe-ctl | off/native | 0.93 | 1.03 | 1.04 | 1.03 | 1.33 | |
+| | on/native | 0.96 | 1.36 | 1.45 | 1.47 | 2.27 | 61245608, 188, 0 |
+| fio-randwrite-shared | off/native | 1.11 | 1.12 | 1.10 | 1.06 | 1.00 | |
+| | on/native | 1.10 | 1.11 | 1.10 | 1.06 | 1.17 | 363, 3178, 0 |
+| vms-small-allocs | off/native | 1.01 | 1.01 | 0.89 | 1.26 | 1.52 | |
+| | on/native | 1.01 | 1.00 | 1.09 | 1.50 | 2.37 | 22626051, 0, 0 |
+| vms-lru-file-mmap-read-rand | off/native | 1.04 | 0.99 | 1.02 | 1.01 | 1.00 | |
+| | on/native | 0.94 | 0.98 | 0.99 | 1.01 | 0.98 | 5, 0, 0 |
+| vms-mmap-pread-rand-mt | off/native | 1.02 | 1.01 | 1.09 | 1.15 | 1.05 | |
+| | on/native | 0.98 | 1.01 | 1.07 | 0.96 | 1.01 | 0, 94, 0 |
+| ub-execl | off/native | 1.06 | 1.05 | 0.94 | 1.04 | 1.09 | |
+| | on/native | 1.05 | 1.01 | 0.89 | 1.10 | 1.66 | 62211357, 26, 0 |
+| wis-unlink1 | off/native | 0.88 | 1.17 | 1.04 | 1.10 | 1.58 | |
+| | on/native | 0.97 | 1.07 | 0.91 | 0.99 | 1.45 | 8028779, 19575, 0 |
+| wis-fallocate1 | off/native | 0.99 | 0.98 | 0.99 | 0.97 | 1.05 | |
+| | on/native | 0.99 | 0.98 | 0.98 | 0.98 | 1.79 | 55188182, 80, 0 |
+| wis-open2 | off/native | 1.00 | 1.01 | 0.91 | 1.00 | 1.00 | |
+| | on/native | 1.08 | 0.97 | 1.01 | 0.99 | 1.83 | 54267062, 0, 0 |
+| sng-shm | off/native | 1.03 | 1.01 | 1.03 | 1.07 | 1.02 | |
+| | on/native | 1.05 | 1.01 | 0.98 | 1.31 | 1.49 | 49879382, 932, 5221 |
+| sng-fd-abuse | off/native | 0.89 | 0.99 | 1.02 | 1.07 | 1.06 | |
+| | on/native | 1.06 | 1.01 | 1.01 | 1.50 | 1.56 | 42450906, 14, 0 |
+| sng-memfd | off/native | 1.00 | 1.00 | 1.00 | 1.02 | 1.09 | |
+| | on/native | 0.99 | 0.99 | 1.00 | 1.02 | 1.10 | 12373784, 0, 0 |
+| sng-netlink-task | off/native | 1.03 | 1.44 | 1.49 | 1.50 | 1.53 | |
+| | on/native | 1.04 | 1.44 | 1.48 | 1.45 | 1.50 | 158, 0, 0 |
+| sng-sockfd | off/native | 0.99 | 1.00 | 1.00 | 0.99 | 0.97 | |
+| | on/native | 0.93 | 0.86 | 0.86 | 0.95 | 0.96 | 3780, 60, 0 |
+| sng-dirmany | off/native | 1.01 | 1.02 | 0.94 | 0.96 | 0.96 | |
+| | on/native | 1.00 | 1.02 | 0.89 | 1.00 | 1.14 | 19545287, 2, 0 |
+
+No kernel complaint, per-CPU lock bytes 0 of 64 after either part.
+
+- The cases of the first pass repeat: epoll ctl 2.27 at 60 workers (2.26),
+  small-allocs 2.37 (2.40), open2 1.83 (1.77), fallocate1 1.79 (1.79),
+  execl 1.66 (1.65), fd-abuse 1.56 (1.56), shm 1.49 (1.48).
+- Apache at 60 threads 1.31 without and 1.25 with the daemon (kdall24's
+  fix of the parking).
+- **fs_mark in one tmpfs directory came out at 1.32 at 60 workers** in this
+  pass (2.10 in the first): 13% of its sections were handed back for
+  translation misses in the maple tree's split and rebalance functions
+  (the directory's offset tree), which the learning passes had not all
+  reached, and 13% is under the 15% at which a site is switched off.
+  `fsm_conv.sh` (tag fc1, `data/fc1.txt`) lets one daemon session run the
+  case until three runs in a row have no miss and then measures, twice
+  each, with and without the daemon in the same boot: 0-8 misses per run
+  from the first run on (the state had the functions by then), and
+
+  | workers | 4 | 8 | 16 | 32 | 60 |
+  |---|---|---|---|---|---|
+  | on / native | 1.02 | 1.20 | 1.77 | 1.89 | 1.90 |
+  | off / native | 1.02 | 1.40 | 1.45 | 1.54 | 1.31 |
+
+  which is the first pass again. The case's rate with the daemon depends
+  on the learning having converged; a site with 5-15% of misses left is
+  neither served nor switched off.
+- **fs_mark on ext4 and xfs is not delegated.** The site is the same, but
+  on xfs every section is handed back at `xfs_dir_lookup()` (it takes the
+  inode lock, a sleeping lock) and on ext4 the journal makes the create
+  path sleep; the site account switches the site off. 1.0-1.2 of native,
+  from the kd rwsem itself.
+
+**With `bench/allow/paper.txt`** (the page cache tree lock:
+`__filemap_add_folio`, `__remove_mapping`; the unix garbage collector lock:
+`unix_add_edges`, `unix_del_edges`), on / native at 4, 8, 16, 32, 60
+workers:
+
+| case | without paper.txt | with it | delegated, handbacks |
+|---|---|---|---|
+| vm-scalability mmap-pread-rand-mt | 0.98, 1.01, 1.07, 0.96, 1.01 | 1.02, 1.02, 1.07, **1.85**, **1.63** | 179.7 M, 75 |
+| stress-ng sockfd | 0.93, 0.86, 0.86, 0.95, 0.96 | 0.95, 0.79, 0.96, **1.58**, **1.84** | 76.9 M, 72 |
+| vm-scalability lru-file-mmap-read-rand | 0.94, 0.98, 0.99, 1.01, 0.98 | 0.79, 0.96, 0.96, 1.01, 0.98 | 0.18 M, 0 |
+
+mmap-pread-rand-mt (threads reading one big file at random through one
+mapping; readahead adds pages to the page cache and reclaim removes them,
+both under the file's tree lock; 95% of native's samples are in that lock
+and its rate falls to a sixteenth from 4 to 60 workers) is the strongest
+new case: 1.85 at 32 workers, inside one node. `done_in_region` was
+593 126 in this part (0.3% of the sections), reported at the release of
+the tree lock in `__remove_mapping()`; section 4.
+
+## 4. Sections that complete inside a region
+
+`done_in_region` was 7426 in the first pass, 7852 in the second (5221 of
+them in stress-ng shm, the rest at the directory lock in `path_openat()`)
+and 593 126 with paper.txt (at `__remove_mapping()`). By the project's
+rules a run with that counter above zero may have moved a per-CPU region
+to another CPU, so the new allow list entries could not stay on that.
+
+kdall25 reports the state with each such completion (`region_check.sh`,
+`data/done-in-region.txt`): at `__remove_mapping+0x109`, the release of
+`i_lock`, "preempt count +1, interrupts on" on the executor that completes
+the section. That is a section whose contended inner lock (the tree lock
+under `i_lock`) was taken over by another combiner: the lock's increment
+and the unlock's decrement run on different executors. Each executor hands
+its own difference on in the packet (`pc_delta`) and the origin resumes
+with the sum, which is right; the test looked at the completing executor
+alone. (Had the origin's count been off by one in 150 000 sections, the
+kernel would have reported it at the next schedule; no run has a
+complaint.)
+
+kdall26 counts a completion only for the outermost section and by the sum
+over all executors, which is what the counter is documented to mean (the
+origin resumes inside something: an inner lock still held, or an open
+region). The same three cases, three passes at 32 workers: **0 in 268 M
+delegated sections**, no kernel complaint, per-CPU lock bytes 0 of 64,
+`hb_region` (upper bound) 905; mmap-pread-rand-mt at 7.1, 10.3 and 11.0 M
+KB/s in the three passes (native 5.79 M: 1.78-1.90 once learned).
+
+So the entries of `bench/allow/paper.txt` stay.
+
+## 5. The cases that show a speed-up
+
+`final_table.py data` -> `data/final-table.md`: kd with the daemon over
+native (kdall24 over kdnat20; p2, p2x for the two cases of paper.txt, fc1
+for fs_mark on tmpfs), and kd without the daemon over native under it. One
+run per point (fc1: mean of 2).
+
+| case | | 4 | 8 | 16 | 32 | 60 |
+|---|---|---|---|---|---|---|
+| vms-small-allocs | on/native | 1.01 | 1.00 | 1.09 | 1.50 | 2.37 |
+| | off/native | 1.01 | 1.01 | 0.89 | 1.26 | 1.52 |
+| pbe-ctl | on/native | 0.96 | 1.36 | 1.45 | 1.47 | 2.27 |
+| | off/native | 0.93 | 1.03 | 1.04 | 1.03 | 1.33 |
+| fsm1d-tmpfs | on/native | 1.02 | 1.20 | 1.77 | 1.89 | 1.90 |
+| | off/native | 1.02 | 1.40 | 1.45 | 1.54 | 1.31 |
+| vms-mmap-pread-rand-mt | on/native | 1.02 | 1.02 | 1.07 | 1.85 | 1.63 |
+| | off/native | 1.02 | 1.01 | 1.09 | 1.15 | 1.05 |
+| sng-sockfd | on/native | 0.95 | 0.79 | 0.96 | 1.58 | 1.84 |
+| | off/native | 0.99 | 1.00 | 1.00 | 0.99 | 0.97 |
+| wis-open2 | on/native | 1.08 | 0.97 | 1.01 | 0.99 | 1.83 |
+| | off/native | 1.00 | 1.01 | 0.91 | 1.00 | 1.00 |
+| wis-fallocate1 | on/native | 0.99 | 0.98 | 0.98 | 0.98 | 1.79 |
+| | off/native | 0.99 | 0.98 | 0.99 | 0.97 | 1.05 |
+| ub-execl | on/native | 1.05 | 1.01 | 0.89 | 1.10 | 1.66 |
+| | off/native | 1.06 | 1.05 | 0.94 | 1.04 | 1.09 |
+| sng-fd-abuse | on/native | 1.06 | 1.01 | 1.01 | 1.50 | 1.56 |
+| | off/native | 0.89 | 0.99 | 1.02 | 1.07 | 1.06 |
+| sng-netlink-task | on/native | 1.04 | 1.44 | 1.48 | 1.45 | 1.50 |
+| | off/native | 1.03 | 1.44 | 1.49 | 1.50 | 1.53 |
+| sng-shm | on/native | 1.05 | 1.01 | 0.98 | 1.31 | 1.49 |
+| | off/native | 1.03 | 1.01 | 1.03 | 1.07 | 1.02 |
+| wis-unlink1 | on/native | 0.97 | 1.07 | 0.91 | 0.99 | 1.45 |
+| | off/native | 0.88 | 1.17 | 1.04 | 1.10 | 1.58 |
+| pbe-wait | on/native | 0.98 | 1.01 | 1.02 | 1.03 | 1.42 |
+| | off/native | 0.92 | 0.95 | 1.05 | 1.05 | 1.43 |
+| apache-keepalive | on/native | 0.98 | 1.07 | 1.20 | 1.21 | 1.25 |
+| | off/native | 1.01 | 1.02 | 1.21 | 1.25 | 1.31 |
+| fsm1d-xfs | on/native | 1.22 | 1.05 | 1.18 | 1.05 | 1.01 |
+| | off/native | 1.25 | 1.02 | 1.20 | 1.03 | 1.01 |
+
+under 1.2 at every count: fsm1d-ext4 (1.19), fio-randwrite-shared (1.17), sng-dirmany (1.14), sng-memfd (1.10), vms-lru-file-mmap-read-rand (1.01)
+
+From the application grid on kdall23 against kdnat18
+(`../plain-20261119-64cpu/README.md` section 12; workers 4, 16, 32, 48,
+60): will-it-scale mmap1 1.18, 1.30, 1.33, 1.84, 1.88; brk1 1.20, 1.66,
+1.62, 2.28, 2.18; mmap2 1.12, 1.12, 1.09, 1.54, 1.50; Apache with one
+process 1.07, 1.13, 1.21, 1.24, 1.26; LevelDB readrandom in the IntervalVM
+configuration (8 GB database, table cache thrashing; workers 4, 8, 16, 32,
+60) 1.05, 1.05, 1.08, 1.05, 1.06.
+
+By area:
+
+- **File systems and page cache**: reading one file through mmap from many
+  threads (1.85 at 32 workers); creating and removing files in one tmpfs
+  directory (1.8-1.9 from 16 workers); open and close of files in threads
+  (fd table lock, 1.83), fallocate on tmpfs (quota lock, 1.79), unlink
+  (1.45), all at 60 workers; fio writing one file 1.06-1.17 (the kd rwsem;
+  not delegable, its sections copy user memory).
+- **Network**: epoll ctl on one epoll instance (1.4 from 8 workers, 2.3 at
+  60); file descriptors passed over unix sockets (1.6-1.8 from 32
+  workers); generic netlink (taskstats) 1.5 from 8 workers, by the kd
+  mutex itself; Apache 1.2-1.3 (the mmap lock). netperf, memcached and
+  UDP do not contend on a kernel lock here.
+- **Memory**: small mmaps (vm-scalability small-allocs 2.4), mmap1, brk1.
+- **Processes**: execl 1.66 (`i_mmap_rwsem`), fd-abuse, shm.
+
+Limits to state with them: most gains appear at 60 workers, across the two
+NUMA nodes; within one node (16 and 32 workers) only epoll ctl, fs_mark on
+tmpfs, mmap-pread-rand-mt, sockfd at 32, small-allocs at 32, netlink-task,
+mmap1 and brk1 are ahead. The numbers with the daemon assume a converged
+learning state (section 3). Psearchy shows no contention at the size that
+fits (section 2); LevelDB in the IntervalVM configuration gains 5-8%.
+

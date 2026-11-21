@@ -494,8 +494,9 @@ static bool kd_exec_one(void *root, struct kd_node *n, const struct kd_family *f
 		    (op != KD_OP_UP_READ || (r->vdown & BIT(level)))) {
 			/* Release of our root: this level's section is complete. */
 			/*
-			 * The section ends with the preempt count raised or
-			 * interrupts disabled by its own code. Usually an inner
+			 * The outermost section ends with the preempt count
+			 * changed or interrupts disabled by its own code: the
+			 * origin resumes inside something. Usually an inner
 			 * lock still held (hand-over-hand), which the origin
 			 * takes over through pc_delta. It can also be a per-CPU
 			 * region whose rest the origin then runs on its own CPU:
@@ -503,13 +504,33 @@ static bool kd_exec_one(void *root, struct kd_node *n, const struct kd_family *f
 			 * regions (_pcpu_spans() in jit/kdjit) because whether
 			 * one is the root's is only known here. Counted, so a
 			 * run can show that this does not happen.
+			 *
+			 * What counts is the section's sum, not this CPU's
+			 * part of it. A section whose contended inner lock was
+			 * taken over by another combiner has its increments and
+			 * decrements spread over the executors, each of which
+			 * hands its difference on in pc_delta; until 2026-11-21
+			 * the test looked at this executor alone and counted
+			 * such completions (page cache tree lock under i_lock in
+			 * __remove_mapping(): "+1, interrupts on" at the release
+			 * of i_lock, 0.06-0.3% of the sections; the directory
+			 * lock in path_openat(); shmem). Inner levels are not
+			 * counted: their section goes on.
 			 */
-			if (unlikely(preempt_count() != pc0 ||
-				     ((if0 & X86_EFLAGS_IF) && irqs_disabled()))) {
+			if (unlikely(!level &&
+				     (r->pc_delta + (long)(preempt_count() - pc0) ||
+				      ((if0 & X86_EFLAGS_IF) && irqs_disabled())))) {
 				kd_stat_inc(kc, KD_STAT_DONE_IN_REGION);
-				/* Say where, like a handback (same budget). */
+				/*
+				 * Say where, like a handback (same budget), and
+				 * what: above the exit code, the sum by which the
+				 * preempt count is off (bits 32-47) and whether
+				 * interrupts are off (bit 48).
+				 */
 				if (atomic_add_unless(&r->site->hb_budget, -1, 0))
-					kd_event_push(KD_EV_HANDBACK, r->site->rip, ip, x);
+					kd_event_push(KD_EV_HANDBACK, r->site->rip, ip,
+						      x | ((u64)(u16)(r->pc_delta + preempt_count() - pc0) << 32) |
+						      ((u64)!!irqs_disabled() << 48));
 			}
 			r->vdown &= ~BIT(level);
 			kd_apply_unlock(r, op);

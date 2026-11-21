@@ -207,8 +207,9 @@ its `acquired` byte set on 57 of 64 CPUs for the rest of the boot
   exits and calls are not followed while closed.
 * **Not exits:** native helpers; spin-class releases (whether one releases
   the root is only known at run time; `kd_exec_one()` counts a completion
-  with the section's preempt count or IRQ-off still raised as
-  `done_in_region`); `preempt_schedule*()` calls, which in the copy are never
+  of the outermost section with the section's preempt count changed, summed
+  over all its executors, or IRQ-off still raised as `done_in_region`; the
+  daemon's log names the place and the difference); `preempt_schedule*()` calls, which in the copy are never
   reached because the executor's `KD_EXEC_PIN` keeps the count above zero;
   noreturn calls (`__stack_chk_fail`, `ud2`); reporting paths (printk, the
   UBSAN handlers, the WARN `ud1` trap, `bad_page`, kfence and slab
