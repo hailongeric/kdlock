@@ -22,6 +22,14 @@ is switched on one lock user at a time in a kernel where every lock is a
 kdlock (CONFIG_KDLOCK_ALL). Refused sites are counted and, with -v,
 printed once each, which also shows which sites a workload contends.
 
+Without --allow every contended lock user gets an image as soon as the
+kernel asks for it. A deny list takes sites out again: patterns given
+with --deny, and automatically (kept in the state file) a site whose image
+the translator cannot build, and a site the kernel switched off
+--deny-after times in a row for handing back more than kd_site_bad_pct
+percent of its sections while nothing new was learned about it. A denied
+site's image is dropped and its waiters queue plainly from then on.
+
 Every build is based on one text generation; if modules come or go before
 the image is loaded, the kernel refuses it and the site is built again.
 
@@ -75,6 +83,20 @@ class Daemon:
             with open(args.allow) as f:
                 self.allow = [l.split("#")[0].strip() for l in f]
             self.allow = [p for p in self.allow if p]
+        # The deny list: patterns from --deny, and the sites this daemon
+        # gave up on itself (kept in the state file). With no allow list
+        # every contended lock user is translated when the kernel asks for
+        # it (KD_REQ_THRESHOLD contended acquisitions in delegation mode);
+        # a site leaves again when the translator cannot build its image or
+        # when the kernel keeps switching it off for handing back too much.
+        self.deny = []
+        if args.deny:
+            with open(args.deny) as f:
+                self.deny = [l.split("#")[0].strip() for l in f]
+            self.deny = [p for p in self.deny if p]
+        self.denied = {}        # site -> reason
+        self.learn_gen = {}     # site -> number of things learned
+        self.offs = {}          # site -> (switch-offs in a row, learn_gen then)
         self.stop = False
         self._load_state()
 
@@ -91,6 +113,10 @@ class Daemon:
             return
         for site, learned in data.get("sites", {}).items():
             self.sites[int(site)] = Learned.from_json(learned)
+        if not self.args.retry_denied:
+            self.denied = {int(s): why for s, why in data.get("denied", {}).items()}
+            for site in self.denied:
+                self.sites.pop(site, None)
         # Republish everything known: images do not survive a reboot.
         now = time.monotonic()
         for site in self.sites:
@@ -105,7 +131,8 @@ class Daemon:
         if not path:
             return
         data = {"release": self.release,
-                "sites": {str(s): l.to_json() for s, l in self.sites.items()}}
+                "sites": {str(s): l.to_json() for s, l in self.sites.items()},
+                "denied": {str(s): why for s, why in self.denied.items()}}
         tmp = path + ".tmp"
         with open(tmp, "w") as f:
             json.dump(data, f)
@@ -146,13 +173,27 @@ class Daemon:
         return "%s+%#x" % (names[0], addr - f) if names else "%#x" % addr
 
     def allowed(self, site):
-        if self.allow is None:
+        if self.allow is None and not self.deny:
             return True
         # Modules loaded since the last build: their symbols are new.
         self.kv.sync()
         f = self.kv.func_of(site)
         names = self.kv.names(f) if f is not None else ()
-        return any(fnmatch.fnmatchcase(n, p) for n in names for p in self.allow)
+        if any(fnmatch.fnmatchcase(n, p) for n in names for p in self.deny):
+            return False
+        return self.allow is None or \
+            any(fnmatch.fnmatchcase(n, p) for n in names for p in self.allow)
+
+    def _deny(self, site, why):
+        """Give a site up: no image, and none again while the state lasts."""
+        self.denied[site] = why
+        self.sites.pop(site, None)
+        self.dirty.pop(site, None)
+        try:
+            self.dev.site_drop(site)
+        except OSError:
+            pass
+        print("site %#x (%s): denied: %s" % (site, self._where(site), why))
 
     def handle(self, event):
         kind, _cpu, site, ip, target = event
@@ -185,7 +226,7 @@ class Daemon:
                 else:
                     print("site %#x: handback at %s, exit %#x" % (site, self._where(ip), target))
             return
-        if site in self.failed:
+        if site in self.failed or site in self.denied:
             return
         if site in self.refused:
             self.refused[site] += 1
@@ -195,7 +236,8 @@ class Daemon:
             self.sites.pop(site, None)
             self.dirty.pop(site, None)
             if self.args.verbose:
-                print("site %#x (%s): not in the allow list" % (site, self._where(site)))
+                print("site %#x (%s): not allowed (allow or deny list)" %
+                      (site, self._where(site)))
             return
         if kind == KD_EV_REQUEST:
             # The kernel only asks for a site that has no image (new, or
@@ -211,17 +253,34 @@ class Daemon:
         if kind == KD_EV_MISS_CODE:
             if ip not in learned.code:
                 learned.code.add(ip)
+                self.learn_gen[site] = self.learn_gen.get(site, 0) + 1
                 self._mark(site)
         elif kind == KD_EV_MISS_IND:
             if target not in learned.ind[ip]:
                 learned.ind[ip].add(target)
+                self.learn_gen[site] = self.learn_gen.get(site, 0) + 1
                 self._mark(site)
         elif kind == KD_EV_MISS_RET:
             if target not in learned.ret[ip]:
                 learned.ret[ip].add(target)
+                self.learn_gen[site] = self.learn_gen.get(site, 0) + 1
                 self._mark(site)
-        elif kind == KD_EV_SITE_OFF and self.args.verbose:
-            print("site %#x switched off by the kernel" % site)
+        elif kind == KD_EV_SITE_OFF:
+            # The kernel found more than kd_site_bad_pct percent of the
+            # last sections handed back and stopped using the image for a
+            # while. While the site still learns, that is expected; the
+            # same image switched off --deny-after times in a row will not
+            # get better.
+            gen = self.learn_gen.get(site, 0)
+            n, at = self.offs.get(site, (0, None))
+            n = n + 1 if at == gen else 1
+            self.offs[site] = (n, gen)
+            if self.args.verbose:
+                print("site %#x switched off by the kernel (%d in a row, %d handed back)" %
+                      (site, n, target))
+            if self.args.deny_after and n >= self.args.deny_after:
+                self._deny(site, "handed back too much: switched off %d times "
+                                 "with nothing new learned" % n)
 
     # ---- publication ----------------------------------------------------------
 
@@ -245,8 +304,7 @@ class Daemon:
             self.failed.add(site)
             return
         except TranslationError as err:
-            print("site %#x: %s" % (site, err))
-            self.failed.add(site)
+            self._deny(site, "translation: %s" % err)
             return
         if self.args.verbose:
             print("site %#x: %d instructions, %d bytes at %#x" %
@@ -293,6 +351,10 @@ class Daemon:
         if self.args.enable:
             self.dev.enable(False)
         self._save_state()
+        if self.denied:
+            print("denied %d sites:" % len(self.denied))
+            for site, why in sorted(self.denied.items()):
+                print("  %#x %s: %s" % (site, self._where(site), why))
         if self.refused:
             print("refused %d sites outside the allow list:" % len(self.refused))
             for site, n in sorted(self.refused.items(), key=lambda x: -x[1]):
@@ -307,6 +369,16 @@ def main():
     ap.add_argument("--config", help="JSON overriding translator policy lists and budgets")
     ap.add_argument("--allow", help="file of function-name patterns (fnmatch), one per "
                     "line; only sites in matching functions get images")
+    ap.add_argument("--deny", default=os.environ.get("KD_DENY"),
+                    help="file of function-name patterns never to translate "
+                         "(default: $KD_DENY)")
+    ap.add_argument("--deny-after", type=int,
+                    default=int(os.environ.get("KD_DENY_AFTER", "3")),
+                    help="deny a site the kernel switched off this many times in a "
+                         "row with nothing new learned (0: never; default 3, "
+                         "or $KD_DENY_AFTER)")
+    ap.add_argument("--retry-denied", action="store_true",
+                    help="forget the sites denied in the state file")
     ap.add_argument("--poll", type=float, default=0.01, help="idle poll interval, seconds")
     ap.add_argument("--settle", type=float, default=0.05,
                     help="delay between a site's first new report and its rebuild")
