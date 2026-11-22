@@ -1,0 +1,57 @@
+[ perf record: Captured and wrote 212.682 MB /root/ps-lock.data (1266182 samples) ]
+ contended   total wait     max wait     avg wait         type   caller
+
+       287      5.30 m       3.49 s       1.11 s       rwsem:W   x64_sys_call+0x22a3
+       164      4.62 m       3.51 s       1.69 s       rwsem:W   x64_sys_call+0x146a
+    463155      1.00 m     392.69 us    129.81 us     spinlock   __folio_batch_add_and_move+0x67
+    132797      4.47 s     264.79 us     33.63 us     spinlock   folios_put_refs+0x203
+        59      3.47 s     293.56 ms     58.87 ms      rwsem:R   exc_page_fault+0x83
+      2001    464.82 ms      1.00 ms    232.29 us      rwsem:R   exc_page_fault+0x83
+       227    159.16 ms      2.38 ms    701.12 us      rwsem:W   __x64_sys_mmap+0x36
+      2163    155.90 ms    289.73 us     72.07 us     spinlock   lock_mm_and_find_vma+0xa8
+      7855    143.82 ms    206.82 us     18.31 us     spinlock   free_unref_folios+0x457
+       109    124.56 ms      2.09 ms      1.14 ms      rwsem:R   exc_page_fault+0x83
+      3869    124.19 ms    149.47 us     32.10 us     spinlock   refresh_cpu_vm_stats+0x1c5
+      3941     94.42 ms     85.00 us     23.96 us     spinlock   __folio_batch_add_and_move+0x67
+      4205     87.30 ms    208.30 us     20.76 us     spinlock   __free_frozen_pages+0x24a
+       463     72.51 ms    509.19 us    156.60 us     spinlock   __alloc_frozen_pages_noprof+0x1bc
+      6328     69.14 ms     52.02 us     10.93 us     spinlock   folios_put_refs+0x203
+
+=== output for debug ===
+
+bad: 3, total: 84
+bad rate: 3.57 %
+histogram of events caused bad sequence
+    acquire: 0
+   acquired: 3
+  contended: 0
+    release: 0
+== by caller
+ contended   total wait     max wait     avg wait            address   symbol
+
+      2985      9.99 m       3.51 s     200.84 ms   ffff88bc5ccf7890    (rwsem)
+    317274     33.68 s     379.81 us    106.15 us   ffff888110dbd310    (spinlock)
+    291412     31.12 s     392.69 us    106.80 us   ffff88bc65d2ad90    (spinlock)
+      9464    224.76 ms    317.55 us     23.75 us   ffff88bc3ffd65b0    (spinlock)
+      7156    220.32 ms    815.39 us     30.79 us   ffff88f83ffd45b0    (spinlock)
+      2298    161.43 ms    289.73 us     70.25 us   ffff88bc5ccf78a4    (spinlock)
+        91     27.65 ms    682.33 us    303.84 us   ffffea00f157bf28    (spinlock)
+       341      5.53 ms    113.92 us     16.21 us   ffff88bc59537c40    (spinlock)
+       287      2.45 ms     36.58 us      8.54 us   ffffffff833b8940   rcu_state (spinlock)
+       339      2.25 ms     24.16 us      6.65 us   ffffffff833b8100   rcu_state (spinlock)
+       327      2.25 ms     28.60 us      6.88 us   ffffffff833b7e40   rcu_state (spinlock)
+       216      2.25 ms     27.10 us     10.41 us   ffff88c6d80053c4    (spinlock)
+       281      2.16 ms     41.23 us      7.67 us   ffffffff833b83c0   rcu_state (spinlock)
+       246      2.08 ms     32.91 us      8.44 us   ffffffff833b8680   rcu_state (spinlock)
+       106      1.96 ms     43.32 us     18.46 us   ffffffff83209ac0   jiffies_lock (spinlock)
+
+=== output for debug ===
+
+bad: 4, total: 55
+bad rate: 7.27 %
+histogram of events caused bad sequence
+    acquire: 0
+   acquired: 4
+  contended: 0
+    release: 0
+PLDONE

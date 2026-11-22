@@ -20,7 +20,8 @@
 #             database, then readrandom with N pinned threads for 30 s
 #   metis     wrmem -p N, default input, under taskset 0..N-1 (TCLock's
 #             vbench model "default"); wall time
-#   psearchy  pedsort -t /tmp/db/db -c N -m 128 -l 200000 over the files of
+#   psearchy  pedsort -t /tmp/db/db -c N -m 128 -l 200000 (PS_M, PS_L, PS_FILES
+#             override them, b_psearchy) over the files of
 #             a kernel source tree in the page cache, index on tmpfs
 #             (TCLock's vbench psearchy, mode thread)
 #   apache    httpd 2.4.62 mpm_event, 64 KiB static page, wrk -t64 -c100
@@ -142,17 +143,22 @@ b_metis() {
 }
 
 b_psearchy() {
-	local n i s0 r P=$A/ivm/psearchy
-	[ -s $A/text-files.txt ] || { echo "no psearchy input"; return 1; }
-	$P/prefetch -r $A/text > /dev/null 2>&1
+	# Overrides (defaults = TCLock's line): PS_M (-m, MB per thread), PS_L
+	# (-l value; empty: no -l), PS_FILES (the file list), PS_TEXT (the tree to
+	# prefetch), PS_TO (seconds per point), PS_VAR (the variant name in runs.txt).
+	local n i s0 r t0 t1 P=$A/ivm/psearchy F=${PS_FILES:-$A/text-files.txt}
+	local M=${PS_M:-128} L=${PS_L-200000} V=${PS_VAR:-pedsort}
+	[ -s $F ] || { echo "no psearchy input"; return 1; }
+	$P/prefetch -r ${PS_TEXT:-$A/text} > /dev/null 2>&1
 	for n in $WORKERS; do
 		mkdir -p /tmp/db && mount -t tmpfs none /tmp/db
 		for i in $(seq 0 $n); do mkdir /tmp/db/db$i; done
-		s0=$(st)
-		r=$(timeout 1200 taskset -c 0-$((n - 1)) $P/mkdb/pedsort -t /tmp/db/db -c $n -m 128 -l 200000 \
-			< $A/text-files.txt 2>&1 | sed -n 's/.*throughput: *\([0-9.]*\).*/\1/p' | tail -1)
+		s0=$(st); t0=$(date +%s.%N)
+		r=$(timeout ${PS_TO:-1200} taskset -c 0-$((n - 1)) $P/mkdb/pedsort -t /tmp/db/db -c $n -m $M ${L:+-l $L} \
+			< $F 2>&1 | sed -n 's/.*throughput: *\([0-9.]*\).*/\1/p' | tail -1)
+		t1=$(date +%s.%N)
 		# pedsort reports jobs/hour per core
-		line "psearchy pedsort $n $(echo "${r:-0} * $n" | bc) jobs/hour ${r:-0}/core | $s0| $(st)"
+		line "psearchy $V $n $(echo "${r:-0} * $n" | bc) jobs/hour ${r:-0}/core $(echo "$t1 - $t0" | bc | cut -c1-7)s | $s0| $(st)"
 		umount /tmp/db; rmdir /tmp/db
 	done
 }

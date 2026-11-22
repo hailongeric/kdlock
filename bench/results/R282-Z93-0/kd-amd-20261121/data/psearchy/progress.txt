@@ -1,0 +1,32 @@
+pssearch s1 04:05:24 start 7.0.0-38-kdnat21
+pssearch s1 04:06:18 done m1024: 16 48 94
+pssearch s1 04:07:25 done m2048: 16 48 94
+pssearch s1 04:08:28 done m3072: 16 48
+pssearch s1 04:09:15 profile done
+pssearch s1 04:09:15 PS_SEARCH_DONE
+pssearch s2 04:10:17 start 7.0.0-38-kdnat21
+pssearch s2 04:10:22 done m512: 16 48 94
+pssearch s2 04:10:27 done m1024: 16 48 94
+pssearch s2 04:10:31 done m2048: 16 48 94
+pssearch s2 04:10:37 profile done
+pssearch s2 04:10:37 PS_SEARCH_DONE
+pssearch s3 04:11:23 start 7.0.0-38-kdnat21
+pssearch s3 04:11:40 corpus x8: 12G, 93283 files
+pssearch s3 04:15:08 done m512: 16 48 94
+pssearch s3 04:18:47 done m1024: 16 48 94
+pssearch s3 04:23:12 done m2048: 16 48 94
+pssearch s3 04:27:25 profile done
+pssearch s3 04:27:25 PS_SEARCH_DONE
+ps-native 04:30:03 start 7.0.0-38-kdnat21
+ps-native 04:30:30 corpus x8: 12G, 93283 files
+ps-native 04:32:15 warm-up done
+ps-native 05:10:38 done psp1
+ps-native 05:17:15 done psp2
+ps-native 05:17:15 AMD_PS_DONE
+ps-kd 05:19:57 start 7.0.0-38-kdall26
+ps-kd 05:20:22 corpus x8: 12G, 93283 files
+ps-kd 05:22:03 warm-up done
+ps-kd 06:00:22 done pso1
+ps-kd 06:07:00 done pso2
+ps-kd 06:11:11 done pslearn1: hb_miss +19
+ps-kd 06:15:19 done pslearn2: hb_miss +0

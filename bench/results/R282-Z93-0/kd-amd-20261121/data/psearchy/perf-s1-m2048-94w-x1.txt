@@ -1,0 +1,52 @@
+== pedsort -c 94 -m 2048
+Core 12 shard 0
+pedsort 58: nfile 988, nword 1894469,  hashsize 16777259 (nstrcmp 27458), pass0files 1,nwordlast 3, total: 613.35u 265.52s 16.67r 0i 8o throughput: 2.296864
+94: 633.25u 266.51s 17.22r 0i 8o throughput: 2.223511 jobs/hour/core
+== self, top 40
+    32.87%  [.] _IO_putc
+    15.32%  [.] _IO_getc
+     9.90%  [.] 0x00000000001979c5
+                       0
+     6.59%  [.] 0x00000000001979e2
+                       0
+     3.72%  [.] tablecompar(void const*, void const*)
+     3.69%  [.] flushwords(int, pass0_state*, int*)
+     2.19%  [.] 0x00000000001979c9
+     1.39%  [.] 0x00000000001979d9
+     1.31%  [.] 0x0000000000197bf3
+     1.22%  [.] 0x0000000000197be9
+     1.06%  [k] kernel_init_pages
+                                                                   0
+     0.87%  [.] 0x0000000000197990
+     0.82%  [.] passN(int, char*, char*, int)
+     0.81%  [.] 0x0000000000197e40
+     0.73%  [.] 0x0000000000197e28
+     0.73%  [.] 0x0000000000197e30
+     0.71%  [.] 0x000000000004ac71
+     0.60%  [.] 0x000000000004ac64
+     0.58%  [.] 0x0000000000197e38
+     0.53%  [.] 0x000000000004ad9b
+     0.52%  [.] 0x00000000001979df
+     0.38%  [.] 0x0000000000197e20
+     0.37%  [.] putc@plt
+     0.36%  [.] 0x0000000000197e16
+     0.33%  [.] 0x0000000000197e6f
+     0.31%  [.] 0x0000000000197c0a
+     0.30%  [.] 0x0000000000197e5f
+     0.30%  [.] 0x0000000000197c00
+     0.27%  [.] 0x0000000000197e1b
+     0.27%  [.] 0x0000000000197bfb
+     0.26%  [.] 0x0000000000197c05
+     0.26%  [.] 0x0000000000197e48
+     0.25%  [k] free_unref_folios
+     0.24%  [.] 0x0000000000197e52
+     0.24%  [k] mod_memcg_lruvec_state
+     0.22%  [.] 0x0000000000197e11
+     0.22%  [k] native_queued_spin_lock_slowpath
+== callers of the lock slow paths
+     0.22%  [k] native_queued_spin_lock_slowpath
+     0.01%  [k] osq_lock
+     0.00%  [k] rwsem_down_write_slowpath
+     0.00%  [k] rwsem_down_read_slowpath
+
+

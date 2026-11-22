@@ -227,3 +227,133 @@ host, the tunnel key was added to `/root/.ssh/authorized_keys` (restricted) and
 | `data/amd-progress.txt`, `data/appgrid-progress.txt`, `data/amd-skey.txt` | timeline, skey on kdnat21 |
 | `data/host-identity.txt`, `data/guest-identity.txt` | host lscpu, cpufreq, QEMU command line and pinning; guest lscpu and mitigations |
 | `data/kdd-tails.txt` | the last lines of the daemon logs |
+
+## 9. Psearchy with large per-thread tables (2026-11-22, stopped before kd on)
+
+**Incomplete.** The user stopped this task while the first measured kd-on pass
+was running. Missing points: kd on (`psn1`, `psn2`) at every worker count. The
+1-worker point of `psn1` was killed after 11 minutes, and nothing of it was
+recorded. Still present: the parameter search, native (two passes), kd off (two
+passes), the native lock-wait profile, and the two learning passes with the
+daemon at 16, 48 and 94 workers. These learning passes are labelled learning;
+the second one ran on a converged state (`hb_miss` +0), so it is the only
+delegated data. The mprotect variant (an allow list with `do_mprotect_pkey`)
+was prepared but never run, and is not committed.
+
+Request: a Psearchy configuration with large per-thread tables, whose native
+curve turns over, then native, kd off and kd on there.
+
+### 9.1 Configuration search (native, kdnat21)
+
+pedsort runs threads (one mm; `-p` would fork). glibc is 2.43 and THP is
+`madvise`. The scripts are `ps_search.sh` (tags s1-s3) and the overrides added
+to `app_grid.sh`'s `b_psearchy` (`PS_M`, `PS_L`, `PS_FILES`, `PS_TEXT`, `PS_TO`,
+`PS_VAR`; the defaults are unchanged, and the runs.txt line now also carries
+the elapsed time). Jobs per hour at 16 / 48 / 94 workers, no `-l`:
+
+| corpus | -m | 16 | 48 | 94 | one point lasts |
+| --- | --- | ---: | ---: | ---: | --- |
+| source tree (1.7 GB, 93,283 files) | 1024 | 169 | 378 | 400 | 9-21 s |
+| | 2048 | 186 | 128 | 225 | 16-28 s |
+| | 3072 | 166 | 94 | - | 22-38 s |
+| 8 x the tree (12 GB, 93,283 files, `ps_corpus.py`) | 512 | 28.8 | 80.0 | 135.7 | 27-125 s |
+| | 1024 | 28.0 | 75.6 | 115.9 | 31-129 s |
+| | 2048 | 27.5 | 40.7 | 105.9 | 34-131 s |
+
+* With the original tree a point takes only 10-40 s, most of it zeroing each
+  thread's tables. The corpus was enlarged to 8 x the tree in **the same
+  number of files**: each file is 8 different source files concatenated. The
+  first attempt used symbolic links to 8 copies of the tree (746,264 files);
+  pedsort aborted on it, because it accepts fewer than 100,000 files
+  (`NFILES`). Those runs are the 6 fatal signals of tag s2. The corpus lives on
+  a tmpfs in the guest (`/root/psbig-8`).
+* Chosen: **`-m 2048` (the IntervalVM artifact's value), no `-l`, the 8x corpus,
+  index on tmpfs, `taskset 0..N-1`**. It has the largest tables that fit at 94
+  workers: about 2.5 GB per thread, 120 GB per guest node.
+* **No configuration turned over on native Linux 7.0.** The total keeps
+  rising up to 94 workers. With larger tables only the per-core rate drops,
+  and 48 workers (all on node 0) show a knee: 60 jobs/hour, against the 76-80
+  that -m 512/1024 reach there.
+
+### 9.2 Where the time goes (native, 94 workers)
+
+* CPU profile (`perf record -a -g` over a whole run, -m 1024, 8x corpus,
+  `data/psearchy/perf-s3-*`): libc 79% (`_IO_putc` 40%, `_IO_getc` 27%: the
+  locked stdio of a threaded program), pedsort 11%, kernel 9%. In the kernel,
+  1.8% is `native_queued_spin_lock_slowpath` on the **lruvec lock**
+  (`folio_lruvec_lock_irqsave` <- `folio_batch_move_lru` <- `folio_add_lru_vma`
+  <- `do_anonymous_page`), 1.6% `lock_vma_under_rcu` (per-VMA lock), and about
+  0 in `osq_lock`/rwsem slow paths.
+* Lock waits (`perf lock record`, one run, -m 2048, 8x corpus, 34 s x 94
+  threads, about 53 thread-minutes; `data/psearchy/lock-contention-native-94w.txt`):
+  the **mmap lock** accounts for most of the waiting time, though its waiters
+  sleep and so do not appear in the CPU profile:
+
+  | lock | caller | contended | total wait | avg | max |
+  | --- | --- | ---: | ---: | ---: | ---: |
+  | mmap_lock (rwsem, write) | munmap | 287 | 5.3 min | 1.11 s | 3.49 s |
+  | mmap_lock (rwsem, write) | mprotect (glibc growing a thread's malloc arena) | 164 | 4.6 min | 1.69 s | 3.51 s |
+  | lruvec spinlock | `__folio_batch_add_and_move` | 463,155 | 1.0 min | 130 us | 0.39 ms |
+  | lruvec spinlock | `folios_put_refs` | 132,797 | 4.5 s | 34 us | |
+  | mmap_lock (read) | page faults falling back from the per-VMA lock | 2,169 | 4.1 s | | |
+  | mmap_lock (write) | mmap | 227 | 0.16 s | | |
+
+  About 10 thread-minutes, roughly 19% of the thread time, is spent waiting
+  for the mmap lock as a writer. Each holder unmaps or changes the protection
+  of large populated regions and keeps the lock for up to seconds. The
+  `perf lock contention -b` (BPF) mode is not built into the guest's perf;
+  the trace mode was used.
+
+### 9.3 Results (jobs/hour; mean of 2 runs, each run in brackets)
+
+| N | native (kdnat21) | kd off (kdall26) | off/native | kd on, learning pass 2 (1 run) | on/native |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | 1.90 (1 run, 1900 s) | 1.90 (1 run) | 1.00 | missing | - |
+| 16 | 27.0 (26.9 / 27.2) | 27.3 (27.4 / 27.1) | 1.01 | 26.7 | 0.99 |
+| 32 | 50.5 (50.4 / 50.7) | 50.4 (50.8 / 50.0) | 1.00 | missing | - |
+| 48 | 61.0 (59.9 / 62.0) | 60.4 (60.7 / 60.2) | 0.99 | 64.9 | 1.06 |
+| 64 | 84.7 (85.0 / 84.3) | 84.9 (84.8 / 85.1) | 1.00 | missing | - |
+| 80 | 97.6 (97.9 / 97.3) | 98.7 (98.9 / 98.6) | 1.01 | missing | - |
+| 94 | 105.7 (105.9 / 105.4) | 106.8 (106.5 / 107.1) | 1.01 | 105.9 | 1.00 |
+
+A 1-worker run takes 32 minutes, so each mode has one run there, as agreed.
+Learning pass 1 gave 26.7 / 61.1 / 106.5 at 16 / 48 / 94. Per point of the
+learning passes (pass 1; pass 2):
+
+| N | delegated | handback | hb_miss | hb_region | done_in_region |
+| ---: | --- | --- | --- | --- | --- |
+| 16 | 2; 39 | 18; 9 | 18; 0 | 0; 0 | 0; 0 |
+| 48 | 117; 134 | 30; 33 | 1; 0 | 0; 0 | 0; 0 |
+| 94 | 279; 173 | 81; 56 | 0; 0 | 0; 0 | 0; 0 |
+
+* **Nothing of substance is delegated:** at most a few hundred sections in
+  a 34-135 s run. The allow list was api, torture, mm, lkp and paper. The munmap
+  site (`__vm_munmap`) is allowed, but its sections end at the per-VMA lock
+  exclusion: the daemon reports `handback at __vma_start_exclude_readers+0x9f`.
+  The other writer site, `do_mprotect_pkey`, and the lruvec lock users
+  (`folio_lruvec_lock_irqsave`) were refused as outside every list. With
+  so little delegated, kd on is expected to equal kd off, and the
+  points that exist agree. The 48-worker point (1.06) is within the scatter of
+  native at 48 (59.9-62.0) and of the learning passes (61.1 / 64.9).
+* kd off = native within 1% at every worker count.
+
+### 9.4 Checks
+
+Per-CPU lock bytes `obj_stock`/`memcg_stock`: 0 of 96 after every pass
+(warm-up, native, off, both learning passes) and after the stop. Kernel
+complaints: 0 in every pass and after the stop. Fatal signals: 0, except the
+6 pedsort aborts of tag s2 (the file limit, above).
+`data/psearchy/`: `runs.txt` (tags s1-s3, psw-*, psp1-2, pso1-2,
+pslearn1-2), `pcpu-passes.txt`, `pcpu-per-bench.txt`, `complaints.txt`,
+`progress.txt`, the profiles and `kdd-tails.txt`. Scripts: `ps_search.sh`,
+`ps_corpus.py`, `amd_ps.sh`.
+
+### 9.5 State left
+
+The AMD VM is up and idle in `kdall26`. The pass scripts, pedsort and the daemon
+were stopped; the daemon was stopped with SIGINT and saved its state to
+`/root/kds_amd.json`. The corpus tmpfs `/root/psbig-8` (12 GB) and every
+result stay in the guest. The guest's disks are as before (/ 52 GB free,
+/mnt/kdlock-builds 42 GB free). Nothing was changed on the host; its disk had
+49 GB free, and the frequency was still 2.6 GHz with boost off when checked
+before the passes.

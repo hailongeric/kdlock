@@ -1,0 +1,72 @@
+== psw-native 04:32:14
+obj_stock: acquired set on 0 of 96 CPUs: []
+memcg_stock: acquired set on 0 of 96 CPUs: []
+delegated 0
+handback 0
+done_in_region 0
+hb_region 0
+hb_miss 0
+complaints 0
+== psp1 05:10:37
+obj_stock: acquired set on 0 of 96 CPUs: []
+memcg_stock: acquired set on 0 of 96 CPUs: []
+delegated 0
+handback 0
+done_in_region 0
+hb_region 0
+hb_miss 0
+complaints 0
+== psp2 05:17:14
+obj_stock: acquired set on 0 of 96 CPUs: []
+memcg_stock: acquired set on 0 of 96 CPUs: []
+delegated 0
+handback 0
+done_in_region 0
+hb_region 0
+hb_miss 0
+complaints 0
+== psw-kd 05:22:03
+obj_stock: acquired set on 0 of 96 CPUs: []
+memcg_stock: acquired set on 0 of 96 CPUs: []
+delegated 0
+handback 0
+done_in_region 0
+hb_region 0
+hb_miss 0
+complaints 0
+== pso1 06:00:21
+obj_stock: acquired set on 0 of 96 CPUs: []
+memcg_stock: acquired set on 0 of 96 CPUs: []
+delegated 0
+handback 0
+done_in_region 0
+hb_region 0
+hb_miss 0
+complaints 0
+== pso2 06:07:00
+obj_stock: acquired set on 0 of 96 CPUs: []
+memcg_stock: acquired set on 0 of 96 CPUs: []
+delegated 0
+handback 0
+done_in_region 0
+hb_region 0
+hb_miss 0
+complaints 0
+== pslearn1 06:11:11
+obj_stock: acquired set on 0 of 96 CPUs: []
+memcg_stock: acquired set on 0 of 96 CPUs: []
+delegated 398
+handback 129
+done_in_region 0
+hb_region 0
+hb_miss 19
+complaints 0
+== pslearn2 06:15:18
+obj_stock: acquired set on 0 of 96 CPUs: []
+memcg_stock: acquired set on 0 of 96 CPUs: []
+delegated 744
+handback 227
+done_in_region 0
+hb_region 0
+hb_miss 19
+complaints 0

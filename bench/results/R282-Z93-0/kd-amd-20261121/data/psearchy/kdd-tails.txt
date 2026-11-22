@@ -1,0 +1,30 @@
+== pslearn1
+0
+site 0xffffffff81791c77: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff81791c77: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff81791c77: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff81791c77: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff81791c77: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff81791c77: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+refused 1 sites outside the allow list:
+       1  0xffffffff817d7ef2 do_mprotect_pkey+0xf2
+== pslearn2
+0
+site 0xffffffff81791c77: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff81791c77: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff81791c77: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff81791c77: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff81791c77: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff81791c77: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+refused 1 sites outside the allow list:
+       4  0xffffffff818852e4 folio_lruvec_lock_irqsave+0x64
+== psn1
+0
+site 0xffffffff817d1fb9: per-CPU frontier at drain_all_stock.part.0+0x68: unlock_call at 0xffffffff81883934
+site 0xffffffff818e0c69: 49612 instructions, 307685 bytes at 0xffffffffc0cf2000
+site 0xffffffff818e0c69: per-CPU frontier at vfree_atomic+0x14: region continues past the section at 0xffffffff818e0d88
+site 0xffffffff818e0c69: per-CPU frontier at timer_init_key+0x2d: unlock_call at 0xffffffff8180570d
+site 0xffffffff818e0c69: per-CPU frontier at touch_softlockup_watchdog+0xc: frontier at 0xffffffff8123c2a0
+site 0xffffffff818e0c69: per-CPU frontier at alloc_vmap_area+0xe2: frontier at 0xffffffff817eebd6
+site 0xffffffff818e0c69: per-CPU frontier at drain_all_stock.part.0+0x68: unlock_call at 0xffffffff81883934
+site 0xffffffff818e206d: 62 instructions, 453 bytes at 0xffffffffc0d3f000
