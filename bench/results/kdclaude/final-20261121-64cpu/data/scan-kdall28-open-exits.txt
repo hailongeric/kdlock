@@ -1,0 +1,47 @@
+start 7.0.0-38-kdall28 01:58:07 | obj_stock 0 [] memcg_stock 0 [] | delegated 0 handback 0 done_in_region 0 hb_region 0 
+SCAN_DONE 2026-11-22_04:51:46||
+SCAN_DONE 2026-11-22_04:51:46
+--- steps where hb_region grew
+sl1 wis 02:02:37  24
+sl1 leveldb 02:08:41  282
+sl1 perfb 02:12:40  447
+sl1 vms2 02:20:39  4437
+sl1 unixbench 02:22:28  4471
+sl1 fsm10 02:35:55  4475
+sl2 wis 02:40:26  5112
+sl2 fxmark 02:42:22  5119
+sl2 apache 02:46:21  5126
+sl2 perfb 02:52:15  5245
+sl2 vms2 02:59:44  5308
+sl2 unixbench 03:01:34  5336
+sl2 fsm10 03:15:01  5339
+sr1 wis 03:35:15  6456
+sr1 fxmark 03:43:43  6518
+sr1 apache 04:02:26  6521
+sr1 perfb 04:12:05  6618
+sr1 vms2 04:29:02  6719
+sr1 unixbench 04:36:57  6733
+sr1 wis 04:39:57  6736
+SCAN_DONE 2026-11-22_04:51:46 
+--- handbacks with a region open (all daemon logs of the scan)
+   1547 lapic_next_deadline+0x24, exit 0x20006, preempt count +0x2, interrupts off
+    331 ktime_get+0x3c, exit 0x20004, preempt count +0x2, interrupts off
+    256 xas_store+0x2a1, exit 0x20004, preempt count +0x1, interrupts off
+    256 policy_nodemask+0x0, exit 0x20003, preempt count +0x1, interrupts on
+     88 x2apic_send_IPI+0x50, exit 0x20006, preempt count +0x3, interrupts on
+     69 lapic_next_deadline+0x24, exit 0x20006, preempt count +0x3, interrupts off
+     35 try_to_wake_up+0x19a, exit 0x20004, preempt count +0x3, interrupts on
+     26 pvclock_clocksource_read_nowd+0x0, exit 0x20003, preempt count +0x4, interrupts on
+     12 clockevents_program_event+0xf2, exit 0x20004, preempt count +0x2, interrupts off
+     12 __calc_delta.constprop.0+0x0, exit 0x20003, preempt count +0x4, interrupts on
+      6 clockevents_program_event+0xf2, exit 0x20004, preempt count +0x3, interrupts off
+      5 __wake_up_common+0x6c, exit 0x20004, preempt count +0x1, interrupts on
+      4 ktime_get+0x3c, exit 0x20004, preempt count +0x3, interrupts off
+      3 update_se+0x0, exit 0x20003, preempt count +0x4, interrupts on
+      2 set_task_cpu+0x71, exit 0x20004, preempt count +0x3, interrupts on
+      2 __smp_call_single_queue+0x11d, exit 0x20004, preempt count +0x3, interrupts on
+      1 enqueue_task+0x84, exit 0x20004, preempt count +0x4, interrupts on
+0
+/root/scanres/sl2-fsdir.out:1
+
+[exited with code 0]

@@ -175,10 +175,13 @@ class Daemon:
                     # The rest of the region runs on the origin's CPU: what
                     # the section did to the executor's per-CPU data stays
                     # there (a per-CPU lock byte stays set).
+                    # With the executor's CPU and the time, to match a
+                    # per-CPU lock byte found set on that CPU later.
                     print("site %#x: handback with a region open at %s, exit %#x, preempt count +%#x, "
-                          "interrupts %s" % (site, self._where(ip), target & 0xffffffff & ~KD_X_OPEN,
-                                             (target >> 32) & 0xffff,
-                                             "off" if (target >> 48) & 1 else "on"))
+                          "interrupts %s, cpu %d, %s" % (
+                              site, self._where(ip), target & 0xffffffff & ~KD_X_OPEN,
+                              (target >> 32) & 0xffff, "off" if (target >> 48) & 1 else "on",
+                              _cpu, time.strftime("%H:%M:%S")))
                 else:
                     print("site %#x: handback at %s, exit %#x" % (site, self._where(ip), target))
             return

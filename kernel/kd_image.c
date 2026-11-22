@@ -46,6 +46,8 @@
 #define KD_SITE_BITS		10
 #define KD_IMAGE_MAX		(8UL << 20)
 #define KD_MISS_BUDGET		64	/* learning reports per published image */
+/* Handbacks with a region open are rare and each one matters: report (nearly) all. */
+#define KD_RG_BUDGET		(1 << 20)
 #define KD_SITE_WINDOW		256	/* executions between usefulness checks */
 #define KD_REQ_BITS		10
 #define KD_REQ_THRESHOLD	64	/* contended waits before a site is requested */
@@ -440,7 +442,7 @@ static long kd_image_load(struct kd_image_load __user *uarg)
 	WRITE_ONCE(site->bad, 0);
 	atomic_set(&site->miss_budget, KD_MISS_BUDGET);
 	atomic_set(&site->hb_budget, 256);
-	atomic_set(&site->rg_budget, 256);
+	atomic_set(&site->rg_budget, KD_RG_BUDGET);
 	raw_spin_lock_irqsave(&kd_site_switch, flags);
 	WRITE_ONCE(site->entry_saved, site->img->text + l.entry_off);
 	WRITE_ONCE(site->offs, 0);
@@ -768,7 +770,7 @@ static long kd_set_enable(u32 __user *uarg)
 			hlist_for_each_entry(s, &kd_sites[b], hash) {
 				atomic_set(&s->miss_budget, KD_MISS_BUDGET);
 				atomic_set(&s->hb_budget, 256);
-				atomic_set(&s->rg_budget, 256);
+				atomic_set(&s->rg_budget, KD_RG_BUDGET);
 			}
 		mutex_unlock(&kd_image_mutex);
 		static_branch_enable(&kd_delegation);
