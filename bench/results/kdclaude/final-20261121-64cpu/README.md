@@ -207,3 +207,43 @@ Points that do not repeat (single runs in the CSV):
    once such a handback is reported.
 2. unlink1 with the daemon; mmap1 and mmap2 at 40-64 workers with the
    daemon below without.
+
+## 6. lock1 and FxMark with their lock users allowed (2026-11-22)
+
+In the tables above lock1, MRDM and MWRM show nothing from the daemon
+because nothing was delegated: the locks they contend on are taken in
+functions no allow list had. The refused requests of the delegated grid
+pass (`fr3`) name them: `fcntl_setlk+0x3a9` (lock1 with threads:
+`files->file_lock`, the check for a racing close() after the POSIX lock was
+taken; 45112 request events), `find_positive_dentry+0x28` (MRDM: the shared
+directory's `d_lock` during readdir in `fs/libfs.c`; 37073; a profile at 48
+workers has 98% of the CPU time in that lock's slow path) and
+`__start_renaming+0x5b` (MWRM; 7547). A request event stands for 4096
+contended acquisitions in delegation mode.
+
+`bench/allow/grid.txt` allows the three. `grid_extra.sh`, one fresh boot of
+`kdall29` (counters on), the converged state of the scan plus two learning
+passes, two runs per point (`data/gx-runs.txt`, `data/gx-checks.txt`):
+
+| case | workers | kd off | kd on | on/off | delegated | handback | on/native* |
+|---|---|---|---|---|---|---|---|
+| lock1 | 8 / 16 / 32 | 9.64 M / 10.4 M / 10.6 M | 10.1 M / 10.5 M / 10.4 M | 1.04 / 1.01 / 0.98 | 14 / 37 / 74 | 4 / 32 / 64 | 1.00 / 1.02 / 1.02 |
+| lock1 | 48 | 6.64 M | 18.7 M | **2.82** | 224 M | 94 | 3.39 |
+| lock1 | 64 | 6.36 M | 19.1 M | **3.01** | 229 M | 112 | 3.12 |
+| MRDM | 8 / 16 / 32 | 6.85 M / 4.54 M / 4.37 M | 7.29 M / 4.44 M / 4.60 M | 1.06 / 0.98 / 1.05 | 6.2 M each | 1317 / 786 / 1094 | 1.05 / 1.05 / 1.07 |
+| MRDM | 48 | 3.38 M | 4.83 M | **1.43** | 103 M | 1201 | 1.42 |
+| MRDM | 64 | 2.89 M | 4.03 M | **1.40** | 87 M | 1180 | 1.34 |
+| MWRM | 8-64 | 363 k - 317 k | 357 k - 312 k | 0.98-0.99 | 4 - 2.0 M | 1592-2290 | 1.05-1.25 |
+
+\* against the native means of section 2 (`kdnat21`, another boot and
+`kdall27`'s twin): an indication, not a matched comparison.
+
+* Within one node (8-32 workers) the spinlocks do not enter delegation mode
+  (`kd_deleg_numa`), so on equals off; across the nodes lock1 runs 3 times
+  and MRDM 1.4 times as fast as without the daemon.
+* MWRM: its site delegates up to 2 M sections per point at 48-64 workers
+  and the rate does not move.
+* Checks: the per-CPU lock bytes 0 of 64 after every pass, `hb_region` 65
+  in all, `done_in_region` 0, no kernel complaint. The correctness suites
+  (`run_corr.py`, locktorture, mm_stress) have not been run with these
+  three sites delegated.

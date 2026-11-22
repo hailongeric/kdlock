@@ -1,0 +1,8 @@
+start 7.0.0-38-kdall29 08:06:48 | obj_stock 0 [] memcg_stock 0 [] | delegated 0 handback 0 done_in_region 0 hb_region 0 hb_miss 0 
+gx1 off 08:10:49 | obj_stock 0 [] memcg_stock 0 [] | delegated 0 handback 0 done_in_region 0 hb_region 0 hb_miss 0 
+gx2 off 08:14:50 | obj_stock 0 [] memcg_stock 0 [] | delegated 0 handback 0 done_in_region 0 hb_region 0 hb_miss 0 
+gl1 learn 08:17:19 | obj_stock 0 [] memcg_stock 0 [] | delegated 99768174 handback 1698 done_in_region 0 hb_region 15 hb_miss 8 
+gl2 learn 08:19:54 | obj_stock 0 [] memcg_stock 0 [] | delegated 424623705 handback 6285 done_in_region 0 hb_region 32 hb_miss 8 
+gx1 on 08:23:59 | obj_stock 0 [] memcg_stock 0 [] | delegated 758894352 handback 14018 done_in_region 0 hb_region 49 hb_miss 10 
+gx2 on 08:27:59 | obj_stock 0 [] memcg_stock 0 [] | delegated 1089792802 handback 21309 done_in_region 0 hb_region 65 hb_miss 14 
+GX_DONE 2026-11-22_08:27:59

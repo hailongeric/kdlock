@@ -1,0 +1,14 @@
+# Lock users that the application grid contends on and no other list has
+# (found as refused requests in the final round's delegated grid pass,
+# bench/results/kdclaude/final-20261121-64cpu/, 2026-11-22):
+#
+# will-it-scale lock1 (threads): files->file_lock in fcntl_setlk(), the
+# check for a close() racing with the lock just taken; the threads share
+# one files_struct.
+fcntl_setlk
+# FxMark MRDM: the shared directory's d_lock in find_positive_dentry()
+# (fs/libfs.c, readdir of a simple_offset directory such as tmpfs).
+find_positive_dentry
+# FxMark MWRM: the lock __start_renaming() takes for a rename in a shared
+# directory.
+__start_renaming

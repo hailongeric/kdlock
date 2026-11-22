@@ -89,7 +89,7 @@ b_wis() {
 	# TCLock runs it with /tmp on tmpfs; unmount only what was mounted here.
 	mountpoint -q /tmp || { mount -t tmpfs -o size=10G tmpfs /tmp && m=1; }
 	cd $A/tclocks/will-it-scale
-	for t in lock1 mmap1 mmap2 brk1 page_fault1 page_fault2 page_fault3; do
+	for t in ${WIS_TESTS:-lock1 mmap1 mmap2 brk1 page_fault1 page_fault2 page_fault3}; do
 		for n in $WORKERS; do
 			s0=$(st)
 			r=$(timeout 120 setarch linux64 -R ./build/${t}_threads -t $n -s $WIS_S -n ${WIS_N:-32} 2>&1 | grep "^average:" | cut -d: -f2)
