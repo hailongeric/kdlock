@@ -1,0 +1,4 @@
+site 0xffffffff819355ce: handback with a region open at lapic_next_deadline+0x24, exit 0x20006, preempt count +0x2, interrupts off, cpu 31, 07:14:53
+site 0xffffffff8174ffc1: handback with a region open at drain_obj_stock+0x21c, exit 0x20004, preempt count +0x1, interrupts on, cpu 31, 07:20:24
+site 0xffffffff8174ffc1: miss ind at drain_obj_stock+0x21c -> obj_cgroup_release+0x0
+site 0xffffffff8174ffc1: handback with a region open at x2apic_send_IPI+0x50, exit 0x20006, preempt count +0x3, interrupts on, cpu 31, 07:23:56

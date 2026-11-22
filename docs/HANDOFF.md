@@ -168,6 +168,17 @@ result READMEs it points to are the maintained record.
 
 ## 4. What is next, in order
 
+000. **A per-CPU lock byte left set (found 2026-11-22, not fixed; the user
+   stopped the work):** an unlearned indirect call inside the `obj_stock`
+   region (`drain_obj_stock` calling `obj_cgroup_release` for a dying
+   cgroup) hands the section back with the region open, and the executor's
+   `obj_stock` byte stays set. Twice in about 20 hours of delegated runs.
+   Cause, evidence and the three ways to close it:
+   `bench/results/kdclaude/final-20261121-64cpu/README.md` section 3a. The
+   kernel reports every such handback (`KD_X_OPEN`, `kdall28`/`kdall29`);
+   `region_scan.sh` there samples the bytes during a run. Read the bytes
+   after every delegated run until this is closed.
+
 00. **Learning** is the weak part of the delegated numbers: a rare path
    that the learning runs did not reach leaves a site at 5-15% of misses,
    where it is neither served nor switched off (fs_mark on tmpfs: 1.32

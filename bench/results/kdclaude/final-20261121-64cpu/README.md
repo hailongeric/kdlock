@@ -105,6 +105,43 @@ Apache in its default configuration is one point without a worker count
   `../paper-apps-20261120-64cpu/` and `../plain-20261119-64cpu/` (section
   12, `kdall24`).
 
+### 3a. The cause, found on 2026-11-22 (work on a fix stopped by the user)
+
+A soak on `kdall29` (`kdall26` plus the report of every handback taken with
+a region open, with the executor's CPU and the time; `region_scan.sh` with
+a byte sample every 3 s; `data/soak-kdall29*.txt`): two learning passes and
+most of one measured pass, 3.6 G delegated sections, `hb_region` 7686. In
+the `vms2` step (one file read at random through mmap) the `obj_stock` byte
+of CPU 31 is set in every sample from 07:20:29 on. The daemon's log has one
+line for that CPU at 07:20:24:
+
+    site __filemap_add_folio+0x181: handback with a region open at
+    drain_obj_stock+0x21c, exit 0x20004 (KD_X_MISS_IND), preempt count +1
+
+and, once, `miss ind at drain_obj_stock+0x21c -> obj_cgroup_release+0x0`.
+`drain_obj_stock+0x21c` is the call of the percpu_ref release function
+after the last reference of the cached object cgroup went (a dying memory
+cgroup: the tests run in ssh session scopes). The target had never been
+seen, so the image had no code for it and the section went back to its
+origin with the `obj_stock` region (a `local_trylock`: preempt count +1)
+open. The origin finishes the region on its own CPU and clears its own
+byte; the executor's stays set. While it is set nothing else enters that
+CPU's stock, so no data is damaged; the stock of that CPU is unusable until
+a full drain runs there.
+
+This is the limit the translator's settings name: an indirect call inside a
+per-CPU region whose target is unknown is not an exit of the region
+(`pcpu_ind_exits` False), and exits below the region's own function are
+left in the copy (`pcpu_near_depth` 0). It needs a dying cgroup's last
+object reference to be dropped by a delegated section: twice in about 20
+hours of delegated running. Ways to close it, none implemented: make such
+regions' starts frontiers (every section that frees an accounted object
+then goes back: the gains of mmap1 or epoll ctl with the daemon go); seed
+the known release functions as targets (closes this path only); or repair
+after the handback (note the registered per-CPU lock bytes before a
+section, and when one is set at a handback with a region open clear it on
+that CPU after an RCU grace period, when the origin has left the region).
+
 ## 4. What the numbers say
 
 Spread between the two runs of a point: median 1.0% native, 1.3% off, 1.2%
