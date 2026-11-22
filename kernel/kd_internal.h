@@ -570,6 +570,7 @@ struct kd_site {
 	u32		bad;
 	atomic_t	miss_budget;	/* learning reports left for this image */
 	atomic_t	hb_budget;	/* handback reports left for this image */
+	atomic_t	rg_budget;	/* reports of handbacks with a region open left */
 	struct rcu_head	rcu;
 	unsigned long	retry_at;	/* jiffies: when a switched-off site is tried again */
 	u32		offs;		/* consecutive switch-offs; sets the wait until the retry */

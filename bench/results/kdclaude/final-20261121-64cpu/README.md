@@ -7,8 +7,12 @@ built with `CONFIG_KDLOCK_STATS=n`: the user asked for a round without any
 counting or profiling. VM `kdclaude` (64 vCPUs on two nodes of 32, host A at
 2.7 GHz). Native: `virt_spin_lock_key` 0 (`data/checks.txt`).
 
-**Read section 3 before using the delegated columns: one per-CPU lock byte
-was found set after the delegated passes.**
+**Read section 3 before using the delegated columns.** One per-CPU lock
+byte was found set after the first two delegated passes. The "kd on" column
+of the tables is therefore from two more delegated passes (`fr3`, `fr4`,
+another boot of `kdall27`, the same daemon state) in which the bytes were
+read after every benchmark and stayed at 0 of 64; the first two passes are
+kept as `on-first` in the CSV and agree with them (section 3).
 
 ## 1. What ran
 
@@ -38,9 +42,15 @@ was found set after the delegated passes.**
   on/off; `final_matrix.py`).
 * Raw: `data/grid-runs.txt`, `data/ldb-runs.txt`, `data/screen.txt`. The
   counter columns behind `|` are all 0 on `kdall27` (no counters).
+* "kd on" is the mean of `fr3` and `fr4` (`on_recheck.sh`), `on-first` in
+  the CSV the mean of the delegated `fr1` and `fr2`; native and kd off are
+  `fr1` and `fr2`. kd off and kd on are therefore from two boots of the
+  same kernel.
 
-`apache default` has no values in any mode (the default configuration was
-not started in this round) and is left out of the matrices.
+Apache in its default configuration is one point without a worker count
+(listed as 0 workers in the raw file, not in the tables): native 148.5 k and
+152.4 k req/s, kd off 191.3 k and 196.1 k (1.29), the first delegated passes
+175.4 k and 177.7 k (1.17), the checked ones 163.0 k and 158.8 k (1.07).
 
 ## 3. Checks, and what went wrong
 
@@ -56,9 +66,33 @@ not started in this round) and is left out of the matrices.
   worker counts, ended with 0 of 64. From the moment the byte was set, CPU
   51 charges memcg objects without its stock (the trylock fails), so the
   rates after it are slightly low on that CPU; nothing else is known to
-  follow from it. **The delegated columns are rates of a run in which this
-  happened; it has to be found and fixed, and the columns confirmed, before
-  they are published.**
+  follow from it.
+* **The delegated passes again, with a check after every step**
+  (`on_recheck.sh fr3 fr4`, `data/recheck-bytes.txt`): a fresh boot of
+  `kdall27`, the daemon state of the round, 33 steps: `obj_stock` and
+  `memcg_stock` 0 of 64 after every one, 0 complaints, 0 fatal signals.
+  These two passes are the "kd on" column. Against the first two passes,
+  over the 379 points: median ratio 1.004, 10th and 90th percentile 0.95
+  and 1.07. Outside that: `sng-sockfd` at 24-64 workers 1.26-1.31 times the
+  first passes, Apache 0.94 (one process) and 0.91 (default configuration),
+  fd-abuse 0.94, unlink1 1.2 at 40-64.
+* **A scan on `kdall26`** (counters on, fresh state, two learning passes and
+  most of one pass; `region_scan.sh`, `data/scan-kdall26.txt`): 2.9 G
+  delegated sections, `hb_region` 5862, `done_in_region` 0, the bytes at 0
+  of 64 after every step. From the second learning pass's `fsdir` to the
+  measured pass's `perfb` the steps did not run (a daemon that had not
+  stopped in time made them refuse to start), so the scan is not complete.
+* What is known about the cause: the only exits flagged `KD_X_REGION` that
+  the daemon logs of the round show are two `wrmsr` instructions,
+  `lapic_next_deadline+0x24` (2852 reports) and `x2apic_send_IPI+0x50`
+  (200): a frontier deep below a region, after which the origin finishes
+  the region on its own CPU. Whether one of them is below the `obj_stock`
+  region when the byte is left is not shown yet; the reports are limited by
+  a budget and say nothing about misses. The kernel now reports every
+  handback taken with a region open (`KD_X_OPEN`, not built into a kernel
+  yet). **The set byte is a defect that is not fixed: it happened once in
+  about 3.5 hours of delegated running and not in the 3.2 hours of the
+  checked passes or the 1.5 hours of the scan.**
 * Kernel log: no BUG, lockup or hung task in either boot. One WARN in the kd
   boot at 6217 s (kd off, no image loaded yet):
   `drm_atomic_helper_wait_for_vblanks` from the fbdev damage worker, the
@@ -80,35 +114,40 @@ Ahead of native with the daemon, at 32 / 48 / 64 workers:
 
 | case | 32 | 48 | 64 | note |
 |---|---|---|---|---|
-| vm-scalability small-allocs | 1.34 | 1.87 | 2.64 | off 1.08 / 1.30 / 1.34 |
-| epoll ctl (`pbe-ctl`) | 1.44 | 2.30 | 2.41 | from 8 workers 1.4 |
-| will-it-scale brk1 | 1.68 | 2.23 | 1.86 | 1.5 from 6 workers |
-| will-it-scale mmap1 | 1.28 | 1.86 | 1.96 | off is higher at 48-64 (1.94 / 2.12) |
-| open2 | 1.04 | 1.73 | 1.86 | across the nodes only |
-| fallocate1 | 0.96 | 1.64 | 1.79 | across the nodes only |
-| mmap-pread-rand-mt | 1.81 | 1.80 | 1.70 | off 1.0 |
-| fs_mark, one tmpfs directory | 1.62 | 1.75 | 1.71 | off 1.2 |
-| unix fd passing (`sng-sockfd`) | 1.45 | 1.59 | 1.61 | 0.80-0.85 at 6-12 workers |
-| will-it-scale mmap2 | 1.09 | 1.50 | 1.61 | off is higher at 40-64 (1.74 / 1.99) |
-| unixbench execl | 1.04 | 1.35 | 1.57 | 0.89-0.94 at 4-24 workers |
-| stress-ng netlink-task | 1.46 | 1.50 | 1.51 | the same without the daemon |
-| stress-ng fd-abuse | 1.47 | 1.47 | 1.47 | |
-| stress-ng shm | 1.29 | 1.35 | 1.47 | |
-| Apache, one process | 1.25 | 1.26 | 1.26 | off 1.29-1.31 |
-| FxMark MWRM | 1.05 | 1.19 | 1.22 | the same without the daemon |
+| vm-scalability small-allocs | 1.44 | 1.93 | 2.68 | off 1.08 / 1.30 / 1.34 |
+| epoll ctl (`pbe-ctl`) | 1.45 | 2.30 | 2.41 | from 8 workers 1.4 |
+| unix fd passing (`sng-sockfd`) | 1.91 | 2.05 | 2.05 | 0.87-0.91 at 6-8 workers; the first passes 1.45-1.61 |
+| will-it-scale brk1 | 1.64 | 1.88 | 1.83 | 1.4-1.6 from 6 workers |
+| will-it-scale mmap1 | 1.29 | 1.86 | 1.95 | off is higher at 48-64 (1.94 / 2.12) |
+| open2 | 1.04 | 1.72 | 1.94 | across the nodes only |
+| fallocate1 | 1.00 | 1.75 | 1.89 | across the nodes only |
+| mmap-pread-rand-mt | 1.96 | 1.65 | 1.71 | off 1.0 |
+| fs_mark, one tmpfs directory | 1.64 | 1.69 | 1.84 | off 1.2 |
+| will-it-scale mmap2 | 1.10 | 1.51 | 1.63 | off is higher at 40-64 (1.74 / 1.99) |
+| unixbench execl | 1.05 | 1.36 | 1.57 | 0.90-0.95 at 4-24 workers |
+| stress-ng netlink-task | 1.44 | 1.51 | 1.55 | the same without the daemon |
+| stress-ng shm | 1.36 | 1.38 | 1.53 | |
+| stress-ng fd-abuse | 1.30 | 1.31 | 1.31 | |
+| unlink1 | 0.98 | 1.25 | 1.28 | off 1.09 / 1.60 / 1.68 |
+| Apache, one process | 1.16 | 1.20 | 1.19 | off 1.29-1.31 |
+| FxMark MWRM | 1.06 | 1.21 | 1.24 | the same without the daemon |
 
-At parity: lock1, page_fault1-3, Metis, Psearchy, LevelDB (1.00-1.14), fio
-on one file (0.90-1.21 with, 1.01-1.20 without the daemon).
+At parity: lock1, page_fault1-3, Metis, Psearchy, LevelDB (0.96-1.15), fio
+on one file (0.95-1.22 with, 0.90-1.20 without the daemon).
 
 Where delegation costs against kd off (on/off, `data/final-matrix.md`):
 
-* **unlink1: 0.62-0.70 at 40-64 workers** (off 1.47-1.68 of native, on
-  1.02-1.03). In the paper round it was 1.45 with the daemon.
-* mmap2 0.81-0.93 and mmap1 0.91-0.97 at 40-64 workers (the plain write
-  path across the nodes is ahead of the delegated one there).
-* fio on one file 0.81-0.94 at 8-56 workers; `sng-sockfd` 0.81-0.86 at 6-12;
-  execl 0.88-0.92 at 12-24; FxMark MRDM 0.85 at 40 (0.88-0.90 of native at
-  40-60, known from the grid of 2026-11-19); Apache 0.96-0.98.
+* **unlink1: 0.76-0.80 at 40-64 workers** (off 1.47-1.68 of native, on
+  1.18-1.28; the first passes 1.02-1.03, on/off 0.62-0.70). In the paper
+  round it was 1.45 with the daemon.
+* mmap2 0.82-0.93 and mmap1 0.92-0.96 at 48-64 workers (the plain write
+  path across the nodes is ahead of the delegated one there; the AMD round
+  `../../R282-Z93-0/kd-amd-20261121/` shows the same, larger).
+* Apache with one process 0.90-0.95 at every worker count (0.96-0.98 in
+  the first passes, which ran in the boot of kd off); execl 0.89-0.93 at
+  12-24; `sng-sockfd` 0.87-0.92 at 6-8; FxMark MRDM 0.84 at 40 (0.87-0.93
+  of native at 40-60, known from the grid of 2026-11-19); fio on one file
+  0.80-1.12 without a pattern.
 
 Points that do not repeat (single runs in the CSV):
 
@@ -124,8 +163,10 @@ Points that do not repeat (single runs in the CSV):
 
 ## 5. Open
 
-1. The `obj_stock` byte (section 3): repeat the delegated passes on
-   `kdall26` (counters on), reading the bytes and `hb_region` after every
-   group, to find the workload and the site.
+1. The `obj_stock` byte (section 3): a kernel with the `KD_X_OPEN` report,
+   to see every exit taken with a region open; then either the two `wrmsr`
+   run in the copy (they act on the executor's timer and APIC, which is what
+   the region's code prepared) or the region's start becomes a frontier
+   once such a handback is reported.
 2. unlink1 with the daemon; mmap1 and mmap2 at 40-64 workers with the
    daemon below without.

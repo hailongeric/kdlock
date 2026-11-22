@@ -47,6 +47,7 @@ KD_X_MISS_RET, KD_X_FRONTIER, KD_X_BUDGET = 5, 6, 7
 KD_X_UNLOCK_ANC, KD_X_NESTED = 8, 9
 KD_X_TAIL = 0x10000
 KD_X_REGION = 0x20000    # exit inside a walked per-CPU region
+KD_X_OPEN = 0x40000      # set by the kernel: that exit was taken with the region open
 
 KD_SYM_UNLOCK, KD_SYM_ACQUIRE, KD_SYM_NESTED, KD_SYM_LOCAL = 1, 2, 3, 4
 

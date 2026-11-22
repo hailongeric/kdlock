@@ -1,508 +1,676 @@
 case,unit,workers,mode,run1,run2
 wis lock1,ops/s,1,native,2.571e+06,2.672e+06
 wis lock1,ops/s,1,off,2.654e+06,2.63e+06
-wis lock1,ops/s,1,on,2.636e+06,2.639e+06
+wis lock1,ops/s,1,on,2.659e+06,2.654e+06
+wis lock1,ops/s,1,on-first,2.636e+06,2.639e+06
 wis lock1,ops/s,2,native,4.893e+06,4.988e+06
 wis lock1,ops/s,2,off,4.918e+06,4.854e+06
-wis lock1,ops/s,2,on,4.864e+06,4.893e+06
+wis lock1,ops/s,2,on,4.932e+06,4.906e+06
+wis lock1,ops/s,2,on-first,4.864e+06,4.893e+06
 wis lock1,ops/s,4,native,9.795e+06,9.872e+06
 wis lock1,ops/s,4,off,9.728e+06,9.791e+06
-wis lock1,ops/s,4,on,9.681e+06,9.682e+06
+wis lock1,ops/s,4,on,9.801e+06,9.768e+06
+wis lock1,ops/s,4,on-first,9.681e+06,9.682e+06
 wis lock1,ops/s,6,native,1.416e+07,1.467e+07
 wis lock1,ops/s,6,off,1.452e+07,1.461e+07
-wis lock1,ops/s,6,on,1.461e+07,1.45e+07
+wis lock1,ops/s,6,on,1.444e+07,1.443e+07
+wis lock1,ops/s,6,on-first,1.461e+07,1.45e+07
 wis lock1,ops/s,8,native,1.014e+07,1.006e+07
 wis lock1,ops/s,8,off,1.007e+07,1e+07
-wis lock1,ops/s,8,on,1.004e+07,9.476e+06
+wis lock1,ops/s,8,on,9.907e+06,1.057e+07
+wis lock1,ops/s,8,on-first,1.004e+07,9.476e+06
 wis lock1,ops/s,12,native,1.019e+07,1.011e+07
 wis lock1,ops/s,12,off,1.018e+07,9.848e+06
-wis lock1,ops/s,12,on,9.535e+06,9.964e+06
+wis lock1,ops/s,12,on,1.038e+07,1.036e+07
+wis lock1,ops/s,12,on-first,9.535e+06,9.964e+06
 wis lock1,ops/s,16,native,1.055e+07,9.938e+06
 wis lock1,ops/s,16,off,1.055e+07,1.039e+07
-wis lock1,ops/s,16,on,9.993e+06,9.872e+06
+wis lock1,ops/s,16,on,1.046e+07,1.04e+07
+wis lock1,ops/s,16,on-first,9.993e+06,9.872e+06
 wis lock1,ops/s,24,native,1.083e+07,1.04e+07
 wis lock1,ops/s,24,off,1.075e+07,1.032e+07
-wis lock1,ops/s,24,on,9.866e+06,1.024e+07
+wis lock1,ops/s,24,on,1.038e+07,9.637e+06
+wis lock1,ops/s,24,on-first,9.866e+06,1.024e+07
 wis lock1,ops/s,32,native,1.061e+07,9.804e+06
 wis lock1,ops/s,32,off,1.004e+07,1.09e+07
-wis lock1,ops/s,32,on,1.018e+07,1.027e+07
+wis lock1,ops/s,32,on,9.779e+06,1.012e+07
+wis lock1,ops/s,32,on-first,1.018e+07,1.027e+07
 wis lock1,ops/s,40,native,6.818e+06,6.602e+06
 wis lock1,ops/s,40,off,6.919e+06,7.629e+06
-wis lock1,ops/s,40,on,7.033e+06,6.539e+06
+wis lock1,ops/s,40,on,7.234e+06,6.573e+06
+wis lock1,ops/s,40,on-first,7.033e+06,6.539e+06
 wis lock1,ops/s,48,native,5.72e+06,5.347e+06
 wis lock1,ops/s,48,off,6.276e+06,5.906e+06
-wis lock1,ops/s,48,on,6.002e+06,5.744e+06
+wis lock1,ops/s,48,on,6.237e+06,5.696e+06
+wis lock1,ops/s,48,on-first,6.002e+06,5.744e+06
 wis lock1,ops/s,56,native,6.006e+06,6.012e+06
 wis lock1,ops/s,56,off,6.284e+06,6.142e+06
-wis lock1,ops/s,56,on,6.17e+06,5.98e+06
+wis lock1,ops/s,56,on,6.205e+06,5.892e+06
+wis lock1,ops/s,56,on-first,6.17e+06,5.98e+06
 wis lock1,ops/s,60,native,5.539e+06,6.293e+06
 wis lock1,ops/s,60,off,6.175e+06,5.82e+06
-wis lock1,ops/s,60,on,5.95e+06,5.705e+06
+wis lock1,ops/s,60,on,5.621e+06,5.654e+06
+wis lock1,ops/s,60,on-first,5.95e+06,5.705e+06
 wis lock1,ops/s,64,native,6.192e+06,6.056e+06
 wis lock1,ops/s,64,off,6.213e+06,6.302e+06
-wis lock1,ops/s,64,on,5.478e+06,5.648e+06
+wis lock1,ops/s,64,on,5.609e+06,5.808e+06
+wis lock1,ops/s,64,on-first,5.478e+06,5.648e+06
 wis mmap1,ops/s,1,native,5.013e+05,5.046e+05
 wis mmap1,ops/s,1,off,5.04e+05,4.971e+05
-wis mmap1,ops/s,1,on,4.79e+05,5.01e+05
+wis mmap1,ops/s,1,on,5.051e+05,4.869e+05
+wis mmap1,ops/s,1,on-first,4.79e+05,5.01e+05
 wis mmap1,ops/s,2,native,3.651e+05,3.748e+05
 wis mmap1,ops/s,2,off,3.857e+05,3.778e+05
-wis mmap1,ops/s,2,on,3.773e+05,3.86e+05
+wis mmap1,ops/s,2,on,3.931e+05,3.918e+05
+wis mmap1,ops/s,2,on-first,3.773e+05,3.86e+05
 wis mmap1,ops/s,4,native,3.52e+05,3.484e+05
 wis mmap1,ops/s,4,off,3.597e+05,3.599e+05
-wis mmap1,ops/s,4,on,3.806e+05,4.021e+05
+wis mmap1,ops/s,4,on,4.023e+05,3.999e+05
+wis mmap1,ops/s,4,on-first,3.806e+05,4.021e+05
 wis mmap1,ops/s,6,native,3.224e+05,3.281e+05
 wis mmap1,ops/s,6,off,3.399e+05,3.445e+05
-wis mmap1,ops/s,6,on,3.822e+05,3.89e+05
+wis mmap1,ops/s,6,on,3.906e+05,3.876e+05
+wis mmap1,ops/s,6,on-first,3.822e+05,3.89e+05
 wis mmap1,ops/s,8,native,2.982e+05,2.987e+05
 wis mmap1,ops/s,8,off,3.052e+05,3.057e+05
-wis mmap1,ops/s,8,on,3.712e+05,3.759e+05
+wis mmap1,ops/s,8,on,3.804e+05,3.762e+05
+wis mmap1,ops/s,8,on-first,3.712e+05,3.759e+05
 wis mmap1,ops/s,12,native,3.03e+05,3.006e+05
 wis mmap1,ops/s,12,off,3.094e+05,3.085e+05
-wis mmap1,ops/s,12,on,3.737e+05,3.784e+05
+wis mmap1,ops/s,12,on,3.808e+05,3.786e+05
+wis mmap1,ops/s,12,on-first,3.737e+05,3.784e+05
 wis mmap1,ops/s,16,native,3.032e+05,3.032e+05
 wis mmap1,ops/s,16,off,3.099e+05,3.075e+05
-wis mmap1,ops/s,16,on,3.787e+05,3.789e+05
+wis mmap1,ops/s,16,on,3.843e+05,3.774e+05
+wis mmap1,ops/s,16,on-first,3.787e+05,3.789e+05
 wis mmap1,ops/s,24,native,3.02e+05,3.002e+05
 wis mmap1,ops/s,24,off,3.102e+05,3.063e+05
-wis mmap1,ops/s,24,on,3.791e+05,3.848e+05
+wis mmap1,ops/s,24,on,3.847e+05,3.803e+05
+wis mmap1,ops/s,24,on-first,3.791e+05,3.848e+05
 wis mmap1,ops/s,32,native,2.985e+05,2.949e+05
 wis mmap1,ops/s,32,off,3.067e+05,3.009e+05
-wis mmap1,ops/s,32,on,3.791e+05,3.801e+05
+wis mmap1,ops/s,32,on,3.855e+05,3.823e+05
+wis mmap1,ops/s,32,on-first,3.791e+05,3.801e+05
 wis mmap1,ops/s,40,native,1.944e+05,2.026e+05
 wis mmap1,ops/s,40,off,3.319e+05,3.273e+05
-wis mmap1,ops/s,40,on,3.337e+05,3.356e+05
+wis mmap1,ops/s,40,on,3.354e+05,3.434e+05
+wis mmap1,ops/s,40,on-first,3.337e+05,3.356e+05
 wis mmap1,ops/s,48,native,1.753e+05,1.695e+05
 wis mmap1,ops/s,48,off,3.377e+05,3.324e+05
-wis mmap1,ops/s,48,on,3.185e+05,3.222e+05
+wis mmap1,ops/s,48,on,3.304e+05,3.107e+05
+wis mmap1,ops/s,48,on-first,3.185e+05,3.222e+05
 wis mmap1,ops/s,56,native,1.716e+05,1.644e+05
 wis mmap1,ops/s,56,off,3.1e+05,3.324e+05
-wis mmap1,ops/s,56,on,3.089e+05,3.127e+05
+wis mmap1,ops/s,56,on,3.029e+05,3.136e+05
+wis mmap1,ops/s,56,on-first,3.089e+05,3.127e+05
 wis mmap1,ops/s,60,native,1.696e+05,1.637e+05
 wis mmap1,ops/s,60,off,3.345e+05,3.358e+05
-wis mmap1,ops/s,60,on,2.975e+05,3.125e+05
+wis mmap1,ops/s,60,on,3.097e+05,3.088e+05
+wis mmap1,ops/s,60,on-first,2.975e+05,3.125e+05
 wis mmap1,ops/s,64,native,1.598e+05,1.527e+05
 wis mmap1,ops/s,64,off,3.331e+05,3.307e+05
-wis mmap1,ops/s,64,on,3.024e+05,3.11e+05
+wis mmap1,ops/s,64,on,3.124e+05,2.957e+05
+wis mmap1,ops/s,64,on-first,3.024e+05,3.11e+05
 wis mmap2,ops/s,1,native,4.04e+05,4.124e+05
 wis mmap2,ops/s,1,off,4.171e+05,4.154e+05
-wis mmap2,ops/s,1,on,4.113e+05,4.045e+05
+wis mmap2,ops/s,1,on,4.052e+05,4.094e+05
+wis mmap2,ops/s,1,on-first,4.113e+05,4.045e+05
 wis mmap2,ops/s,2,native,3.583e+05,3.519e+05
 wis mmap2,ops/s,2,off,3.645e+05,3.527e+05
-wis mmap2,ops/s,2,on,3.638e+05,3.673e+05
+wis mmap2,ops/s,2,on,3.697e+05,3.693e+05
+wis mmap2,ops/s,2,on-first,3.638e+05,3.673e+05
 wis mmap2,ops/s,4,native,3.512e+05,3.243e+05
 wis mmap2,ops/s,4,off,3.505e+05,3.517e+05
-wis mmap2,ops/s,4,on,3.659e+05,3.678e+05
+wis mmap2,ops/s,4,on,3.701e+05,3.643e+05
+wis mmap2,ops/s,4,on-first,3.659e+05,3.678e+05
 wis mmap2,ops/s,6,native,3.535e+05,3.511e+05
 wis mmap2,ops/s,6,off,3.627e+05,3.585e+05
-wis mmap2,ops/s,6,on,3.775e+05,3.766e+05
+wis mmap2,ops/s,6,on,3.772e+05,3.7e+05
+wis mmap2,ops/s,6,on-first,3.775e+05,3.766e+05
 wis mmap2,ops/s,8,native,2.987e+05,2.957e+05
 wis mmap2,ops/s,8,off,2.979e+05,2.96e+05
-wis mmap2,ops/s,8,on,3.478e+05,3.492e+05
+wis mmap2,ops/s,8,on,3.544e+05,3.442e+05
+wis mmap2,ops/s,8,on-first,3.478e+05,3.492e+05
 wis mmap2,ops/s,12,native,3.186e+05,3.156e+05
 wis mmap2,ops/s,12,off,3.246e+05,3.188e+05
-wis mmap2,ops/s,12,on,3.632e+05,3.61e+05
+wis mmap2,ops/s,12,on,3.66e+05,3.568e+05
+wis mmap2,ops/s,12,on-first,3.632e+05,3.61e+05
 wis mmap2,ops/s,16,native,3.318e+05,3.336e+05
 wis mmap2,ops/s,16,off,3.35e+05,3.347e+05
-wis mmap2,ops/s,16,on,3.703e+05,3.71e+05
+wis mmap2,ops/s,16,on,3.756e+05,3.685e+05
+wis mmap2,ops/s,16,on-first,3.703e+05,3.71e+05
 wis mmap2,ops/s,24,native,3.558e+05,3.474e+05
 wis mmap2,ops/s,24,off,3.573e+05,3.554e+05
-wis mmap2,ops/s,24,on,3.841e+05,3.783e+05
+wis mmap2,ops/s,24,on,3.856e+05,3.83e+05
+wis mmap2,ops/s,24,on-first,3.841e+05,3.783e+05
 wis mmap2,ops/s,32,native,3.489e+05,3.448e+05
 wis mmap2,ops/s,32,off,3.59e+05,3.577e+05
-wis mmap2,ops/s,32,on,3.81e+05,3.776e+05
+wis mmap2,ops/s,32,on,3.85e+05,3.79e+05
+wis mmap2,ops/s,32,on-first,3.81e+05,3.776e+05
 wis mmap2,ops/s,40,native,2.302e+05,2.314e+05
 wis mmap2,ops/s,40,off,3.583e+05,3.553e+05
-wis mmap2,ops/s,40,on,3.281e+05,3.328e+05
+wis mmap2,ops/s,40,on,3.37e+05,3.248e+05
+wis mmap2,ops/s,40,on-first,3.281e+05,3.328e+05
 wis mmap2,ops/s,48,native,2.102e+05,2.116e+05
 wis mmap2,ops/s,48,off,3.689e+05,3.641e+05
-wis mmap2,ops/s,48,on,3.145e+05,3.193e+05
+wis mmap2,ops/s,48,on,3.069e+05,3.281e+05
+wis mmap2,ops/s,48,on-first,3.145e+05,3.193e+05
 wis mmap2,ops/s,56,native,2.009e+05,2.02e+05
 wis mmap2,ops/s,56,off,3.678e+05,3.627e+05
-wis mmap2,ops/s,56,on,3.073e+05,3.138e+05
+wis mmap2,ops/s,56,on,3.186e+05,2.994e+05
+wis mmap2,ops/s,56,on-first,3.073e+05,3.138e+05
 wis mmap2,ops/s,60,native,2.002e+05,1.911e+05
 wis mmap2,ops/s,60,off,3.662e+05,3.652e+05
-wis mmap2,ops/s,60,on,3.139e+05,3.031e+05
+wis mmap2,ops/s,60,on,3.163e+05,3.075e+05
+wis mmap2,ops/s,60,on-first,3.139e+05,3.031e+05
 wis mmap2,ops/s,64,native,1.917e+05,1.804e+05
 wis mmap2,ops/s,64,off,3.673e+05,3.722e+05
-wis mmap2,ops/s,64,on,3.048e+05,2.946e+05
+wis mmap2,ops/s,64,on,3.066e+05,3.005e+05
+wis mmap2,ops/s,64,on-first,3.048e+05,2.946e+05
 wis brk1,ops/s,1,native,1.038e+06,1.034e+06
 wis brk1,ops/s,1,off,1.039e+06,1.037e+06
-wis brk1,ops/s,1,on,1.004e+06,1.006e+06
+wis brk1,ops/s,1,on,1.016e+06,1.014e+06
+wis brk1,ops/s,1,on-first,1.004e+06,1.006e+06
 wis brk1,ops/s,2,native,9.521e+05,1.501e+06
 wis brk1,ops/s,2,off,1.031e+06,1.062e+06
-wis brk1,ops/s,2,on,1.005e+06,1.613e+06
+wis brk1,ops/s,2,on,1.623e+06,1.69e+06
+wis brk1,ops/s,2,on-first,1.005e+06,1.613e+06
 wis brk1,ops/s,4,native,8.64e+05,8.149e+05
 wis brk1,ops/s,4,off,9.381e+05,9.828e+05
-wis brk1,ops/s,4,on,8.003e+05,8.851e+05
+wis brk1,ops/s,4,on,1.029e+06,8.427e+05
+wis brk1,ops/s,4,on-first,8.003e+05,8.851e+05
 wis brk1,ops/s,6,native,6.689e+05,7.107e+05
 wis brk1,ops/s,6,off,9.143e+05,9.007e+05
-wis brk1,ops/s,6,on,9.184e+05,1.119e+06
+wis brk1,ops/s,6,on,1.238e+06,9.975e+05
+wis brk1,ops/s,6,on-first,9.184e+05,1.119e+06
 wis brk1,ops/s,8,native,7.459e+05,7.033e+05
 wis brk1,ops/s,8,off,6.988e+05,7.051e+05
-wis brk1,ops/s,8,on,1.143e+06,1.042e+06
+wis brk1,ops/s,8,on,9.632e+05,1.057e+06
+wis brk1,ops/s,8,on-first,1.143e+06,1.042e+06
 wis brk1,ops/s,12,native,6.979e+05,6.956e+05
 wis brk1,ops/s,12,off,7.961e+05,7.098e+05
-wis brk1,ops/s,12,on,9.942e+05,1.113e+06
+wis brk1,ops/s,12,on,1.135e+06,1.046e+06
+wis brk1,ops/s,12,on-first,9.942e+05,1.113e+06
 wis brk1,ops/s,16,native,6.918e+05,6.971e+05
 wis brk1,ops/s,16,off,7.125e+05,1.063e+06
-wis brk1,ops/s,16,on,9.581e+05,1.093e+06
+wis brk1,ops/s,16,on,1.018e+06,1.135e+06
+wis brk1,ops/s,16,on-first,9.581e+05,1.093e+06
 wis brk1,ops/s,24,native,6.903e+05,6.853e+05
 wis brk1,ops/s,24,off,7.14e+05,7.032e+05
-wis brk1,ops/s,24,on,1.281e+06,1.001e+06
+wis brk1,ops/s,24,on,1.054e+06,1.156e+06
+wis brk1,ops/s,24,on-first,1.281e+06,1.001e+06
 wis brk1,ops/s,32,native,7.135e+05,6.757e+05
 wis brk1,ops/s,32,off,6.874e+05,6.898e+05
-wis brk1,ops/s,32,on,1.135e+06,1.192e+06
+wis brk1,ops/s,32,on,1.155e+06,1.118e+06
+wis brk1,ops/s,32,on-first,1.135e+06,1.192e+06
 wis brk1,ops/s,40,native,4.855e+05,4.619e+05
 wis brk1,ops/s,40,off,7.163e+05,7.439e+05
-wis brk1,ops/s,40,on,9.384e+05,9.15e+05
+wis brk1,ops/s,40,on,8.19e+05,1.13e+06
+wis brk1,ops/s,40,on-first,9.384e+05,9.15e+05
 wis brk1,ops/s,48,native,4.257e+05,4.023e+05
 wis brk1,ops/s,48,off,7.367e+05,7.125e+05
-wis brk1,ops/s,48,on,1.018e+06,8.265e+05
+wis brk1,ops/s,48,on,7.313e+05,8.278e+05
+wis brk1,ops/s,48,on-first,1.018e+06,8.265e+05
 wis brk1,ops/s,56,native,3.817e+05,4.139e+05
 wis brk1,ops/s,56,off,7.163e+05,7.15e+05
-wis brk1,ops/s,56,on,7.86e+05,7.052e+05
+wis brk1,ops/s,56,on,8.252e+05,8.066e+05
+wis brk1,ops/s,56,on-first,7.86e+05,7.052e+05
 wis brk1,ops/s,60,native,3.837e+05,3.799e+05
 wis brk1,ops/s,60,off,7.7e+05,7.305e+05
-wis brk1,ops/s,60,on,7.891e+05,8.556e+05
+wis brk1,ops/s,60,on,7.475e+05,7.98e+05
+wis brk1,ops/s,60,on-first,7.891e+05,8.556e+05
 wis brk1,ops/s,64,native,4.242e+05,4.064e+05
 wis brk1,ops/s,64,off,7.134e+05,7.153e+05
-wis brk1,ops/s,64,on,7.696e+05,7.769e+05
+wis brk1,ops/s,64,on,7.709e+05,7.492e+05
+wis brk1,ops/s,64,on-first,7.696e+05,7.769e+05
 wis page_fault1,ops/s,1,native,5.833e+05,5.806e+05
 wis page_fault1,ops/s,1,off,6.129e+05,6.036e+05
-wis page_fault1,ops/s,1,on,5.887e+05,6.029e+05
+wis page_fault1,ops/s,1,on,6.106e+05,5.983e+05
+wis page_fault1,ops/s,1,on-first,5.887e+05,6.029e+05
 wis page_fault1,ops/s,2,native,1.083e+06,1.079e+06
 wis page_fault1,ops/s,2,off,1.122e+06,1.131e+06
-wis page_fault1,ops/s,2,on,1.098e+06,1.103e+06
+wis page_fault1,ops/s,2,on,1.12e+06,1.097e+06
+wis page_fault1,ops/s,2,on-first,1.098e+06,1.103e+06
 wis page_fault1,ops/s,4,native,1.913e+06,1.903e+06
 wis page_fault1,ops/s,4,off,1.961e+06,1.963e+06
-wis page_fault1,ops/s,4,on,1.931e+06,1.948e+06
+wis page_fault1,ops/s,4,on,1.967e+06,1.922e+06
+wis page_fault1,ops/s,4,on-first,1.931e+06,1.948e+06
 wis page_fault1,ops/s,6,native,2.495e+06,2.459e+06
 wis page_fault1,ops/s,6,off,2.512e+06,2.503e+06
-wis page_fault1,ops/s,6,on,2.466e+06,2.513e+06
+wis page_fault1,ops/s,6,on,2.513e+06,2.485e+06
+wis page_fault1,ops/s,6,on-first,2.466e+06,2.513e+06
 wis page_fault1,ops/s,8,native,2.748e+06,2.698e+06
 wis page_fault1,ops/s,8,off,2.774e+06,2.779e+06
-wis page_fault1,ops/s,8,on,2.731e+06,2.756e+06
+wis page_fault1,ops/s,8,on,2.774e+06,2.742e+06
+wis page_fault1,ops/s,8,on-first,2.731e+06,2.756e+06
 wis page_fault1,ops/s,12,native,2.909e+06,2.911e+06
 wis page_fault1,ops/s,12,off,2.95e+06,2.954e+06
-wis page_fault1,ops/s,12,on,2.924e+06,2.946e+06
+wis page_fault1,ops/s,12,on,2.952e+06,2.934e+06
+wis page_fault1,ops/s,12,on-first,2.924e+06,2.946e+06
 wis page_fault1,ops/s,16,native,2.859e+06,2.869e+06
 wis page_fault1,ops/s,16,off,3.033e+06,3.042e+06
-wis page_fault1,ops/s,16,on,2.971e+06,3.02e+06
+wis page_fault1,ops/s,16,on,3.024e+06,2.961e+06
+wis page_fault1,ops/s,16,on-first,2.971e+06,3.02e+06
 wis page_fault1,ops/s,24,native,2.796e+06,2.791e+06
 wis page_fault1,ops/s,24,off,2.919e+06,2.907e+06
-wis page_fault1,ops/s,24,on,2.87e+06,2.894e+06
+wis page_fault1,ops/s,24,on,2.898e+06,2.853e+06
+wis page_fault1,ops/s,24,on-first,2.87e+06,2.894e+06
 wis page_fault1,ops/s,32,native,2.756e+06,2.744e+06
 wis page_fault1,ops/s,32,off,2.879e+06,2.868e+06
-wis page_fault1,ops/s,32,on,2.842e+06,2.871e+06
+wis page_fault1,ops/s,32,on,2.851e+06,2.839e+06
+wis page_fault1,ops/s,32,on-first,2.842e+06,2.871e+06
 wis page_fault1,ops/s,40,native,3.49e+06,3.436e+06
 wis page_fault1,ops/s,40,off,3.606e+06,3.595e+06
-wis page_fault1,ops/s,40,on,3.542e+06,3.583e+06
+wis page_fault1,ops/s,40,on,3.612e+06,3.546e+06
+wis page_fault1,ops/s,40,on-first,3.542e+06,3.583e+06
 wis page_fault1,ops/s,48,native,3.91e+06,3.822e+06
 wis page_fault1,ops/s,48,off,4.204e+06,4.122e+06
-wis page_fault1,ops/s,48,on,4.05e+06,4.134e+06
+wis page_fault1,ops/s,48,on,4.14e+06,4.057e+06
+wis page_fault1,ops/s,48,on-first,4.05e+06,4.134e+06
 wis page_fault1,ops/s,56,native,4.084e+06,3.938e+06
 wis page_fault1,ops/s,56,off,4.459e+06,4.426e+06
-wis page_fault1,ops/s,56,on,4.166e+06,4.399e+06
+wis page_fault1,ops/s,56,on,4.438e+06,4.32e+06
+wis page_fault1,ops/s,56,on-first,4.166e+06,4.399e+06
 wis page_fault1,ops/s,60,native,4.128e+06,3.92e+06
 wis page_fault1,ops/s,60,off,4.508e+06,4.486e+06
-wis page_fault1,ops/s,60,on,4.42e+06,4.378e+06
+wis page_fault1,ops/s,60,on,4.436e+06,4.365e+06
+wis page_fault1,ops/s,60,on-first,4.42e+06,4.378e+06
 wis page_fault1,ops/s,64,native,4.161e+06,4.036e+06
 wis page_fault1,ops/s,64,off,4.539e+06,4.457e+06
-wis page_fault1,ops/s,64,on,4.433e+06,4.411e+06
+wis page_fault1,ops/s,64,on,4.508e+06,4.357e+06
+wis page_fault1,ops/s,64,on-first,4.433e+06,4.411e+06
 wis page_fault2,ops/s,1,native,4.518e+05,4.518e+05
 wis page_fault2,ops/s,1,off,4.625e+05,4.563e+05
-wis page_fault2,ops/s,1,on,4.519e+05,4.618e+05
+wis page_fault2,ops/s,1,on,4.613e+05,4.574e+05
+wis page_fault2,ops/s,1,on-first,4.519e+05,4.618e+05
 wis page_fault2,ops/s,2,native,8.737e+05,8.653e+05
 wis page_fault2,ops/s,2,off,8.834e+05,8.788e+05
-wis page_fault2,ops/s,2,on,8.681e+05,8.83e+05
+wis page_fault2,ops/s,2,on,8.844e+05,8.741e+05
+wis page_fault2,ops/s,2,on-first,8.681e+05,8.83e+05
 wis page_fault2,ops/s,4,native,1.49e+06,1.474e+06
 wis page_fault2,ops/s,4,off,1.51e+06,1.495e+06
-wis page_fault2,ops/s,4,on,1.48e+06,1.488e+06
+wis page_fault2,ops/s,4,on,1.504e+06,1.488e+06
+wis page_fault2,ops/s,4,on-first,1.48e+06,1.488e+06
 wis page_fault2,ops/s,6,native,1.783e+06,1.768e+06
 wis page_fault2,ops/s,6,off,1.798e+06,1.784e+06
-wis page_fault2,ops/s,6,on,1.778e+06,1.776e+06
+wis page_fault2,ops/s,6,on,1.802e+06,1.782e+06
+wis page_fault2,ops/s,6,on-first,1.778e+06,1.776e+06
 wis page_fault2,ops/s,8,native,1.894e+06,1.877e+06
 wis page_fault2,ops/s,8,off,1.898e+06,1.899e+06
-wis page_fault2,ops/s,8,on,1.893e+06,1.898e+06
+wis page_fault2,ops/s,8,on,1.906e+06,1.893e+06
+wis page_fault2,ops/s,8,on-first,1.893e+06,1.898e+06
 wis page_fault2,ops/s,12,native,1.976e+06,1.961e+06
 wis page_fault2,ops/s,12,off,1.982e+06,1.98e+06
-wis page_fault2,ops/s,12,on,1.972e+06,1.967e+06
+wis page_fault2,ops/s,12,on,1.988e+06,1.969e+06
+wis page_fault2,ops/s,12,on-first,1.972e+06,1.967e+06
 wis page_fault2,ops/s,16,native,2.019e+06,2e+06
 wis page_fault2,ops/s,16,off,2.023e+06,2.013e+06
-wis page_fault2,ops/s,16,on,2.008e+06,2.014e+06
+wis page_fault2,ops/s,16,on,2.024e+06,2.008e+06
+wis page_fault2,ops/s,16,on-first,2.008e+06,2.014e+06
 wis page_fault2,ops/s,24,native,1.969e+06,1.976e+06
 wis page_fault2,ops/s,24,off,2.003e+06,1.996e+06
-wis page_fault2,ops/s,24,on,1.983e+06,2.002e+06
+wis page_fault2,ops/s,24,on,2.013e+06,1.984e+06
+wis page_fault2,ops/s,24,on-first,1.983e+06,2.002e+06
 wis page_fault2,ops/s,32,native,2.07e+06,1.971e+06
 wis page_fault2,ops/s,32,off,2e+06,1.995e+06
-wis page_fault2,ops/s,32,on,1.982e+06,1.991e+06
+wis page_fault2,ops/s,32,on,2.011e+06,1.985e+06
+wis page_fault2,ops/s,32,on-first,1.982e+06,1.991e+06
 wis page_fault2,ops/s,40,native,2.679e+06,2.66e+06
 wis page_fault2,ops/s,40,off,2.754e+06,2.757e+06
-wis page_fault2,ops/s,40,on,2.702e+06,2.74e+06
+wis page_fault2,ops/s,40,on,2.794e+06,2.677e+06
+wis page_fault2,ops/s,40,on-first,2.702e+06,2.74e+06
 wis page_fault2,ops/s,48,native,3.16e+06,3.176e+06
 wis page_fault2,ops/s,48,off,3.352e+06,3.328e+06
-wis page_fault2,ops/s,48,on,3.266e+06,3.32e+06
+wis page_fault2,ops/s,48,on,3.363e+06,3.245e+06
+wis page_fault2,ops/s,48,on-first,3.266e+06,3.32e+06
 wis page_fault2,ops/s,56,native,3.52e+06,3.487e+06
 wis page_fault2,ops/s,56,off,3.65e+06,3.59e+06
-wis page_fault2,ops/s,56,on,3.462e+06,3.556e+06
+wis page_fault2,ops/s,56,on,3.641e+06,3.541e+06
+wis page_fault2,ops/s,56,on-first,3.462e+06,3.556e+06
 wis page_fault2,ops/s,60,native,3.536e+06,3.522e+06
 wis page_fault2,ops/s,60,off,3.709e+06,3.592e+06
-wis page_fault2,ops/s,60,on,3.604e+06,3.623e+06
+wis page_fault2,ops/s,60,on,3.716e+06,3.595e+06
+wis page_fault2,ops/s,60,on-first,3.604e+06,3.623e+06
 wis page_fault2,ops/s,64,native,3.578e+06,3.535e+06
 wis page_fault2,ops/s,64,off,3.632e+06,3.665e+06
-wis page_fault2,ops/s,64,on,3.529e+06,3.58e+06
+wis page_fault2,ops/s,64,on,3.739e+06,3.574e+06
+wis page_fault2,ops/s,64,on-first,3.529e+06,3.58e+06
 wis page_fault3,ops/s,1,native,9.674e+05,9.894e+05
 wis page_fault3,ops/s,1,off,9.962e+05,9.934e+05
-wis page_fault3,ops/s,1,on,9.961e+05,9.913e+05
+wis page_fault3,ops/s,1,on,9.962e+05,9.843e+05
+wis page_fault3,ops/s,1,on-first,9.961e+05,9.913e+05
 wis page_fault3,ops/s,2,native,1.847e+06,1.895e+06
 wis page_fault3,ops/s,2,off,1.918e+06,1.924e+06
-wis page_fault3,ops/s,2,on,1.918e+06,1.922e+06
+wis page_fault3,ops/s,2,on,1.91e+06,1.899e+06
+wis page_fault3,ops/s,2,on-first,1.918e+06,1.922e+06
 wis page_fault3,ops/s,4,native,3.66e+06,3.722e+06
 wis page_fault3,ops/s,4,off,3.762e+06,3.746e+06
-wis page_fault3,ops/s,4,on,3.728e+06,3.748e+06
+wis page_fault3,ops/s,4,on,3.755e+06,3.737e+06
+wis page_fault3,ops/s,4,on-first,3.728e+06,3.748e+06
 wis page_fault3,ops/s,6,native,5.447e+06,5.533e+06
 wis page_fault3,ops/s,6,off,5.593e+06,5.561e+06
-wis page_fault3,ops/s,6,on,5.571e+06,5.598e+06
+wis page_fault3,ops/s,6,on,5.582e+06,5.55e+06
+wis page_fault3,ops/s,6,on-first,5.571e+06,5.598e+06
 wis page_fault3,ops/s,8,native,7.099e+06,7.282e+06
 wis page_fault3,ops/s,8,off,7.364e+06,7.376e+06
-wis page_fault3,ops/s,8,on,7.332e+06,7.344e+06
+wis page_fault3,ops/s,8,on,7.376e+06,7.317e+06
+wis page_fault3,ops/s,8,on-first,7.332e+06,7.344e+06
 wis page_fault3,ops/s,12,native,1.066e+07,1.075e+07
 wis page_fault3,ops/s,12,off,1.085e+07,1.079e+07
-wis page_fault3,ops/s,12,on,1.076e+07,1.083e+07
+wis page_fault3,ops/s,12,on,1.085e+07,1.08e+07
+wis page_fault3,ops/s,12,on-first,1.076e+07,1.083e+07
 wis page_fault3,ops/s,16,native,1.282e+07,1.294e+07
 wis page_fault3,ops/s,16,off,1.329e+07,1.323e+07
-wis page_fault3,ops/s,16,on,1.296e+07,1.323e+07
+wis page_fault3,ops/s,16,on,1.331e+07,1.3e+07
+wis page_fault3,ops/s,16,on-first,1.296e+07,1.323e+07
 wis page_fault3,ops/s,24,native,1.237e+07,1.243e+07
 wis page_fault3,ops/s,24,off,1.321e+07,1.309e+07
-wis page_fault3,ops/s,24,on,1.285e+07,1.312e+07
+wis page_fault3,ops/s,24,on,1.322e+07,1.286e+07
+wis page_fault3,ops/s,24,on-first,1.285e+07,1.312e+07
 wis page_fault3,ops/s,32,native,1.217e+07,1.227e+07
 wis page_fault3,ops/s,32,off,1.308e+07,1.295e+07
-wis page_fault3,ops/s,32,on,1.271e+07,1.3e+07
+wis page_fault3,ops/s,32,on,1.313e+07,1.269e+07
+wis page_fault3,ops/s,32,on-first,1.271e+07,1.3e+07
 wis page_fault3,ops/s,40,native,1.178e+07,1.195e+07
 wis page_fault3,ops/s,40,off,1.262e+07,1.262e+07
-wis page_fault3,ops/s,40,on,1.236e+07,1.256e+07
+wis page_fault3,ops/s,40,on,1.27e+07,1.225e+07
+wis page_fault3,ops/s,40,on-first,1.236e+07,1.256e+07
 wis page_fault3,ops/s,48,native,1.183e+07,1.193e+07
 wis page_fault3,ops/s,48,off,1.26e+07,1.247e+07
-wis page_fault3,ops/s,48,on,1.231e+07,1.249e+07
+wis page_fault3,ops/s,48,on,1.263e+07,1.22e+07
+wis page_fault3,ops/s,48,on-first,1.231e+07,1.249e+07
 wis page_fault3,ops/s,56,native,1.194e+07,1.185e+07
 wis page_fault3,ops/s,56,off,1.259e+07,1.242e+07
-wis page_fault3,ops/s,56,on,1.243e+07,1.249e+07
+wis page_fault3,ops/s,56,on,1.269e+07,1.219e+07
+wis page_fault3,ops/s,56,on-first,1.243e+07,1.249e+07
 wis page_fault3,ops/s,60,native,1.198e+07,1.183e+07
 wis page_fault3,ops/s,60,off,1.244e+07,1.249e+07
-wis page_fault3,ops/s,60,on,1.227e+07,1.246e+07
+wis page_fault3,ops/s,60,on,1.269e+07,1.217e+07
+wis page_fault3,ops/s,60,on-first,1.227e+07,1.246e+07
 wis page_fault3,ops/s,64,native,1.193e+07,1.182e+07
 wis page_fault3,ops/s,64,off,1.257e+07,1.25e+07
-wis page_fault3,ops/s,64,on,1.241e+07,1.233e+07
+wis page_fault3,ops/s,64,on,1.263e+07,1.216e+07
+wis page_fault3,ops/s,64,on-first,1.241e+07,1.233e+07
 fxmark MWRM,works/s,1,native,2.892e+05,2.844e+05
 fxmark MWRM,works/s,1,off,2.906e+05,2.892e+05
-fxmark MWRM,works/s,1,on,2.886e+05,2.903e+05
+fxmark MWRM,works/s,1,on,2.893e+05,2.93e+05
+fxmark MWRM,works/s,1,on-first,2.886e+05,2.903e+05
 fxmark MWRM,works/s,2,native,3.714e+05,3.711e+05
 fxmark MWRM,works/s,2,off,3.762e+05,3.688e+05
-fxmark MWRM,works/s,2,on,3.645e+05,3.697e+05
+fxmark MWRM,works/s,2,on,3.702e+05,3.721e+05
+fxmark MWRM,works/s,2,on-first,3.645e+05,3.697e+05
 fxmark MWRM,works/s,4,native,3.471e+05,3.438e+05
 fxmark MWRM,works/s,4,off,3.671e+05,3.714e+05
-fxmark MWRM,works/s,4,on,3.621e+05,3.68e+05
+fxmark MWRM,works/s,4,on,3.731e+05,3.765e+05
+fxmark MWRM,works/s,4,on-first,3.621e+05,3.68e+05
 fxmark MWRM,works/s,6,native,3.503e+05,3.478e+05
 fxmark MWRM,works/s,6,off,3.752e+05,3.629e+05
-fxmark MWRM,works/s,6,on,3.598e+05,3.704e+05
+fxmark MWRM,works/s,6,on,3.76e+05,3.656e+05
+fxmark MWRM,works/s,6,on-first,3.598e+05,3.704e+05
 fxmark MWRM,works/s,8,native,3.426e+05,3.362e+05
 fxmark MWRM,works/s,8,off,3.654e+05,3.51e+05
-fxmark MWRM,works/s,8,on,3.588e+05,3.536e+05
+fxmark MWRM,works/s,8,on,3.62e+05,3.657e+05
+fxmark MWRM,works/s,8,on-first,3.588e+05,3.536e+05
 fxmark MWRM,works/s,12,native,3.363e+05,3.39e+05
 fxmark MWRM,works/s,12,off,3.591e+05,3.592e+05
-fxmark MWRM,works/s,12,on,3.518e+05,3.505e+05
+fxmark MWRM,works/s,12,on,3.569e+05,3.611e+05
+fxmark MWRM,works/s,12,on-first,3.518e+05,3.505e+05
 fxmark MWRM,works/s,16,native,3.322e+05,3.296e+05
 fxmark MWRM,works/s,16,off,3.55e+05,3.395e+05
-fxmark MWRM,works/s,16,on,3.474e+05,3.53e+05
+fxmark MWRM,works/s,16,on,3.503e+05,3.559e+05
+fxmark MWRM,works/s,16,on-first,3.474e+05,3.53e+05
 fxmark MWRM,works/s,24,native,3.304e+05,3.292e+05
 fxmark MWRM,works/s,24,off,3.536e+05,3.441e+05
-fxmark MWRM,works/s,24,on,3.42e+05,3.468e+05
+fxmark MWRM,works/s,24,on,3.555e+05,3.497e+05
+fxmark MWRM,works/s,24,on-first,3.42e+05,3.468e+05
 fxmark MWRM,works/s,32,native,3.25e+05,3.219e+05
 fxmark MWRM,works/s,32,off,3.466e+05,3.411e+05
-fxmark MWRM,works/s,32,on,3.398e+05,3.4e+05
+fxmark MWRM,works/s,32,on,3.412e+05,3.456e+05
+fxmark MWRM,works/s,32,on-first,3.398e+05,3.4e+05
 fxmark MWRM,works/s,40,native,2.758e+05,2.77e+05
 fxmark MWRM,works/s,40,off,3.088e+05,3.033e+05
-fxmark MWRM,works/s,40,on,2.971e+05,2.968e+05
+fxmark MWRM,works/s,40,on,3.151e+05,3.146e+05
+fxmark MWRM,works/s,40,on-first,2.971e+05,2.968e+05
 fxmark MWRM,works/s,48,native,2.629e+05,2.607e+05
 fxmark MWRM,works/s,48,off,3.205e+05,3.152e+05
-fxmark MWRM,works/s,48,on,3.138e+05,3.085e+05
+fxmark MWRM,works/s,48,on,3.204e+05,3.148e+05
+fxmark MWRM,works/s,48,on-first,3.138e+05,3.085e+05
 fxmark MWRM,works/s,56,native,2.579e+05,2.549e+05
 fxmark MWRM,works/s,56,off,3.161e+05,3.067e+05
-fxmark MWRM,works/s,56,on,3.105e+05,3.074e+05
+fxmark MWRM,works/s,56,on,3.139e+05,3.084e+05
+fxmark MWRM,works/s,56,on-first,3.105e+05,3.074e+05
 fxmark MWRM,works/s,60,native,2.595e+05,2.586e+05
 fxmark MWRM,works/s,60,off,3.221e+05,3.217e+05
-fxmark MWRM,works/s,60,on,3.137e+05,3.152e+05
+fxmark MWRM,works/s,60,on,3.209e+05,3.233e+05
+fxmark MWRM,works/s,60,on-first,3.137e+05,3.152e+05
 fxmark MWRM,works/s,64,native,2.521e+05,2.486e+05
 fxmark MWRM,works/s,64,off,3.14e+05,3.05e+05
-fxmark MWRM,works/s,64,on,3.036e+05,3.069e+05
+fxmark MWRM,works/s,64,on,3.115e+05,3.101e+05
+fxmark MWRM,works/s,64,on-first,3.036e+05,3.069e+05
 fxmark MRDM,works/s,1,native,4.038e+06,4.104e+06
 fxmark MRDM,works/s,1,off,4.086e+06,4.103e+06
-fxmark MRDM,works/s,1,on,4.098e+06,4.085e+06
+fxmark MRDM,works/s,1,on,4.035e+06,4.111e+06
+fxmark MRDM,works/s,1,on-first,4.098e+06,4.085e+06
 fxmark MRDM,works/s,2,native,5.028e+06,5.591e+06
 fxmark MRDM,works/s,2,off,5.686e+06,5.901e+06
-fxmark MRDM,works/s,2,on,5.251e+06,5.183e+06
+fxmark MRDM,works/s,2,on,5.204e+06,5.727e+06
+fxmark MRDM,works/s,2,on-first,5.251e+06,5.183e+06
 fxmark MRDM,works/s,4,native,8.286e+06,8.127e+06
 fxmark MRDM,works/s,4,off,8.215e+06,8.206e+06
-fxmark MRDM,works/s,4,on,7.375e+06,7.834e+06
+fxmark MRDM,works/s,4,on,7.364e+06,8.103e+06
+fxmark MRDM,works/s,4,on-first,7.375e+06,7.834e+06
 fxmark MRDM,works/s,6,native,7.905e+06,7.14e+06
 fxmark MRDM,works/s,6,off,8.047e+06,7.641e+06
-fxmark MRDM,works/s,6,on,6.926e+06,7.671e+06
+fxmark MRDM,works/s,6,on,7.505e+06,7.366e+06
+fxmark MRDM,works/s,6,on-first,6.926e+06,7.671e+06
 fxmark MRDM,works/s,8,native,7.156e+06,6.69e+06
 fxmark MRDM,works/s,8,off,6.603e+06,6.914e+06
-fxmark MRDM,works/s,8,on,7.405e+06,6.867e+06
+fxmark MRDM,works/s,8,on,6.513e+06,7.311e+06
+fxmark MRDM,works/s,8,on-first,7.405e+06,6.867e+06
 fxmark MRDM,works/s,12,native,5.422e+06,4.812e+06
 fxmark MRDM,works/s,12,off,5.54e+06,5.441e+06
-fxmark MRDM,works/s,12,on,5.797e+06,5.629e+06
+fxmark MRDM,works/s,12,on,5.245e+06,5.265e+06
+fxmark MRDM,works/s,12,on-first,5.797e+06,5.629e+06
 fxmark MRDM,works/s,16,native,4.34e+06,4.096e+06
 fxmark MRDM,works/s,16,off,4.542e+06,4.534e+06
-fxmark MRDM,works/s,16,on,4.52e+06,4.564e+06
+fxmark MRDM,works/s,16,on,4.602e+06,4.555e+06
+fxmark MRDM,works/s,16,on-first,4.52e+06,4.564e+06
 fxmark MRDM,works/s,24,native,4.485e+06,4.386e+06
 fxmark MRDM,works/s,24,off,4.55e+06,4.35e+06
-fxmark MRDM,works/s,24,on,4.474e+06,4.518e+06
+fxmark MRDM,works/s,24,on,4.625e+06,4.419e+06
+fxmark MRDM,works/s,24,on-first,4.474e+06,4.518e+06
 fxmark MRDM,works/s,32,native,4.296e+06,4.331e+06
 fxmark MRDM,works/s,32,off,4.393e+06,4.389e+06
-fxmark MRDM,works/s,32,on,4.357e+06,4.417e+06
+fxmark MRDM,works/s,32,on,4.233e+06,4.491e+06
+fxmark MRDM,works/s,32,on-first,4.357e+06,4.417e+06
 fxmark MRDM,works/s,40,native,3.454e+06,3.419e+06
 fxmark MRDM,works/s,40,off,3.516e+06,3.72e+06
-fxmark MRDM,works/s,40,on,3.087e+06,3.037e+06
+fxmark MRDM,works/s,40,on,3.023e+06,3.036e+06
+fxmark MRDM,works/s,40,on-first,3.087e+06,3.037e+06
 fxmark MRDM,works/s,48,native,3.367e+06,3.422e+06
 fxmark MRDM,works/s,48,off,3.101e+06,3.182e+06
-fxmark MRDM,works/s,48,on,2.949e+06,2.995e+06
+fxmark MRDM,works/s,48,on,3.005e+06,3.034e+06
+fxmark MRDM,works/s,48,on-first,2.949e+06,2.995e+06
 fxmark MRDM,works/s,56,native,3.259e+06,3.324e+06
 fxmark MRDM,works/s,56,off,3.204e+06,3.167e+06
-fxmark MRDM,works/s,56,on,3.019e+06,2.9e+06
+fxmark MRDM,works/s,56,on,3.151e+06,2.981e+06
+fxmark MRDM,works/s,56,on-first,3.019e+06,2.9e+06
 fxmark MRDM,works/s,60,native,3.333e+06,3.251e+06
 fxmark MRDM,works/s,60,off,3.092e+06,3.004e+06
-fxmark MRDM,works/s,60,on,2.942e+06,2.94e+06
+fxmark MRDM,works/s,60,on,3.019e+06,2.685e+06
+fxmark MRDM,works/s,60,on-first,2.942e+06,2.94e+06
 fxmark MRDM,works/s,64,native,2.883e+06,3.116e+06
 fxmark MRDM,works/s,64,off,2.933e+06,3.022e+06
-fxmark MRDM,works/s,64,on,2.826e+06,2.804e+06
+fxmark MRDM,works/s,64,on,2.918e+06,2.819e+06
+fxmark MRDM,works/s,64,on-first,2.826e+06,2.804e+06
 metis wrmem,s,1,native,73.32,77.69
 metis wrmem,s,1,off,76.12,81.33
-metis wrmem,s,1,on,77.19,73.28
+metis wrmem,s,1,on,75.85,75.05
+metis wrmem,s,1,on-first,77.19,73.28
 metis wrmem,s,2,native,41.85,44.73
 metis wrmem,s,2,off,43.41,42.89
-metis wrmem,s,2,on,41.96,44.93
+metis wrmem,s,2,on,44.29,43.37
+metis wrmem,s,2,on-first,41.96,44.93
 metis wrmem,s,4,native,24.48,24.58
 metis wrmem,s,4,off,25.25,24.74
-metis wrmem,s,4,on,24.57,24.64
+metis wrmem,s,4,on,23.79,24.16
+metis wrmem,s,4,on-first,24.57,24.64
 metis wrmem,s,6,native,18.14,18.22
 metis wrmem,s,6,off,18.05,18.31
-metis wrmem,s,6,on,18.2,18.16
+metis wrmem,s,6,on,17.76,17.94
+metis wrmem,s,6,on-first,18.2,18.16
 metis wrmem,s,8,native,14.41,14.42
 metis wrmem,s,8,off,14.31,14.73
-metis wrmem,s,8,on,14.42,14.39
+metis wrmem,s,8,on,14.36,14.27
+metis wrmem,s,8,on-first,14.42,14.39
 metis wrmem,s,12,native,11.72,11.71
 metis wrmem,s,12,off,11.64,11.71
-metis wrmem,s,12,on,11.68,11.63
+metis wrmem,s,12,on,11.48,11.55
+metis wrmem,s,12,on-first,11.68,11.63
 metis wrmem,s,16,native,9.692,9.96
 metis wrmem,s,16,off,9.542,9.564
-metis wrmem,s,16,on,9.877,9.92
+metis wrmem,s,16,on,9.726,9.641
+metis wrmem,s,16,on-first,9.877,9.92
 metis wrmem,s,24,native,8.722,8.697
 metis wrmem,s,24,off,8.684,8.584
-metis wrmem,s,24,on,8.728,8.662
+metis wrmem,s,24,on,8.491,8.589
+metis wrmem,s,24,on-first,8.728,8.662
 metis wrmem,s,32,native,7.912,7.652
 metis wrmem,s,32,off,7.59,7.817
-metis wrmem,s,32,on,7.622,7.534
+metis wrmem,s,32,on,7.499,7.789
+metis wrmem,s,32,on-first,7.622,7.534
 metis wrmem,s,40,native,7.161,7.013
 metis wrmem,s,40,off,6.938,6.963
-metis wrmem,s,40,on,6.943,6.938
+metis wrmem,s,40,on,6.861,6.934
+metis wrmem,s,40,on-first,6.943,6.938
 metis wrmem,s,48,native,7.061,6.814
 metis wrmem,s,48,off,6.723,6.922
-metis wrmem,s,48,on,6.785,6.692
+metis wrmem,s,48,on,6.61,6.72
+metis wrmem,s,48,on-first,6.785,6.692
 metis wrmem,s,56,native,6.877,6.806
 metis wrmem,s,56,off,6.785,6.79
-metis wrmem,s,56,on,6.653,6.606
+metis wrmem,s,56,on,6.573,6.695
+metis wrmem,s,56,on-first,6.653,6.606
 metis wrmem,s,60,native,6.648,6.678
 metis wrmem,s,60,off,6.361,6.391
-metis wrmem,s,60,on,6.398,6.4
+metis wrmem,s,60,on,6.364,6.399
+metis wrmem,s,60,on-first,6.398,6.4
 metis wrmem,s,64,native,6.444,6.387
 metis wrmem,s,64,off,6.149,6.153
-metis wrmem,s,64,on,6.196,6.181
+metis wrmem,s,64,on,6.133,6.241
+metis wrmem,s,64,on-first,6.196,6.181
 psearchy pedsort,jobs/hour,1,native,13.71,13.68
 psearchy pedsort,jobs/hour,1,off,13.72,13.69
-psearchy pedsort,jobs/hour,1,on,13.7,13.69
+psearchy pedsort,jobs/hour,1,on,13.68,13.72
+psearchy pedsort,jobs/hour,1,on-first,13.7,13.69
 psearchy pedsort,jobs/hour,2,native,27.22,27.2
 psearchy pedsort,jobs/hour,2,off,27.15,27.2
-psearchy pedsort,jobs/hour,2,on,27.04,27.18
+psearchy pedsort,jobs/hour,2,on,27.22,27.25
+psearchy pedsort,jobs/hour,2,on-first,27.04,27.18
 psearchy pedsort,jobs/hour,4,native,53.86,53.59
 psearchy pedsort,jobs/hour,4,off,53.77,53.92
-psearchy pedsort,jobs/hour,4,on,53.87,53.81
+psearchy pedsort,jobs/hour,4,on,53.81,53.88
+psearchy pedsort,jobs/hour,4,on-first,53.87,53.81
 psearchy pedsort,jobs/hour,6,native,79.79,80.04
 psearchy pedsort,jobs/hour,6,off,79.98,79.68
-psearchy pedsort,jobs/hour,6,on,80.08,79.63
+psearchy pedsort,jobs/hour,6,on,80.21,79.92
+psearchy pedsort,jobs/hour,6,on-first,80.08,79.63
 psearchy pedsort,jobs/hour,8,native,105.2,105.3
 psearchy pedsort,jobs/hour,8,off,104.7,105.8
-psearchy pedsort,jobs/hour,8,on,105.5,105.4
+psearchy pedsort,jobs/hour,8,on,105.6,105.5
+psearchy pedsort,jobs/hour,8,on-first,105.5,105.4
 psearchy pedsort,jobs/hour,12,native,154.8,154.1
 psearchy pedsort,jobs/hour,12,off,154,153.1
-psearchy pedsort,jobs/hour,12,on,154.8,154.3
+psearchy pedsort,jobs/hour,12,on,154.3,152.9
+psearchy pedsort,jobs/hour,12,on-first,154.8,154.3
 psearchy pedsort,jobs/hour,16,native,196.2,196.8
 psearchy pedsort,jobs/hour,16,off,196.8,194
-psearchy pedsort,jobs/hour,16,on,194.9,197.7
+psearchy pedsort,jobs/hour,16,on,197.4,197.7
+psearchy pedsort,jobs/hour,16,on-first,194.9,197.7
 psearchy pedsort,jobs/hour,24,native,259,260.6
 psearchy pedsort,jobs/hour,24,off,257.3,257.7
-psearchy pedsort,jobs/hour,24,on,260.4,261.4
+psearchy pedsort,jobs/hour,24,on,259.1,255.2
+psearchy pedsort,jobs/hour,24,on-first,260.4,261.4
 psearchy pedsort,jobs/hour,32,native,292.5,294
 psearchy pedsort,jobs/hour,32,off,289.3,291.1
-psearchy pedsort,jobs/hour,32,on,291.1,292
+psearchy pedsort,jobs/hour,32,on,294.2,295.1
+psearchy pedsort,jobs/hour,32,on-first,291.1,292
 psearchy pedsort,jobs/hour,40,native,340.7,343.4
 psearchy pedsort,jobs/hour,40,off,337.3,339.1
-psearchy pedsort,jobs/hour,40,on,334,338.6
+psearchy pedsort,jobs/hour,40,on,343.3,340.2
+psearchy pedsort,jobs/hour,40,on-first,334,338.6
 psearchy pedsort,jobs/hour,48,native,417.7,426.9
 psearchy pedsort,jobs/hour,48,off,418.5,416.8
-psearchy pedsort,jobs/hour,48,on,419.7,424.2
+psearchy pedsort,jobs/hour,48,on,420.8,419.8
+psearchy pedsort,jobs/hour,48,on-first,419.7,424.2
 psearchy pedsort,jobs/hour,56,native,492.8,491.7
 psearchy pedsort,jobs/hour,56,off,491.4,494.1
-psearchy pedsort,jobs/hour,56,on,488,498.4
+psearchy pedsort,jobs/hour,56,on,490.4,484.3
+psearchy pedsort,jobs/hour,56,on-first,488,498.4
 psearchy pedsort,jobs/hour,60,native,510.9,515.1
 psearchy pedsort,jobs/hour,60,off,506,513.9
-psearchy pedsort,jobs/hour,60,on,504,518.4
+psearchy pedsort,jobs/hour,60,on,518.7,510.2
+psearchy pedsort,jobs/hour,60,on-first,504,518.4
 psearchy pedsort,jobs/hour,64,native,527.9,528.2
 psearchy pedsort,jobs/hour,64,off,525.8,523.5
-psearchy pedsort,jobs/hour,64,on,519.8,520.3
+psearchy pedsort,jobs/hour,64,on,527.7,522.6
+psearchy pedsort,jobs/hour,64,on-first,519.8,520.3
 apache single,req/s,1,native,1.539e+04,1.532e+04
 apache single,req/s,1,off,1.547e+04,1.545e+04
-apache single,req/s,1,on,1.521e+04,1.503e+04
+apache single,req/s,1,on,1.466e+04,1.467e+04
+apache single,req/s,1,on-first,1.521e+04,1.503e+04
 apache single,req/s,2,native,2.827e+04,2.786e+04
 apache single,req/s,2,off,2.887e+04,2.841e+04
-apache single,req/s,2,on,2.827e+04,2.833e+04
+apache single,req/s,2,on,2.664e+04,2.671e+04
+apache single,req/s,2,on-first,2.827e+04,2.833e+04
 apache single,req/s,4,native,5.055e+04,5.133e+04
 apache single,req/s,4,off,5.286e+04,5.302e+04
-apache single,req/s,4,on,5.228e+04,5.219e+04
+apache single,req/s,4,on,4.829e+04,4.828e+04
+apache single,req/s,4,on-first,5.228e+04,5.219e+04
 apache single,req/s,6,native,5.266e+04,5.347e+04
 apache single,req/s,6,off,5.815e+04,5.636e+04
-apache single,req/s,6,on,5.691e+04,5.563e+04
+apache single,req/s,6,on,5.275e+04,5.037e+04
+apache single,req/s,6,on-first,5.691e+04,5.563e+04
 apache single,req/s,8,native,4.922e+04,5.164e+04
 apache single,req/s,8,off,5.334e+04,5.325e+04
-apache single,req/s,8,on,4.965e+04,5.333e+04
+apache single,req/s,8,on,4.817e+04,4.841e+04
+apache single,req/s,8,on-first,4.965e+04,5.333e+04
 apache single,req/s,12,native,4.412e+04,4.501e+04
 apache single,req/s,12,off,5.07e+04,4.873e+04
-apache single,req/s,12,on,5.068e+04,4.807e+04
+apache single,req/s,12,on,4.647e+04,4.456e+04
+apache single,req/s,12,on-first,5.068e+04,4.807e+04
 apache single,req/s,16,native,4.097e+04,3.831e+04
 apache single,req/s,16,off,4.588e+04,4.668e+04
-apache single,req/s,16,on,4.507e+04,4.576e+04
+apache single,req/s,16,on,4.325e+04,4.319e+04
+apache single,req/s,16,on-first,4.507e+04,4.576e+04
 apache single,req/s,24,native,3.604e+04,3.588e+04
 apache single,req/s,24,off,4.7e+04,4.505e+04
-apache single,req/s,24,on,4.362e+04,4.489e+04
+apache single,req/s,24,on,4.19e+04,4.054e+04
+apache single,req/s,24,on-first,4.362e+04,4.489e+04
 apache single,req/s,32,native,3.53e+04,3.448e+04
 apache single,req/s,32,off,4.481e+04,4.534e+04
-apache single,req/s,32,on,4.347e+04,4.409e+04
+apache single,req/s,32,on,4.054e+04,4.018e+04
+apache single,req/s,32,on-first,4.347e+04,4.409e+04
 apache single,req/s,40,native,3.421e+04,3.436e+04
 apache single,req/s,40,off,4.415e+04,4.447e+04
-apache single,req/s,40,on,4.217e+04,4.277e+04
+apache single,req/s,40,on,4.051e+04,3.998e+04
+apache single,req/s,40,on-first,4.217e+04,4.277e+04
 apache single,req/s,48,native,3.308e+04,3.36e+04
 apache single,req/s,48,off,4.359e+04,4.369e+04
-apache single,req/s,48,on,4.191e+04,4.197e+04
+apache single,req/s,48,on,4.005e+04,3.966e+04
+apache single,req/s,48,on-first,4.191e+04,4.197e+04
 apache single,req/s,56,native,3.338e+04,3.313e+04
 apache single,req/s,56,off,4.308e+04,4.307e+04
-apache single,req/s,56,on,4.185e+04,4.22e+04
+apache single,req/s,56,on,3.967e+04,3.911e+04
+apache single,req/s,56,on-first,4.185e+04,4.22e+04
 apache single,req/s,60,native,3.304e+04,3.257e+04
 apache single,req/s,60,off,4.351e+04,4.339e+04
-apache single,req/s,60,on,4.14e+04,4.169e+04
+apache single,req/s,60,on,3.96e+04,3.901e+04
+apache single,req/s,60,on-first,4.14e+04,4.169e+04
 apache single,req/s,64,native,3.296e+04,3.272e+04
 apache single,req/s,64,off,4.3e+04,4.227e+04
-apache single,req/s,64,on,4.144e+04,4.127e+04
+apache single,req/s,64,on,3.917e+04,3.905e+04
+apache single,req/s,64,on-first,4.144e+04,4.127e+04
 apache default,req/s,1,native,-,-
 apache default,req/s,1,off,-,-
 apache default,req/s,1,on,-,-
@@ -547,631 +715,841 @@ apache default,req/s,64,off,-,-
 apache default,req/s,64,on,-,-
 leveldb ivm,ops/s,1,native,1.851e+04,1.754e+04
 leveldb ivm,ops/s,1,off,1.865e+04,1.842e+04
-leveldb ivm,ops/s,1,on,1.746e+04,1.852e+04
+leveldb ivm,ops/s,1,on,1.86e+04,1.864e+04
+leveldb ivm,ops/s,1,on-first,1.746e+04,1.852e+04
 leveldb ivm,ops/s,2,native,8.545e+04,8.1e+04
 leveldb ivm,ops/s,2,off,8.669e+04,8.504e+04
-leveldb ivm,ops/s,2,on,8.331e+04,8.456e+04
+leveldb ivm,ops/s,2,on,8.505e+04,8.614e+04
+leveldb ivm,ops/s,2,on-first,8.331e+04,8.456e+04
 leveldb ivm,ops/s,4,native,1.342e+05,1.352e+05
 leveldb ivm,ops/s,4,off,1.365e+05,1.35e+05
-leveldb ivm,ops/s,4,on,1.315e+05,1.317e+05
+leveldb ivm,ops/s,4,on,1.293e+05,1.288e+05
+leveldb ivm,ops/s,4,on-first,1.315e+05,1.317e+05
 leveldb ivm,ops/s,6,native,1.334e+05,1.35e+05
 leveldb ivm,ops/s,6,off,1.392e+05,1.38e+05
-leveldb ivm,ops/s,6,on,1.347e+05,1.343e+05
+leveldb ivm,ops/s,6,on,1.31e+05,1.301e+05
+leveldb ivm,ops/s,6,on-first,1.347e+05,1.343e+05
 leveldb ivm,ops/s,8,native,1.271e+05,1.28e+05
 leveldb ivm,ops/s,8,off,1.338e+05,1.334e+05
-leveldb ivm,ops/s,8,on,1.303e+05,1.288e+05
+leveldb ivm,ops/s,8,on,1.266e+05,1.257e+05
+leveldb ivm,ops/s,8,on-first,1.303e+05,1.288e+05
 leveldb ivm,ops/s,12,native,1.133e+05,1.137e+05
 leveldb ivm,ops/s,12,off,1.23e+05,1.227e+05
-leveldb ivm,ops/s,12,on,1.203e+05,1.188e+05
+leveldb ivm,ops/s,12,on,1.168e+05,1.157e+05
+leveldb ivm,ops/s,12,on-first,1.203e+05,1.188e+05
 leveldb ivm,ops/s,16,native,1.028e+05,1.037e+05
 leveldb ivm,ops/s,16,off,1.142e+05,1.124e+05
-leveldb ivm,ops/s,16,on,1.11e+05,1.11e+05
+leveldb ivm,ops/s,16,on,1.081e+05,1.087e+05
+leveldb ivm,ops/s,16,on-first,1.11e+05,1.11e+05
 leveldb ivm,ops/s,24,native,9.035e+04,9.185e+04
 leveldb ivm,ops/s,24,off,1.067e+05,1.041e+05
-leveldb ivm,ops/s,24,on,9.648e+04,9.682e+04
+leveldb ivm,ops/s,24,on,9.472e+04,9.47e+04
+leveldb ivm,ops/s,24,on-first,9.648e+04,9.682e+04
 leveldb ivm,ops/s,32,native,8.05e+04,8.176e+04
 leveldb ivm,ops/s,32,off,9.28e+04,8.986e+04
-leveldb ivm,ops/s,32,on,9.077e+04,9.42e+04
+leveldb ivm,ops/s,32,on,9.538e+04,9.097e+04
+leveldb ivm,ops/s,32,on-first,9.077e+04,9.42e+04
 leveldb ivm,ops/s,40,native,6.135e+04,6.253e+04
 leveldb ivm,ops/s,40,off,6.221e+04,6.224e+04
-leveldb ivm,ops/s,40,on,6.48e+04,7.141e+04
+leveldb ivm,ops/s,40,on,6.928e+04,6.942e+04
+leveldb ivm,ops/s,40,on-first,6.48e+04,7.141e+04
 leveldb ivm,ops/s,48,native,5.614e+04,5.676e+04
 leveldb ivm,ops/s,48,off,5.76e+04,6.436e+04
-leveldb ivm,ops/s,48,on,6.061e+04,6.326e+04
+leveldb ivm,ops/s,48,on,6.568e+04,5.743e+04
+leveldb ivm,ops/s,48,on-first,6.061e+04,6.326e+04
 leveldb ivm,ops/s,56,native,5.392e+04,5.429e+04
 leveldb ivm,ops/s,56,off,5.626e+04,6.054e+04
-leveldb ivm,ops/s,56,on,5.597e+04,5.646e+04
+leveldb ivm,ops/s,56,on,5.618e+04,5.49e+04
+leveldb ivm,ops/s,56,on-first,5.597e+04,5.646e+04
 leveldb ivm,ops/s,60,native,5.187e+04,5.32e+04
 leveldb ivm,ops/s,60,off,5.938e+04,5.626e+04
-leveldb ivm,ops/s,60,on,5.579e+04,5.809e+04
+leveldb ivm,ops/s,60,on,5.554e+04,5.566e+04
+leveldb ivm,ops/s,60,on-first,5.579e+04,5.809e+04
 leveldb ivm,ops/s,64,native,5.225e+04,5.309e+04
 leveldb ivm,ops/s,64,off,5.596e+04,5.609e+04
-leveldb ivm,ops/s,64,on,5.577e+04,5.58e+04
+leveldb ivm,ops/s,64,on,5.638e+04,5.43e+04
+leveldb ivm,ops/s,64,on-first,5.577e+04,5.58e+04
 fsm1d-tmpfs,files/s,1,native,1.425e+05,1.462e+05
 fsm1d-tmpfs,files/s,1,off,1.401e+05,1.505e+05
-fsm1d-tmpfs,files/s,1,on,1.475e+05,1.481e+05
+fsm1d-tmpfs,files/s,1,on,1.492e+05,1.477e+05
+fsm1d-tmpfs,files/s,1,on-first,1.475e+05,1.481e+05
 fsm1d-tmpfs,files/s,2,native,2.449e+05,2.5e+05
 fsm1d-tmpfs,files/s,2,off,2.396e+05,2.582e+05
-fsm1d-tmpfs,files/s,2,on,2.646e+05,2.603e+05
+fsm1d-tmpfs,files/s,2,on,2.649e+05,2.663e+05
+fsm1d-tmpfs,files/s,2,on-first,2.646e+05,2.603e+05
 fsm1d-tmpfs,files/s,4,native,2.941e+05,2.883e+05
 fsm1d-tmpfs,files/s,4,off,2.91e+05,2.547e+05
-fsm1d-tmpfs,files/s,4,on,2.881e+05,2.647e+05
+fsm1d-tmpfs,files/s,4,on,2.879e+05,2.896e+05
+fsm1d-tmpfs,files/s,4,on-first,2.881e+05,2.647e+05
 fsm1d-tmpfs,files/s,6,native,2.724e+05,2.745e+05
 fsm1d-tmpfs,files/s,6,off,2.845e+05,3.358e+05
-fsm1d-tmpfs,files/s,6,on,2.946e+05,2.888e+05
+fsm1d-tmpfs,files/s,6,on,2.936e+05,2.941e+05
+fsm1d-tmpfs,files/s,6,on-first,2.946e+05,2.888e+05
 fsm1d-tmpfs,files/s,8,native,2.681e+05,2.803e+05
 fsm1d-tmpfs,files/s,8,off,3.624e+05,3.709e+05
-fsm1d-tmpfs,files/s,8,on,3.034e+05,3.013e+05
+fsm1d-tmpfs,files/s,8,on,3.202e+05,3.018e+05
+fsm1d-tmpfs,files/s,8,on-first,3.034e+05,3.013e+05
 fsm1d-tmpfs,files/s,12,native,2.78e+05,2.82e+05
 fsm1d-tmpfs,files/s,12,off,3.914e+05,3.907e+05
-fsm1d-tmpfs,files/s,12,on,3.92e+05,3.853e+05
+fsm1d-tmpfs,files/s,12,on,3.924e+05,3.912e+05
+fsm1d-tmpfs,files/s,12,on-first,3.92e+05,3.853e+05
 fsm1d-tmpfs,files/s,16,native,2.855e+05,2.8e+05
 fsm1d-tmpfs,files/s,16,off,3.861e+05,3.866e+05
-fsm1d-tmpfs,files/s,16,on,4.641e+05,4.585e+05
+fsm1d-tmpfs,files/s,16,on,4.646e+05,4.58e+05
+fsm1d-tmpfs,files/s,16,on-first,4.641e+05,4.585e+05
 fsm1d-tmpfs,files/s,24,native,2.81e+05,2.787e+05
 fsm1d-tmpfs,files/s,24,off,3.816e+05,2.848e+05
-fsm1d-tmpfs,files/s,24,on,4.531e+05,4.605e+05
+fsm1d-tmpfs,files/s,24,on,4.512e+05,4.612e+05
+fsm1d-tmpfs,files/s,24,on-first,4.531e+05,4.605e+05
 fsm1d-tmpfs,files/s,32,native,2.821e+05,2.789e+05
 fsm1d-tmpfs,files/s,32,off,2.835e+05,3.804e+05
-fsm1d-tmpfs,files/s,32,on,4.545e+05,4.555e+05
+fsm1d-tmpfs,files/s,32,on,4.584e+05,4.638e+05
+fsm1d-tmpfs,files/s,32,on-first,4.545e+05,4.555e+05
 fsm1d-tmpfs,files/s,40,native,2.737e+05,2.775e+05
 fsm1d-tmpfs,files/s,40,off,2.888e+05,2.818e+05
-fsm1d-tmpfs,files/s,40,on,4.762e+05,4.587e+05
+fsm1d-tmpfs,files/s,40,on,4.601e+05,4.817e+05
+fsm1d-tmpfs,files/s,40,on-first,4.762e+05,4.587e+05
 fsm1d-tmpfs,files/s,48,native,2.771e+05,2.751e+05
 fsm1d-tmpfs,files/s,48,off,3.795e+05,2.809e+05
-fsm1d-tmpfs,files/s,48,on,4.566e+05,5.091e+05
+fsm1d-tmpfs,files/s,48,on,4.663e+05,4.643e+05
+fsm1d-tmpfs,files/s,48,on-first,4.566e+05,5.091e+05
 fsm1d-tmpfs,files/s,56,native,2.767e+05,2.788e+05
 fsm1d-tmpfs,files/s,56,off,2.784e+05,2.747e+05
-fsm1d-tmpfs,files/s,56,on,4.612e+05,4.781e+05
+fsm1d-tmpfs,files/s,56,on,5.104e+05,4.702e+05
+fsm1d-tmpfs,files/s,56,on-first,4.612e+05,4.781e+05
 fsm1d-tmpfs,files/s,60,native,2.764e+05,2.788e+05
 fsm1d-tmpfs,files/s,60,off,3.701e+05,3.718e+05
-fsm1d-tmpfs,files/s,60,on,4.485e+05,4.733e+05
+fsm1d-tmpfs,files/s,60,on,4.742e+05,4.88e+05
+fsm1d-tmpfs,files/s,60,on-first,4.485e+05,4.733e+05
 fsm1d-tmpfs,files/s,64,native,2.61e+05,2.62e+05
 fsm1d-tmpfs,files/s,64,off,3.683e+05,2.751e+05
-fsm1d-tmpfs,files/s,64,on,4.508e+05,4.41e+05
+fsm1d-tmpfs,files/s,64,on,4.74e+05,4.861e+05
+fsm1d-tmpfs,files/s,64,on-first,4.508e+05,4.41e+05
 pbe-wait,ops/s,1,native,5.437e+05,5.424e+05
 pbe-wait,ops/s,1,off,5.449e+05,7.039e+05
-pbe-wait,ops/s,1,on,7.038e+05,5.372e+05
+pbe-wait,ops/s,1,on,5.448e+05,5.377e+05
+pbe-wait,ops/s,1,on-first,7.038e+05,5.372e+05
 pbe-wait,ops/s,2,native,2.928e+05,2.961e+05
 pbe-wait,ops/s,2,off,3.014e+05,4.479e+05
-pbe-wait,ops/s,2,on,4.479e+05,3.198e+05
+pbe-wait,ops/s,2,on,3.135e+05,3.051e+05
+pbe-wait,ops/s,2,on-first,4.479e+05,3.198e+05
 pbe-wait,ops/s,4,native,1.765e+05,1.946e+05
 pbe-wait,ops/s,4,off,1.764e+05,2.587e+05
-pbe-wait,ops/s,4,on,2.719e+05,1.75e+05
+pbe-wait,ops/s,4,on,1.683e+05,1.766e+05
+pbe-wait,ops/s,4,on-first,2.719e+05,1.75e+05
 pbe-wait,ops/s,6,native,1.132e+05,1.183e+05
 pbe-wait,ops/s,6,off,1.139e+05,1.399e+05
-pbe-wait,ops/s,6,on,1.408e+05,1.228e+05
+pbe-wait,ops/s,6,on,1.239e+05,1.266e+05
+pbe-wait,ops/s,6,on-first,1.408e+05,1.228e+05
 pbe-wait,ops/s,8,native,8.036e+04,8.215e+04
 pbe-wait,ops/s,8,off,9.425e+04,1.007e+05
-pbe-wait,ops/s,8,on,9.432e+04,9.194e+04
+pbe-wait,ops/s,8,on,9.26e+04,9.191e+04
+pbe-wait,ops/s,8,on-first,9.432e+04,9.194e+04
 pbe-wait,ops/s,12,native,5.572e+04,5.581e+04
 pbe-wait,ops/s,12,off,6.124e+04,6.09e+04
-pbe-wait,ops/s,12,on,1.17e+05,6.22e+04
+pbe-wait,ops/s,12,on,5.948e+04,6.021e+04
+pbe-wait,ops/s,12,on-first,1.17e+05,6.22e+04
 pbe-wait,ops/s,16,native,4.14e+04,3.829e+04
 pbe-wait,ops/s,16,off,4.015e+04,4.592e+04
-pbe-wait,ops/s,16,on,4.629e+04,4.115e+04
+pbe-wait,ops/s,16,on,3.756e+04,4.414e+04
+pbe-wait,ops/s,16,on-first,4.629e+04,4.115e+04
 pbe-wait,ops/s,24,native,2.592e+04,2.554e+04
 pbe-wait,ops/s,24,off,2.624e+04,2.896e+04
-pbe-wait,ops/s,24,on,2.601e+04,2.79e+04
+pbe-wait,ops/s,24,on,2.588e+04,2.806e+04
+pbe-wait,ops/s,24,on-first,2.601e+04,2.79e+04
 pbe-wait,ops/s,32,native,1.89e+04,1.806e+04
 pbe-wait,ops/s,32,off,1.926e+04,2.039e+04
-pbe-wait,ops/s,32,on,2.102e+04,1.988e+04
+pbe-wait,ops/s,32,on,1.891e+04,1.974e+04
+pbe-wait,ops/s,32,on-first,2.102e+04,1.988e+04
 pbe-wait,ops/s,40,native,1.325e+04,1.29e+04
 pbe-wait,ops/s,40,off,1.278e+04,1.522e+04
-pbe-wait,ops/s,40,on,1.476e+04,1.347e+04
+pbe-wait,ops/s,40,on,1.359e+04,1.331e+04
+pbe-wait,ops/s,40,on-first,1.476e+04,1.347e+04
 pbe-wait,ops/s,48,native,1.08e+04,1.078e+04
 pbe-wait,ops/s,48,off,1.378e+04,1.315e+04
-pbe-wait,ops/s,48,on,1.426e+04,1.48e+04
+pbe-wait,ops/s,48,on,1.507e+04,1.429e+04
+pbe-wait,ops/s,48,on-first,1.426e+04,1.48e+04
 pbe-wait,ops/s,56,native,9405,9496
 pbe-wait,ops/s,56,off,1.296e+04,1.357e+04
-pbe-wait,ops/s,56,on,1.373e+04,1.315e+04
+pbe-wait,ops/s,56,on,1.338e+04,1.333e+04
+pbe-wait,ops/s,56,on-first,1.373e+04,1.315e+04
 pbe-wait,ops/s,60,native,8877,8947
 pbe-wait,ops/s,60,off,1.239e+04,1.343e+04
-pbe-wait,ops/s,60,on,1.298e+04,1.229e+04
+pbe-wait,ops/s,60,on,1.283e+04,1.271e+04
+pbe-wait,ops/s,60,on-first,1.298e+04,1.229e+04
 pbe-wait,ops/s,64,native,7819,7758
 pbe-wait,ops/s,64,off,8010,7973
-pbe-wait,ops/s,64,on,7788,7695
+pbe-wait,ops/s,64,on,7722,8093
+pbe-wait,ops/s,64,on-first,7788,7695
 pbe-ctl,ops/s,1,native,3.072e+06,3.072e+06
 pbe-ctl,ops/s,1,off,3.063e+06,3.065e+06
-pbe-ctl,ops/s,1,on,3.066e+06,3.068e+06
+pbe-ctl,ops/s,1,on,3.051e+06,3.058e+06
+pbe-ctl,ops/s,1,on-first,3.066e+06,3.068e+06
 pbe-ctl,ops/s,2,native,1.727e+06,1.641e+06
 pbe-ctl,ops/s,2,off,1.735e+06,1.841e+06
-pbe-ctl,ops/s,2,on,1.84e+06,1.814e+06
+pbe-ctl,ops/s,2,on,1.787e+06,1.746e+06
+pbe-ctl,ops/s,2,on-first,1.84e+06,1.814e+06
 pbe-ctl,ops/s,4,native,8.486e+05,8.493e+05
 pbe-ctl,ops/s,4,off,8.787e+05,8.945e+05
-pbe-ctl,ops/s,4,on,8.412e+05,8.83e+05
+pbe-ctl,ops/s,4,on,8.571e+05,8.484e+05
+pbe-ctl,ops/s,4,on-first,8.412e+05,8.83e+05
 pbe-ctl,ops/s,6,native,5.091e+05,5.48e+05
 pbe-ctl,ops/s,6,off,5.324e+05,5.373e+05
-pbe-ctl,ops/s,6,on,6.048e+05,6.165e+05
+pbe-ctl,ops/s,6,on,6.049e+05,6.118e+05
+pbe-ctl,ops/s,6,on-first,6.048e+05,6.165e+05
 pbe-ctl,ops/s,8,native,3.636e+05,3.746e+05
 pbe-ctl,ops/s,8,off,3.827e+05,3.988e+05
-pbe-ctl,ops/s,8,on,5.213e+05,5.185e+05
+pbe-ctl,ops/s,8,on,5.199e+05,5.177e+05
+pbe-ctl,ops/s,8,on-first,5.213e+05,5.185e+05
 pbe-ctl,ops/s,12,native,2.347e+05,2.32e+05
 pbe-ctl,ops/s,12,off,2.417e+05,2.487e+05
-pbe-ctl,ops/s,12,on,3.472e+05,3.422e+05
+pbe-ctl,ops/s,12,on,3.465e+05,3.441e+05
+pbe-ctl,ops/s,12,on-first,3.472e+05,3.422e+05
 pbe-ctl,ops/s,16,native,1.768e+05,1.779e+05
 pbe-ctl,ops/s,16,off,1.799e+05,1.777e+05
-pbe-ctl,ops/s,16,on,2.534e+05,2.509e+05
+pbe-ctl,ops/s,16,on,2.539e+05,2.515e+05
+pbe-ctl,ops/s,16,on-first,2.534e+05,2.509e+05
 pbe-ctl,ops/s,24,native,1.124e+05,1.128e+05
 pbe-ctl,ops/s,24,off,1.139e+05,1.148e+05
-pbe-ctl,ops/s,24,on,1.631e+05,1.634e+05
+pbe-ctl,ops/s,24,on,1.623e+05,1.631e+05
+pbe-ctl,ops/s,24,on-first,1.631e+05,1.634e+05
 pbe-ctl,ops/s,32,native,8.124e+04,8.203e+04
 pbe-ctl,ops/s,32,off,8.321e+04,8.372e+04
-pbe-ctl,ops/s,32,on,1.176e+05,1.177e+05
+pbe-ctl,ops/s,32,on,1.178e+05,1.184e+05
+pbe-ctl,ops/s,32,on-first,1.176e+05,1.177e+05
 pbe-ctl,ops/s,40,native,4.559e+04,4.593e+04
 pbe-ctl,ops/s,40,off,7.783e+04,7.846e+04
-pbe-ctl,ops/s,40,on,9.439e+04,9.302e+04
+pbe-ctl,ops/s,40,on,9.43e+04,9.378e+04
+pbe-ctl,ops/s,40,on-first,9.439e+04,9.302e+04
 pbe-ctl,ops/s,48,native,3.395e+04,3.377e+04
 pbe-ctl,ops/s,48,off,4.4e+04,4.459e+04
-pbe-ctl,ops/s,48,on,7.829e+04,7.726e+04
+pbe-ctl,ops/s,48,on,7.741e+04,7.815e+04
+pbe-ctl,ops/s,48,on-first,7.829e+04,7.726e+04
 pbe-ctl,ops/s,56,native,2.72e+04,2.781e+04
 pbe-ctl,ops/s,56,off,3.7e+04,3.71e+04
-pbe-ctl,ops/s,56,on,6.573e+04,6.588e+04
+pbe-ctl,ops/s,56,on,6.637e+04,6.557e+04
+pbe-ctl,ops/s,56,on-first,6.573e+04,6.588e+04
 pbe-ctl,ops/s,60,native,2.564e+04,2.57e+04
 pbe-ctl,ops/s,60,off,3.575e+04,3.465e+04
-pbe-ctl,ops/s,60,on,6.108e+04,6.125e+04
+pbe-ctl,ops/s,60,on,6.141e+04,6.078e+04
+pbe-ctl,ops/s,60,on-first,6.108e+04,6.125e+04
 pbe-ctl,ops/s,64,native,2.289e+04,2.277e+04
 pbe-ctl,ops/s,64,off,3.303e+04,3.233e+04
-pbe-ctl,ops/s,64,on,5.492e+04,5.494e+04
+pbe-ctl,ops/s,64,on,5.492e+04,5.521e+04
+pbe-ctl,ops/s,64,on-first,5.492e+04,5.494e+04
 fio-randwrite-shared,iops,1,native,8.482e+05,8.537e+05
 fio-randwrite-shared,iops,1,off,8.567e+05,8.566e+05
-fio-randwrite-shared,iops,1,on,8.621e+05,8.24e+05
+fio-randwrite-shared,iops,1,on,8.362e+05,8.524e+05
+fio-randwrite-shared,iops,1,on-first,8.621e+05,8.24e+05
 fio-randwrite-shared,iops,2,native,1.442e+06,1.423e+06
 fio-randwrite-shared,iops,2,off,1.408e+06,1.505e+06
-fio-randwrite-shared,iops,2,on,1.406e+06,1.302e+06
+fio-randwrite-shared,iops,2,on,1.361e+06,1.364e+06
+fio-randwrite-shared,iops,2,on-first,1.406e+06,1.302e+06
 fio-randwrite-shared,iops,4,native,8.86e+05,8.991e+05
 fio-randwrite-shared,iops,4,off,8.49e+05,1.033e+06
-fio-randwrite-shared,iops,4,on,8.372e+05,1.021e+06
+fio-randwrite-shared,iops,4,on,1.046e+06,8.358e+05
+fio-randwrite-shared,iops,4,on-first,8.372e+05,1.021e+06
 fio-randwrite-shared,iops,6,native,9.049e+05,8.442e+05
 fio-randwrite-shared,iops,6,off,1.075e+06,8.404e+05
-fio-randwrite-shared,iops,6,on,1.057e+06,1.057e+06
+fio-randwrite-shared,iops,6,on,1.048e+06,1.088e+06
+fio-randwrite-shared,iops,6,on-first,1.057e+06,1.057e+06
 fio-randwrite-shared,iops,8,native,9.038e+05,8.852e+05
 fio-randwrite-shared,iops,8,off,1.053e+06,8.691e+05
-fio-randwrite-shared,iops,8,on,8.484e+05,8.504e+05
+fio-randwrite-shared,iops,8,on,8.532e+05,1.019e+06
+fio-randwrite-shared,iops,8,on-first,8.484e+05,8.504e+05
 fio-randwrite-shared,iops,12,native,9.091e+05,9.004e+05
 fio-randwrite-shared,iops,12,off,1.049e+06,8.912e+05
-fio-randwrite-shared,iops,12,on,9.307e+05,9.024e+05
+fio-randwrite-shared,iops,12,on,8.726e+05,9.016e+05
+fio-randwrite-shared,iops,12,on-first,9.307e+05,9.024e+05
 fio-randwrite-shared,iops,16,native,9.41e+05,9.12e+05
 fio-randwrite-shared,iops,16,off,1.052e+06,1.067e+06
-fio-randwrite-shared,iops,16,on,8.58e+05,9.36e+05
+fio-randwrite-shared,iops,16,on,1.02e+06,9.009e+05
+fio-randwrite-shared,iops,16,on-first,8.58e+05,9.36e+05
 fio-randwrite-shared,iops,24,native,9.493e+05,9.698e+05
 fio-randwrite-shared,iops,24,off,1.053e+06,1.034e+06
-fio-randwrite-shared,iops,24,on,8.819e+05,9.203e+05
+fio-randwrite-shared,iops,24,on,1.033e+06,1.01e+06
+fio-randwrite-shared,iops,24,on-first,8.819e+05,9.203e+05
 fio-randwrite-shared,iops,32,native,9.946e+05,9.907e+05
 fio-randwrite-shared,iops,32,off,1.066e+06,1.058e+06
-fio-randwrite-shared,iops,32,on,8.879e+05,9.072e+05
+fio-randwrite-shared,iops,32,on,1.055e+06,1.059e+06
+fio-randwrite-shared,iops,32,on-first,8.879e+05,9.072e+05
 fio-randwrite-shared,iops,40,native,8.899e+05,8.782e+05
 fio-randwrite-shared,iops,40,off,1.038e+06,8.653e+05
-fio-randwrite-shared,iops,40,on,8.757e+05,9.764e+05
+fio-randwrite-shared,iops,40,on,9.718e+05,8.485e+05
+fio-randwrite-shared,iops,40,on-first,8.757e+05,9.764e+05
 fio-randwrite-shared,iops,48,native,8.236e+05,8.193e+05
 fio-randwrite-shared,iops,48,off,8.179e+05,9.611e+05
-fio-randwrite-shared,iops,48,on,7.948e+05,8.197e+05
+fio-randwrite-shared,iops,48,on,7.911e+05,8.247e+05
+fio-randwrite-shared,iops,48,on-first,7.948e+05,8.197e+05
 fio-randwrite-shared,iops,56,native,8.175e+05,8.145e+05
 fio-randwrite-shared,iops,56,off,9.694e+05,9.865e+05
-fio-randwrite-shared,iops,56,on,7.258e+05,8.655e+05
+fio-randwrite-shared,iops,56,on,7.745e+05,7.979e+05
+fio-randwrite-shared,iops,56,on-first,7.258e+05,8.655e+05
 fio-randwrite-shared,iops,60,native,8.33e+05,8.352e+05
 fio-randwrite-shared,iops,60,off,9.688e+05,7.877e+05
-fio-randwrite-shared,iops,60,on,9.399e+05,8.083e+05
+fio-randwrite-shared,iops,60,on,9.341e+05,8.278e+05
+fio-randwrite-shared,iops,60,on-first,9.399e+05,8.083e+05
 fio-randwrite-shared,iops,64,native,8.082e+05,7.918e+05
 fio-randwrite-shared,iops,64,off,6.354e+05,8.023e+05
-fio-randwrite-shared,iops,64,on,7.879e+05,9.434e+05
+fio-randwrite-shared,iops,64,on,8.134e+05,7.891e+05
+fio-randwrite-shared,iops,64,on-first,7.879e+05,9.434e+05
 vms-small-allocs,KB/s,1,native,2.307e+06,2.307e+06
 vms-small-allocs,KB/s,1,off,2.294e+06,2.285e+06
-vms-small-allocs,KB/s,1,on,2.29e+06,2.295e+06
+vms-small-allocs,KB/s,1,on,2.297e+06,2.301e+06
+vms-small-allocs,KB/s,1,on-first,2.29e+06,2.295e+06
 vms-small-allocs,KB/s,2,native,4.496e+06,4.494e+06
 vms-small-allocs,KB/s,2,off,4.446e+06,4.453e+06
-vms-small-allocs,KB/s,2,on,4.453e+06,4.462e+06
+vms-small-allocs,KB/s,2,on,4.459e+06,4.456e+06
+vms-small-allocs,KB/s,2,on-first,4.453e+06,4.462e+06
 vms-small-allocs,KB/s,4,native,8.336e+06,8.356e+06
 vms-small-allocs,KB/s,4,off,8.249e+06,8.289e+06
-vms-small-allocs,KB/s,4,on,8.279e+06,8.304e+06
+vms-small-allocs,KB/s,4,on,8.282e+06,8.258e+06
+vms-small-allocs,KB/s,4,on-first,8.279e+06,8.304e+06
 vms-small-allocs,KB/s,6,native,1.227e+07,1.223e+07
 vms-small-allocs,KB/s,6,off,1.219e+07,1.216e+07
-vms-small-allocs,KB/s,6,on,1.215e+07,1.214e+07
+vms-small-allocs,KB/s,6,on,1.213e+07,1.217e+07
+vms-small-allocs,KB/s,6,on-first,1.215e+07,1.214e+07
 vms-small-allocs,KB/s,8,native,1.595e+07,1.6e+07
 vms-small-allocs,KB/s,8,off,1.589e+07,1.59e+07
-vms-small-allocs,KB/s,8,on,1.585e+07,1.583e+07
+vms-small-allocs,KB/s,8,on,1.584e+07,1.586e+07
+vms-small-allocs,KB/s,8,on-first,1.585e+07,1.583e+07
 vms-small-allocs,KB/s,12,native,2.232e+07,2.236e+07
 vms-small-allocs,KB/s,12,off,2.247e+07,2.232e+07
-vms-small-allocs,KB/s,12,on,2.171e+07,2.172e+07
+vms-small-allocs,KB/s,12,on,2.173e+07,2.155e+07
+vms-small-allocs,KB/s,12,on-first,2.171e+07,2.172e+07
 vms-small-allocs,KB/s,16,native,2.507e+07,2.455e+07
 vms-small-allocs,KB/s,16,off,2.16e+07,2.479e+07
-vms-small-allocs,KB/s,16,on,2.664e+07,2.657e+07
+vms-small-allocs,KB/s,16,on,2.673e+07,2.669e+07
+vms-small-allocs,KB/s,16,on-first,2.664e+07,2.657e+07
 vms-small-allocs,KB/s,24,native,2.534e+07,2.486e+07
 vms-small-allocs,KB/s,24,off,2.711e+07,2.428e+07
-vms-small-allocs,KB/s,24,on,3.317e+07,3.297e+07
+vms-small-allocs,KB/s,24,on,3.299e+07,3.285e+07
+vms-small-allocs,KB/s,24,on-first,3.317e+07,3.297e+07
 vms-small-allocs,KB/s,32,native,2.555e+07,2.591e+07
 vms-small-allocs,KB/s,32,off,2.993e+07,2.587e+07
-vms-small-allocs,KB/s,32,on,3.587e+07,3.292e+07
+vms-small-allocs,KB/s,32,on,3.631e+07,3.766e+07
+vms-small-allocs,KB/s,32,on-first,3.587e+07,3.292e+07
 vms-small-allocs,KB/s,40,native,2.234e+07,2.273e+07
 vms-small-allocs,KB/s,40,off,3.102e+07,2.274e+07
-vms-small-allocs,KB/s,40,on,3.54e+07,3.565e+07
+vms-small-allocs,KB/s,40,on,3.773e+07,3.775e+07
+vms-small-allocs,KB/s,40,on-first,3.54e+07,3.565e+07
 vms-small-allocs,KB/s,48,native,2.108e+07,2.08e+07
 vms-small-allocs,KB/s,48,off,3.201e+07,2.246e+07
-vms-small-allocs,KB/s,48,on,3.904e+07,3.916e+07
+vms-small-allocs,KB/s,48,on,4.048e+07,4.017e+07
+vms-small-allocs,KB/s,48,on-first,3.904e+07,3.916e+07
 vms-small-allocs,KB/s,56,native,2.034e+07,2.014e+07
 vms-small-allocs,KB/s,56,off,3.146e+07,2.146e+07
-vms-small-allocs,KB/s,56,on,4.346e+07,4.349e+07
+vms-small-allocs,KB/s,56,on,4.424e+07,4.421e+07
+vms-small-allocs,KB/s,56,on-first,4.346e+07,4.349e+07
 vms-small-allocs,KB/s,60,native,2.013e+07,2.029e+07
 vms-small-allocs,KB/s,60,off,3.108e+07,2.147e+07
-vms-small-allocs,KB/s,60,on,4.815e+07,4.705e+07
+vms-small-allocs,KB/s,60,on,4.905e+07,4.87e+07
+vms-small-allocs,KB/s,60,on-first,4.815e+07,4.705e+07
 vms-small-allocs,KB/s,64,native,1.978e+07,1.982e+07
 vms-small-allocs,KB/s,64,off,3.145e+07,2.143e+07
-vms-small-allocs,KB/s,64,on,5.239e+07,5.23e+07
+vms-small-allocs,KB/s,64,on,5.293e+07,5.335e+07
+vms-small-allocs,KB/s,64,on-first,5.239e+07,5.23e+07
 vms-mmap-pread-rand-mt,KB/s,1,native,6.107e+07,6.032e+07
 vms-mmap-pread-rand-mt,KB/s,1,off,6.046e+07,7.537e+07
-vms-mmap-pread-rand-mt,KB/s,1,on,6.507e+07,5.071e+07
+vms-mmap-pread-rand-mt,KB/s,1,on,5.896e+07,6.371e+07
+vms-mmap-pread-rand-mt,KB/s,1,on-first,6.507e+07,5.071e+07
 vms-mmap-pread-rand-mt,KB/s,2,native,6.318e+07,6.136e+07
 vms-mmap-pread-rand-mt,KB/s,2,off,6.202e+07,6.564e+07
-vms-mmap-pread-rand-mt,KB/s,2,on,7.168e+07,5.963e+07
+vms-mmap-pread-rand-mt,KB/s,2,on,6.838e+07,6.064e+07
+vms-mmap-pread-rand-mt,KB/s,2,on-first,7.168e+07,5.963e+07
 vms-mmap-pread-rand-mt,KB/s,4,native,5.551e+07,6.183e+07
 vms-mmap-pread-rand-mt,KB/s,4,off,5.644e+07,5.791e+07
-vms-mmap-pread-rand-mt,KB/s,4,on,5.913e+07,6.441e+07
+vms-mmap-pread-rand-mt,KB/s,4,on,5.767e+07,5.777e+07
+vms-mmap-pread-rand-mt,KB/s,4,on-first,5.913e+07,6.441e+07
 vms-mmap-pread-rand-mt,KB/s,6,native,3.251e+07,3.297e+07
 vms-mmap-pread-rand-mt,KB/s,6,off,3.331e+07,3.371e+07
-vms-mmap-pread-rand-mt,KB/s,6,on,3.356e+07,3.498e+07
+vms-mmap-pread-rand-mt,KB/s,6,on,3.444e+07,3.444e+07
+vms-mmap-pread-rand-mt,KB/s,6,on-first,3.356e+07,3.498e+07
 vms-mmap-pread-rand-mt,KB/s,8,native,2.309e+07,2.357e+07
 vms-mmap-pread-rand-mt,KB/s,8,off,2.384e+07,2.408e+07
-vms-mmap-pread-rand-mt,KB/s,8,on,2.256e+07,2.412e+07
+vms-mmap-pread-rand-mt,KB/s,8,on,2.336e+07,2.446e+07
+vms-mmap-pread-rand-mt,KB/s,8,on-first,2.256e+07,2.412e+07
 vms-mmap-pread-rand-mt,KB/s,12,native,1.471e+07,1.46e+07
 vms-mmap-pread-rand-mt,KB/s,12,off,1.484e+07,1.445e+07
-vms-mmap-pread-rand-mt,KB/s,12,on,1.47e+07,1.458e+07
+vms-mmap-pread-rand-mt,KB/s,12,on,1.491e+07,1.513e+07
+vms-mmap-pread-rand-mt,KB/s,12,on-first,1.47e+07,1.458e+07
 vms-mmap-pread-rand-mt,KB/s,16,native,1.056e+07,1.048e+07
 vms-mmap-pread-rand-mt,KB/s,16,off,1.076e+07,1.108e+07
-vms-mmap-pread-rand-mt,KB/s,16,on,1.249e+07,1.185e+07
+vms-mmap-pread-rand-mt,KB/s,16,on,1.103e+07,1.084e+07
+vms-mmap-pread-rand-mt,KB/s,16,on-first,1.249e+07,1.185e+07
 vms-mmap-pread-rand-mt,KB/s,24,native,7.353e+06,7.359e+06
 vms-mmap-pread-rand-mt,KB/s,24,off,7.384e+06,7.164e+06
-vms-mmap-pread-rand-mt,KB/s,24,on,8.151e+06,8.572e+06
+vms-mmap-pread-rand-mt,KB/s,24,on,9.406e+06,8.906e+06
+vms-mmap-pread-rand-mt,KB/s,24,on-first,8.151e+06,8.572e+06
 vms-mmap-pread-rand-mt,KB/s,32,native,5.605e+06,5.587e+06
 vms-mmap-pread-rand-mt,KB/s,32,off,5.779e+06,5.526e+06
-vms-mmap-pread-rand-mt,KB/s,32,on,9.286e+06,1.092e+07
+vms-mmap-pread-rand-mt,KB/s,32,on,1.097e+07,1.092e+07
+vms-mmap-pread-rand-mt,KB/s,32,on-first,9.286e+06,1.092e+07
 vms-mmap-pread-rand-mt,KB/s,40,native,4.944e+06,4.621e+06
 vms-mmap-pread-rand-mt,KB/s,40,off,5.251e+06,4.594e+06
-vms-mmap-pread-rand-mt,KB/s,40,on,8.623e+06,7.386e+06
+vms-mmap-pread-rand-mt,KB/s,40,on,8.213e+06,7.868e+06
+vms-mmap-pread-rand-mt,KB/s,40,on-first,8.623e+06,7.386e+06
 vms-mmap-pread-rand-mt,KB/s,48,native,4.09e+06,3.908e+06
 vms-mmap-pread-rand-mt,KB/s,48,off,3.894e+06,4.03e+06
-vms-mmap-pread-rand-mt,KB/s,48,on,7.138e+06,7.242e+06
+vms-mmap-pread-rand-mt,KB/s,48,on,6.608e+06,6.615e+06
+vms-mmap-pread-rand-mt,KB/s,48,on-first,7.138e+06,7.242e+06
 vms-mmap-pread-rand-mt,KB/s,56,native,3.913e+06,3.46e+06
 vms-mmap-pread-rand-mt,KB/s,56,off,3.953e+06,3.761e+06
-vms-mmap-pread-rand-mt,KB/s,56,on,5.926e+06,6.157e+06
+vms-mmap-pread-rand-mt,KB/s,56,on,6.377e+06,5.743e+06
+vms-mmap-pread-rand-mt,KB/s,56,on-first,5.926e+06,6.157e+06
 vms-mmap-pread-rand-mt,KB/s,60,native,3.345e+06,3.588e+06
 vms-mmap-pread-rand-mt,KB/s,60,off,3.554e+06,3.609e+06
-vms-mmap-pread-rand-mt,KB/s,60,on,5.78e+06,5.899e+06
+vms-mmap-pread-rand-mt,KB/s,60,on,5.803e+06,6.201e+06
+vms-mmap-pread-rand-mt,KB/s,60,on-first,5.78e+06,5.899e+06
 vms-mmap-pread-rand-mt,KB/s,64,native,3.567e+06,3.285e+06
 vms-mmap-pread-rand-mt,KB/s,64,off,3.564e+06,3.573e+06
-vms-mmap-pread-rand-mt,KB/s,64,on,5.61e+06,6.01e+06
+vms-mmap-pread-rand-mt,KB/s,64,on,6.025e+06,5.687e+06
+vms-mmap-pread-rand-mt,KB/s,64,on-first,5.61e+06,6.01e+06
 ub-execl,lps,1,native,2799,2760
 ub-execl,lps,1,off,2802,2781
-ub-execl,lps,1,on,2741,2714
+ub-execl,lps,1,on,2661,2605
+ub-execl,lps,1,on-first,2741,2714
 ub-execl,lps,2,native,4853,4760
 ub-execl,lps,2,off,4798,4686
-ub-execl,lps,2,on,4629,4618
+ub-execl,lps,2,on,5016,4577
+ub-execl,lps,2,on-first,4629,4618
 ub-execl,lps,4,native,8508,8480
 ub-execl,lps,4,off,8473,8154
-ub-execl,lps,4,on,8049,7980
+ub-execl,lps,4,on,8112,8097
+ub-execl,lps,4,on-first,8049,7980
 ub-execl,lps,6,native,1.279e+04,1.273e+04
 ub-execl,lps,6,off,1.259e+04,1.211e+04
-ub-execl,lps,6,on,1.183e+04,1.177e+04
+ub-execl,lps,6,on,1.176e+04,1.172e+04
+ub-execl,lps,6,on-first,1.183e+04,1.177e+04
 ub-execl,lps,8,native,1.67e+04,1.665e+04
 ub-execl,lps,8,off,1.652e+04,1.603e+04
-ub-execl,lps,8,on,1.547e+04,1.55e+04
+ub-execl,lps,8,on,1.564e+04,1.557e+04
+ub-execl,lps,8,on-first,1.547e+04,1.55e+04
 ub-execl,lps,12,native,2.337e+04,2.318e+04
 ub-execl,lps,12,off,2.329e+04,2.311e+04
-ub-execl,lps,12,on,2.136e+04,2.147e+04
+ub-execl,lps,12,on,2.158e+04,2.161e+04
+ub-execl,lps,12,on-first,2.136e+04,2.147e+04
 ub-execl,lps,16,native,2.884e+04,2.849e+04
 ub-execl,lps,16,off,2.897e+04,2.88e+04
-ub-execl,lps,16,on,2.544e+04,2.542e+04
+ub-execl,lps,16,on,2.584e+04,2.569e+04
+ub-execl,lps,16,on-first,2.544e+04,2.542e+04
 ub-execl,lps,24,native,3.399e+04,3.352e+04
 ub-execl,lps,24,off,3.481e+04,3.527e+04
-ub-execl,lps,24,on,3.086e+04,3.071e+04
+ub-execl,lps,24,on,3.134e+04,3.112e+04
+ub-execl,lps,24,on-first,3.086e+04,3.071e+04
 ub-execl,lps,32,native,3.351e+04,3.345e+04
 ub-execl,lps,32,off,3.486e+04,3.556e+04
-ub-execl,lps,32,on,3.492e+04,3.496e+04
+ub-execl,lps,32,on,3.541e+04,3.523e+04
+ub-execl,lps,32,on-first,3.492e+04,3.496e+04
 ub-execl,lps,40,native,3.187e+04,3.141e+04
 ub-execl,lps,40,off,3.298e+04,3.284e+04
-ub-execl,lps,40,on,3.83e+04,3.809e+04
+ub-execl,lps,40,on,3.859e+04,3.835e+04
+ub-execl,lps,40,on-first,3.83e+04,3.809e+04
 ub-execl,lps,48,native,3.037e+04,3.017e+04
 ub-execl,lps,48,off,3.157e+04,3.188e+04
-ub-execl,lps,48,on,4.082e+04,4.082e+04
+ub-execl,lps,48,on,4.117e+04,4.096e+04
+ub-execl,lps,48,on-first,4.082e+04,4.082e+04
 ub-execl,lps,56,native,2.89e+04,2.837e+04
 ub-execl,lps,56,off,3.058e+04,3.053e+04
-ub-execl,lps,56,on,4.318e+04,4.297e+04
+ub-execl,lps,56,on,4.323e+04,4.31e+04
+ub-execl,lps,56,on-first,4.318e+04,4.297e+04
 ub-execl,lps,60,native,2.821e+04,2.774e+04
 ub-execl,lps,60,off,2.991e+04,2.995e+04
-ub-execl,lps,60,on,4.417e+04,4.398e+04
+ub-execl,lps,60,on,4.426e+04,4.409e+04
+ub-execl,lps,60,on-first,4.417e+04,4.398e+04
 ub-execl,lps,64,native,2.819e+04,2.773e+04
 ub-execl,lps,64,off,2.869e+04,2.864e+04
-ub-execl,lps,64,on,4.404e+04,4.356e+04
+ub-execl,lps,64,on,4.399e+04,4.387e+04
+ub-execl,lps,64,on-first,4.404e+04,4.356e+04
 wis-unlink1,ops/s,1,native,2.596e+05,2.542e+05
 wis-unlink1,ops/s,1,off,2.617e+05,1.988e+05
-wis-unlink1,ops/s,1,on,1.966e+05,1.949e+05
+wis-unlink1,ops/s,1,on,2.594e+05,2.538e+05
+wis-unlink1,ops/s,1,on-first,1.966e+05,1.949e+05
 wis-unlink1,ops/s,2,native,3.344e+05,3.319e+05
 wis-unlink1,ops/s,2,off,3.44e+05,2.91e+05
-wis-unlink1,ops/s,2,on,2.887e+05,2.875e+05
+wis-unlink1,ops/s,2,on,3.388e+05,3.329e+05
+wis-unlink1,ops/s,2,on-first,2.887e+05,2.875e+05
 wis-unlink1,ops/s,4,native,2.826e+05,2.806e+05
 wis-unlink1,ops/s,4,off,3.026e+05,3.4e+05
-wis-unlink1,ops/s,4,on,3.14e+05,2.997e+05
+wis-unlink1,ops/s,4,on,2.832e+05,2.784e+05
+wis-unlink1,ops/s,4,on-first,3.14e+05,2.997e+05
 wis-unlink1,ops/s,6,native,2.886e+05,2.87e+05
 wis-unlink1,ops/s,6,off,3.132e+05,3.597e+05
-wis-unlink1,ops/s,6,on,3.334e+05,3.331e+05
+wis-unlink1,ops/s,6,on,2.897e+05,2.861e+05
+wis-unlink1,ops/s,6,on-first,3.334e+05,3.331e+05
 wis-unlink1,ops/s,8,native,3.052e+05,3.052e+05
 wis-unlink1,ops/s,8,off,3.168e+05,3.523e+05
-wis-unlink1,ops/s,8,on,3.244e+05,3.344e+05
+wis-unlink1,ops/s,8,on,2.919e+05,3.042e+05
+wis-unlink1,ops/s,8,on-first,3.244e+05,3.344e+05
 wis-unlink1,ops/s,12,native,3.229e+05,3.206e+05
 wis-unlink1,ops/s,12,off,3.498e+05,3.42e+05
-wis-unlink1,ops/s,12,on,3.219e+05,3.195e+05
+wis-unlink1,ops/s,12,on,3.155e+05,3.17e+05
+wis-unlink1,ops/s,12,on-first,3.219e+05,3.195e+05
 wis-unlink1,ops/s,16,native,3.097e+05,3.157e+05
 wis-unlink1,ops/s,16,off,3.45e+05,3.263e+05
-wis-unlink1,ops/s,16,on,3.008e+05,2.999e+05
+wis-unlink1,ops/s,16,on,3.05e+05,3.171e+05
+wis-unlink1,ops/s,16,on-first,3.008e+05,2.999e+05
 wis-unlink1,ops/s,24,native,2.725e+05,2.706e+05
 wis-unlink1,ops/s,24,off,2.994e+05,3.234e+05
-wis-unlink1,ops/s,24,on,3.007e+05,2.894e+05
+wis-unlink1,ops/s,24,on,2.614e+05,2.721e+05
+wis-unlink1,ops/s,24,on-first,3.007e+05,2.894e+05
 wis-unlink1,ops/s,32,native,2.697e+05,2.673e+05
 wis-unlink1,ops/s,32,off,2.87e+05,3.005e+05
-wis-unlink1,ops/s,32,on,2.748e+05,2.752e+05
+wis-unlink1,ops/s,32,on,2.646e+05,2.624e+05
+wis-unlink1,ops/s,32,on-first,2.748e+05,2.752e+05
 wis-unlink1,ops/s,40,native,2.063e+05,2.054e+05
 wis-unlink1,ops/s,40,off,3.022e+05,3.048e+05
-wis-unlink1,ops/s,40,on,2.128e+05,2.132e+05
+wis-unlink1,ops/s,40,on,2.763e+05,2.104e+05
+wis-unlink1,ops/s,40,on-first,2.128e+05,2.132e+05
 wis-unlink1,ops/s,48,native,1.896e+05,1.891e+05
 wis-unlink1,ops/s,48,off,3.017e+05,3.04e+05
-wis-unlink1,ops/s,48,on,1.966e+05,1.933e+05
+wis-unlink1,ops/s,48,on,2.758e+05,1.966e+05
+wis-unlink1,ops/s,48,on-first,1.966e+05,1.933e+05
 wis-unlink1,ops/s,56,native,1.836e+05,1.81e+05
 wis-unlink1,ops/s,56,off,2.969e+05,2.948e+05
-wis-unlink1,ops/s,56,on,1.856e+05,1.857e+05
+wis-unlink1,ops/s,56,on,2.72e+05,1.864e+05
+wis-unlink1,ops/s,56,on-first,1.856e+05,1.857e+05
 wis-unlink1,ops/s,60,native,1.804e+05,1.812e+05
 wis-unlink1,ops/s,60,off,2.977e+05,2.961e+05
-wis-unlink1,ops/s,60,on,1.825e+05,1.846e+05
+wis-unlink1,ops/s,60,on,2.737e+05,1.809e+05
+wis-unlink1,ops/s,60,on-first,1.825e+05,1.846e+05
 wis-unlink1,ops/s,64,native,1.774e+05,1.765e+05
 wis-unlink1,ops/s,64,off,2.973e+05,2.956e+05
-wis-unlink1,ops/s,64,on,1.82e+05,1.828e+05
+wis-unlink1,ops/s,64,on,2.717e+05,1.811e+05
+wis-unlink1,ops/s,64,on-first,1.82e+05,1.828e+05
 wis-fallocate1,ops/s,1,native,5.383e+05,5.417e+05
 wis-fallocate1,ops/s,1,off,5.462e+05,5.454e+05
-wis-fallocate1,ops/s,1,on,5.365e+05,5.42e+05
+wis-fallocate1,ops/s,1,on,5.427e+05,5.448e+05
+wis-fallocate1,ops/s,1,on-first,5.365e+05,5.42e+05
 wis-fallocate1,ops/s,2,native,1.033e+06,1.021e+06
 wis-fallocate1,ops/s,2,off,1.025e+06,1.037e+06
-wis-fallocate1,ops/s,2,on,1.033e+06,1.02e+06
+wis-fallocate1,ops/s,2,on,1.036e+06,1.037e+06
+wis-fallocate1,ops/s,2,on-first,1.033e+06,1.02e+06
 wis-fallocate1,ops/s,4,native,1.902e+06,1.885e+06
 wis-fallocate1,ops/s,4,off,1.905e+06,1.915e+06
-wis-fallocate1,ops/s,4,on,1.911e+06,1.927e+06
+wis-fallocate1,ops/s,4,on,1.921e+06,1.928e+06
+wis-fallocate1,ops/s,4,on-first,1.911e+06,1.927e+06
 wis-fallocate1,ops/s,6,native,2.024e+06,2.02e+06
 wis-fallocate1,ops/s,6,off,2.106e+06,2.098e+06
-wis-fallocate1,ops/s,6,on,2.094e+06,2.102e+06
+wis-fallocate1,ops/s,6,on,2.05e+06,2.073e+06
+wis-fallocate1,ops/s,6,on-first,2.094e+06,2.102e+06
 wis-fallocate1,ops/s,8,native,2.05e+06,2.041e+06
 wis-fallocate1,ops/s,8,off,2.072e+06,2.067e+06
-wis-fallocate1,ops/s,8,on,2.054e+06,2.061e+06
+wis-fallocate1,ops/s,8,on,2.086e+06,2.081e+06
+wis-fallocate1,ops/s,8,on-first,2.054e+06,2.061e+06
 wis-fallocate1,ops/s,12,native,2.151e+06,2.113e+06
 wis-fallocate1,ops/s,12,off,2.163e+06,2.163e+06
-wis-fallocate1,ops/s,12,on,2.142e+06,2.141e+06
+wis-fallocate1,ops/s,12,on,2.16e+06,2.157e+06
+wis-fallocate1,ops/s,12,on-first,2.142e+06,2.141e+06
 wis-fallocate1,ops/s,16,native,2.164e+06,2.168e+06
 wis-fallocate1,ops/s,16,off,2.169e+06,2.173e+06
-wis-fallocate1,ops/s,16,on,2.134e+06,2.118e+06
+wis-fallocate1,ops/s,16,on,2.147e+06,2.142e+06
+wis-fallocate1,ops/s,16,on-first,2.134e+06,2.118e+06
 wis-fallocate1,ops/s,24,native,2.126e+06,2.129e+06
 wis-fallocate1,ops/s,24,off,2.111e+06,2.108e+06
-wis-fallocate1,ops/s,24,on,2.067e+06,2.087e+06
+wis-fallocate1,ops/s,24,on,2.125e+06,2.121e+06
+wis-fallocate1,ops/s,24,on-first,2.067e+06,2.087e+06
 wis-fallocate1,ops/s,32,native,2.072e+06,2.057e+06
 wis-fallocate1,ops/s,32,off,2.05e+06,2.054e+06
-wis-fallocate1,ops/s,32,on,2.004e+06,1.958e+06
+wis-fallocate1,ops/s,32,on,2.073e+06,2.058e+06
+wis-fallocate1,ops/s,32,on-first,2.004e+06,1.958e+06
 wis-fallocate1,ops/s,40,native,1.36e+06,1.356e+06
 wis-fallocate1,ops/s,40,off,1.375e+06,1.391e+06
-wis-fallocate1,ops/s,40,on,1.994e+06,1.991e+06
+wis-fallocate1,ops/s,40,on,2.15e+06,2.139e+06
+wis-fallocate1,ops/s,40,on-first,1.994e+06,1.991e+06
 wis-fallocate1,ops/s,48,native,1.197e+06,1.189e+06
 wis-fallocate1,ops/s,48,off,1.219e+06,1.223e+06
-wis-fallocate1,ops/s,48,on,1.96e+06,1.962e+06
+wis-fallocate1,ops/s,48,on,2.083e+06,2.083e+06
+wis-fallocate1,ops/s,48,on-first,1.96e+06,1.962e+06
 wis-fallocate1,ops/s,56,native,1.134e+06,1.133e+06
 wis-fallocate1,ops/s,56,off,1.159e+06,1.172e+06
-wis-fallocate1,ops/s,56,on,1.942e+06,1.916e+06
+wis-fallocate1,ops/s,56,on,2.073e+06,2.07e+06
+wis-fallocate1,ops/s,56,on-first,1.942e+06,1.916e+06
 wis-fallocate1,ops/s,60,native,1.114e+06,1.114e+06
 wis-fallocate1,ops/s,60,off,1.16e+06,1.133e+06
-wis-fallocate1,ops/s,60,on,1.948e+06,1.948e+06
+wis-fallocate1,ops/s,60,on,2.07e+06,2.07e+06
+wis-fallocate1,ops/s,60,on-first,1.948e+06,1.948e+06
 wis-fallocate1,ops/s,64,native,1.093e+06,1.091e+06
 wis-fallocate1,ops/s,64,off,1.104e+06,1.104e+06
-wis-fallocate1,ops/s,64,on,1.95e+06,1.954e+06
+wis-fallocate1,ops/s,64,on,2.064e+06,2.061e+06
+wis-fallocate1,ops/s,64,on-first,1.95e+06,1.954e+06
 wis-open2,ops/s,1,native,1.003e+06,9.904e+05
 wis-open2,ops/s,1,off,9.979e+05,1.008e+06
-wis-open2,ops/s,1,on,1.003e+06,9.954e+05
+wis-open2,ops/s,1,on,1.001e+06,1e+06
+wis-open2,ops/s,1,on-first,1.003e+06,9.954e+05
 wis-open2,ops/s,2,native,1.439e+06,1.548e+06
 wis-open2,ops/s,2,off,1.464e+06,1.574e+06
-wis-open2,ops/s,2,on,1.568e+06,1.522e+06
+wis-open2,ops/s,2,on,1.52e+06,1.391e+06
+wis-open2,ops/s,2,on-first,1.568e+06,1.522e+06
 wis-open2,ops/s,4,native,1.976e+06,2.233e+06
 wis-open2,ops/s,4,off,2.066e+06,2.392e+06
-wis-open2,ops/s,4,on,2.04e+06,2.223e+06
+wis-open2,ops/s,4,on,2.294e+06,2.32e+06
+wis-open2,ops/s,4,on-first,2.04e+06,2.223e+06
 wis-open2,ops/s,6,native,1.88e+06,1.855e+06
 wis-open2,ops/s,6,off,2.011e+06,1.899e+06
-wis-open2,ops/s,6,on,2.104e+06,2.001e+06
+wis-open2,ops/s,6,on,1.917e+06,2.072e+06
+wis-open2,ops/s,6,on-first,2.104e+06,2.001e+06
 wis-open2,ops/s,8,native,1.991e+06,2.174e+06
 wis-open2,ops/s,8,off,2.3e+06,2.085e+06
-wis-open2,ops/s,8,on,2.292e+06,2.22e+06
+wis-open2,ops/s,8,on,2.109e+06,2.203e+06
+wis-open2,ops/s,8,on-first,2.292e+06,2.22e+06
 wis-open2,ops/s,12,native,2.33e+06,2.086e+06
 wis-open2,ops/s,12,off,2.345e+06,2.329e+06
-wis-open2,ops/s,12,on,2.27e+06,2.084e+06
+wis-open2,ops/s,12,on,2.312e+06,2.214e+06
+wis-open2,ops/s,12,on-first,2.27e+06,2.084e+06
 wis-open2,ops/s,16,native,1.951e+06,2.102e+06
 wis-open2,ops/s,16,off,2.268e+06,2.088e+06
-wis-open2,ops/s,16,on,2.27e+06,2.19e+06
+wis-open2,ops/s,16,on,2.106e+06,2.224e+06
+wis-open2,ops/s,16,on-first,2.27e+06,2.19e+06
 wis-open2,ops/s,24,native,2.207e+06,2.1e+06
 wis-open2,ops/s,24,off,2.297e+06,2.266e+06
-wis-open2,ops/s,24,on,2.14e+06,2.24e+06
+wis-open2,ops/s,24,on,2.293e+06,2.139e+06
+wis-open2,ops/s,24,on-first,2.14e+06,2.24e+06
 wis-open2,ops/s,32,native,2.172e+06,2.107e+06
 wis-open2,ops/s,32,off,2.273e+06,2.269e+06
-wis-open2,ops/s,32,on,2.189e+06,2.241e+06
+wis-open2,ops/s,32,on,2.198e+06,2.249e+06
+wis-open2,ops/s,32,on-first,2.189e+06,2.241e+06
 wis-open2,ops/s,40,native,1.459e+06,1.516e+06
 wis-open2,ops/s,40,off,1.532e+06,1.457e+06
-wis-open2,ops/s,40,on,2.267e+06,2.176e+06
+wis-open2,ops/s,40,on,2.356e+06,2.374e+06
+wis-open2,ops/s,40,on-first,2.267e+06,2.176e+06
 wis-open2,ops/s,48,native,1.369e+06,1.26e+06
 wis-open2,ops/s,48,off,1.451e+06,1.405e+06
-wis-open2,ops/s,48,on,2.279e+06,2.28e+06
+wis-open2,ops/s,48,on,2.216e+06,2.308e+06
+wis-open2,ops/s,48,on-first,2.279e+06,2.28e+06
 wis-open2,ops/s,56,native,1.303e+06,1.331e+06
 wis-open2,ops/s,56,off,1.346e+06,1.315e+06
-wis-open2,ops/s,56,on,2.347e+06,2.32e+06
+wis-open2,ops/s,56,on,2.227e+06,2.362e+06
+wis-open2,ops/s,56,on-first,2.347e+06,2.32e+06
 wis-open2,ops/s,60,native,1.27e+06,1.23e+06
 wis-open2,ops/s,60,off,1.366e+06,1.273e+06
-wis-open2,ops/s,60,on,2.336e+06,2.315e+06
+wis-open2,ops/s,60,on,2.459e+06,2.364e+06
+wis-open2,ops/s,60,on-first,2.336e+06,2.315e+06
 wis-open2,ops/s,64,native,1.298e+06,1.192e+06
 wis-open2,ops/s,64,off,1.219e+06,1.353e+06
-wis-open2,ops/s,64,on,2.265e+06,2.376e+06
+wis-open2,ops/s,64,on,2.424e+06,2.407e+06
+wis-open2,ops/s,64,on-first,2.265e+06,2.376e+06
 sng-shm,bogo/s,1,native,82.62,84.37
 sng-shm,bogo/s,1,off,84.84,85.24
-sng-shm,bogo/s,1,on,83.9,84.52
+sng-shm,bogo/s,1,on,83.58,85.48
+sng-shm,bogo/s,1,on-first,83.9,84.52
 sng-shm,bogo/s,2,native,319.4,321.7
 sng-shm,bogo/s,2,off,337.2,342
-sng-shm,bogo/s,2,on,319,332.2
+sng-shm,bogo/s,2,on,332.9,329.3
+sng-shm,bogo/s,2,on-first,319,332.2
 sng-shm,bogo/s,4,native,1253,1245
 sng-shm,bogo/s,4,off,1275,1267
-sng-shm,bogo/s,4,on,1237,1258
+sng-shm,bogo/s,4,on,1197,1222
+sng-shm,bogo/s,4,on-first,1237,1258
 sng-shm,bogo/s,6,native,2425,2407
 sng-shm,bogo/s,6,off,2366,2431
-sng-shm,bogo/s,6,on,2400,2419
+sng-shm,bogo/s,6,on,2349,2275
+sng-shm,bogo/s,6,on-first,2400,2419
 sng-shm,bogo/s,8,native,3668,3583
 sng-shm,bogo/s,8,off,3626,3684
-sng-shm,bogo/s,8,on,3568,3547
+sng-shm,bogo/s,8,on,3608,3560
+sng-shm,bogo/s,8,on-first,3568,3547
 sng-shm,bogo/s,12,native,3667,3640
 sng-shm,bogo/s,12,off,3741,3897
-sng-shm,bogo/s,12,on,3462,3567
+sng-shm,bogo/s,12,on,3579,3638
+sng-shm,bogo/s,12,on-first,3462,3567
 sng-shm,bogo/s,16,native,3658,3635
 sng-shm,bogo/s,16,off,3920,3853
-sng-shm,bogo/s,16,on,3626,3684
+sng-shm,bogo/s,16,on,3765,3760
+sng-shm,bogo/s,16,on-first,3626,3684
 sng-shm,bogo/s,24,native,3671,3684
 sng-shm,bogo/s,24,off,3947,3988
-sng-shm,bogo/s,24,on,4444,4490
+sng-shm,bogo/s,24,on,4534,4532
+sng-shm,bogo/s,24,on-first,4444,4490
 sng-shm,bogo/s,32,native,3733,3759
 sng-shm,bogo/s,32,off,3974,3962
-sng-shm,bogo/s,32,on,4794,4857
+sng-shm,bogo/s,32,on,5075,5102
+sng-shm,bogo/s,32,on-first,4794,4857
 sng-shm,bogo/s,40,native,3752,3698
 sng-shm,bogo/s,40,off,3986,4011
-sng-shm,bogo/s,40,on,5053,5007
+sng-shm,bogo/s,40,on,5156,5154
+sng-shm,bogo/s,40,on-first,5053,5007
 sng-shm,bogo/s,48,native,3716,3772
 sng-shm,bogo/s,48,off,3944,3946
-sng-shm,bogo/s,48,on,5065,5022
+sng-shm,bogo/s,48,on,5122,5191
+sng-shm,bogo/s,48,on-first,5065,5022
 sng-shm,bogo/s,56,native,3708,3729
 sng-shm,bogo/s,56,off,3946,3902
-sng-shm,bogo/s,56,on,5046,5078
+sng-shm,bogo/s,56,on,5303,5274
+sng-shm,bogo/s,56,on-first,5046,5078
 sng-shm,bogo/s,60,native,3636,3561
 sng-shm,bogo/s,60,off,3811,3874
-sng-shm,bogo/s,60,on,5138,5155
+sng-shm,bogo/s,60,on,5367,5393
+sng-shm,bogo/s,60,on-first,5138,5155
 sng-shm,bogo/s,64,native,3623,3640
 sng-shm,bogo/s,64,off,3841,3806
-sng-shm,bogo/s,64,on,5323,5342
+sng-shm,bogo/s,64,on,5547,5566
+sng-shm,bogo/s,64,on-first,5323,5342
 sng-fd-abuse,bogo/s,1,native,4.023e+06,4.572e+06
 sng-fd-abuse,bogo/s,1,off,3.333e+06,3.5e+06
-sng-fd-abuse,bogo/s,1,on,3.938e+06,3.476e+06
+sng-fd-abuse,bogo/s,1,on,4.145e+06,4.039e+06
+sng-fd-abuse,bogo/s,1,on-first,3.938e+06,3.476e+06
 sng-fd-abuse,bogo/s,2,native,8.18e+06,8.414e+06
 sng-fd-abuse,bogo/s,2,off,8.682e+06,7.289e+06
-sng-fd-abuse,bogo/s,2,on,8.201e+06,8.136e+06
+sng-fd-abuse,bogo/s,2,on,8.384e+06,8.987e+06
+sng-fd-abuse,bogo/s,2,on-first,8.201e+06,8.136e+06
 sng-fd-abuse,bogo/s,4,native,1.702e+07,1.722e+07
 sng-fd-abuse,bogo/s,4,off,1.715e+07,1.692e+07
-sng-fd-abuse,bogo/s,4,on,1.669e+07,1.444e+07
+sng-fd-abuse,bogo/s,4,on,1.663e+07,1.758e+07
+sng-fd-abuse,bogo/s,4,on-first,1.669e+07,1.444e+07
 sng-fd-abuse,bogo/s,6,native,2.296e+07,2.457e+07
 sng-fd-abuse,bogo/s,6,off,2.47e+07,2.555e+07
-sng-fd-abuse,bogo/s,6,on,2.508e+07,2.497e+07
+sng-fd-abuse,bogo/s,6,on,2.547e+07,2.35e+07
+sng-fd-abuse,bogo/s,6,on-first,2.508e+07,2.497e+07
 sng-fd-abuse,bogo/s,8,native,3.129e+07,3.239e+07
 sng-fd-abuse,bogo/s,8,off,3.386e+07,3.259e+07
-sng-fd-abuse,bogo/s,8,on,3.226e+07,3.094e+07
+sng-fd-abuse,bogo/s,8,on,3.285e+07,3.101e+07
+sng-fd-abuse,bogo/s,8,on-first,3.226e+07,3.094e+07
 sng-fd-abuse,bogo/s,12,native,4.47e+07,4.677e+07
 sng-fd-abuse,bogo/s,12,off,4.59e+07,4.686e+07
-sng-fd-abuse,bogo/s,12,on,4.61e+07,4.451e+07
+sng-fd-abuse,bogo/s,12,on,4.528e+07,4.47e+07
+sng-fd-abuse,bogo/s,12,on-first,4.61e+07,4.451e+07
 sng-fd-abuse,bogo/s,16,native,5.28e+07,5.376e+07
 sng-fd-abuse,bogo/s,16,off,5.484e+07,5.567e+07
-sng-fd-abuse,bogo/s,16,on,5.21e+07,5.241e+07
+sng-fd-abuse,bogo/s,16,on,5.236e+07,5.196e+07
+sng-fd-abuse,bogo/s,16,on-first,5.21e+07,5.241e+07
 sng-fd-abuse,bogo/s,24,native,5.299e+07,5.347e+07
 sng-fd-abuse,bogo/s,24,off,5.679e+07,5.715e+07
-sng-fd-abuse,bogo/s,24,on,6.512e+07,6.576e+07
+sng-fd-abuse,bogo/s,24,on,5.261e+07,6.639e+07
+sng-fd-abuse,bogo/s,24,on-first,6.512e+07,6.576e+07
 sng-fd-abuse,bogo/s,32,native,5.322e+07,5.298e+07
 sng-fd-abuse,bogo/s,32,off,5.6e+07,5.691e+07
-sng-fd-abuse,bogo/s,32,on,7.822e+07,7.752e+07
+sng-fd-abuse,bogo/s,32,on,5.251e+07,8.519e+07
+sng-fd-abuse,bogo/s,32,on-first,7.822e+07,7.752e+07
 sng-fd-abuse,bogo/s,40,native,5.272e+07,5.295e+07
 sng-fd-abuse,bogo/s,40,off,5.675e+07,5.66e+07
-sng-fd-abuse,bogo/s,40,on,7.876e+07,7.863e+07
+sng-fd-abuse,bogo/s,40,on,5.324e+07,8.594e+07
+sng-fd-abuse,bogo/s,40,on-first,7.876e+07,7.863e+07
 sng-fd-abuse,bogo/s,48,native,5.317e+07,5.357e+07
 sng-fd-abuse,bogo/s,48,off,5.621e+07,5.658e+07
-sng-fd-abuse,bogo/s,48,on,7.841e+07,7.888e+07
+sng-fd-abuse,bogo/s,48,on,5.309e+07,8.719e+07
+sng-fd-abuse,bogo/s,48,on-first,7.841e+07,7.888e+07
 sng-fd-abuse,bogo/s,56,native,5.213e+07,5.324e+07
 sng-fd-abuse,bogo/s,56,off,5.524e+07,5.598e+07
-sng-fd-abuse,bogo/s,56,on,7.872e+07,7.679e+07
+sng-fd-abuse,bogo/s,56,on,5.193e+07,8.472e+07
+sng-fd-abuse,bogo/s,56,on-first,7.872e+07,7.679e+07
 sng-fd-abuse,bogo/s,60,native,5.106e+07,5.264e+07
 sng-fd-abuse,bogo/s,60,off,5.543e+07,5.582e+07
-sng-fd-abuse,bogo/s,60,on,7.717e+07,7.717e+07
+sng-fd-abuse,bogo/s,60,on,5.235e+07,8.526e+07
+sng-fd-abuse,bogo/s,60,on-first,7.717e+07,7.717e+07
 sng-fd-abuse,bogo/s,64,native,5.28e+07,5.39e+07
 sng-fd-abuse,bogo/s,64,off,5.684e+07,5.727e+07
-sng-fd-abuse,bogo/s,64,on,7.868e+07,7.815e+07
+sng-fd-abuse,bogo/s,64,on,5.242e+07,8.706e+07
+sng-fd-abuse,bogo/s,64,on-first,7.868e+07,7.815e+07
 sng-netlink-task,bogo/s,1,native,5.857e+05,5.821e+05
 sng-netlink-task,bogo/s,1,off,5.468e+05,5.531e+05
-sng-netlink-task,bogo/s,1,on,5.516e+05,5.523e+05
+sng-netlink-task,bogo/s,1,on,5.539e+05,5.566e+05
+sng-netlink-task,bogo/s,1,on-first,5.516e+05,5.523e+05
 sng-netlink-task,bogo/s,2,native,1.018e+06,1.071e+06
 sng-netlink-task,bogo/s,2,off,1.022e+06,1.012e+06
-sng-netlink-task,bogo/s,2,on,1.009e+06,1.005e+06
+sng-netlink-task,bogo/s,2,on,1.03e+06,1.039e+06
+sng-netlink-task,bogo/s,2,on-first,1.009e+06,1.005e+06
 sng-netlink-task,bogo/s,4,native,6.686e+05,7.068e+05
 sng-netlink-task,bogo/s,4,off,7.051e+05,6.958e+05
-sng-netlink-task,bogo/s,4,on,7.046e+05,7.024e+05
+sng-netlink-task,bogo/s,4,on,7.017e+05,7.058e+05
+sng-netlink-task,bogo/s,4,on-first,7.046e+05,7.024e+05
 sng-netlink-task,bogo/s,6,native,6.362e+05,6.356e+05
 sng-netlink-task,bogo/s,6,off,7.625e+05,7.479e+05
-sng-netlink-task,bogo/s,6,on,7.444e+05,7.492e+05
+sng-netlink-task,bogo/s,6,on,7.75e+05,7.639e+05
+sng-netlink-task,bogo/s,6,on-first,7.444e+05,7.492e+05
 sng-netlink-task,bogo/s,8,native,6.252e+05,6.172e+05
 sng-netlink-task,bogo/s,8,off,8.68e+05,8.394e+05
-sng-netlink-task,bogo/s,8,on,8.539e+05,8.403e+05
+sng-netlink-task,bogo/s,8,on,8.55e+05,8.476e+05
+sng-netlink-task,bogo/s,8,on-first,8.539e+05,8.403e+05
 sng-netlink-task,bogo/s,12,native,6.003e+05,5.965e+05
 sng-netlink-task,bogo/s,12,off,8.868e+05,8.883e+05
-sng-netlink-task,bogo/s,12,on,8.972e+05,8.95e+05
+sng-netlink-task,bogo/s,12,on,8.803e+05,8.823e+05
+sng-netlink-task,bogo/s,12,on-first,8.972e+05,8.95e+05
 sng-netlink-task,bogo/s,16,native,6.017e+05,5.893e+05
 sng-netlink-task,bogo/s,16,off,8.82e+05,8.631e+05
-sng-netlink-task,bogo/s,16,on,8.769e+05,8.876e+05
+sng-netlink-task,bogo/s,16,on,8.63e+05,8.89e+05
+sng-netlink-task,bogo/s,16,on-first,8.769e+05,8.876e+05
 sng-netlink-task,bogo/s,24,native,5.966e+05,5.981e+05
 sng-netlink-task,bogo/s,24,off,8.321e+05,8.455e+05
-sng-netlink-task,bogo/s,24,on,8.563e+05,8.471e+05
+sng-netlink-task,bogo/s,24,on,8.527e+05,8.339e+05
+sng-netlink-task,bogo/s,24,on-first,8.563e+05,8.471e+05
 sng-netlink-task,bogo/s,32,native,6.015e+05,5.954e+05
 sng-netlink-task,bogo/s,32,off,8.644e+05,8.591e+05
-sng-netlink-task,bogo/s,32,on,8.823e+05,8.664e+05
+sng-netlink-task,bogo/s,32,on,8.598e+05,8.678e+05
+sng-netlink-task,bogo/s,32,on-first,8.823e+05,8.664e+05
 sng-netlink-task,bogo/s,40,native,5.868e+05,5.894e+05
 sng-netlink-task,bogo/s,40,off,8.882e+05,8.559e+05
-sng-netlink-task,bogo/s,40,on,8.811e+05,8.882e+05
+sng-netlink-task,bogo/s,40,on,8.843e+05,8.642e+05
+sng-netlink-task,bogo/s,40,on-first,8.811e+05,8.882e+05
 sng-netlink-task,bogo/s,48,native,5.83e+05,5.86e+05
 sng-netlink-task,bogo/s,48,off,8.643e+05,8.909e+05
-sng-netlink-task,bogo/s,48,on,8.802e+05,8.778e+05
+sng-netlink-task,bogo/s,48,on,8.931e+05,8.733e+05
+sng-netlink-task,bogo/s,48,on-first,8.802e+05,8.778e+05
 sng-netlink-task,bogo/s,56,native,5.819e+05,5.767e+05
 sng-netlink-task,bogo/s,56,off,8.846e+05,8.814e+05
-sng-netlink-task,bogo/s,56,on,8.946e+05,8.902e+05
+sng-netlink-task,bogo/s,56,on,8.946e+05,8.974e+05
+sng-netlink-task,bogo/s,56,on-first,8.946e+05,8.902e+05
 sng-netlink-task,bogo/s,60,native,5.812e+05,5.794e+05
 sng-netlink-task,bogo/s,60,off,8.889e+05,8.624e+05
-sng-netlink-task,bogo/s,60,on,8.981e+05,8.847e+05
+sng-netlink-task,bogo/s,60,on,8.942e+05,8.932e+05
+sng-netlink-task,bogo/s,60,on-first,8.981e+05,8.847e+05
 sng-netlink-task,bogo/s,64,native,5.731e+05,5.735e+05
 sng-netlink-task,bogo/s,64,off,8.579e+05,8.82e+05
-sng-netlink-task,bogo/s,64,on,8.84e+05,8.511e+05
+sng-netlink-task,bogo/s,64,on,8.943e+05,8.795e+05
+sng-netlink-task,bogo/s,64,on-first,8.84e+05,8.511e+05
 sng-sockfd,bogo/s,1,native,3.124e+05,3.115e+05
 sng-sockfd,bogo/s,1,off,3.135e+05,3.185e+05
-sng-sockfd,bogo/s,1,on,3.095e+05,3.145e+05
+sng-sockfd,bogo/s,1,on,3.151e+05,3.172e+05
+sng-sockfd,bogo/s,1,on-first,3.095e+05,3.145e+05
 sng-sockfd,bogo/s,2,native,5.123e+05,4.995e+05
 sng-sockfd,bogo/s,2,off,5.577e+05,5.129e+05
-sng-sockfd,bogo/s,2,on,4.98e+05,4.753e+05
+sng-sockfd,bogo/s,2,on,5.735e+05,5.026e+05
+sng-sockfd,bogo/s,2,on-first,4.98e+05,4.753e+05
 sng-sockfd,bogo/s,4,native,8.222e+05,8.274e+05
 sng-sockfd,bogo/s,4,off,8.093e+05,8.164e+05
-sng-sockfd,bogo/s,4,on,7.691e+05,7.476e+05
+sng-sockfd,bogo/s,4,on,8.101e+05,8.068e+05
+sng-sockfd,bogo/s,4,on-first,7.691e+05,7.476e+05
 sng-sockfd,bogo/s,6,native,9.591e+05,9.764e+05
 sng-sockfd,bogo/s,6,off,9.481e+05,9.698e+05
-sng-sockfd,bogo/s,6,on,7.732e+05,7.792e+05
+sng-sockfd,bogo/s,6,on,8.782e+05,8.805e+05
+sng-sockfd,bogo/s,6,on-first,7.732e+05,7.792e+05
 sng-sockfd,bogo/s,8,native,1.017e+06,1.029e+06
 sng-sockfd,bogo/s,8,off,1.026e+06,1.039e+06
-sng-sockfd,bogo/s,8,on,8.648e+05,8.121e+05
+sng-sockfd,bogo/s,8,on,8.933e+05,8.959e+05
+sng-sockfd,bogo/s,8,on-first,8.648e+05,8.121e+05
 sng-sockfd,bogo/s,12,native,1.041e+06,1.042e+06
 sng-sockfd,bogo/s,12,off,1.033e+06,1.043e+06
-sng-sockfd,bogo/s,12,on,8.641e+05,9.148e+05
+sng-sockfd,bogo/s,12,on,1.131e+06,1.117e+06
+sng-sockfd,bogo/s,12,on-first,8.641e+05,9.148e+05
 sng-sockfd,bogo/s,16,native,1.056e+06,1.054e+06
 sng-sockfd,bogo/s,16,off,1.069e+06,1.075e+06
-sng-sockfd,bogo/s,16,on,1.111e+06,1.056e+06
+sng-sockfd,bogo/s,16,on,1.288e+06,1.289e+06
+sng-sockfd,bogo/s,16,on-first,1.111e+06,1.056e+06
 sng-sockfd,bogo/s,24,native,1.07e+06,1.065e+06
 sng-sockfd,bogo/s,24,off,1.074e+06,1.083e+06
-sng-sockfd,bogo/s,24,on,1.49e+06,1.501e+06
+sng-sockfd,bogo/s,24,on,1.865e+06,1.866e+06
+sng-sockfd,bogo/s,24,on-first,1.49e+06,1.501e+06
 sng-sockfd,bogo/s,32,native,1.057e+06,1.055e+06
 sng-sockfd,bogo/s,32,off,1.054e+06,1.072e+06
-sng-sockfd,bogo/s,32,on,1.527e+06,1.543e+06
+sng-sockfd,bogo/s,32,on,2.007e+06,2.017e+06
+sng-sockfd,bogo/s,32,on-first,1.527e+06,1.543e+06
 sng-sockfd,bogo/s,40,native,1.05e+06,1.021e+06
 sng-sockfd,bogo/s,40,off,1.049e+06,1.064e+06
-sng-sockfd,bogo/s,40,on,1.591e+06,1.57e+06
+sng-sockfd,bogo/s,40,on,2.075e+06,2.059e+06
+sng-sockfd,bogo/s,40,on-first,1.591e+06,1.57e+06
 sng-sockfd,bogo/s,48,native,1.057e+06,9.877e+05
 sng-sockfd,bogo/s,48,off,1.021e+06,1.069e+06
-sng-sockfd,bogo/s,48,on,1.631e+06,1.628e+06
+sng-sockfd,bogo/s,48,on,2.118e+06,2.071e+06
+sng-sockfd,bogo/s,48,on-first,1.631e+06,1.628e+06
 sng-sockfd,bogo/s,56,native,1.046e+06,1.053e+06
 sng-sockfd,bogo/s,56,off,1.065e+06,1.076e+06
-sng-sockfd,bogo/s,56,on,1.667e+06,1.675e+06
+sng-sockfd,bogo/s,56,on,2.109e+06,2.133e+06
+sng-sockfd,bogo/s,56,on-first,1.667e+06,1.675e+06
 sng-sockfd,bogo/s,60,native,1.062e+06,1.028e+06
 sng-sockfd,bogo/s,60,off,1.065e+06,1.081e+06
-sng-sockfd,bogo/s,60,on,1.687e+06,1.681e+06
+sng-sockfd,bogo/s,60,on,2.159e+06,2.144e+06
+sng-sockfd,bogo/s,60,on-first,1.687e+06,1.681e+06
 sng-sockfd,bogo/s,64,native,1.053e+06,1.056e+06
 sng-sockfd,bogo/s,64,off,1.03e+06,1.084e+06
-sng-sockfd,bogo/s,64,on,1.709e+06,1.689e+06
+sng-sockfd,bogo/s,64,on,2.142e+06,2.177e+06
+sng-sockfd,bogo/s,64,on-first,1.709e+06,1.689e+06

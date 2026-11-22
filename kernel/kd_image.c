@@ -440,6 +440,7 @@ static long kd_image_load(struct kd_image_load __user *uarg)
 	WRITE_ONCE(site->bad, 0);
 	atomic_set(&site->miss_budget, KD_MISS_BUDGET);
 	atomic_set(&site->hb_budget, 256);
+	atomic_set(&site->rg_budget, 256);
 	raw_spin_lock_irqsave(&kd_site_switch, flags);
 	WRITE_ONCE(site->entry_saved, site->img->text + l.entry_off);
 	WRITE_ONCE(site->offs, 0);
@@ -767,6 +768,7 @@ static long kd_set_enable(u32 __user *uarg)
 			hlist_for_each_entry(s, &kd_sites[b], hash) {
 				atomic_set(&s->miss_budget, KD_MISS_BUDGET);
 				atomic_set(&s->hb_budget, 256);
+				atomic_set(&s->rg_budget, 256);
 			}
 		mutex_unlock(&kd_image_mutex);
 		static_branch_enable(&kd_delegation);

@@ -34,6 +34,14 @@
  * hb_region when it is taken with the region actually open.
  */
 #define KD_X_REGION		0x20000
+/*
+ * Set by kd_exec_one() in the report of a KD_X_REGION exit that was taken
+ * with the region open (never by the translator): KD_EV_HANDBACK then
+ * carries, above bit 32, the preempt count's excess (16 bits) and whether
+ * the section had turned interrupts off (bit 48), as a completion inside a
+ * region does.
+ */
+#define KD_X_OPEN		0x40000
 
 enum kd_op {
 	KD_OP_NONE = 0,

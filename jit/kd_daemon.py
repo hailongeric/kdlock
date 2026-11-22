@@ -50,7 +50,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from kdjit.kernel import (Device, KernelView, KD_EV_MISS_CODE, KD_EV_MISS_IND,  # noqa: E402
                           KD_EV_MISS_RET, KD_EV_REQUEST, KD_EV_SITE_OFF, KD_EV_TEXT_GONE,
-                          KD_EV_HANDBACK, KD_X_UNLOCK)
+                          KD_EV_HANDBACK, KD_X_OPEN, KD_X_UNLOCK)
 from kdjit.translator import Learned, TranslationError, Translator  # noqa: E402
 
 
@@ -169,6 +169,14 @@ class Daemon:
                     # whether interrupts were off (kd_exec_one()).
                     print("site %#x: completed inside a region at %s, exit %#x, preempt count +%#x, "
                           "interrupts %s" % (site, self._where(ip), target & 0xffffffff,
+                                             (target >> 32) & 0xffff,
+                                             "off" if (target >> 48) & 1 else "on"))
+                elif target & KD_X_OPEN:
+                    # The rest of the region runs on the origin's CPU: what
+                    # the section did to the executor's per-CPU data stays
+                    # there (a per-CPU lock byte stays set).
+                    print("site %#x: handback with a region open at %s, exit %#x, preempt count +%#x, "
+                          "interrupts %s" % (site, self._where(ip), target & 0xffffffff & ~KD_X_OPEN,
                                              (target >> 32) & 0xffff,
                                              "off" if (target >> 48) & 1 else "on"))
                 else:

@@ -297,12 +297,25 @@ static void kd_rcu_sync(int base, int target)
 }
 
 static void kd_report_exit(struct kd_regs *r, u32 x, unsigned long ip,
-			   unsigned long aux)
+			   unsigned long aux, unsigned long open)
 {
 	struct kd_site *site = r->site;
 	u32 type, kind = KD_X_KIND(x);
 	unsigned long target = 0;
 
+	/*
+	 * Taken with a per-CPU region open: say where, whatever the kind
+	 * (a miss is reported for learning as well, below). Its own budget,
+	 * so that the frontiers of every section cannot use it up.
+	 */
+	if (unlikely(x & KD_X_OPEN)) {
+		if (atomic_add_unless(&site->rg_budget, -1, 0))
+			kd_event_push(KD_EV_HANDBACK, site->rip, ip, open | x);
+		x &= ~KD_X_OPEN;
+		if (kind != KD_X_MISS_CODE && kind != KD_X_MISS_IND &&
+		    kind != KD_X_MISS_RET)
+			return;
+	}
 	switch (kind) {
 	case KD_X_MISS_CODE:
 		type = KD_EV_MISS_CODE;
@@ -428,7 +441,7 @@ static bool kd_exec_one(void *root, struct kd_node *n, const struct kd_family *f
 	struct kd_regs *r = n->regs;
 	void *code = n->entry;
 	void *resume;
-	unsigned long flags, ip, aux, if0;
+	unsigned long flags, ip, aux, if0, open;
 	unsigned int kind, op, level = r->nroots;
 	bool done = false, native = true, bh = false, planned = false;
 	int pc0, d, i, ret, rcu0;
@@ -646,12 +659,17 @@ static bool kd_exec_one(void *root, struct kd_node *n, const struct kd_family *f
 		 * run shows whether this happened (an upper bound: an inner
 		 * lock held at the exit also raises the count).
 		 */
+		open = 0;
 		if (unlikely(x & KD_X_REGION) &&
 		    (preempt_count() != pc0 ||
-		     ((if0 & X86_EFLAGS_IF) && irqs_disabled())))
+		     ((if0 & X86_EFLAGS_IF) && irqs_disabled()))) {
 			kd_stat_inc(kc, KD_STAT_HB_REGION);
+			open = ((unsigned long)((preempt_count() - pc0) & 0xffff) << 32) |
+			       ((unsigned long)((if0 & X86_EFLAGS_IF) && irqs_disabled()) << 48);
+			x |= KD_X_OPEN;
+		}
 		r->rip = ip;
-		kd_report_exit(r, x, ip, aux);
+		kd_report_exit(r, x, ip, aux, open);
 		break;
 	}
 
