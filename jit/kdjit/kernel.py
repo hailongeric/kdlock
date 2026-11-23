@@ -39,7 +39,8 @@ KD_IOC_SITE_DROP = _ioc(_IOC_WRITE, 5, struct.calcsize(SITE_FMT))
 KD_IOC_ENABLE = _ioc(_IOC_WRITE, 6, 4)
 KD_IOC_TEXT = _ioc(_IOC_READ | _IOC_WRITE, 7, struct.calcsize(TEXT_FMT))
 
-KD_ABI_VERSION = 5
+KD_ABI_VERSION = 6
+KD_INFO_PCPU_WAITER = 1   # kd_info.flags: per-CPU accesses through %fs (kd_pcpu_waiter)
 
 # Exit codes (kd_uapi.h).
 KD_X_UNLOCK, KD_X_ACQUIRE, KD_X_MISS_CODE, KD_X_MISS_IND = 1, 2, 3, 4
@@ -66,6 +67,7 @@ class Info:
          self.pcpu_root, self.pcpu_exit_ip, self.pcpu_resume, self.pcpu_aux,
          self.pcpu_exit_code, self.src_current_task, self.src_stack_canary,
          self.src_stack_top, self.pcpu_anc) = f[2:15]
+        self.flags = f[15]
         syms = f[19:]
         # addr -> (class, op, alternative entry for generated code)
         self.syms = {syms[4 * i]: (syms[4 * i + 2], syms[4 * i + 3], syms[4 * i + 1])

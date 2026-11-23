@@ -722,6 +722,7 @@ static long kd_get_info(struct kd_info __user *uarg)
 	if (!info)
 		return -ENOMEM;
 	info->abi = KD_ABI_VERSION;
+	info->flags = kd_pcpu_waiter ? KD_INFO_PCPU_WAITER : 0;
 	info->jit_exit = (unsigned long)kd_jit_exit;
 	info->pcpu_task = KD_PCPU(task);
 	info->pcpu_canary = KD_PCPU(canary);

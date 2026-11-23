@@ -19,6 +19,8 @@
 #include <linux/bottom_half.h>
 #include <linux/hardirq.h>
 #include <linux/kallsyms.h>
+#include <linux/sched/clock.h>
+#include <asm/fsgsbase.h>
 #include <linux/workqueue.h>
 #include <asm/processor.h>
 #include <asm/processor-flags.h>
@@ -204,6 +206,132 @@ static_assert(sizeof(struct kd_node) == SMP_CACHE_BYTES);
 static_assert(sizeof(struct kd_regs) <= 4 * SMP_CACHE_BYTES);	/* kd_session() prefetches four lines */
 static_assert(offsetof(struct kd_cpu, xs_hint) + 8 <= KD_BLOCK);
 static_assert(!(offsetof(struct kd_cpu, nodes) % KD_BLOCK));
+
+/*
+ * Per-CPU data of a delegated section (kd_pcpu_waiter, boot only).
+ *
+ * The section's own code addresses per-CPU data through %gs. Executed on
+ * the combiner's CPU, those accesses used the combiner's per-CPU data, and
+ * every per-CPU region a section left open at a handback was left on the
+ * wrong CPU (obj_stock, memcg_stock; TRANSLATOR.md 3a). With
+ * kd_pcpu_waiter the translator rewrites the %gs prefix of the copied
+ * instructions to %fs, and kd_exec_one() points the FS base at the
+ * origin's per-CPU area while the copy runs: the section sees the CPU it
+ * was called on, current, canary and stack top, and a
+ * region open at a handback is the origin's own. The preempt count is the
+ * exception: the copy keeps counting on the executor (the translator leaves
+ * %gs on __preempt_count) and pc_delta carries it over, because the
+ * origin's CPU changes its own count on every interrupt with instructions
+ * that are atomic only against itself. %gs stays the executor's,
+ * for its interrupts, its native callees and the generated code's own
+ * bookkeeping. FS is not used by kernel code; its user value is saved and
+ * put back around every run of the copy, which cannot be preempted.
+ *
+ * That makes the origin's CPU part of the section. So the origin is
+ * pinned before its section runs: the head asks it to stay (kd_freeze_req())
+ * and waits for its answer (kd_freeze_poll()); from then on it spins in
+ * place with preemption disabled, does not sleep (a sleepable-class waiter
+ * no longer withdraws), is not scheduled away or migrated, until the
+ * section is done or handed back. Its interrupt state is left as it is,
+ * and a section is delegated only to a combiner in the same interrupt
+ * state (kd_ctx_compatible()). With interrupts on, a handler on the
+ * origin's CPU may touch per-CPU data the copy uses, as it may in the
+ * native section: nothing is guaranteed there either. NMIs are not
+ * considered. Nesting is
+ * unchanged: an inner lock's combiner that runs the continuation further
+ * uses the same origin CPU (kd_regs.ocpu), which stays pinned meanwhile.
+ * What only the origin's CPU can do (TLB and other privileged
+ * instructions, IPIs) is a frontier as before and goes back to it.
+ */
+bool kd_pcpu_waiter __ro_after_init = true;
+core_param(kd_pcpu_waiter, kd_pcpu_waiter, bool, 0444);
+/*
+ * The pinning handshake (kd_freeze_req(), kd_freeze_wait()). A queued
+ * waiter that published its section already spins in place with
+ * preemption disabled, and a claimed sleepable-class waiter does not
+ * withdraw (->claim, kd_node_abandon()), so with the waiter's interrupts
+ * left alone the answer adds nothing but a cache-line round trip per
+ * section. Off by default since 2026-11-23; 1 asks and waits again.
+ */
+static bool kd_pin_ack __read_mostly;
+core_param(kd_pin_ack, kd_pin_ack, bool, 0644);
+
+/* Session head: ask @n's waiter to stay pinned (@on) or let it go. */
+static __always_inline void kd_freeze_req(struct kd_node *n, bool on)
+{
+	u16 r = READ_ONCE(n->fz_req);
+
+	if ((r & 1) != on)
+		WRITE_ONCE(n->fz_req, r + 1);
+}
+
+/*
+ * Session head: wait until @n's waiter has answered. It polls its node
+ * while it waits, so this takes a cache-line round trip, or the time of an
+ * interrupt handler it is in. The bound (a second) is only for errors: a
+ * waiter that never answers. Returns false then; the session ends and the
+ * waiter becomes the head.
+ */
+#define KD_FREEZE_NS		NSEC_PER_SEC
+
+static bool kd_freeze_wait(struct kd_node *n)
+{
+	u16 r = READ_ONCE(n->fz_req);
+	u64 end = 0;
+	unsigned int i;
+
+	for (i = 1;; i++) {
+		if (smp_load_acquire(&n->fz_ack) == r)
+			return true;
+		if (!(i & 1023)) {
+			u64 now = local_clock();
+
+			if (!end) {
+				end = now + KD_FREEZE_NS;
+			} else if (now > end) {
+				WARN_ONCE(1, "kdlock: waiter did not answer for 1 s (node %px)\n", n);
+				return false;
+			}
+		}
+		cpu_relax();
+	}
+}
+
+/* Session head: @n will not be executed by this session after all. */
+static __always_inline void kd_unclaim(struct kd_node *n)
+{
+	WRITE_ONCE(n->claim, false);
+	if (kd_pin_ack)
+		kd_freeze_req(n, false);
+}
+
+/*
+ * Waiter: answer the head's request, if there is a new one. The waiter
+ * spins here with preemption disabled in any case; the answer tells the
+ * head that it is in this loop and stays (a sleepable-class waiter checks
+ * ->claim before it withdraws).
+ */
+static __always_inline void kd_freeze_poll(struct kd_node *me)
+{
+	u16 r = READ_ONCE(me->fz_req);
+
+	if (unlikely(r != READ_ONCE(me->fz_ack)))
+		smp_store_release(&me->fz_ack, r);
+}
+
+/* Waiter: wait for the state to leave KD_N_WAIT, answering requests. */
+static u32 kd_wait_state(struct kd_node *me)
+{
+	u32 st;
+
+	for (;;) {
+		st = smp_load_acquire(&me->state);
+		if (st != KD_N_WAIT)
+			return st;
+		kd_freeze_poll(me);
+		cpu_relax();
+	}
+}
 
 /* Called from the stubs on the caller's own stack to drop the internal pin. */
 noinline void kd_unpin(void)
@@ -576,7 +704,7 @@ static bool kd_exec_one(void *root, struct kd_node *n, const struct kd_family *f
 	struct kd_regs *r = n->regs;
 	void *code = n->entry;
 	void *resume;
-	unsigned long flags, ip, aux, if0, open;
+	unsigned long flags, ip, aux, if0, open, fs0 = 0, fsw = 0;
 	unsigned int kind, op, level = r->nroots;
 	bool done = false, native = true, bh = false, planned = false;
 	int pc0, d, i, ret, rcu0;
@@ -598,6 +726,15 @@ static bool kd_exec_one(void *root, struct kd_node *n, const struct kd_family *f
 	 * the count from reaching zero, where that release would try to
 	 * reschedule the executor in the middle of somebody else's stack.
 	 */
+	/*
+	 * The combiner runs every delegated section with preemption
+	 * disabled: its sessions start from the lock paths with preemption
+	 * off, and the pin keeps it so whatever the section's native callees
+	 * release. With kd_pcpu_waiter that is also what makes the FS switch
+	 * safe: a context switch would save the origin's per-CPU base as this
+	 * task's user FS base.
+	 */
+	WARN_ON_ONCE(kd_pcpu_waiter && preemptible());
 	__preempt_count_add(KD_EXEC_PIN);
 	pc0 = preempt_count();
 	lb0 = kd_lockbyte_mask();	/* per-CPU lock bytes held before the section */
@@ -609,6 +746,10 @@ static bool kd_exec_one(void *root, struct kd_node *n, const struct kd_family *f
 	r->nroots = level + 1;
 	r->released &= ~BIT(level);
 	kc->depth++;
+	if (kd_pcpu_waiter) {
+		fs0 = x86_fsbase_read_cpu();
+		fsw = per_cpu_offset(r->ocpu);
+	}
 
 	for (;;) {
 		/* Set up every time: a nested session reuses these fields. */
@@ -619,7 +760,14 @@ static bool kd_exec_one(void *root, struct kd_node *n, const struct kd_family *f
 		kc->anc = level;
 		WRITE_ONCE(kc->task, r->task);
 
-		kd_jit_enter(r, code);
+		if (kd_pcpu_waiter) {
+			/* The origin's per-CPU area for the copy's %fs accesses. */
+			x86_fsbase_write_cpu(fsw);
+			kd_jit_enter(r, code);
+			x86_fsbase_write_cpu(fs0);
+		} else {
+			kd_jit_enter(r, code);
+		}
 
 		WRITE_ONCE(kc->task, NULL);
 		/* Whoever continues it, here or elsewhere, starts from this. */
@@ -903,9 +1051,16 @@ static bool kd_exec_one(void *root, struct kd_node *n, const struct kd_family *f
  * The executor never enables interrupts it had disabled itself: if it
  * holds interrupt-safe locks, a section that expects interrupts on would
  * open a window for a handler to deadlock on them.
+ *
+ * With kd_pcpu_waiter only the same interrupt state on both sides is
+ * delegated (the user's rule of 2026-11-23): the waiter's, saved in its
+ * packet when it published it, and this CPU's now. Neither side changes
+ * its interrupt state for the other.
  */
 static bool kd_ctx_compatible(const struct kd_regs *r)
 {
+	if (kd_pcpu_waiter)
+		return (!(r->rflags & X86_EFLAGS_IF)) == irqs_disabled();
 	return !(irqs_disabled() && (r->rflags & X86_EFLAGS_IF));
 }
 
@@ -1290,7 +1445,7 @@ static bool kd_session(struct kd_qlock *q, struct kd_node *me, void *root,
 			 * in the queue later frees it as usual.
 			 */
 			if (claimed == n) {
-				WRITE_ONCE(n->claim, false);
+				kd_unclaim(n);
 				claimed = NULL;
 			}
 			kd_q_detach(q, me, n);
@@ -1315,8 +1470,10 @@ static bool kd_session(struct kd_qlock *q, struct kd_node *me, void *root,
 			 */
 			if (claimed != n) {
 				if (claimed)
-					WRITE_ONCE(claimed->claim, false);
+					kd_unclaim(claimed);
 				WRITE_ONCE(n->claim, true);
+				if (kd_pin_ack)
+					kd_freeze_req(n, true);
 				claimed = n;
 			}
 			smp_mb();
@@ -1327,8 +1484,18 @@ static bool kd_session(struct kd_qlock *q, struct kd_node *me, void *root,
 				smp_store_release(&n->state, KD_N_FREE);
 				continue;
 			}
-			claimed = NULL;		/* ours now: nothing to take back */
+		} else if (kd_pin_ack && claimed != n) {
+			if (claimed)
+				kd_unclaim(claimed);
+			kd_freeze_req(n, true);
+			claimed = n;
 		}
+		/* The origin must be pinned while its section runs (kd_pcpu_waiter). */
+		if (kd_pin_ack && !kd_freeze_wait(n)) {
+			kd_stat_inc(kc, KD_STAT_STOP_CTX);
+			break;		/* claimed == n: let go below */
+		}
+		claimed = NULL;		/* ours now: nothing to take back */
 		/*
 		 * Warm the next waiter while this one runs, without loading
 		 * through its lines: a dependent load here (node, then packet,
@@ -1348,12 +1515,21 @@ static bool kd_session(struct kd_qlock *q, struct kd_node *me, void *root,
 			/*
 			 * Announce the next waiter instead of prefetching its
 			 * node: the store asks for the line while this section
-			 * runs and nothing waits for it.
+			 * runs and nothing waits for it. With kd_pcpu_waiter it
+			 * is pinned now, so it is ready when its turn comes.
 			 */
 			WRITE_ONCE(nn->claim, true);
+			if (kd_pin_ack && READ_ONCE(nn->entry))
+				kd_freeze_req(nn, true);
 			claimed = nn;
 		} else if (nn) {
-			prefetch(nn);
+			if (kd_pin_ack && READ_ONCE(nn->entry)) {
+				/* Pin the next one while this section runs. */
+				kd_freeze_req(nn, true);
+				claimed = nn;
+			} else {
+				prefetch(nn);
+			}
 			/*
 			 * Spin class only. Measured A/B in one boot: spin
 			 * +1-3% at 8-32 workers. The sleepable class gains
@@ -1393,7 +1569,7 @@ static bool kd_session(struct kd_qlock *q, struct kd_node *me, void *root,
 			}
 			/* While this CPU still is the only head. */
 			if (claimed) {
-				WRITE_ONCE(claimed->claim, false);
+				kd_unclaim(claimed);
 				claimed = NULL;
 			}
 			if (xowner && !hold.no_offer &&
@@ -1414,7 +1590,7 @@ static bool kd_session(struct kd_qlock *q, struct kd_node *me, void *root,
 		}
 	}
 	if (claimed)
-		WRITE_ONCE(claimed->claim, false);
+		kd_unclaim(claimed);
 	if (first)
 		kd_q_splice_front(q, me, first, last);
 	/*
@@ -1498,6 +1674,7 @@ static void kd_prepare_offer(struct kd_cpu *kc, struct kd_node *me)
 	r->xoffers = 0;
 	r->xs_root = NULL;
 	r->rcu_depth = rcu_preempt_depth();
+	r->ocpu = smp_processor_id();
 	me->regs = r;
 	kd_stat_inc(kc, KD_STAT_OFFERED);
 	return;
@@ -1553,6 +1730,8 @@ static __always_inline void kd_node_init(struct kd_node *n, int cpu, int idx)
 	n->nid = numa_node_id();
 	n->claim = false;
 	n->passed = 0;
+	n->fz_req = 0;
+	n->fz_ack = 0;
 	WRITE_ONCE(n->state, KD_N_WAIT);
 }
 
@@ -1739,7 +1918,7 @@ int kd_wait_spin(struct kd_qlock *q, void *root, const struct kd_family *f,
 	if (kd_q_enqueue(q, me, false)) {
 		if (me->regs == &kc->regs && (READ_ONCE(kd_cldemote) & 3))
 			kd_demote_packet(me->regs, READ_ONCE(kd_cldemote));
-		st = smp_cond_load_acquire(&me->state, VAL != KD_N_WAIT);
+		st = kd_wait_state(me);
 		if (st == KD_N_RESUME) {
 			me->entry = NULL;
 			kd_nr_nodes(kc)--;
@@ -1788,7 +1967,7 @@ int kd_wait_spin(struct kd_qlock *q, void *root, const struct kd_family *f,
 		if (st == KD_N_HBACK)
 			continue;
 		if (st == KD_N_WAIT)
-			st = smp_cond_load_acquire(&me->state, VAL != KD_N_WAIT);
+			st = kd_wait_state(me);
 		if (st == KD_N_RESUME) {
 			me->entry = NULL;
 			kd_nr_nodes(kc)--;
@@ -1959,6 +2138,7 @@ again:
 			st = READ_ONCE(me->state);
 			if (st != KD_N_WAIT)
 				break;
+			kd_freeze_poll(me);
 			if (need_resched() ||
 			    (offer && !(spins % KD_OWNER_POLL) && !kd_mutex_can_spin(m))) {
 				/* Announced: its section is about to run. */

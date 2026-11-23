@@ -45,7 +45,7 @@ from collections import defaultdict
 import capstone
 from capstone import x86_const as X
 
-from .kernel import (MASK64, KD_X_REGION, KD_SYM_ACQUIRE, KD_SYM_LOCAL, KD_SYM_NESTED, KD_SYM_UNLOCK,
+from .kernel import (MASK64, KD_X_REGION, KD_INFO_PCPU_WAITER, KD_SYM_ACQUIRE, KD_SYM_LOCAL, KD_SYM_NESTED, KD_SYM_UNLOCK,
                      KD_X_ACQUIRE,
                      KD_X_FRONTIER, KD_X_MISS_CODE, KD_X_MISS_IND, KD_X_MISS_RET, KD_X_TAIL,
                      KD_X_UNLOCK, KD_X_UNLOCK_ANC)
@@ -108,6 +108,7 @@ DEFAULT_CONFIG = {
         "schedule_hrtimeout", "schedule_hrtimeout_range", "schedule_hrtimeout_range_clock",
         "preempt_schedule", "preempt_schedule_notrace", "preempt_schedule_common",
         "preempt_schedule_irq", "io_schedule", "io_schedule_timeout", "yield",
+
         "msleep", "msleep_interruptible", "usleep_range_state",
         "__switch_to", "__switch_to_asm", "do_exit", "make_task_dead", "panic",
         "__stack_chk_fail", "_copy_from_user", "_copy_to_user",
@@ -195,6 +196,18 @@ _LEGACY_PREFIXES = frozenset((0x26, 0x2E, 0x36, 0x3E, 0x64, 0x65, 0x66, 0x67, 0x
 
 class TranslationError(Exception):
     pass
+
+
+def _gs_to_fs(raw):
+    """Turn the %gs segment prefix of an instruction into %fs."""
+    b = bytearray(raw)
+    for i, c in enumerate(b):
+        if c not in _LEGACY_PREFIXES:
+            break
+        if c == 0x65:
+            b[i] = 0x64
+            return bytes(b)
+    raise TranslationError("%%gs operand without a %%gs prefix: %s" % raw.hex())
 
 
 # ---- encoding helpers ---------------------------------------------------------
@@ -335,6 +348,15 @@ class Translator:
         # identity, and writes to the preempt count open and close regions.
         self.pcpu_src = {a for a in (kv.addr_of.get("this_cpu_off"),
                                      kv.addr_of.get("cpu_number")) if a}
+        # kd_pcpu_waiter (kernel/kd_core.c): every per-CPU access of the copy
+        # goes to the origin's CPU through %fs. The copy then sees the CPU
+        # it was called on, task identity included, so nothing is
+        # substituted, and per-CPU regions need no walk: whatever is open at
+        # a handback is the origin's own.
+        self.waiter = bool(getattr(info, "flags", 0) & KD_INFO_PCPU_WAITER)
+        if self.waiter:
+            self.subst = {}
+            self.pcpu_src = set()
         self.preempt_count = kv.addr_of.get("__preempt_count")
         self.region_addrs = set()
         self.pcpu_starts = set()
@@ -451,6 +473,9 @@ class Translator:
         ops = cs.operands
         is_call = cs.id == X.X86_INS_CALL
         is_jmp = cs.id == X.X86_INS_JMP
+        gs_mem = any(op.type == X.X86_OP_MEM and op.mem.segment == X.X86_REG_GS for op in ops)
+        if self.waiter and gs_mem and (is_call or is_jmp):
+            return frontier()           # branch through per-CPU memory: not produced
 
         if is_call or is_jmp:
             ins.falls = False
@@ -554,6 +579,11 @@ class Translator:
             # An operand that cannot be relocated: the origin runs this
             # instruction, the rest of the site stays delegable.
             return frontier()
+        if self.waiter and gs_mem and not self._preempt_ref(cs):
+            # %gs:x -> %fs:x, the origin's per-CPU area. Same length, so a
+            # displacement patch keeps its offset. The preempt count stays
+            # the executor's (_preempt_ref()).
+            ins.raw = _gs_to_fs(ins.raw)
         self._pcpu_note(cs, ins)
         return ins, ()
 
@@ -607,6 +637,34 @@ class Translator:
         if raw[i] == 0x0F and 0x80 <= raw[i + 1] <= 0x8F:
             return raw[i + 1] & 0x0F
         raise TranslationError("unexpected conditional branch encoding %s" % raw.hex())
+
+    def _preempt_ref(self, cs):
+        """Does `cs` address __preempt_count through %gs?
+
+        The origin's CPU changes its own preempt count with plain
+        read-modify-write instructions on every interrupt entry and exit
+        (and the scheduler's need-resched bit), which are atomic only
+        against that CPU. Changed from the executor's CPU at the same time,
+        updates get lost (kdall34: 143 "scheduling while atomic" reports
+        with counts of 0x00010001, 0x7fffffff, 0 in brk1 and mmap1). So the
+        copy keeps counting on the executor, as before kd_pcpu_waiter, and
+        the kernel carries the difference over to the origin (pc_delta).
+        """
+        if not self.preempt_count:
+            return False
+        for op in cs.operands:
+            if op.type != X.X86_OP_MEM or op.mem.segment != X.X86_REG_GS:
+                continue
+            mem = op.mem
+            if mem.base == X.X86_REG_RIP:
+                addr = (cs.address + cs.size + mem.disp) & MASK64
+            elif mem.base == 0 and mem.index == 0:
+                addr = mem.disp & MASK64
+            else:
+                continue
+            if addr == self.preempt_count:
+                return True
+        return False
 
     def _plain_patch(self, cs):
         """Displacement fix-up for an instruction that is otherwise copied.

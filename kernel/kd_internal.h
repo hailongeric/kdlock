@@ -121,6 +121,11 @@ struct kd_regs {
 	 */
 	u8 repair;
 	u16 repair_cpu;
+	/*
+	 * The origin's CPU. With kd_pcpu_waiter the copy's per-CPU accesses
+	 * go to this CPU's area (kd_exec_one() points the FS base at it).
+	 */
+	u16 ocpu;
 	void *roots[KD_MAX_ROOTS];	/* the first two in line 1 */
 	/* ---- lines 2 and 3 ---- */
 	unsigned long rbx, rcx, rdx, rsi, rdi;
@@ -178,6 +183,15 @@ struct kd_node {
 	 * its own node in front of this one (kd_q_local_first()).
 	 */
 	u8		passed;
+	/*
+	 * Pinning handshake (kd_freeze_req(), kd_freeze_poll()): a session
+	 * head that is about to execute this waiter's section, or announces
+	 * that it will, makes fz_req odd; the waiter, spinning in place with
+	 * preemption disabled, acknowledges with fz_ack = fz_req. Only the
+	 * session head writes fz_req, only the waiter fz_ack.
+	 */
+	u16		fz_req;
+	u16		fz_ack;
 } ____cacheline_aligned_in_smp;
 
 #define KD_MAX_NODES	4
@@ -324,6 +338,7 @@ extern bool kd_numa;
 extern bool kd_adapt;
 extern unsigned int kd_deleg_enter, kd_deleg_enter_sleep, kd_deleg_exit;
 bool kd_hot(const void *lock);
+extern bool kd_pcpu_waiter;
 extern unsigned int kd_xchg;
 
 /*

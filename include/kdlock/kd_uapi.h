@@ -9,7 +9,7 @@
 #include <linux/types.h>
 #include <linux/ioctl.h>
 
-#define KD_ABI_VERSION		5
+#define KD_ABI_VERSION		6
 
 /* ---- exit codes written by generated code ----------------------------- */
 
@@ -83,6 +83,13 @@ struct kd_sym {
 
 #define KD_MAX_SYMS		96
 
+/*
+ * kd_info.flags. KD_INFO_PCPU_WAITER: generated code must address per-CPU
+ * data through %fs, which the kernel points at the origin's per-CPU area
+ * while it runs a section (kd_pcpu_waiter); %gs stays the executor's.
+ */
+#define KD_INFO_PCPU_WAITER	1
+
 struct kd_info {
 	__u32 abi;
 	__u32 nr_syms;
@@ -101,7 +108,8 @@ struct kd_info {
 	__u64 src_stack_canary;
 	__u64 src_stack_top;
 	__u64 pcpu_anc;			/* u32: number of outer session roots of the running section */
-	__u64 reserved[4];
+	__u64 flags;			/* KD_INFO_* */
+	__u64 reserved[3];
 	struct kd_sym syms[KD_MAX_SYMS];
 };
 
