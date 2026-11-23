@@ -26,11 +26,18 @@ pass() {	# pass MODE TAG [WORKERS]
 	WORKERS="$w" bash $R/plain-20261119-64cpu/ivm_apps.sh $1 $2 leveldb > $O/$2-ldb.out 2>&1; check "$2 leveldb"
 	NS="$w" PN=999 bash $R/paper-apps-20261120-64cpu/cases.sh $1 $2 fio > $O/$2-fio.out 2>&1; check "$2 fio"
 }
+# DA_MODE=native: the native pass only (on the native twin). DA_PROF=0: no
+# profiles.
 check "$T start $(uname -r)"
+if [ "${DA_MODE:-kd}" = native ]; then
+	pass native $T-native
+	echo "DA_DONE $(date +%F_%T)" >> $O/$T.txt
+	exit 0
+fi
 pass off $T-off
-bash $S/prof_pass.sh off $T-p > $O/$T-prof-off.out 2>&1; check "$T prof off"
+[ "${DA_PROF:-1}" = 1 ] && { bash $S/prof_pass.sh off $T-p > $O/$T-prof-off.out 2>&1; check "$T prof off"; }
 rm -f $KD_STATE
 for i in 1 2 3; do pass on $T-learn$i "16 48 64"; done
 pass on $T-on
-bash $S/prof_pass.sh on $T-p > $O/$T-prof-on.out 2>&1; check "$T prof on"
+[ "${DA_PROF:-1}" = 1 ] && { bash $S/prof_pass.sh on $T-p > $O/$T-prof-on.out 2>&1; check "$T prof on"; }
 echo "DA_DONE $(date +%F_%T)" >> $O/$T.txt

@@ -130,6 +130,14 @@ struct kd_regs {
 	 */
 	u8 pinned;
 	u16 repair_cpu;
+	/*
+	 * The origin waits with interrupts off (it published from an _irq or
+	 * _irqsave entry, or with interrupts off already). It then cannot
+	 * answer an IPI, and the copy must not run a TLB shootdown or other
+	 * cross-CPU call that waits for it (the guard of the native flush
+	 * call reads bit 1 of kd_cpu.pinned).
+	 */
+	u8 wait_irqoff;
 	void *roots[KD_MAX_ROOTS];	/* the first two in line 1 */
 	/* ---- lines 2 and 3 ---- */
 	unsigned long rbx, rcx, rdx, rsi, rdi;
@@ -309,7 +317,10 @@ struct kd_cpu {
 	 * lock word before the release.
 	 */
 	u32		xcount;
-	/* ->pinned of the packet being executed (generated code reads it). */
+	/*
+	 * Of the packet being executed, for generated code: bit 0 ->pinned,
+	 * bit 1 ->wait_irqoff.
+	 */
 	u32		pinned;
 	/*
 	 * Sleepable-class lock the task that last resumed here holds with such

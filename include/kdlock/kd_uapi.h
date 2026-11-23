@@ -106,7 +106,7 @@ struct kd_info {
 	__u64 src_stack_canary;
 	__u64 src_stack_top;
 	__u64 pcpu_anc;			/* u32: number of outer session roots of the running section */
-	__u64 pcpu_pinned;		/* u32: the running section's origin was pinned (kd_regs.pinned) */
+	__u64 pcpu_pinned;		/* u32: bit 0 origin pinned (kd_regs.pinned), bit 1 origin waits with interrupts off */
 	__u64 reserved[3];
 	struct kd_sym syms[KD_MAX_SYMS];
 };

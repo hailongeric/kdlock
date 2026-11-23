@@ -110,6 +110,16 @@ DEFAULT_CONFIG = {
     # the redirected identity (current task, canary, stack top) and the
     # preempt count, which already are the origin's.
     "pinned_guard": "all",
+    # TLB shootdowns the copy calls natively on the executor instead of
+    # handing the section back (2026-11-23). flush_tlb_mm_range(mm, ...)
+    # acts for the mm it is given from whatever CPU runs it: it flushes
+    # this CPU's TLB if this CPU has the mm loaded and sends IPIs to the
+    # other CPUs in mm_cpumask(mm), the origin's among them, and waits
+    # for them. The origin spins in its wait and answers the IPI if it
+    # waits with interrupts on; a guard hands the section back in front of
+    # the call when it does not (bit 1 of kd_cpu.pinned, kd_regs.wait_irqoff).
+    # Interrupts must be on for the shootdown, natively as in the copy.
+    "native_flush": ["flush_tlb_mm_range"],
     # A per-CPU access whose variable is not known statically: %gs with a
     # register (this_cpu_*() of a dynamically allocated variable: percpu
     # refcounts and counters, slab CPU caches), and this_cpu_ptr() whose
@@ -163,7 +173,9 @@ DEFAULT_CONFIG = {
         # TLB shootdown and cross-CPU calls. They act on "this CPU" (the
         # executor) and may wait for other CPUs, among them the origin's,
         # which may be waiting with interrupts off for a spin-class lock.
-        "flush_tlb_mm_range", "flush_tlb_kernel_range", "flush_tlb_multi",
+        # flush_tlb_mm_range() itself is "native_flush" (below) unless
+        # that list is emptied.
+        "flush_tlb_kernel_range", "flush_tlb_multi",
         "native_flush_tlb_multi", "arch_tlbbatch_flush", "flush_tlb_all",
         "smp_call_function_many_cond", "smp_call_function_single",
         "smp_call_function_any", "on_each_cpu_cond_mask",
@@ -316,7 +328,7 @@ def _loc(addr):
 
 class Ins:
     __slots__ = ("addr", "size", "raw", "kind", "target", "op", "falls", "depth",
-                 "reg", "mem", "patch", "pcpu", "plevel", "pdec", "orig", "guard")
+                 "reg", "mem", "patch", "pcpu", "plevel", "pdec", "orig", "guard", "irqguard")
 
     def __init__(self, addr, raw, depth):
         self.addr = addr
@@ -332,6 +344,7 @@ class Ins:
         self.patch = None       # (disp_offset, new_target, absolute) for plain instructions
         self.pcpu = False       # derives this CPU's identity (per-CPU base or CPU number)
         self.guard = False      # per-CPU access behind the pinned-origin guard (_pinned_guard)
+        self.irqguard = False   # native TLB shootdown behind the origin's interrupt guard
         self.plevel = 0         # +1 opens a preempt/IRQ-off region, -1 closes one
         self.orig = None        # native target of a nested-class lock call
         self.pdec = False       # decrements the preempt count (sets ZF at zero)
@@ -410,6 +423,9 @@ class Translator:
             if cls == KD_SYM_LOCAL:
                 return "native", 0
         names = self.kv.names(target)
+        if getattr(self.info, "pcpu_pinned", 0) and \
+                any(n in self.cfg["native_flush"] for n in names):
+            return "native_flush", 0
         for name in names:
             if name in self.skip:
                 return "skip", 0
@@ -520,6 +536,13 @@ class Translator:
                 elif cls == "native":
                     ins.kind = "native_call" if is_call else "native_tail"
                     ins.falls = is_call
+                elif cls == "native_flush":
+                    # A TLB shootdown run here (cfg["native_flush"]),
+                    # behind the guard for an origin that waits with
+                    # interrupts off (_irq_guard()).
+                    ins.kind = "native_call" if is_call else "native_tail"
+                    ins.falls = is_call
+                    ins.irqguard = True
                 elif cls == "nested":
                     # A real call, so a contended exit finds its continuation
                     # (the return address in this image) on the stack.
@@ -826,6 +849,17 @@ class Translator:
         self._exit(KD_X_FRONTIER | (KD_X_OP_PINNED << 8), ins.addr, cold=True)
         self.guards += 1
         self.guards_pf += live
+
+    def _irq_guard(self, ins):
+        """testb $2, %gs:kd_cpu.pinned; jnz -> frontier exit at `ins`: the
+        origin waits with interrupts off and could not answer the IPIs of
+        the shootdown. The flags are dead at a call."""
+        label = "irqg_%x" % ins.addr
+        self.asm.raw(b"\x65\xf6" + _gs_abs_modrm(self.info.pcpu_pinned) + b"\x02")
+        self._jcc(0x5, label)
+        self.asm.label(label, cold=True)
+        self._exit(KD_X_FRONTIER, ins.addr, cold=True)
+        self.native_flushes += 1
 
     def _pcpu_allowed(self, addr):
         name = self.kv.data_sym(addr).split("+")[0]
@@ -1640,8 +1674,12 @@ class Translator:
             self.asm.raw(ins.raw[:-1] + b"\x02" + b"\xeb\x05")
             self._jmp(self._ref(ins.target))
         elif kind == "native_call":
+            if ins.irqguard:
+                self._irq_guard(ins)
             self._call_native(ins.target)
         elif kind == "native_tail":
+            if ins.irqguard:
+                self._irq_guard(ins)
             self._call_native(ins.target)
             self._ret_chain(ins)
         elif kind == "unlock_call":
@@ -1680,6 +1718,7 @@ class Translator:
         self.asm = Asm()
         self.guards = 0
         self.guards_pf = 0
+        self.native_flushes = 0
         self.missing = set()
         self.ret_pads = set()
 
@@ -1704,6 +1743,7 @@ class Translator:
         image.pcpu_frontiers = self.pcpu_frontiers
         image.guards = self.guards
         image.guards_pf = self.guards_pf
+        image.native_flushes = self.native_flushes
         return image
 
 

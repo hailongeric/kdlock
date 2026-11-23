@@ -1,0 +1,4 @@
+A avg MHz under load 2997.54
+Mon Nov 23 06:08:33 PM UTC 2026
+A avg MHz under load 2803.47
+Mon Nov 23 06:43:01 PM UTC 2026

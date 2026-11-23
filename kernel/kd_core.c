@@ -619,7 +619,7 @@ static bool kd_exec_one(void *root, struct kd_node *n, const struct kd_family *f
 		kc->root = root;
 		kc->anc = level;
 		WRITE_ONCE(kc->task, r->task);
-		kc->pinned = r->pinned;
+		kc->pinned = r->pinned | (r->wait_irqoff << 1);
 
 		kd_jit_enter(r, code);
 
@@ -1547,6 +1547,7 @@ static void kd_prepare_offer(struct kd_cpu *kc, struct kd_node *me, bool spin)
 	r->xs_root = NULL;
 	r->rcu_depth = rcu_preempt_depth();
 	r->pinned = spin && kd_pinned_before(r);
+	r->wait_irqoff = !(r->rflags & X86_EFLAGS_IF);
 	me->regs = r;
 	kd_stat_inc(kc, KD_STAT_OFFERED);
 	return;

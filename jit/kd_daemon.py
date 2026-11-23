@@ -203,8 +203,14 @@ class Daemon:
         memory was touched and it has a TLB to flush)."""
         self.denied[site] = why
         if seconds:
+            # What was learned about the site stays: the denial ends, and a
+            # site that starts again from nothing hands every section back
+            # until it has relearned its paths (it did until 2026-11-23:
+            # mmap's and munmap's sites lost their knowledge each time a
+            # workload that flushes TLBs got them denied).
             self.denied_until[site] = time.monotonic() + seconds
-        self.sites.pop(site, None)
+        else:
+            self.sites.pop(site, None)
         self.dirty.pop(site, None)
         try:
             self.dev.site_drop(site)
@@ -247,6 +253,8 @@ class Daemon:
             del self.denied_until[site]
             del self.denied[site]
             self.offs.pop(site, None)
+            if site in self.sites:
+                self._mark(site)
             if self.args.verbose:
                 print("site %#x (%s): denial over" % (site, self._where(site)))
         if site in self.failed or site in self.denied:
@@ -342,9 +350,10 @@ class Daemon:
             self._deny(site, "translation: %s" % err)
             return
         if self.args.verbose:
-            print("site %#x: %d instructions, %d bytes at %#x, %d pinned guards (%d saving flags)" %
+            print("site %#x: %d instructions, %d bytes at %#x, %d pinned guards (%d saving flags), "
+                  "%d native TLB flushes" %
                   (site, image.insns, len(text), base, getattr(image, "guards", 0),
-                   getattr(image, "guards_pf", 0)))
+                   getattr(image, "guards_pf", 0), getattr(image, "native_flushes", 0)))
             # Per-CPU regions the origin runs (translator _pcpu_spans()).
             for addr, why in image.pcpu_frontiers:
                 print("site %#x: per-CPU frontier at %s: %s" %
@@ -373,7 +382,8 @@ class Daemon:
                 gen = self.kv.sync()
                 for site in ready:
                     del self.dirty[site]
-                    if site in self.sites and site not in self.failed:
+                    if site in self.sites and site not in self.failed and \
+                            site not in self.denied:
                         self.publish(site, gen)
                     # A build takes seconds and a start republishes every
                     # known site: read the ring in between, or the reports

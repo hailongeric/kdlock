@@ -131,3 +131,63 @@ comes from the plain rwsem paths, not from delegation.
 4. No queue to batch: sleeping or parking waiters (rwsem writers that
    park, mutex waiters whose holder sleeps), the rwsem eras that keep the
    other node away, and spinlocks within one node (`kd_deleg_numa`).
+
+## Rerun at 3.0 GHz with three changes (kdall37, 2026-11-23)
+
+Host A's CPUs fixed at 3.0 GHz (was 2.7; turbo on; sampled under load
+2 998 and 2 803 MHz average over all CPUs, `data3/host-freq.txt`). Native
+pass on `kdnat21` (`virt_spin_lock_key` 0), kd pass on `kdall37`, each in
+a fresh boot (`analysis.sh`, `DA_MODE=native`, `DA_PROF=0`;
+`data3/runs.txt`, `data3/tables.md`, `data3/checks.txt`). Correctness
+checks on kdall37 clean (`data3/kdall37-correctness.txt`); per-CPU lock
+bytes 0, no kernel complaint.
+
+Changes since the first run:
+
+1. **The daemon keeps what it learned about a site it denies for a
+   while.** Until now a temporary denial ("handed back too much") dropped
+   the site's knowledge, and the site started from nothing when it ended.
+   munmap's site was denied in the workloads that flush TLBs (LevelDB,
+   Apache), and the next mmap1 measurement began with an image that missed
+   on every section: the 0.97-1.00 passes of the day had 0-200 sections
+   delegated and a miss per offered section; the 1.20-1.46 passes had 9 M
+   delegated and almost no misses. In this run the measured pass had 32
+   misses in all (929 237 after learning, 929 269 after it).
+2. **TLB shootdowns run in the copy** (translator `native_flush`:
+   `flush_tlb_mm_range` called natively on the executor). It flushes for
+   the mm it is given from whatever CPU runs it: this CPU's TLB if it has
+   the mm loaded, IPIs to the others in `mm_cpumask`, the origin's among
+   them. The one hazard is an origin that waits with interrupts off and
+   cannot answer: `kd_regs.wait_irqoff` (set at publication) goes to bit 1
+   of `kd_cpu.pinned`, and a guard in front of the call hands the section
+   back in that case. No section went back at `tlb_flush_mmu_tlbonly` in
+   this run (1 400 in the first one).
+3. Host at 3.0 GHz.
+
+| case | 8 | 16 | 32 | 48 | 64 |
+|---|---|---|---|---|---|
+| mmap1 on/off | **1.26** | **1.24** | **1.26** | 0.99 | 0.95 |
+| mmap1 on/native | 1.29 | 1.27 | 1.30 | 1.85 | 1.99 |
+| mmap2 on/off | **1.23** | 1.13 | 1.08 | 0.84 | 0.86 |
+| mmap2 on/native | 1.23 | 1.15 | 1.10 | 1.50 | 1.66 |
+| brk1 on/off | 1.22 | **1.58** | **1.53** | 1.26 | 1.32 |
+| brk1 on/native | 1.71 | 1.58 | 1.56 | 2.33 | 1.96 |
+| lock1 on/off | 1.00 | 0.96 | 0.96 | **2.73** | **3.03** |
+| MRDM on/off | 1.13 | 1.06 | 1.03 | **1.47** | **1.38** |
+| MWRM on/off | 0.98 | 0.98 | 0.98 | 0.98 | 0.98 |
+| Apache on/off | 0.97 | 1.00 | 0.97 | 0.99 | 0.96 |
+| Apache on/native | 1.04 | 1.21 | 1.24 | 1.30 | 1.28 |
+| LevelDB on/off | 1.11 | 0.99 | 0.99 | 1.10 | 1.03 |
+| fio on/off | 0.96 | 1.02 | 0.70 | 0.97 | 0.99 |
+
+* mmap1, mmap2 and brk1 delegate again with ~3 000 sections per session;
+  on one node (8-32) mmap1 is 1.24-1.26 and brk1 1.53-1.58 of kd off. At
+  48-64 the rwsem eras already give kd off 1.9-2.1x native for mmap1 and
+  mmap2, and delegation stays at 0.84-0.99 of that (mmap2's file mapping is
+  the longer section); against native it is 1.5-2.0x.
+* Apache now delegates 30-300 k sections per point with 9-160 handbacks,
+  5-7 per session, and gains nothing over kd off: its waiters are few at a
+  time (parked and sleeping rwsem writers, readers in between).
+* LevelDB 0.99-1.11; fio 0 sections delegated (the user copy), its 0.70 at
+  32 workers is one run of a case that never delegated in it; MWRM
+  unchanged (`d_same_name`).
