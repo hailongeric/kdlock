@@ -10,7 +10,7 @@ S=$(cd "$(dirname "$0")" && pwd); R=$S/..
 AL=/root/host_fs/kdlock/bench/allow
 for a in $ALLOW; do cat $AL/$a.txt; done > $KD_ALLOW
 mkdir -p /root/finalres
-bash $R/appgrid-20261118-64cpu/app_grid.sh $MODE $TAG wis fxmark metis psearchy apache > /root/finalres/$TAG-$MODE-grid.out 2>&1
+bash $R/appgrid-20261118-64cpu/app_grid.sh $MODE $TAG wis fxmark metis apache > /root/finalres/$TAG-$MODE-grid.out 2>&1
 bash $R/plain-20261119-64cpu/ivm_apps.sh $MODE $TAG leveldb > /root/finalres/$TAG-$MODE-ldb.out 2>&1
 bash $R/paper-apps-20261120-64cpu/cases.sh $MODE $TAG $GROUPS_F > /root/finalres/$TAG-$MODE-cases.out 2>&1
 echo "ROUND_DONE $TAG $MODE $(date +%F_%T)" >> /root/finalres/progress.txt

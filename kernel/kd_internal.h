@@ -112,6 +112,15 @@ struct kd_regs {
 	 * combiner kept the write side; see kd_vdown in kd_core.c.
 	 */
 	u8 vdown;
+	/*
+	 * Per-CPU lock bytes (kd_lockbytes) the section set on its executor
+	 * and left set by a handback with the region open: bit i is
+	 * kd_lockbytes[i] on CPU repair_cpu. The origin asks for them to be
+	 * cleared when it resumes (kd_lockbyte_repair()). In the padding
+	 * before roots[]: the size and offsets are fixed (KD_R_SIZE).
+	 */
+	u8 repair;
+	u16 repair_cpu;
 	void *roots[KD_MAX_ROOTS];	/* the first two in line 1 */
 	/* ---- lines 2 and 3 ---- */
 	unsigned long rbx, rcx, rdx, rsi, rdi;
@@ -183,6 +192,7 @@ enum {
 	KD_STAT_HANDBACK_PINNED,/* ... while the section had preemption disabled */
 	KD_STAT_DONE_IN_REGION,	/* completed with the preempt count or IRQ-off raised by the section */
 	KD_STAT_HB_REGION,	/* handback at a KD_X_REGION exit with the region open */
+	KD_STAT_PCPU_REPAIR,	/* per-CPU lock bytes left set by such a handback, cleared */
 	KD_STAT_NESTED_LOCAL,	/* contended inner locks the executor obtained itself */
 	KD_STAT_NESTED_DELEGATED,/* inner sections advanced by the inner lock's combiner */
 	KD_STAT_OFFERED,	/* waiters queued with generated code */

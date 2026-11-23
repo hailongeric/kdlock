@@ -31,7 +31,7 @@ check() {
 
 pass() {	# pass TAG: every step of one round, with a check after each
 	local t=$1 b g
-	for b in wis fxmark metis psearchy apache; do
+	for b in wis fxmark metis apache; do
 		bash $R/appgrid-20261118-64cpu/app_grid.sh on $t $b > $O/$t-$b.out 2>&1
 		check "$t $b"
 	done

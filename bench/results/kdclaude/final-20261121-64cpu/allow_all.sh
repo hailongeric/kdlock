@@ -24,7 +24,7 @@ check() {
 }
 pass() {	# pass MODE TAG
 	local m=$1 t=$2 b g
-	for b in wis fxmark metis psearchy apache; do
+	for b in wis fxmark metis apache; do
 		bash $R/appgrid-20261118-64cpu/app_grid.sh $m $t $b > $O/$t-$m-grid-$b.out 2>&1; check "$t $m grid-$b"
 	done
 	WORKERS="${LDB_WORKERS:-$WORKERS}" bash $R/plain-20261119-64cpu/ivm_apps.sh $m $t leveldb > $O/$t-$m-ldb.out 2>&1; check "$t $m leveldb"

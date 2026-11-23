@@ -279,6 +279,10 @@ class Daemon:
                 self.learn_gen[site] = self.learn_gen.get(site, 0) + 1
                 self._mark(site)
         elif kind == KD_EV_MISS_IND:
+            if self.args.skip_target and any(
+                    fnmatch.fnmatchcase(n, p) for n in self.kv.names(self.kv.func_of(target) or 0)
+                    for p in self.args.skip_target):
+                return          # test option: keep this exit a handback
             if target not in learned.ind[ip]:
                 learned.ind[ip].add(target)
                 self.learn_gen[site] = self.learn_gen.get(site, 0) + 1
@@ -414,6 +418,11 @@ def main():
                          "doubled each time up to 16 times (default 60, or "
                          "$KD_DENY_TIME); what the translator cannot build stays "
                          "denied")
+    ap.add_argument("--skip-target", action="append",
+                    default=os.environ.get("KD_SKIP_TARGET", "").split() or None,
+                    help="test option: never learn an indirect call to a function "
+                         "matching this pattern, so that its call stays a handback "
+                         "(repeatable; default $KD_SKIP_TARGET, space separated)")
     ap.add_argument("--retry-denied", action="store_true",
                     help="forget the sites denied in the state file")
     ap.add_argument("--poll", type=float, default=0.01, help="idle poll interval, seconds")

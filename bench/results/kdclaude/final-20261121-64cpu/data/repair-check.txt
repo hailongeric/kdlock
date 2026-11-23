@@ -1,0 +1,19 @@
+start 7.0.0-38-kdall31 02:53:02 | obj_stock 0 [] memcg_stock 0 [] | delegated 27831188 handback 298951 done_in_region 0 hb_region 0 pcpu_repair 0  | cleared 0 | complaints 0
+rp1 03:00:45 | obj_stock 0 [] memcg_stock 0 [] | delegated 57760097 handback 508312 done_in_region 0 hb_region 8587 pcpu_repair 0  | cleared 0 | complaints 0
+rp2 03:06:47 | obj_stock 0 [] memcg_stock 0 [] | delegated 259252058 handback 519637 done_in_region 0 hb_region 11758 pcpu_repair 5  | cleared 5 | complaints 0
+rp3 03:12:28 | obj_stock 0 [] memcg_stock 0 [] | delegated 512630463 handback 523480 done_in_region 0 hb_region 11784 pcpu_repair 6  | cleared 6 | complaints 0
+rp4 03:18:03 | obj_stock 0 [] memcg_stock 0 [] | delegated 764834519 handback 525042 done_in_region 0 hb_region 11816 pcpu_repair 7  | cleared 7 | complaints 0
+rp5 03:23:41 | obj_stock 0 [] memcg_stock 0 [] | delegated 1021839864 handback 525074 done_in_region 0 hb_region 11848 pcpu_repair 7  | cleared 7 | complaints 0
+rp6 03:29:19 | obj_stock 0 [] memcg_stock 0 [] | delegated 1278603004 handback 525099 done_in_region 0 hb_region 11873 pcpu_repair 9  | cleared 9 | complaints 0
+end 03:29:19 | obj_stock 0 [] memcg_stock 0 [] | delegated 1278603004 handback 525099 done_in_region 0 hb_region 11873 pcpu_repair 9  | cleared 9 | complaints 0
+RP_DONE 2026-11-23_03:29:20
+
+[ 1223.195965] kdlock: cleared obj_stock left set on cpu 28 by a handback
+[ 1348.783482] kdlock: cleared obj_stock left set on cpu 58 by a handback
+[ 1350.528342] kdlock: cleared obj_stock left set on cpu 29 by a handback
+[ 1350.543498] kdlock: cleared obj_stock left set on cpu 40 by a handback
+[ 1358.588930] kdlock: cleared obj_stock left set on cpu 48 by a handback
+[ 1688.782664] kdlock: cleared obj_stock left set on cpu 22 by a handback
+[ 2028.150529] kdlock: cleared obj_stock left set on cpu 57 by a handback
+[ 2579.441212] kdlock: cleared obj_stock left set on cpu 56 by a handback
+[ 2700.612902] kdlock: cleared obj_stock left set on cpu 14 by a handback

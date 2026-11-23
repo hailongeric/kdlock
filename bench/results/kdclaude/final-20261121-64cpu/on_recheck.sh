@@ -23,7 +23,7 @@ check() {
 
 check "start $(uname -r)"
 for t in "$@"; do
-	for b in wis fxmark metis psearchy apache; do
+	for b in wis fxmark metis apache; do
 		bash $R/appgrid-20261118-64cpu/app_grid.sh on $t $b > $O/$t-grid-$b.out 2>&1
 		check "$t grid-$b"
 	done

@@ -168,8 +168,9 @@ result READMEs it points to are the maintained record.
 
 ## 4. What is next, in order
 
-000. **A per-CPU lock byte left set (found 2026-11-22, not fixed; the user
-   stopped the work):** an unlearned indirect call inside the `obj_stock`
+000. **A per-CPU lock byte left set (found 2026-11-22; repaired in kdall31,
+   2026-11-23, `kd_lockbyte_repair()`, final-20261121-64cpu README section 8;
+   other per-CPU locks than obj_stock/memcg_stock are not covered):** an unlearned indirect call inside the `obj_stock`
    region (`drain_obj_stock` calling `obj_cgroup_release` for a dying
    cgroup) hands the section back with the region open, and the executor's
    `obj_stock` byte stays set. Twice in about 20 hours of delegated runs.

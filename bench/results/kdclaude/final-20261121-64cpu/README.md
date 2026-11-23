@@ -303,3 +303,30 @@ times in a row); nothing was denied for good.
   is the same exit, `drain_obj_stock+0x21c` (`obj_cgroup_release`), site
   `__filemap_add_folio`. A second, independent catch of the same cause.
 * No kernel complaint in the whole boot.
+
+## 8. The obj_stock byte repaired (kdall31, 2026-11-23)
+
+`kd_lockbyte_repair()` in `kernel/kd_core.c`: `kd_exec_one()` notes which
+watched per-CPU lock bytes (`obj_stock`, `memcg_stock`, found by name at
+boot) were clear before a section; at a handback with a region open
+(`KD_X_OPEN`) the ones the section set go into the packet (`repair`,
+`repair_cpu`, in the padding before `roots[]`); the origin, about to finish
+the region with preemption off, starts an RCU grace period; after it a work
+item on the executor's CPU clears the byte with preemption off, where no
+holder can be inside the region. Counter `pcpu_repair`, and a rate-limited
+"kdlock: cleared ..." line. Limits: only the listed locks; a non-try
+`local_lock()` of the same lock on that CPU before the repair (memcontrol's
+drain work) still assumes the region free, as without the repair.
+
+Checks on `kdall31` (`k31_check.sh`, `data/k31-correctness.txt`):
+locktorture, `run_corr` plain and delegated 240 points each with 0 failed,
+test-ww_mutex (the same "stress_inorder_work failed with -35" line as every
+earlier check), mm_stress 16/32/64, 0 kernel complaints.
+
+Reproduction (`repair_check.sh`, `data/repair-check.txt`): the daemon kept
+from learning `obj_cgroup_release` (`--skip-target`, a test option) so that
+`drain_obj_stock`'s call of it always hands back inside the region; four
+loops making and removing memory cgroups on all 64 CPUs; the file read
+through mmap at 32/64/64 workers, six times. 1.28 G sections delegated,
+`hb_region` 11873; **9 bytes left set and cleared** (CPUs 28, 58, 29, 40, 48
+...), the per-CPU lock bytes 0 of 64 after every run, no kernel complaint.

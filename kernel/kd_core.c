@@ -18,6 +18,8 @@
 #include <linux/moduleparam.h>
 #include <linux/bottom_half.h>
 #include <linux/hardirq.h>
+#include <linux/kallsyms.h>
+#include <linux/workqueue.h>
 #include <asm/processor.h>
 #include <asm/processor-flags.h>
 #include <asm/current.h>
@@ -313,6 +315,122 @@ static void kd_rcu_sync(int base, int target)
 		rcu_read_unlock();
 }
 
+/* ---- per-CPU lock bytes left behind by a handback ----------------------- */
+
+/*
+ * A section that hands back inside a per-CPU region the translator walked
+ * only partly (an unlearned indirect call below the region's own function,
+ * TRANSLATOR.md 3a) leaves the rest of the region to its origin. For a
+ * local_trylock_t region that means: the executor's byte was set by the
+ * section, the origin goes on with the executor's per-CPU data (its
+ * pointer is in a register) and clears its own CPU's byte at the end. The
+ * executor's byte stays set, and the trylock fails there from then on
+ * (found 2026-11-22 with obj_stock, bench/results/kdclaude/
+ * final-20261121-64cpu README section 3a).
+ *
+ * The bytes below are watched: kd_exec_one() notes which were clear before
+ * a section, and at a handback with a region open marks the ones the
+ * section set. The origin, about to run the rest of the region with
+ * preemption off, starts an RCU grace period (kd_finish_resume()); when it
+ * has ended the origin has left the region, and a work item on the
+ * executor's CPU clears the byte. There, in task context with preemption
+ * off, no legitimate holder can be in the middle of the region (a task
+ * holder has preemption off, an interrupt holder finishes first), and a
+ * trylock fails while the byte is set, so nobody took it in between.
+ *
+ * Not covered: a non-try local_lock() of the same lock on the executor's
+ * CPU before the repair (the drain work of memcontrol.c) writes the byte
+ * itself, assuming the region is free while the origin may still be in
+ * it, as it would without the repair; and per-CPU locks that are not on
+ * the list (slab sheaves, dynamically allocated ones).
+ */
+static const char * const kd_lockbyte_names[] = { "obj_stock", "memcg_stock" };
+#define KD_LOCKBYTES	ARRAY_SIZE(kd_lockbyte_names)
+
+static unsigned long kd_lockbytes[KD_LOCKBYTES];	/* per-CPU addresses, 0: absent */
+static unsigned int kd_nr_lockbytes;			/* found at boot */
+
+struct kd_repair {
+	struct rcu_head rcu;
+	struct work_struct work;
+	int cpu, idx;
+};
+static DEFINE_PER_CPU(struct kd_repair [KD_LOCKBYTES], kd_repairs);
+
+static __always_inline u8 kd_lockbyte_mask(void)
+{
+	unsigned int i, n = smp_load_acquire(&kd_nr_lockbytes);
+	u8 m = 0;
+
+	for (i = 0; i < n; i++)
+		if (READ_ONCE(*(u8 *)raw_cpu_ptr((void __percpu *)kd_lockbytes[i])))
+			m |= BIT(i);
+	return m;
+}
+
+static void kd_repair_work(struct work_struct *w)
+{
+	struct kd_repair *rp = container_of(w, struct kd_repair, work);
+	u8 *b;
+
+	preempt_disable();
+	if (smp_processor_id() == rp->cpu) {
+		b = raw_cpu_ptr((void __percpu *)kd_lockbytes[rp->idx]);
+		if (READ_ONCE(*b)) {
+			WRITE_ONCE(*b, 0);
+			kd_stat_inc(this_cpu_ptr(&kd_cpu), KD_STAT_PCPU_REPAIR);
+			pr_info_ratelimited("kdlock: cleared %s left set on cpu %d by a handback\n",
+					    kd_lockbyte_names[rp->idx], rp->cpu);
+		}
+	}
+	preempt_enable();
+}
+
+static void kd_repair_rcu(struct rcu_head *h)
+{
+	struct kd_repair *rp = container_of(h, struct kd_repair, rcu);
+
+	queue_work_on(rp->cpu, system_highpri_wq, &rp->work);
+}
+
+/* The origin, interrupts off, before it runs the rest of the region. */
+static void kd_lockbyte_repair(struct kd_regs *r)
+{
+	unsigned int i;
+
+	for (i = 0; i < kd_nr_lockbytes; i++)
+		if (r->repair & BIT(i))
+			call_rcu(&(*per_cpu_ptr(&kd_repairs, r->repair_cpu))[i].rcu, kd_repair_rcu);
+	r->repair = 0;
+}
+
+static int __init kd_lockbyte_init(void)
+{
+	unsigned int i, n = 0;
+	int cpu;
+
+	for (i = 0; i < KD_LOCKBYTES; i++) {
+		kd_lockbytes[n] = kallsyms_lookup_name(kd_lockbyte_names[i]);
+		if (!kd_lockbytes[n]) {
+			pr_warn("kdlock: per-CPU lock %s not found, not watched\n",
+				kd_lockbyte_names[i]);
+			continue;
+		}
+		for_each_possible_cpu(cpu) {
+			struct kd_repair *rp = &(*per_cpu_ptr(&kd_repairs, cpu))[n];
+
+			rp->cpu = cpu;
+			rp->idx = n;
+			INIT_WORK(&rp->work, kd_repair_work);
+		}
+		n++;
+	}
+	/* Published last: kd_exec_one() reads only the first kd_nr_lockbytes. */
+	smp_store_release(&kd_nr_lockbytes, n);
+	return 0;
+}
+late_initcall(kd_lockbyte_init);
+
 static void kd_report_exit(struct kd_regs *r, u32 x, unsigned long ip,
 			   unsigned long aux, unsigned long open)
 {
@@ -462,6 +580,7 @@ static bool kd_exec_one(void *root, struct kd_node *n, const struct kd_family *f
 	unsigned int kind, op, level = r->nroots;
 	bool done = false, native = true, bh = false, planned = false;
 	int pc0, d, i, ret, rcu0;
+	u8 lb0;
 	u32 x;
 
 	local_save_flags(flags);
@@ -481,6 +600,7 @@ static bool kd_exec_one(void *root, struct kd_node *n, const struct kd_family *f
 	 */
 	__preempt_count_add(KD_EXEC_PIN);
 	pc0 = preempt_count();
+	lb0 = kd_lockbyte_mask();	/* per-CPU lock bytes held before the section */
 	if0 = r->rflags;	/* the section's interrupt state: kd_jit_enter installs it */
 	rcu0 = rcu_preempt_depth();
 	kd_rcu_sync(rcu0, r->rcu_depth);
@@ -684,6 +804,9 @@ static bool kd_exec_one(void *root, struct kd_node *n, const struct kd_family *f
 			open = ((unsigned long)((preempt_count() - pc0) & 0xffff) << 32) |
 			       ((unsigned long)((if0 & X86_EFLAGS_IF) && irqs_disabled()) << 48);
 			x |= KD_X_OPEN;
+			/* The bytes the section took and leaves set: see kd_lockbyte_repair(). */
+			r->repair = kd_lockbyte_mask() & ~lb0;
+			r->repair_cpu = smp_processor_id();
 		}
 		r->rip = ip;
 		kd_report_exit(r, x, ip, aux, open);
@@ -1414,6 +1537,8 @@ void kd_finish_resume(int pin)
 		kc->xs_hint = kc->regs.xs_root;
 	/* RCU read-side sections the section entered or left for us. */
 	kd_rcu_sync(0, kc->regs.rcu_depth);
+	if (unlikely(kc->regs.repair))
+		kd_lockbyte_repair(&kc->regs);
 	d = kc->regs.pc_delta - pin;
 	if (d > 0)
 		__preempt_count_add(d);

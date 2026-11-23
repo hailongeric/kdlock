@@ -35,7 +35,10 @@
 # After each benchmark the memcg per-CPU lock bytes (bench/vm/pcpu.py) and
 # the counters go to /root/appgrid/pcpu.txt (README section 6, failure 3).
 MODE=${1:?mode}; TAG=${2:?tag}; shift 2
-BENCHES=${*:-wis fxmark leveldb metis psearchy apache}
+# Psearchy is not run any more (user, 2026-11-23): not in the default set,
+# and asked for by name it is refused unless KD_PSEARCHY=1.
+BENCHES=${*:-wis fxmark leveldb metis apache}
+case " $BENCHES " in *" psearchy "*) [ "${KD_PSEARCHY:-0}" = 1 ] || { echo "psearchy is not run (KD_PSEARCHY=1 to override)"; BENCHES=$(echo " $BENCHES " | sed 's/ psearchy / /'); };; esac
 O=/root/appgrid; mkdir -p $O
 OUT=$O/runs.txt
 A=/root/appbench
