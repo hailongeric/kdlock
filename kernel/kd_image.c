@@ -732,6 +732,7 @@ static long kd_get_info(struct kd_info __user *uarg)
 	info->pcpu_aux = KD_PCPU(aux);
 	info->pcpu_exit_code = KD_PCPU(exit_code);
 	info->pcpu_anc = KD_PCPU(anc);
+	info->pcpu_pinned = KD_PCPU(pinned);
 	info->src_current_task = (unsigned long)&current_task;
 #ifdef CONFIG_STACKPROTECTOR
 	info->src_stack_canary = (unsigned long)&__stack_chk_guard;

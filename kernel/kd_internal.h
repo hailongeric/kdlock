@@ -120,6 +120,15 @@ struct kd_regs {
 	 * before roots[]: the size and offsets are fixed (KD_R_SIZE).
 	 */
 	u8 repair;
+	/*
+	 * The origin was pinned to its CPU before it called the lock: the
+	 * preempt count held more than the lock's own increment, or its
+	 * caller had interrupts or softirqs off. Code it ran before the call
+	 * may hold values of that CPU (a CPU number, a this_cpu_ptr()), so
+	 * the copy must not use the executor's per-CPU data (generated code
+	 * reads kd_cpu.pinned; see kd_pinned_before()).
+	 */
+	u8 pinned;
 	u16 repair_cpu;
 	void *roots[KD_MAX_ROOTS];	/* the first two in line 1 */
 	/* ---- lines 2 and 3 ---- */
@@ -221,6 +230,7 @@ enum {
 	KD_STAT_XCHG_RETRACT,	/* offers withdrawn because the holder stopped running */
 	/* Handbacks by reason. */
 	KD_STAT_HB_FRONTIER,	/* instruction or callee only the origin may run */
+	KD_STAT_HB_PINNED,	/* ... of which: a per-CPU access of a pinned origin (KD_X_PINNED) */
 	KD_STAT_HB_MISS,	/* unknown code, indirect or return target (learnable) */
 	KD_STAT_HB_ACQUIRE,	/* sleeping acquire that could not be completed here */
 	KD_STAT_HB_DOWNGRADE,	/* rwsem downgrade: the read-side remainder is the origin's */
@@ -299,6 +309,8 @@ struct kd_cpu {
 	 * lock word before the release.
 	 */
 	u32		xcount;
+	/* ->pinned of the packet being executed (generated code reads it). */
+	u32		pinned;
 	/*
 	 * Sleepable-class lock the task that last resumed here holds with such
 	 * an offer. Only a hint: that task may have moved on, and then its

@@ -9,7 +9,7 @@
 #include <linux/types.h>
 #include <linux/ioctl.h>
 
-#define KD_ABI_VERSION		5
+#define KD_ABI_VERSION		6
 
 /* ---- exit codes written by generated code ----------------------------- */
 
@@ -34,6 +34,11 @@
  * hb_region when it is taken with the region actually open.
  */
 #define KD_X_REGION		0x20000
+/*
+ * Frontier operation of the guard in front of a per-CPU access, taken when
+ * the section's origin was pinned before its lock call (kd_regs.pinned).
+ */
+#define KD_X_OP_PINNED		1
 /*
  * Set by kd_exec_one() in the report of a KD_X_REGION exit that was taken
  * with the region open (never by the translator): KD_EV_HANDBACK then
@@ -101,7 +106,8 @@ struct kd_info {
 	__u64 src_stack_canary;
 	__u64 src_stack_top;
 	__u64 pcpu_anc;			/* u32: number of outer session roots of the running section */
-	__u64 reserved[4];
+	__u64 pcpu_pinned;		/* u32: the running section's origin was pinned (kd_regs.pinned) */
+	__u64 reserved[3];
 	struct kd_sym syms[KD_MAX_SYMS];
 };
 

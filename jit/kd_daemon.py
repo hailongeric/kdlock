@@ -342,8 +342,9 @@ class Daemon:
             self._deny(site, "translation: %s" % err)
             return
         if self.args.verbose:
-            print("site %#x: %d instructions, %d bytes at %#x" %
-                  (site, image.insns, len(text), base))
+            print("site %#x: %d instructions, %d bytes at %#x, %d pinned guards (%d saving flags)" %
+                  (site, image.insns, len(text), base, getattr(image, "guards", 0),
+                   getattr(image, "guards_pf", 0)))
             # Per-CPU regions the origin runs (translator _pcpu_spans()).
             for addr, why in image.pcpu_frontiers:
                 print("site %#x: per-CPU frontier at %s: %s" %

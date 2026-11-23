@@ -258,6 +258,29 @@ read through on 2026-11-20 and have none (counters, softirq and preempt
 state, NUMA node, slab and page allocator caches, `int_active_memcg`).
 The list is static: it includes code the section never reaches.
 
+**Origins pinned before the lock call** (since 2026-11-23, `kdall36`).
+A spin-class waiter whose preempt count at publication is more than its
+lock entry added, or whose caller had interrupts or softirqs off, was
+pinned to its CPU before the call (`kd_pinned_before()` in
+`kernel/kd_core.c`; the entry is found from the call before the return
+address, anything else counts as pinned). Code it ran before the call may
+hold values of its CPU, so the copy must not use the executor's per-CPU
+data: `kd_regs.pinned` goes to `kd_cpu.pinned` for each run of the copy,
+and the translator puts a guard in front of every per-CPU access of the
+executor's data (`_pinned_guard()`: `testb $1, %gs:kd_cpu.pinned; jnz` to
+a frontier exit with `KD_X_OP_PINNED`, inside `pushfq`/`popfq` when the
+flags are live; counted as `hb_pinned`). Not guarded: the redirected
+identity (current task, canary, stack top) and the preempt count.
+`pinned_guard` "all" (default), "identity" (only reads of `this_cpu_off`
+and `cpu_number`) or "off". Sleepable-class sites get no guards: they are
+never called pinned, and a continuation inside a per-CPU region does not
+move to another executor (`_span_nested`). About 200-240 guards per
+spin-class image, a third of them saving the flags. In one boot, guard
+and no guard gave the same rates within the spread; the guard fired 1 500
+to 5 000 times per pass in the nested page cache sites (`__remove_mapping`,
+`__filemap_add_folio`) and `set_current_blocked`
+(`bench/results/kdclaude/pcpu-waiter-20261123-64cpu/`).
+
 **Denied per-CPU variables** (`pcpu_deny` in the translator's
 configuration, since 2026-11-23; at first an allow list, turned into a deny
 list the same day at the user's choice, so that more sections stay

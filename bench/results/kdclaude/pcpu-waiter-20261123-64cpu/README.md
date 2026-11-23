@@ -124,3 +124,28 @@ seen at run time). Two short learning passes are not enough for those
 images; Metis's losses at 48-64 workers come with the daemon still
 rebuilding images during the measurement. Per-CPU lock bytes 0 after
 every step, no kernel complaint.
+
+### Guard for origins pinned before the lock call (kdall36)
+
+A spin-class origin that was pinned before calling its lock (preempt
+count beyond the entry's own, or interrupts/softirqs off in the caller)
+gets `kd_regs.pinned`; the copy's per-CPU accesses of executor data sit
+behind a guard that hands the section back for such an origin (the
+redirected identity and the preempt count excluded; docs/TRANSLATOR.md
+section 3). Correctness checks on kdall36 clean
+(`data/kdall36-correctness.txt`). In-boot comparisons
+(`guard_ab.sh`, `data/guard-runs.txt`, `data/guard-checks.txt`), on/off:
+
+* g1, guards in every image: no guard fired (the measured sites' callers
+  were not pinned), yet epoll ctl was 1.16 / 1.28 / 1.46 with the guards
+  against 1.28 / 1.46 / 1.63 without, MRDM at 64 1.20-1.24 against 1.38:
+  the guards' own cost (about 230 per image).
+* g2, no guards in sleepable-class images, plus the page cache and fs_mark
+  cases: epoll ctl 1.29 / 1.47 / 1.72 with, 1.28 / 1.48 / 1.73 without;
+  MRDM at 64 1.36 / 1.42 / 1.49 (guard / none / guard); mmap read through
+  the page cache 1.80 / 1.74 at 32 / 64 workers with the guard. The guard
+  fired 1 500-5 300 times per pass (`hb_pinned`), in `__remove_mapping`,
+  `__filemap_add_folio` and `set_current_blocked`. mmap1 and fs_mark
+  differ between passes of the same setting (learning still moving,
+  1.2 M misses in one pass); per-CPU lock bytes 0 and no kernel complaint
+  throughout.

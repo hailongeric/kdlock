@@ -1,0 +1,32 @@
+g1 start 7.0.0-38-kdall36 13:10:41 | obj_stock 0 [] memcg_stock 0 [] | delegated 27638559 handback 299796 done_in_region 0 hb_region 0 hb_frontier 299534 hb_pinned 0 hb_miss 262  | complaints 0
+g1-off wis 13:14:18 | obj_stock 0 [] memcg_stock 0 [] | delegated 27638559 handback 299796 done_in_region 0 hb_region 0 hb_frontier 299534 hb_pinned 0 hb_miss 262  | complaints 0
+g1-off cases 13:15:01 | obj_stock 0 [] memcg_stock 0 [] | delegated 27638559 handback 299796 done_in_region 0 hb_region 0 hb_frontier 299534 hb_pinned 0 hb_miss 262  | complaints 0
+g1-learn1 wis 13:18:50 | obj_stock 0 [] memcg_stock 0 [] | delegated 106658362 handback 315689 done_in_region 0 hb_region 137 hb_frontier 300775 hb_pinned 0 hb_miss 14914  | complaints 0
+g1-learn1 cases 13:19:42 | obj_stock 0 [] memcg_stock 0 [] | delegated 106658362 handback 315977 done_in_region 0 hb_region 137 hb_frontier 300775 hb_pinned 0 hb_miss 15202  | complaints 0
+g1-learn2 wis 13:23:31 | obj_stock 0 [] memcg_stock 0 [] | delegated 298380591 handback 332163 done_in_region 0 hb_region 3421 hb_frontier 305146 hb_pinned 0 hb_miss 27017  | complaints 0
+g1-learn2 cases 13:24:24 | obj_stock 0 [] memcg_stock 0 [] | delegated 313907690 handback 333755 done_in_region 0 hb_region 3776 hb_frontier 305501 hb_pinned 0 hb_miss 28254  | complaints 0
+g1-learn3 wis 13:28:14 | obj_stock 0 [] memcg_stock 0 [] | delegated 499976765 handback 541295 done_in_region 0 hb_region 6286 hb_frontier 309501 hb_pinned 0 hb_miss 231794  | complaints 0
+g1-learn3 cases 13:29:07 | obj_stock 0 [] memcg_stock 0 [] | delegated 543490804 handback 545455 done_in_region 0 hb_region 10446 hb_frontier 313661 hb_pinned 0 hb_miss 231794  | complaints 0
+g1-guard wis 13:32:57 | obj_stock 0 [] memcg_stock 0 [] | delegated 728849329 handback 559458 done_in_region 0 hb_region 12417 hb_frontier 316780 hb_pinned 0 hb_miss 242678  | complaints 0
+g1-guard cases 13:33:50 | obj_stock 0 [] memcg_stock 0 [] | delegated 772516281 handback 563835 done_in_region 0 hb_region 16794 hb_frontier 321157 hb_pinned 0 hb_miss 242678  | complaints 0
+g1-noguard wis 13:37:38 | obj_stock 0 [] memcg_stock 0 [] | delegated 981561577 handback 574241 done_in_region 0 hb_region 21865 hb_frontier 327410 hb_pinned 0 hb_miss 246831  | complaints 0
+g1-noguard cases 13:38:31 | obj_stock 0 [] memcg_stock 0 [] | delegated 1028762864 handback 577867 done_in_region 0 hb_region 25491 hb_frontier 331036 hb_pinned 0 hb_miss 246831  | complaints 0
+g1-guard2 wis 13:42:22 | obj_stock 0 [] memcg_stock 0 [] | delegated 1237909082 handback 587691 done_in_region 0 hb_region 29490 hb_frontier 336204 hb_pinned 0 hb_miss 251487  | complaints 0
+g1-guard2 cases 13:43:14 | obj_stock 0 [] memcg_stock 0 [] | delegated 1282090991 handback 591297 done_in_region 0 hb_region 33096 hb_frontier 339810 hb_pinned 0 hb_miss 251487  | complaints 0
+GAB_DONE 2026-11-23_13:43:14
+g2 start 7.0.0-38-kdall36 13:48:10 | obj_stock 0 [] memcg_stock 0 [] | delegated 0 handback 0 done_in_region 0 hb_region 0 hb_frontier 0 hb_pinned 0 hb_miss 0  | complaints 0
+g2-off wis 13:51:48 | obj_stock 0 [] memcg_stock 0 [] | delegated 0 handback 0 done_in_region 0 hb_region 0 hb_frontier 0 hb_pinned 0 hb_miss 0  | complaints 0
+g2-off cases 13:57:29 | obj_stock 0 [] memcg_stock 0 [] | delegated 0 handback 0 done_in_region 0 hb_region 0 hb_frontier 0 hb_pinned 0 hb_miss 0  | complaints 0
+g2-learn1 wis 14:01:18 | obj_stock 0 [] memcg_stock 0 [] | delegated 75902574 handback 15687 done_in_region 0 hb_region 140 hb_frontier 1241 hb_pinned 0 hb_miss 14446  | complaints 0
+g2-learn1 cases 14:05:56 | obj_stock 0 [] memcg_stock 0 [] | delegated 184364642 handback 30682 done_in_region 0 hb_region 2063 hb_frontier 3520 hb_pinned 2276 hb_miss 27162  | complaints 0
+g2-learn2 wis 14:09:46 | obj_stock 0 [] memcg_stock 0 [] | delegated 369115253 handback 45557 done_in_region 0 hb_region 4793 hb_frontier 7346 hb_pinned 2276 hb_miss 38211  | complaints 0
+g2-learn2 cases 14:14:05 | obj_stock 0 [] memcg_stock 0 [] | delegated 539780497 handback 50090 done_in_region 0 hb_region 6162 hb_frontier 10276 hb_pinned 3812 hb_miss 39814  | complaints 0
+g2-learn3 wis 14:17:55 | obj_stock 0 [] memcg_stock 0 [] | delegated 732842248 handback 64070 done_in_region 0 hb_region 8518 hb_frontier 13723 hb_pinned 3812 hb_miss 50347  | complaints 0
+g2-learn3 cases 14:22:18 | obj_stock 0 [] memcg_stock 0 [] | delegated 924735897 handback 70665 done_in_region 0 hb_region 12180 hb_frontier 18926 hb_pinned 5346 hb_miss 51739  | complaints 0
+g2-guard wis 14:26:08 | obj_stock 0 [] memcg_stock 0 [] | delegated 1115127312 handback 85152 done_in_region 0 hb_region 14784 hb_frontier 22626 hb_pinned 5346 hb_miss 62526  | complaints 0
+g2-guard cases 14:30:23 | obj_stock 0 [] memcg_stock 0 [] | delegated 1300964793 handback 159789 done_in_region 0 hb_region 17798 hb_frontier 27324 hb_pinned 6930 hb_miss 132465  | complaints 0
+g2-noguard wis 14:34:13 | obj_stock 0 [] memcg_stock 0 [] | delegated 1503706621 handback 1247907 done_in_region 0 hb_region 20700 hb_frontier 32965 hb_pinned 6930 hb_miss 1214942  | complaints 0
+g2-noguard cases 14:38:30 | obj_stock 0 [] memcg_stock 0 [] | delegated 1687715590 handback 1252834 done_in_region 0 hb_region 24648 hb_frontier 37069 hb_pinned 6930 hb_miss 1215765  | complaints 0
+g2-guard2 wis 14:42:14 | obj_stock 0 [] memcg_stock 0 [] | delegated 1911509851 handback 1260546 done_in_region 0 hb_region 29114 hb_frontier 44393 hb_pinned 6930 hb_miss 1216153  | complaints 0
+g2-guard2 cases 14:46:40 | obj_stock 0 [] memcg_stock 0 [] | delegated 2105749919 handback 1266062 done_in_region 0 hb_region 32905 hb_frontier 49909 hb_pinned 8466 hb_miss 1216153  | complaints 0
+GAB_DONE 2026-11-23_14:46:40

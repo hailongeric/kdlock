@@ -46,7 +46,7 @@ from collections import defaultdict
 import capstone
 from capstone import x86_const as X
 
-from .kernel import (MASK64, KD_X_REGION, KD_SYM_ACQUIRE, KD_SYM_LOCAL, KD_SYM_NESTED, KD_SYM_UNLOCK,
+from .kernel import (MASK64, KD_X_REGION, KD_X_OP_PINNED, KD_SYM_ACQUIRE, KD_SYM_LOCAL, KD_SYM_NESTED, KD_SYM_UNLOCK,
                      KD_X_ACQUIRE,
                      KD_X_FRONTIER, KD_X_MISS_CODE, KD_X_MISS_IND, KD_X_MISS_RET, KD_X_TAIL,
                      KD_X_UNLOCK, KD_X_UNLOCK_ANC)
@@ -101,6 +101,15 @@ DEFAULT_CONFIG = {
     # Allow list in front of the deny list: a variable must match it as
     # well ("*": every variable, the default).
     "pcpu_allow": ["*"],
+    # Guard in front of the copy's per-CPU accesses for an origin that was
+    # pinned to its CPU before its lock call (kd_regs.pinned): the section
+    # goes back to it there, because code before the call may rely on that
+    # CPU's data. "all": every access of the executor's per-CPU data
+    # (named, through this_cpu_ptr(), or through a register); "identity":
+    # only the reads of this_cpu_off and cpu_number; "off". Never guarded:
+    # the redirected identity (current task, canary, stack top) and the
+    # preempt count, which already are the origin's.
+    "pinned_guard": "all",
     # A per-CPU access whose variable is not known statically: %gs with a
     # register (this_cpu_*() of a dynamically allocated variable: percpu
     # refcounts and counters, slab CPU caches), and this_cpu_ptr() whose
@@ -307,7 +316,7 @@ def _loc(addr):
 
 class Ins:
     __slots__ = ("addr", "size", "raw", "kind", "target", "op", "falls", "depth",
-                 "reg", "mem", "patch", "pcpu", "plevel", "pdec", "orig")
+                 "reg", "mem", "patch", "pcpu", "plevel", "pdec", "orig", "guard")
 
     def __init__(self, addr, raw, depth):
         self.addr = addr
@@ -322,6 +331,7 @@ class Ins:
         self.mem = None         # indirect branch through memory: (prefixes, rex, tail, riprel_target)
         self.patch = None       # (disp_offset, new_target, absolute) for plain instructions
         self.pcpu = False       # derives this CPU's identity (per-CPU base or CPU number)
+        self.guard = False      # per-CPU access behind the pinned-origin guard (_pinned_guard)
         self.plevel = 0         # +1 opens a preempt/IRQ-off region, -1 closes one
         self.orig = None        # native target of a nested-class lock call
         self.pdec = False       # decrements the preempt count (sets ZF at zero)
@@ -590,6 +600,7 @@ class Translator:
         if why:
             self.pcpu_refused.append((addr, why))
             return frontier()
+        ins.guard = self._needs_guard(cs)
         self._pcpu_note(cs, ins)
         return ins, ()
 
@@ -743,6 +754,79 @@ class Translator:
         out.sort(key=lambda t: (t[1], t[0]))
         return out
 
+    def _needs_guard(self, cs):
+        """Is `cs` a per-CPU access of the executor's data that a pinned
+        origin must not have executed here (cfg["pinned_guard"])?"""
+        mode = self.cfg["pinned_guard"]
+        if mode == "off" or not getattr(self.info, "pcpu_pinned", 0) or not self._guarded:
+            return False
+        for op in cs.operands:
+            if op.type != X.X86_OP_MEM or op.mem.segment != X.X86_REG_GS:
+                continue
+            m = op.mem
+            if m.base == X.X86_REG_RIP:
+                addr = (cs.address + cs.size + m.disp) & MASK64
+            elif m.base == 0 and m.index == 0:
+                addr = m.disp & MASK64
+            else:
+                if mode == "all":
+                    return True
+                continue
+            if addr in self.subst or \
+                    (self.preempt_count and 0 <= addr - self.preempt_count < 4):
+                continue
+            if mode == "all" or addr in self.pcpu_src_all:
+                return True
+        return False
+
+    _FLAGS = ("CF", "PF", "AF", "ZF", "SF", "OF")
+
+    def _flags_live(self, ins):
+        """May the flags be read before they are all written again, from
+        `ins` on (its own reads included)? Conservative: True when unsure."""
+        unknown = set(self._FLAGS)
+        a = ins.addr
+        for _ in range(16):
+            cur = self.ins.get(a)
+            if cur is None:
+                return True
+            cs = next(self.md.disasm(cur.raw, a, 1), None)
+            if cs is None or not hasattr(cs, "eflags"):
+                return True
+            ef = cs.eflags
+            for f in self._FLAGS:
+                if f in unknown and ef & getattr(X, "X86_EFLAGS_TEST_" + f, 0):
+                    return True
+            for f in list(unknown):
+                for k in ("MODIFY", "RESET", "SET", "UNDEFINED"):
+                    if ef & getattr(X, "X86_EFLAGS_%s_%s" % (k, f), 0):
+                        unknown.discard(f)
+                        break
+            if not unknown:
+                return False
+            if cur.kind != "plain" or not cur.falls:
+                return True
+            a += cur.size
+        return True
+
+    def _pinned_guard(self, ins):
+        """testb $1, %gs:kd_cpu.pinned; jnz -> frontier exit at `ins`.
+        With live flags, pushfq/popfq around it (no red zone in the kernel)."""
+        live = self._flags_live(ins)
+        label = "pinned_%x" % ins.addr
+        if live:
+            self.asm.raw(b"\x9c")                          # pushfq
+        self.asm.raw(b"\x65\xf6" + _gs_abs_modrm(self.info.pcpu_pinned) + b"\x01")
+        self._jcc(0x5, label)
+        if live:
+            self.asm.raw(b"\x9d")                          # popfq
+        self.asm.label(label, cold=True)
+        if live:
+            self.asm.raw(b"\x9d", cold=True)
+        self._exit(KD_X_FRONTIER | (KD_X_OP_PINNED << 8), ins.addr, cold=True)
+        self.guards += 1
+        self.guards_pf += live
+
     def _pcpu_allowed(self, addr):
         name = self.kv.data_sym(addr).split("+")[0]
         ok = any(fnmatch.fnmatchcase(name, p) for p in self.cfg["pcpu_allow"]) and \
@@ -865,6 +949,14 @@ class Translator:
         self.ins = {}
         self.gs_refs = {}           # address or None -> [reads, writes, functions]
         self.pcpu_refused = []      # (address, why): per-CPU accesses made frontiers
+        # A sleepable-class site (mutex, rwsem writer) is never called pinned
+        # (kd_regs.pinned stays 0), and a continuation inside a per-CPU
+        # region does not move to another executor (_span_nested: nested
+        # lock calls there wait in place): its image needs no guards.
+        raw = self.kv.read(site - 5, 5)
+        callee = (site + int.from_bytes(raw[1:], "little", signed=True)) & MASK64
+        self._guarded = not (raw[0] == 0xE8 and
+                             self.info.syms.get(callee, (0,))[0] == KD_SYM_ACQUIRE)
         # Per build: the view is synchronised before each one.
         self.sched_sites = set()
         for name in self.cfg["frontier_static_call"]:
@@ -1517,6 +1609,8 @@ class Translator:
         self._exit(KD_X_MISS_IND, ins.addr, cold=True)
 
     def _plain(self, ins):
+        if ins.guard:
+            self._pinned_guard(ins)
         if ins.patch is None:
             self.asm.raw(ins.raw)
             return
@@ -1584,6 +1678,8 @@ class Translator:
         self.pcpu_frontiers = self.pcpu_refused + self._pcpu_spans(learned)
         self.ret_sites = self._return_sites(learned)
         self.asm = Asm()
+        self.guards = 0
+        self.guards_pf = 0
         self.missing = set()
         self.ret_pads = set()
 
@@ -1606,6 +1702,8 @@ class Translator:
 
         image = Image(site, self.asm, len(self.ins))
         image.pcpu_frontiers = self.pcpu_frontiers
+        image.guards = self.guards
+        image.guards_pf = self.guards_pf
         return image
 
 

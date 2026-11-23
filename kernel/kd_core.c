@@ -19,6 +19,7 @@
 #include <linux/bottom_half.h>
 #include <linux/hardirq.h>
 #include <linux/kallsyms.h>
+#include <linux/uaccess.h>
 #include <linux/workqueue.h>
 #include <asm/processor.h>
 #include <asm/processor-flags.h>
@@ -618,6 +619,7 @@ static bool kd_exec_one(void *root, struct kd_node *n, const struct kd_family *f
 		kc->root = root;
 		kc->anc = level;
 		WRITE_ONCE(kc->task, r->task);
+		kc->pinned = r->pinned;
 
 		kd_jit_enter(r, code);
 
@@ -774,6 +776,8 @@ static bool kd_exec_one(void *root, struct kd_node *n, const struct kd_family *f
 		switch (kind) {
 		case KD_X_FRONTIER:
 			kd_stat_inc(kc, KD_STAT_HB_FRONTIER);
+			if (op == KD_X_OP_PINNED)
+				kd_stat_inc(kc, KD_STAT_HB_PINNED);
 			break;
 		case KD_X_MISS_CODE:
 		case KD_X_MISS_IND:
@@ -1462,10 +1466,54 @@ bool kd_can_offer(unsigned long rip)
 }
 
 /*
- * Decide whether this waiter can be delegated and, if so, complete its
- * packet. The register part was stored by the entry stub.
+ * Spin class: was the origin pinned to its CPU before it called the lock
+ * whose packet @r is? The entry stub (kd_entry.S) raised the preempt count
+ * by the lock's own amount and, for the _irq and _irqsave entries, turned
+ * interrupts off; anything beyond that was there before the call. The
+ * entry is found from the call in front of the return address; a site that
+ * is not such a direct call (a tail call into the entry) counts as pinned.
+ *
+ * Before the call the origin may have taken values of its CPU (a CPU
+ * number, a this_cpu_ptr(), the state a local_lock() protects) that the
+ * section relies on: the copy must then not use the executor's per-CPU
+ * data. The translator puts a guard in front of every such access that
+ * hands the section back when this is set (KD_X_OP_PINNED).
  */
-static void kd_prepare_offer(struct kd_cpu *kc, struct kd_node *me)
+static bool kd_pinned_before(const struct kd_regs *r)
+{
+	unsigned long site = r->rip, target, caller_if;
+	unsigned int own = 1;
+	u8 op;
+	s32 rel;
+
+	if (get_kernel_nofault(op, (u8 *)(site - 5)) ||
+	    get_kernel_nofault(rel, (s32 *)(site - 4)) || op != 0xe8)
+		return true;
+	target = site + rel;
+	if (target == (unsigned long)kd_spin_lock || target == (unsigned long)kd_write_lock) {
+		caller_if = r->rflags;
+	} else if (target == (unsigned long)kd_spin_lock_bh ||
+		   target == (unsigned long)kd_write_lock_bh) {
+		own = SOFTIRQ_LOCK_OFFSET;
+		caller_if = r->rflags;
+	} else if (target == (unsigned long)kd_spin_lock_irq ||
+		   target == (unsigned long)kd_write_lock_irq) {
+		caller_if = X86_EFLAGS_IF;	/* the _irq API requires it on */
+	} else if (target == (unsigned long)kd_spin_lock_irqsave ||
+		   target == (unsigned long)kd_write_lock_irqsave) {
+		caller_if = r->rax;		/* the flags the entry saved */
+	} else {
+		return true;
+	}
+	return preempt_count() != own || !(caller_if & X86_EFLAGS_IF);
+}
+
+/*
+ * Decide whether this waiter can be delegated and, if so, complete its
+ * packet. The register part was stored by the entry stub. @spin: a
+ * spin-class waiter (a sleepable-class caller cannot have been pinned).
+ */
+static void kd_prepare_offer(struct kd_cpu *kc, struct kd_node *me, bool spin)
 {
 	struct kd_regs *r = &kc->regs;
 	struct kd_site *site;
@@ -1498,6 +1546,7 @@ static void kd_prepare_offer(struct kd_cpu *kc, struct kd_node *me)
 	r->xoffers = 0;
 	r->xs_root = NULL;
 	r->rcu_depth = rcu_preempt_depth();
+	r->pinned = spin && kd_pinned_before(r);
 	me->regs = r;
 	kd_stat_inc(kc, KD_STAT_OFFERED);
 	return;
@@ -1507,10 +1556,10 @@ plain:
 
 /* A nested waiter publishes the packet it is executing, not its own. */
 static void kd_node_offer(struct kd_cpu *kc, struct kd_node *me,
-			  struct kd_regs *nested, void *entry)
+			  struct kd_regs *nested, void *entry, bool spin)
 {
 	if (!nested) {
-		kd_prepare_offer(kc, me);
+		kd_prepare_offer(kc, me, spin);
 	} else {
 		me->entry = entry;
 		me->regs = entry ? nested : NULL;
@@ -1734,7 +1783,7 @@ int kd_wait_spin(struct kd_qlock *q, void *root, const struct kd_family *f,
 	me = &kc->nodes[idx];
 	kd_node_init(me, smp_processor_id(), idx);
 	me->nid = numa_node_id();
-	kd_node_offer(kc, me, nested, entry);
+	kd_node_offer(kc, me, nested, entry, true);
 
 	if (kd_q_enqueue(q, me, false)) {
 		if (me->regs == &kc->regs && (READ_ONCE(kd_cldemote) & 3))
@@ -1924,7 +1973,7 @@ int kd_wait_sleepable(struct kd_mutex *m, void *root, const struct kd_family *f,
 		return KD_WAIT_SLEEP;
 	me->nid = numa_node_id();
 	if (offer) {
-		kd_node_offer(kc, me, nested, entry);
+		kd_node_offer(kc, me, nested, entry, false);
 	} else {
 		me->entry = NULL;
 		kd_stat_inc(kc, KD_STAT_PLAIN);
