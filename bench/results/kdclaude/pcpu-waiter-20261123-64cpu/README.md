@@ -88,3 +88,12 @@ the timer base lock taken natively, no per-CPU data of the executor is
 held). A short first try with only two learning passes had mmap1 at
 0.98-0.99: its mmap and munmap images were still missing code (switched
 off for misses), not refused variables.
+
+The same day the list became a deny list (`pcpu_deny`, user's choice: more
+delegation, no list work for new sites): every per-CPU variable is the
+executor's except the denied ones, which are the variables the allow list
+had refused. Rebuilt from the state of `ab_pcpu.sh a1` (13 sites), the deny
+list refuses the same variables as the allow list did (`runqueues`,
+`timer_bases`, `hrtimer_bases`, `tick_cpu_sched`, `sched_change_ctx`,
+perf, `irq_work_NMI_resume`, watchdog, `ne_fit_preload_node`,
+`cea_exception_stacks`, `nbcon_*`, `audit_cache`) and `kernel_fpu_allowed`.

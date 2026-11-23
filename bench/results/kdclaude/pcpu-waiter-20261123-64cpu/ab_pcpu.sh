@@ -13,7 +13,7 @@ export ONLY='^(pbe-ctl|vms-small-allocs)$'
 O=/root/ab; mkdir -p $O
 AL=/root/host_fs/kdlock/bench/allow
 for a in $ALLOW; do cat $AL/$a.txt; done > $KD_ALLOW
-echo '{"pcpu_allow": ["*"]}' > /root/pcpu_all.json
+echo '{"pcpu_deny": []}' > /root/pcpu_all.json
 check() {
 	local i
 	for i in $(seq 150); do pgrep -f "[k]d_daemon.py" > /dev/null || break; sleep 2; done

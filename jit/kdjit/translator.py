@@ -78,36 +78,29 @@ DEFAULT_CONFIG = {
     # task or on return addresses. The kd_ functions that may be called
     # natively come from the kernel's own list (KD_SYM_LOCAL); they act for
     # the origin by themselves. Any other kd_ function is a frontier.
-    # Per-CPU variables the copy may use on the executor's CPU (fnmatch
-    # patterns of the symbol; an offset into it counts as the symbol).
-    # Every other named per-CPU variable is a frontier at the instruction
-    # that reaches it: the section goes back to its origin before it
-    # touches it (_pcpu_refused()). Implicitly allowed: the redirected
-    # identity (current task, canary, stack top), the preempt count (moved
-    # to the origin through pc_delta), cpu_number and this_cpu_off as such
-    # (the region analysis follows them). Chosen from the --gs-report of
-    # the measured sites on 2026-11-23 (bench/results/kdclaude/pcpu-
-    # waiter-20261123-64cpu/data/gs-summary-kdall31-8sites.txt): data
-    # that any CPU may use for the section, because the section's effect
-    # does not depend on which CPU's copy it took.
-    "pcpu_allow": [
-        # statistics
-        "vm_event_states", "vm_numa_event_states",
-        # reads of where and when
-        "numa_node", "hv_clock_per_cpu", "cpu_info", "context_tracking",
-        "int_active_memcg",
-        # placement hints
-        "distribute_cpu_mask_prev", "wq_rr_cpu_last",
-        # a softirq raised here runs here
-        "__softirq_pending", "ksoftirqd",
-        # caches and lists whose entries are not bound to a CPU, or record
-        # the CPU they were put on
-        "obj_stock", "memcg_stock", "batched_entropy_u*", "crngs", "krc",
-        "defer_free_objects", "vfree_deferred", "file_lock_list",
-        "slab_rnd_state",
-        # RCU callbacks queued on this CPU are run by this CPU
-        "rcu_data",
+    # Per-CPU variables the copy must not use on the executor's CPU
+    # (fnmatch patterns of the symbol; an offset into it counts as the
+    # symbol). An instruction that reaches one by name, directly or through
+    # this_cpu_ptr(), is a frontier: the section goes back to its origin
+    # before it touches it (_pcpu_refused()). Every other per-CPU variable
+    # is the executor's, as before 2026-11-23. A deny list rather than an
+    # allow list (the user's choice of 2026-11-23): more sections stay
+    # delegable, and a new site needs no list work. The entries are data
+    # bound to the CPU it belongs to, whose use for another CPU's section
+    # is wrong: timers (a pinned timer would land on the executor), run
+    # queues, tick, scheduler and TLB state, FPU ownership, perf contexts,
+    # printk and watchdog state, exception stacks, vmalloc preload.
+    "pcpu_deny": [
+        "timer_bases", "hrtimer_bases", "tick_cpu_sched", "tick_cpu_device",
+        "runqueues", "sched_change_ctx", "cpu_tlbstate", "cpu_tlbstate_shared",
+        "fpu_fpregs_owner_ctx", "kernel_fpu_allowed", "x86_spec_ctrl_current",
+        "perf_*", "pmu_*", "nbcon_*", "watchdog_*", "cea_exception_stacks",
+        "hardirq_stack_ptr", "irq_work_*", "audit_cache", "ne_fit_preload_node",
+        "guest_ctx_loaded",
     ],
+    # Allow list in front of the deny list: a variable must match it as
+    # well ("*": every variable, the default).
+    "pcpu_allow": ["*"],
     # A per-CPU access whose variable is not known statically: %gs with a
     # register (this_cpu_*() of a dynamically allocated variable: percpu
     # refcounts and counters, slab CPU caches), and this_cpu_ptr() whose
@@ -752,11 +745,13 @@ class Translator:
 
     def _pcpu_allowed(self, addr):
         name = self.kv.data_sym(addr).split("+")[0]
-        return any(fnmatch.fnmatchcase(name, p) for p in self.cfg["pcpu_allow"]), name
+        ok = any(fnmatch.fnmatchcase(name, p) for p in self.cfg["pcpu_allow"]) and \
+            not any(fnmatch.fnmatchcase(name, p) for p in self.cfg["pcpu_deny"])
+        return ok, name
 
     def _pcpu_refused(self, cs):
-        """Why the copy must not execute `cs`, a per-CPU access outside
-        cfg["pcpu_allow"], or None."""
+        """Why the copy must not execute `cs`, a per-CPU access to a
+        variable on cfg["pcpu_deny"] (or off cfg["pcpu_allow"]), or None."""
         unknown = self.cfg["pcpu_unknown"] != "allow"
         for op in cs.operands:
             if op.type != X.X86_OP_MEM or op.mem.segment != X.X86_REG_GS:
