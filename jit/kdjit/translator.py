@@ -38,6 +38,7 @@ and indirect branches; kernel text addresses fit a sign-extended imm32; the
 image is loaded within rel32 range of kernel text.
 """
 
+import fnmatch
 import re
 import struct
 from collections import defaultdict
@@ -77,6 +78,41 @@ DEFAULT_CONFIG = {
     # task or on return addresses. The kd_ functions that may be called
     # natively come from the kernel's own list (KD_SYM_LOCAL); they act for
     # the origin by themselves. Any other kd_ function is a frontier.
+    # Per-CPU variables the copy may use on the executor's CPU (fnmatch
+    # patterns of the symbol; an offset into it counts as the symbol).
+    # Every other named per-CPU variable is a frontier at the instruction
+    # that reaches it: the section goes back to its origin before it
+    # touches it (_pcpu_refused()). Implicitly allowed: the redirected
+    # identity (current task, canary, stack top), the preempt count (moved
+    # to the origin through pc_delta), cpu_number and this_cpu_off as such
+    # (the region analysis follows them). Chosen from the --gs-report of
+    # the measured sites on 2026-11-23 (bench/results/kdclaude/pcpu-
+    # waiter-20261123-64cpu/data/gs-summary-kdall31-8sites.txt): data
+    # that any CPU may use for the section, because the section's effect
+    # does not depend on which CPU's copy it took.
+    "pcpu_allow": [
+        # statistics
+        "vm_event_states", "vm_numa_event_states",
+        # reads of where and when
+        "numa_node", "hv_clock_per_cpu", "cpu_info", "context_tracking",
+        "int_active_memcg",
+        # placement hints
+        "distribute_cpu_mask_prev", "wq_rr_cpu_last",
+        # a softirq raised here runs here
+        "__softirq_pending", "ksoftirqd",
+        # caches and lists whose entries are not bound to a CPU, or record
+        # the CPU they were put on
+        "obj_stock", "memcg_stock", "batched_entropy_u*", "crngs", "krc",
+        "defer_free_objects", "vfree_deferred", "file_lock_list",
+        "slab_rnd_state",
+        # RCU callbacks queued on this CPU are run by this CPU
+        "rcu_data",
+    ],
+    # A per-CPU access whose variable is not known statically: %gs with a
+    # register (this_cpu_*() of a dynamically allocated variable: percpu
+    # refcounts and counters, slab CPU caches), and this_cpu_ptr() whose
+    # variable the short look-ahead does not find. "allow" or "frontier".
+    "pcpu_unknown": "allow",
     "native": [
         "memcpy", "__memcpy", "memset", "__memset", "memmove", "__memmove",
         "memcmp", "memchr", "memchr_inv", "strlen", "strnlen", "strcmp", "strncmp",
@@ -336,6 +372,9 @@ class Translator:
         self.pcpu_src = {a for a in (kv.addr_of.get("this_cpu_off"),
                                      kv.addr_of.get("cpu_number")) if a}
         self.preempt_count = kv.addr_of.get("__preempt_count")
+        self.this_cpu_off = kv.addr_of.get("this_cpu_off")
+        # Followed by the region analysis, allowed as such (_pcpu_refused).
+        self.pcpu_src_all = set(self.pcpu_src)
         self.region_addrs = set()
         self.pcpu_starts = set()
         self.pcpu_far = 0
@@ -554,6 +593,10 @@ class Translator:
             # An operand that cannot be relocated: the origin runs this
             # instruction, the rest of the site stays delegable.
             return frontier()
+        why = self._pcpu_refused(cs)
+        if why:
+            self.pcpu_refused.append((addr, why))
+            return frontier()
         self._pcpu_note(cs, ins)
         return ins, ()
 
@@ -701,12 +744,132 @@ class Translator:
                        "executor")
             fn = sorted((self.kv.names(f) or ("%#x" % (f or 0),))[0] for f in funcs)
             out.append((name, cls, rd, wr, fn))
+        for addr, (rd, wr, funcs) in self._this_cpu_ptr_refs().items():
+            fn = sorted((self.kv.names(f) or ("%#x" % (f or 0),))[0] for f in funcs)
+            out.append((self.kv.data_sym(addr), "this_cpu_ptr", rd, wr, fn))
         out.sort(key=lambda t: (t[1], t[0]))
+        return out
+
+    def _pcpu_allowed(self, addr):
+        name = self.kv.data_sym(addr).split("+")[0]
+        return any(fnmatch.fnmatchcase(name, p) for p in self.cfg["pcpu_allow"]), name
+
+    def _pcpu_refused(self, cs):
+        """Why the copy must not execute `cs`, a per-CPU access outside
+        cfg["pcpu_allow"], or None."""
+        unknown = self.cfg["pcpu_unknown"] != "allow"
+        for op in cs.operands:
+            if op.type != X.X86_OP_MEM or op.mem.segment != X.X86_REG_GS:
+                continue
+            m = op.mem
+            if m.base == X.X86_REG_RIP:
+                addr = (cs.address + cs.size + m.disp) & MASK64
+            elif m.base == 0 and m.index == 0:
+                addr = m.disp & MASK64
+            else:
+                if unknown:
+                    return "per-CPU access through a register"
+                continue
+            if addr in self.subst or addr in self.pcpu_src_all or \
+                    (self.preempt_count and 0 <= addr - self.preempt_count < 4):
+                if addr != self.this_cpu_off:
+                    continue
+                var = self._this_cpu_var(cs)
+                if var is None:
+                    if unknown:
+                        return "this_cpu_ptr() of an unknown variable"
+                    continue
+                addr = var
+            ok, name = self._pcpu_allowed(addr)
+            if not ok:
+                return "per-CPU variable %s not allowed" % name
+        return None
+
+    def _this_cpu_var(self, cs):
+        """The variable a `mov %gs:this_cpu_off, R` is combined with within
+        the next few instructions, or None (see _this_cpu_ptr_refs())."""
+        if cs.id != X.X86_INS_MOV or len(cs.operands) != 2 or \
+                cs.operands[0].type != X.X86_OP_REG:
+            return None
+        reg, a = cs.operands[0].reg, cs.address + cs.size
+        for _ in range(8):
+            try:
+                c = next(self.md.disasm(self.kv.read(a, 15), a, 1), None)
+            except OSError:
+                return None
+            if c is None:
+                return None
+            for k, op in enumerate(c.operands):
+                if op.type == X.X86_OP_MEM and (op.mem.base == reg or op.mem.index == reg) \
+                        and op.mem.disp and op.mem.segment != X.X86_REG_GS:
+                    return op.mem.disp & MASK64
+            if c.id == X.X86_INS_ADD and len(c.operands) == 2 and \
+                    c.operands[0].type == X.X86_OP_REG and c.operands[0].reg == reg and \
+                    c.operands[1].type == X.X86_OP_IMM:
+                return c.operands[1].imm & MASK64
+            if c.group(X.X86_GRP_JUMP) or c.group(X.X86_GRP_CALL) or c.group(X.X86_GRP_RET):
+                return None
+            if c.operands and c.operands[0].type == X.X86_OP_REG and c.operands[0].reg == reg:
+                return None
+            a += c.size
+        return None
+
+    def _this_cpu_ptr_refs(self):
+        """this_cpu_ptr() uses: after `mov %gs:this_cpu_off, R`, the
+        per-CPU variable R is combined with within the next few
+        instructions (`add $var, R`, `lea var(R)`, or a memory operand
+        `var(R)`). Report only: symbol address -> [reads, writes,
+        functions], where reads/writes count the memory operands found."""
+        off = self.kv.addr_of.get("this_cpu_off")
+        out = {}
+        if not off:
+            return out
+        addrs = sorted(self.ins)
+        for i, a in enumerate(addrs):
+            cs = next(self.md.disasm(self.ins[a].raw, a, 1), None)
+            if cs is None or cs.id != X.X86_INS_MOV or len(cs.operands) != 2:
+                continue
+            dst, src = cs.operands
+            if dst.type != X.X86_OP_REG or src.type != X.X86_OP_MEM or \
+                    src.mem.segment != X.X86_REG_GS:
+                continue
+            m = src.mem
+            t = (cs.address + cs.size + m.disp) & MASK64 if m.base == X.X86_REG_RIP else \
+                (m.disp & MASK64 if m.base == 0 and m.index == 0 else None)
+            if t != off:
+                continue
+            reg, nxt = dst.reg, a + cs.size
+            for b in addrs[i + 1:i + 9]:
+                if b != nxt:
+                    break
+                c = next(self.md.disasm(self.ins[b].raw, b, 1), None)
+                if c is None:
+                    break
+                nxt = b + c.size
+                hit = None
+                for k, op in enumerate(c.operands):
+                    if op.type == X.X86_OP_MEM and (op.mem.base == reg or op.mem.index == reg) \
+                            and op.mem.disp:
+                        hit = (op.mem.disp & MASK64, k == 0 and c.id != X.X86_INS_LEA)
+                if hit is None and c.id == X.X86_INS_ADD and len(c.operands) == 2 and \
+                        c.operands[0].type == X.X86_OP_REG and c.operands[0].reg == reg and \
+                        c.operands[1].type == X.X86_OP_IMM:
+                    hit = (c.operands[1].imm & MASK64, False)
+                if hit:
+                    ref = out.setdefault(hit[0], [0, 0, set()])
+                    ref[1 if hit[1] else 0] += 1
+                    ref[2].add(self.kv.func_of(b))
+                    break
+                if c.group(X.X86_GRP_JUMP) or c.group(X.X86_GRP_CALL) or c.group(X.X86_GRP_RET):
+                    break
+                if c.operands and c.operands[0].type == X.X86_OP_REG and c.operands[0].reg == reg:
+                    break       # R overwritten
         return out
 
     def _decode(self, site, learned):
         self.ins = {}
         self.gs_refs = {}           # address or None -> [reads, writes, functions]
+        self.pcpu_refused = []      # (address, why): per-CPU accesses made frontiers
         # Per build: the view is synchronised before each one.
         self.sched_sites = set()
         for name in self.cfg["frontier_static_call"]:
@@ -1423,7 +1586,7 @@ class Translator:
         learned = learned or Learned()
         self.site = site
         self._decode(site, learned)
-        self.pcpu_frontiers = self._pcpu_spans(learned)
+        self.pcpu_frontiers = self.pcpu_refused + self._pcpu_spans(learned)
         self.ret_sites = self._return_sites(learned)
         self.asm = Asm()
         self.missing = set()

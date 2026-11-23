@@ -1,0 +1,63 @@
+8 sites (310532 instructions in their images)
+| class | symbol | sites | reads | writes | in functions (first 4) |
+|---|---|---|---|---|---|
+| cpu | cpu_number | 7 | 166 | 0 | __call_rcu_common, __nbcon_context_update_unsafe, __note_gp_changes, __printk_cpu_sync_try_get ... |
+| cpu | this_cpu_off | 7 | 582 | 0 | __call_rcu_common, __free_frozen_pages, __hrtimer_setup, __irq_work_queue_local ... |
+| cpu | __preempt_count | 6 | 32 | 832 | __alloc_frozen_pages_noprof, __call_rcu_common, __free_frozen_pages, __kfree_rcu_sheaf ... |
+| executor | __preempt_count+0x1 | 7 | 92 | 0 | __alloc_frozen_pages_noprof, __fput_deferred, __memcg_kmem_charge_page, __memcg_slab_post_alloc_hook ... |
+| executor | __preempt_count+0x2 | 6 | 10 | 0 | irq_work_queue_on, timer_shutdown_sync, vfree_atomic |
+| executor | __softirq_pending | 6 | 0 | 6 | __raise_softirq_irqoff |
+| executor | distribute_cpu_mask_prev | 6 | 6 | 6 | cpumask_any_and_distribute |
+| executor | hv_clock_per_cpu | 6 | 7 | 0 | kvm_clock_get_cycles, kvm_sched_clock_read |
+| executor | int_active_memcg | 6 | 20 | 0 | __memcg_kmem_charge_page, __memcg_slab_post_alloc_hook, current_obj_cgroup, get_mem_cgroup_from_mm |
+| executor | ksoftirqd | 6 | 12 | 0 | raise_softirq, raise_softirq_irqoff |
+| executor | numa_node | 6 | 133 | 0 | ___slab_alloc, __kfree_rcu_sheaf, __kmalloc_node_noprof, __kmalloc_node_track_caller_noprof ... |
+| executor | rcu_data+0x20 | 6 | 6 | 0 | rcu_force_quiescent_state |
+| executor | rcu_data+0x2c8 | 6 | 6 | 0 | invoke_rcu_core |
+| executor | rcu_data+0x2d0 | 6 | 6 | 0 | invoke_rcu_core |
+| executor | rcu_data+0x2d4 | 6 | 0 | 6 | invoke_rcu_core |
+| executor | tick_cpu_device | 6 | 6 | 0 | tick_program_event |
+| executor | vm_event_states+0x148 | 6 | 0 | 6 | node_reclaim |
+| executor | vm_event_states+0x150 | 6 | 0 | 6 | node_reclaim |
+| executor | vm_event_states+0x210 | 6 | 0 | 6 | __alloc_frozen_pages_noprof |
+| executor | vm_event_states+0x218 | 6 | 0 | 6 | __alloc_frozen_pages_noprof |
+| executor | vm_event_states+0x220 | 6 | 0 | 6 | __alloc_frozen_pages_noprof |
+| executor | vm_event_states+0x288 | 6 | 0 | 18 | __free_frozen_pages, __free_pages_ok, free_unref_folios |
+| executor | vm_event_states+0x98 | 6 | 0 | 18 | free_frozen_page_commit.isra.0, free_one_page |
+| executor | wq_rr_cpu_last | 6 | 6 | 6 | __queue_work |
+| executor | ne_fit_preload_node | 2 | 2 | 2 | pcpu_get_vm_areas |
+| executor | cea_exception_stacks | 1 | 1 | 0 | get_stack_info_noinstr |
+| executor | cpu_info+0x130 | 1 | 1 | 0 | __const_udelay |
+| executor | guest_ctx_loaded | 1 | 2 | 0 | ctx_sched_out, update_context_time |
+| executor | hardirq_stack_ptr | 1 | 1 | 0 | get_stack_info_noinstr |
+| executor | watchdog_hardlockup_touched | 1 | 0 | 1 | arch_touch_nmi_watchdog |
+| executor | watchdog_report_ts | 1 | 0 | 1 | touch_softlockup_watchdog |
+| origin | __ref_stack_chk_guard | 8 | 984 | 0 | ___slab_alloc, __alloc_frozen_pages_noprof, __call_rcu_common, __ep_eventpoll_poll.isra.0 ... |
+| origin | const_current_task | 7 | 623 | 0 | ___slab_alloc, __alloc_frozen_pages_noprof, __execute_only_pkey, __fput_deferred ... |
+| pointer | (computed) | 7 | 68 | 360 | __folio_unqueue_deferred_split, __free_frozen_pages, __free_pages_ok, __get_obj_cgroup_from_memcg ... |
+| this_cpu_ptr | 0x8 | 6 | 6 | 0 | __sheaf_flush_main_batch |
+| this_cpu_ptr | batched_entropy_u32 | 6 | 6 | 0 | get_random_u32 |
+| this_cpu_ptr | batched_entropy_u8 | 6 | 6 | 0 | get_random_u8 |
+| this_cpu_ptr | context_tracking+0x8 | 6 | 12 | 0 | __call_rcu_common |
+| this_cpu_ptr | crngs | 6 | 6 | 0 | crng_make_state |
+| this_cpu_ptr | defer_free_objects | 6 | 6 | 0 | kfree_nolock |
+| this_cpu_ptr | hrtimer_bases | 6 | 12 | 0 | hrtimer_start_range_ns |
+| this_cpu_ptr | krc | 6 | 6 | 0 | kvfree_call_rcu |
+| this_cpu_ptr | memcg_stock | 6 | 30 | 24 | drain_local_memcg_stock, refill_stock, try_charge_memcg |
+| this_cpu_ptr | obj_stock | 6 | 30 | 30 | drain_local_obj_stock, obj_cgroup_charge_account, refill_obj_stock |
+| this_cpu_ptr | rcu_data | 6 | 6 | 0 | __call_rcu_common |
+| this_cpu_ptr | runqueues | 6 | 12 | 0 | psi_memstall_enter, psi_memstall_leave |
+| this_cpu_ptr | runqueues+0xd90 | 6 | 0 | 12 | drain_all_stock.part.0 |
+| this_cpu_ptr | sched_change_ctx | 6 | 6 | 0 | sched_change_begin |
+| this_cpu_ptr | slab_rnd_state | 6 | 6 | 0 | allocate_slab |
+| this_cpu_ptr | tick_cpu_sched | 6 | 6 | 0 | tick_nohz_tick_stopped |
+| this_cpu_ptr | timer_bases | 6 | 6 | 0 | __mod_timer |
+| this_cpu_ptr | irq_work_NMI_resume | 2 | 2 | 0 | task_work_add |
+| this_cpu_ptr | vfree_deferred | 2 | 2 | 0 | vfree_atomic |
+| this_cpu_ptr | 0x1 | 1 | 2 | 0 | __pmu_ctx_sched_out, event_sched_out |
+| this_cpu_ptr | file_lock_list | 1 | 1 | 0 | locks_insert_lock_ctx |
+| this_cpu_ptr | nbcon_pcpu_emergency_nesting | 1 | 1 | 0 | nbcon_get_cpu_emergency_nesting |
+| this_cpu_ptr | perf_cpu_context | 1 | 1 | 0 | ctx_sched_out |
+| this_cpu_ptr | perf_cpu_context+0x108 | 1 | 2 | 0 | perf_iterate_ctx, perf_iterate_sb.constprop.0 |
+| this_cpu_ptr | perf_cpu_context+0xf8 | 1 | 1 | 0 | perf_event_exit_task_context |
+| this_cpu_ptr | pmu_sb_events+0x8 | 1 | 1 | 0 | perf_iterate_sb.constprop.0 |

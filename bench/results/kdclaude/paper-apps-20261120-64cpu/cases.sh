@@ -39,7 +39,7 @@ d_start() {	# d_start LOG STATE ALLOWFILE
 	ps -e -o cmd | grep -q "^/root/kdvenv/bin/python -u kd_daemon.py" && { echo "a daemon is running"; exit 1; }
 	(cd $J || exit 1
 	 setsid nohup /root/kdvenv/bin/python -u kd_daemon.py --state "$2" --allow "$3" -v \
-		>> "$1" 2>&1 < /dev/null &
+		$KD_DAEMON_ARGS >> "$1" 2>&1 < /dev/null &
 	 echo $! > /root/kdd_paper.pid)
 	sleep 8
 }

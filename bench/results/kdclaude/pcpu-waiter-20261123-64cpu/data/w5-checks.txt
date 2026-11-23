@@ -1,0 +1,11 @@
+kernel 7.0.0-38-kdall31 pcpu_waiter  frozen_nest 
+w5 start 07:42:09 | obj_stock 0 [] memcg_stock 0 [] | sessions 562801 delegated 28709031 handback 307744 done_in_region 0 hb_region 0 stop_ctx 0 hb_frontier 307482 hb_miss 262 hb_acquire 0  | complaints 1
+w5-off off wis 07:43:58 | obj_stock 0 [] memcg_stock 0 [] | sessions 562801 delegated 28709031 handback 307744 done_in_region 0 hb_region 0 stop_ctx 0 hb_frontier 307482 hb_miss 262 hb_acquire 0  | complaints 1
+w5-off off cases 07:44:40 | obj_stock 0 [] memcg_stock 0 [] | sessions 562801 delegated 28709031 handback 307744 done_in_region 0 hb_region 0 stop_ctx 0 hb_frontier 307482 hb_miss 262 hb_acquire 0  | complaints 1
+w5-learn1 on wis 07:46:42 | obj_stock 0 [] memcg_stock 0 [] | sessions 600286 delegated 105309376 handback 318530 done_in_region 0 hb_region 228 stop_ctx 0 hb_frontier 307721 hb_miss 10809 hb_acquire 0  | complaints 1
+w5-learn1 on cases 07:47:35 | obj_stock 0 [] memcg_stock 0 [] | sessions 1196876 delegated 118732247 handback 320793 done_in_region 0 hb_region 287 stop_ctx 0 hb_frontier 307780 hb_miss 13013 hb_acquire 0  | complaints 1
+w5-learn2 on wis 07:49:36 | obj_stock 0 [] memcg_stock 0 [] | sessions 1257282 delegated 266455364 handback 331389 done_in_region 0 hb_region 2682 stop_ctx 0 hb_frontier 310214 hb_miss 21175 hb_acquire 0  | complaints 1
+w5-learn2 on cases 07:50:28 | obj_stock 0 [] memcg_stock 0 [] | sessions 2755896 delegated 281795148 handback 332696 done_in_region 0 hb_region 2812 stop_ctx 0 hb_frontier 310344 hb_miss 22352 hb_acquire 0  | complaints 1
+w5-on on wis 07:52:29 | obj_stock 0 [] memcg_stock 0 [] | sessions 2866524 delegated 433062011 handback 343628 done_in_region 0 hb_region 5444 stop_ctx 0 hb_frontier 313014 hb_miss 30614 hb_acquire 0  | complaints 1
+w5-on on cases 07:53:21 | obj_stock 0 [] memcg_stock 0 [] | sessions 3001842 delegated 479659261 handback 351779 done_in_region 0 hb_region 13595 stop_ctx 0 hb_frontier 321165 hb_miss 30614 hb_acquire 0  | complaints 1
+QK_DONE 2026-11-23_07:53:21

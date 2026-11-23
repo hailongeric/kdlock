@@ -76,7 +76,7 @@ d_on() {
 	# KD_ALLOW: another allow file (and KD_STATE another state file, above).
 	(cd /root/host_fs/kdlock/jit || exit 1
 	 setsid nohup /root/kdvenv/bin/python -u kd_daemon.py --state $ST \
-		--allow ${KD_ALLOW:-/root/allow_cmp.txt} -v >> $O/kdd-$TAG.log 2>&1 < /dev/null &
+		--allow ${KD_ALLOW:-/root/allow_cmp.txt} -v $KD_DAEMON_ARGS >> $O/kdd-$TAG.log 2>&1 < /dev/null &
 	 echo $! > /root/kdd_app.pid)
 	sleep 10
 }

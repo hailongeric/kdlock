@@ -54,3 +54,37 @@ What the experiment showed:
 * With the waiter's interrupts off while its section runs, the redirection
   is sound (NMIs aside) but a waiter that cannot answer an IPI can deadlock
   with the holder of an inner lock that waits for that IPI.
+
+## The per-CPU allow list on master (2026-11-23, after the decision)
+
+Instead: master's %gs handling plus an allow list of per-CPU variables
+(translator `pcpu_allow`, docs/TRANSLATOR.md section 3). The list was
+chosen from the --gs-report of the eight sites of quick.sh
+(`gs_scan.sh`, `data/gs-summary-kdall31-8sites.txt`; the report now also
+names the variables reached through `this_cpu_ptr()`).
+
+* `kdall31`, translator only: correctness checks clean
+  (`data/kdall31-allowlist-correctness.txt`), per-CPU lock bytes 0 after
+  every step, no kernel complaint (`data/w5-checks.txt`).
+* One boot, `ab_pcpu.sh a1`: kd off, three learning passes with the list,
+  then kd on with the list, without it (`{"pcpu_allow": ["*"]}`), with it
+  again (`data/ab-a1-runs.txt`, `data/ab-a1-checks.txt`), on/off:
+
+| case | N | list | no list | list again |
+|---|---|---|---|---|
+| brk1 | 8 / 32 / 64 | 1.15 / 1.61 / 1.05 | 1.05 / 1.66 / 1.03 | 1.27 / 1.66 / 1.08 |
+| lock1 | 8 / 32 / 64 | 0.98 / 0.94 / 3.10 | 0.97 / 0.97 / 2.89 | 0.97 / 0.95 / 2.99 |
+| mmap1 | 8 / 32 / 64 | 0.99 / 1.41 / 0.92 | 1.20 / 1.41 / 0.93 | 1.19 / 1.40 / 0.92 |
+| epoll ctl | 8 / 32 / 64 | 1.29 / 1.47 / 1.74 | 1.29 / 1.45 / 1.74 | 1.29 / 1.48 / 1.75 |
+| small-allocs | 8 / 32 / 64 | 1.00 / 1.22 / 1.74 | 1.00 / 1.21 / 1.73 | 1.00 / 1.19 / 1.76 |
+
+The same within the run-to-run spread. Refused in these images (static):
+`runqueues`, `timer_bases`, `hrtimer_bases`, `tick_cpu_sched`,
+`sched_change_ctx`, perf contexts, watchdog, printk, `audit_cache`. Taken
+at run time: `__mod_timer` (about 7 000 per pass) and
+`hrtimer_start_range_ns` (300-1 000), each with a raw spinlock held and
+interrupts off (reported as handbacks with a region open; the region is
+the timer base lock taken natively, no per-CPU data of the executor is
+held). A short first try with only two learning passes had mmap1 at
+0.98-0.99: its mmap and munmap images were still missing code (switched
+off for misses), not refused variables.

@@ -258,6 +258,30 @@ read through on 2026-11-20 and have none (counters, softirq and preempt
 state, NUMA node, slab and page allocator caches, `int_active_memcg`).
 The list is static: it includes code the section never reaches.
 
+**Allowed per-CPU variables** (`pcpu_allow` in the translator's
+configuration, since 2026-11-23). Every per-CPU variable the copy reaches
+by name, directly (`%gs:var`) or through `this_cpu_ptr()` (`mov
+%gs:this_cpu_off, R` followed within a few instructions by `var(R)`, `lea
+var(R)` or `add $var, R`; `_this_cpu_var()`), must be on the list;
+otherwise that instruction is a frontier and the section goes back to its
+origin before touching the variable (`_pcpu_refused()`; the daemon prints
+"per-CPU frontier at F: per-CPU variable V not allowed"). Implicitly
+allowed: the redirected identity, the preempt count, `cpu_number` and
+`this_cpu_off` as such. The list holds data whose use from any CPU leaves
+the section's effect the same: statistics, reads of node and time,
+placement hints, softirqs raised and run on the executor, caches and lists
+whose entries are not bound to a CPU or record their CPU, RCU callbacks.
+Left out on purpose: timer and hrtimer bases (a pinned timer would land on
+the executor), run queues, tick and scheduler state, perf, printk and
+watchdog data. Accesses whose variable is not known statically (`%gs`
+with a register: percpu refcounts and counters, slab CPU caches; a
+`this_cpu_ptr()` the look-ahead does not resolve) follow `pcpu_unknown`
+("allow" by default, "frontier" refuses them too). In one boot on
+`kdall31` after three learning passes, the list and no list ("*") gave the
+same rates (`bench/results/kdclaude/pcpu-waiter-20261123-64cpu/`); with the
+list, `mod_timer()` and `hrtimer_start_range_ns()` in sections hand back
+with a raw spinlock held (counted as `hb_region`, about 7 000 per pass).
+
 ## 4. Learning loop (daemon)
 
 ```

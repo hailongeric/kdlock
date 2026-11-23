@@ -1,0 +1,16 @@
+a1 start 7.0.0-38-kdall31 08:00:50 | obj_stock 0 [] memcg_stock 0 [] | delegated 0 handback 0 done_in_region 0 hb_region 0 hb_frontier 0 hb_miss 0  | complaints 0
+a1-off wis 08:02:38 | obj_stock 0 [] memcg_stock 0 [] | delegated 0 handback 0 done_in_region 0 hb_region 0 hb_frontier 0 hb_miss 0  | complaints 0
+a1-off cases 08:03:20 | obj_stock 0 [] memcg_stock 0 [] | delegated 0 handback 0 done_in_region 0 hb_region 0 hb_frontier 0 hb_miss 0  | complaints 0
+a1-learn1 wis 08:05:21 | obj_stock 0 [] memcg_stock 0 [] | delegated 78026467 handback 10987 done_in_region 0 hb_region 313 hb_frontier 329 hb_miss 10658  | complaints 0
+a1-learn1 cases 08:06:13 | obj_stock 0 [] memcg_stock 0 [] | delegated 91852750 handback 13091 done_in_region 0 hb_region 379 hb_frontier 395 hb_miss 12696  | complaints 0
+a1-learn2 wis 08:08:13 | obj_stock 0 [] memcg_stock 0 [] | delegated 239847933 handback 24018 done_in_region 0 hb_region 3142 hb_frontier 3198 hb_miss 20820  | complaints 0
+a1-learn2 cases 08:09:05 | obj_stock 0 [] memcg_stock 0 [] | delegated 255391856 handback 25392 done_in_region 0 hb_region 3320 hb_frontier 3376 hb_miss 22016  | complaints 0
+a1-learn3 wis 08:11:05 | obj_stock 0 [] memcg_stock 0 [] | delegated 409888537 handback 40362 done_in_region 0 hb_region 6683 hb_frontier 6778 hb_miss 33584  | complaints 0
+a1-learn3 cases 08:11:58 | obj_stock 0 [] memcg_stock 0 [] | delegated 456943204 handback 47789 done_in_region 0 hb_region 14110 hb_frontier 14205 hb_miss 33584  | complaints 0
+a1-list wis 08:13:58 | obj_stock 0 [] memcg_stock 0 [] | delegated 624603003 handback 53424 done_in_region 0 hb_region 17634 hb_frontier 17772 hb_miss 35652  | complaints 0
+a1-list cases 08:14:51 | obj_stock 0 [] memcg_stock 0 [] | delegated 671879434 handback 56960 done_in_region 0 hb_region 21170 hb_frontier 21308 hb_miss 35652  | complaints 0
+a1-all wis 08:16:52 | obj_stock 0 [] memcg_stock 0 [] | delegated 840539348 handback 58141 done_in_region 0 hb_region 22113 hb_frontier 21479 hb_miss 36662  | complaints 0
+a1-all cases 08:17:44 | obj_stock 0 [] memcg_stock 0 [] | delegated 887559221 handback 58159 done_in_region 0 hb_region 22131 hb_frontier 21479 hb_miss 36680  | complaints 0
+a1-list2 wis 08:19:47 | obj_stock 0 [] memcg_stock 0 [] | delegated 1062409672 handback 63833 done_in_region 0 hb_region 27598 hb_frontier 27148 hb_miss 36685  | complaints 0
+a1-list2 cases 08:20:39 | obj_stock 0 [] memcg_stock 0 [] | delegated 1109938452 handback 66880 done_in_region 0 hb_region 30645 hb_frontier 30195 hb_miss 36685  | complaints 0
+AB_DONE 2026-11-23_08:20:39
