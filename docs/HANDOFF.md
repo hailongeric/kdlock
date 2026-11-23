@@ -65,9 +65,10 @@ result READMEs it points to are the maintained record.
    `~/vm/qemu-scripts/run_claude_vm.sh start`, then `pin`.
    `bench/results/kdclaude/appgrid-20261118-64cpu/drivers/repro_drive.sh`
    does all of it for a reproduction (`KERNEL=`, `CYCLES=`).
-5. Before measuring: the host CPU frequency on A is fixed at 2.7 GHz with
+5. Before measuring: the host CPU frequency on A is fixed at 3.0 GHz (2.7
+   GHz until 2026-11-23, at the user's request) with
    turbo on (`/sys/devices/system/cpu/intel_pstate/no_turbo` = 0,
-   `scaling_min_freq` = `scaling_max_freq` = 2700000); it does not survive a
+   `scaling_min_freq` = `scaling_max_freq` = 3000000); it does not survive a
    host reboot, so check it. `sync` in the guest before anything that may
    take it down (a panic once left freshly built `.ko` files empty).
    TCLock's spinlock with more than one worker per CPU panics the guest;

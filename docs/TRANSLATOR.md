@@ -258,6 +258,16 @@ read through on 2026-11-20 and have none (counters, softirq and preempt
 state, NUMA node, slab and page allocator caches, `int_active_memcg`).
 The list is static: it includes code the section never reaches.
 
+**TLB shootdown in the copy** (`native_flush`, since 2026-11-23,
+`kdall37`). `flush_tlb_mm_range()` is called natively on the executor
+instead of being a frontier: it flushes for the mm it is given from any
+CPU (this CPU's TLB if it has the mm loaded, IPIs to the other CPUs of
+`mm_cpumask`, the origin's among them). An origin that waits with
+interrupts off (`kd_regs.wait_irqoff`, bit 1 of `kd_cpu.pinned`) could not
+answer; a guard in front of the call hands the section back then. Other
+cross-CPU calls (`flush_tlb_kernel_range`, `smp_call_function*`) stay
+frontiers.
+
 **Origins pinned before the lock call** (since 2026-11-23, `kdall36`).
 A spin-class waiter whose preempt count at publication is more than its
 lock entry added, or whose caller had interrupts or softirqs off, was
