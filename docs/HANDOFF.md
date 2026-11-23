@@ -168,6 +168,12 @@ result READMEs it points to are the maintained record.
 
 ## 4. What is next, in order
 
+0000. **Per-CPU accesses on the waiter's CPU: tried and parked (2026-11-23).**
+   Branch `pcpu-waiter` (`refs/archive/kdclaude-pcpu-waiter-20261123`),
+   results `bench/results/kdclaude/pcpu-waiter-20261123-64cpu/`. master
+   keeps the executor's %gs with the identity substitution; the user's
+   direction is to extend the per-CPU variables that handling covers.
+
 000. **A per-CPU lock byte left set (found 2026-11-22; repaired in kdall31,
    2026-11-23, `kd_lockbyte_repair()`, final-20261121-64cpu README section 8;
    other per-CPU locks than obj_stock/memcg_stock are not covered):** an unlearned indirect call inside the `obj_stock`
