@@ -313,6 +313,7 @@ extern unsigned int kd_batch;
 extern bool kd_numa;
 extern bool kd_adapt;
 extern unsigned int kd_deleg_enter, kd_deleg_enter_sleep, kd_deleg_exit;
+bool kd_hot(const void *lock);
 extern unsigned int kd_xchg;
 
 /*
@@ -461,6 +462,7 @@ int kd_wait_sleepable(struct kd_mutex *m, void *root, const struct kd_family *f,
 		      struct kd_regs *nested, void *entry, bool offer);
 void kd_finish_resume(int pin);
 void kd_q_lock_plain(struct kd_qlock *q);
+void kd_q_lock_plain_sampled(struct kd_qlock *q);
 bool kd_q_queue(struct kd_qlock *q, bool probe);
 bool kd_q_lock_slow(struct kd_qlock *q, unsigned long site, u32 val);
 bool kd_can_offer(unsigned long rip);

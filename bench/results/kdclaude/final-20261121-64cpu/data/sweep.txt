@@ -1,0 +1,8 @@
+sw-off 21:52:51 enter 6 sleep 6 streak 3 | 1 of 2 clean | complaints 0
+sw-6-6-3 21:58:22 enter 6 sleep 6 streak 3 | 1 of 2 clean | complaints 0
+sw-6-4-3 22:03:54 enter 6 sleep 4 streak 3 | 1 of 2 clean | complaints 0
+sw-6-3-3 22:09:25 enter 6 sleep 3 streak 3 | 1 of 2 clean | complaints 0
+sw-6-2-3 22:14:57 enter 6 sleep 2 streak 3 | 1 of 2 clean | complaints 0
+sw-4-3-3 22:20:29 enter 4 sleep 3 streak 3 | 1 of 2 clean | complaints 0
+sw-5-3-1 22:26:01 enter 5 sleep 3 streak 1 | 1 of 2 clean | complaints 0
+SW_DONE 2026-11-22_22:26:01

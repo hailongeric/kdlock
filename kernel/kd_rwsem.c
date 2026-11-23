@@ -684,7 +684,7 @@ static __always_inline int __kd_down_write_slow(struct kd_rwsem *sem, unsigned l
 			return 0;
 	}
 	preempt_disable();
-	if (kd_can_offer(site))
+	if (kd_hot(&sem->m) && kd_can_offer(site))
 		return KD_SLOW_OFFER;
 	if (kd_rwsem_park(sem)) {
 		/* Readers stay long in this lock: wait asleep, not in the queue. */

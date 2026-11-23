@@ -90,15 +90,32 @@ core_param(kd_numa_plain, kd_numa_plain, uint, 0644);
  * break-even depth really depends on the section length, which nothing
  * here measures; see docs/DIFFERENCES.md.
  *
- * rwlock and rwsem writers always delegate (kd_family.always_deleg).
+ * rwlock and rwsem writers have no mode (kd_family.always_deleg): they
+ * offer while their lock's queue samples say it is contended (kd_hot()).
  * kd_adapt=0 keeps every lock in delegation mode.
  */
 bool kd_adapt __read_mostly = true;
 core_param(kd_adapt, kd_adapt, bool, 0644);
-unsigned int kd_deleg_enter __read_mostly = 5;
+unsigned int kd_deleg_enter __read_mostly = 6;
 core_param(kd_deleg_enter, kd_deleg_enter, uint, 0644);
 unsigned int kd_deleg_enter_sleep __read_mostly = 3;
 core_param(kd_deleg_enter_sleep, kd_deleg_enter_sleep, uint, 0644);
+/*
+ * A queue of kd_deleg_enter (spin class: 6) or kd_deleg_enter_sleep
+ * (mutex, rwsem, rwlock writers: 3) waiters is "high contention", and a lock
+ * delegates only after kd_deleg_streak samples in a row found it so
+ * (kd_hot_note()); one deep queue, as any lock has now and then, neither
+ * switches a lock to delegation nor gets its users translated. 1: the
+ * first deep sample is enough (the behaviour up to kdall29, which also had
+ * 5 and 3 waiters as the depths and let rwsem and rwlock writers delegate
+ * at any contention). Chosen on kdall30 (final-20261121-64cpu README
+ * section 7): a sleepable depth of 4 or 6 loses mmap1's gain at 8-32
+ * workers (1.2 -> 0.96 of kd off), 2 or 3 keep it; the spin depth (4-6)
+ * and the streak (1 or 3) change nothing measurable on mmap1, mmap2,
+ * brk1, lock1, epoll ctl and small-allocs.
+ */
+unsigned int kd_deleg_streak __read_mostly = 3;
+core_param(kd_deleg_streak, kd_deleg_streak, uint, 0644);
 unsigned int kd_deleg_exit __read_mostly = 2;
 core_param(kd_deleg_exit, kd_deleg_exit, uint, 0644);
 /*
@@ -961,12 +978,80 @@ static void kd_mode_set(struct kd_qlock *q, bool sleepable, bool on)
 }
 
 /*
- * A queue head in plain mode: is the queue behind @me deep enough to
- * delegate? Sampled, because the answer costs a read of the newest
- * waiter's node, which the plain path does not otherwise touch.
+ * The samples of a lock's queue (kd_probe_enter()), by lock address: how
+ * many in a row were deep, how many shallow, and whether the lock counts
+ * as contended now. The locks whose mode is a flag of their own (spinlock,
+ * mutex) use only the count; rwsem and rwlock writers, which have no mode,
+ * ask kd_hot() before they offer a section. Locks that share a slot reset
+ * each other's counts: they delegate later, never earlier. The updates
+ * are not atomic; a lost one costs a sample.
+ */
+#define KD_HOT_BITS		10
+
+static struct kd_hot {
+	const void	*lock;
+	u8		high;
+	u8		low;
+	bool		hot;
+} kd_hots[1 << KD_HOT_BITS];
+
+/*
+ * One sample of @lock's queue, deep (@high) or not. Returns true when it
+ * is the kd_deleg_streak-th deep one in a row; the lock stays hot from
+ * then until as many shallow samples in a row.
+ */
+static bool kd_hot_note(const void *lock, bool high)
+{
+	struct kd_hot *e = &kd_hots[hash_ptr((void *)lock, KD_HOT_BITS)];
+	unsigned int need = max(READ_ONCE(kd_deleg_streak), 1U);
+
+	if (READ_ONCE(e->lock) != lock) {
+		WRITE_ONCE(e->lock, lock);
+		WRITE_ONCE(e->high, 0);
+		WRITE_ONCE(e->low, 0);
+		WRITE_ONCE(e->hot, false);
+	}
+	if (high) {
+		u8 n = READ_ONCE(e->high) + 1;
+
+		WRITE_ONCE(e->low, 0);
+		if (n < need) {
+			WRITE_ONCE(e->high, n);
+			return false;
+		}
+		WRITE_ONCE(e->high, 0);
+		WRITE_ONCE(e->hot, true);
+		return true;
+	}
+	WRITE_ONCE(e->high, 0);
+	if (READ_ONCE(e->hot)) {
+		u8 n = READ_ONCE(e->low) + 1;
+
+		WRITE_ONCE(e->low, n);
+		if (n >= need)
+			WRITE_ONCE(e->hot, false);
+	}
+	return false;
+}
+
+/* For the writers of the locks without a mode: may @lock's waiters offer? */
+bool kd_hot(const void *lock)
+{
+	struct kd_hot *e = &kd_hots[hash_ptr((void *)lock, KD_HOT_BITS)];
+
+	if (!READ_ONCE(kd_adapt))
+		return true;
+	return READ_ONCE(e->lock) == lock && READ_ONCE(e->hot);
+}
+
+/*
+ * A queue head: is the queue behind @me deep enough to delegate, for the
+ * kd_deleg_streak-th time in a row? Sampled, because the answer costs a
+ * read of the newest waiter's node, which the plain path does not
+ * otherwise touch.
  */
 static __always_inline bool kd_probe_enter(struct kd_cpu *kc, struct kd_node *me,
-					   bool sleepable)
+					   const void *lock, bool sleepable)
 {
 	struct kd_node *n = me;
 	bool remote = false;
@@ -978,13 +1063,13 @@ static __always_inline bool kd_probe_enter(struct kd_cpu *kc, struct kd_node *me
 		return false;
 	enter = sleepable ? READ_ONCE(kd_deleg_enter_sleep) : READ_ONCE(kd_deleg_enter);
 	if (sleepable || !READ_ONCE(kd_deleg_numa))
-		return kd_q_depth(me, enter) >= enter;
+		return kd_hot_note(lock, kd_q_depth(me, enter) >= enter);
 	/* Spin class: deep enough, and not all of one node (kd_deleg_numa). */
 	while (d < enter && (n = READ_ONCE(n->next))) {
 		d++;
 		remote |= READ_ONCE(n->nid) != me->nid;
 	}
-	return d >= enter && remote;
+	return kd_hot_note(lock, d >= enter && remote);
 }
 
 /*
@@ -1363,7 +1448,8 @@ static __always_inline void kd_node_init(struct kd_node *n, int cpu, int idx)
  * (KD_N_HEAD_D), also through waiters that do not take part in it.
  * Returns whether the lock was taken in delegation mode.
  */
-static __always_inline bool __kd_q_queue(struct kd_qlock *q, bool probe, u32 val)
+/* @probe: 0 no sample, 1 a sample that can switch the lock, 2 a sample for kd_hot() only. */
+static __always_inline bool __kd_q_queue(struct kd_qlock *q, int probe, u32 val)
 {
 	struct kd_cpu *kc = this_cpu_ptr(&kd_cpu);
 	struct kd_node *me, *next;
@@ -1415,7 +1501,7 @@ static __always_inline bool __kd_q_queue(struct kd_qlock *q, bool probe, u32 val
 		 * (measured: 3.5% of the plain rate at 4 workers).
 		 */
 		if (probe && lv == KD_Q_LOCKED && READ_ONCE(kd_adapt) &&
-		    kd_probe_enter(kc, me, false)) {
+		    kd_probe_enter(kc, me, q, false) && probe == 1) {
 			lv |= KD_Q_DELEG;
 			kd_stat_inc(kc, KD_STAT_MODE_ENTER);
 		}
@@ -1447,7 +1533,16 @@ void kd_q_lock_plain(struct kd_qlock *q)
 	u32 val;
 
 	if (!kd_q_pending(q, atomic_read(&q->val), &val))
-		__kd_q_queue(q, false, val);
+		__kd_q_queue(q, 0, val);
+}
+
+/* The same for a lock without a mode: its queue is sampled for kd_hot(). */
+void kd_q_lock_plain_sampled(struct kd_qlock *q)
+{
+	u32 val;
+
+	if (!kd_q_pending(q, atomic_read(&q->val), &val))
+		__kd_q_queue(q, 2, val);
 }
 
 /*
@@ -1534,7 +1629,9 @@ int kd_wait_spin(struct kd_qlock *q, void *root, const struct kd_family *f,
 	 * Promoted in plain mode: measure the queue while waiting for the
 	 * holder, as kd_q_queue() does.
 	 */
-	if (!deleg && kd_probe_enter(kc, me, false)) {
+	if (f && f->always_deleg)
+		kd_probe_enter(kc, me, q, false);	/* keeps kd_hot() current */
+	else if (!deleg && kd_probe_enter(kc, me, q, false)) {
 		deleg = true;
 		kd_stat_inc(kc, KD_STAT_MODE_ENTER);
 	}
@@ -1762,7 +1859,9 @@ again:
 	 * can be set before the lock is ours. The successor's node is written
 	 * when the head role is passed on; ask for it now.
 	 */
-	if (!f->always_deleg && !kd_qs_deleg_mode(q) && kd_probe_enter(kc, me, true))
+	if (f->always_deleg)
+		kd_probe_enter(kc, me, q, true);	/* for kd_hot(): no mode of its own */
+	else if (!kd_qs_deleg_mode(q) && kd_probe_enter(kc, me, q, true))
 		kd_mode_set(q, true, true);
 	/* Plain mode, while the holder keeps the lock: see kd_q_local_first(). */
 	if (!offer && READ_ONCE(q->locked))

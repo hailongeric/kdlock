@@ -2,9 +2,11 @@
 # SPDX-License-Identifier: GPL-2.0
 # allow_all.sh: every contended lock user translated (no allow list, the
 # daemon's deny list on) against the allow lists, one boot:
-#   aa0 off, aa1 on with the allow lists (state /root/kds_gx.json),
-#   two learning passes without an allow list (fresh state
-#   /root/kds_all.json), aa2 on without an allow list.
+#   aa0 off; two learning passes without an allow list (fresh state
+#   /root/kds_all.json); aa2 on without an allow list; aa1 on with the
+#   allow lists, from a copy of that state (the daemon drops the images of
+#   the sites the lists do not have, so what the listed sites learned is
+#   the same in both).
 # After every step the per-CPU lock bytes and counters (/root/aares/checks.txt).
 S=$(cd "$(dirname "$0")" && pwd); R=$S/..
 . $S/set.sh
@@ -34,8 +36,6 @@ W="${AA_WORKERS:-8 16 32 48 64}"
 export WORKERS="$W" NS="$W"
 check "start $(uname -r)"
 pass off aa0
-export ALLOW="api torture mm lkp paper grid" KD_ALLOW=/root/allow_lists.txt KD_STATE=/root/kds_gx.json
-pass on aa1
 export ALLOW=all KD_ALLOW=/root/allow_all.txt KD_STATE=/root/kds_all.json
 rm -f $KD_STATE
 for t in al1 al2; do
@@ -45,4 +45,7 @@ done
 . $S/set.sh
 export WORKERS="$W" NS="$W" ALLOW=all KD_ALLOW=/root/allow_all.txt KD_STATE=/root/kds_all.json; unset LDB_WORKERS
 pass on aa2
+cp /root/kds_all.json /root/kds_lists.json
+export ALLOW="api torture mm lkp paper grid" KD_ALLOW=/root/allow_lists.txt KD_STATE=/root/kds_lists.json
+pass on aa1
 echo "AA_DONE $(date +%F_%T)" >> $O/checks.txt

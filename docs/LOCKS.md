@@ -531,9 +531,10 @@ sees neither effect.
 | `kd_handoff_running` (core param, 0644) | 1 | mutex handoff only to a parked waiter that is running; 0: also to a sleeping one |
 | `kd_mutex_woken` (core param, 0644) | 1 | mutex: a release does not wake a first parked waiter that is awake already (`KD_QF_WOKEN`); 0: the flag is no longer set, and every release with parked waiters wakes the first one |
 | `kd_adapt` (core param, 0644) | 1 | plain mode below the queue depths that follow; 0: always delegation mode |
-| `kd_deleg_enter` (core param, 0644) | 5 | spinlock: waiters behind a queue head that switch the lock to delegation mode |
+| `kd_deleg_enter` (core param, 0644) | 6 | spinlock: waiters behind a queue head that count as high contention (with one of another node, `kd_deleg_numa`) |
 | `kd_deleg_numa` (core param, 0644) | 1 | spinlock: ... and only if one of them is on another NUMA node than the queue head; 0: by depth alone |
-| `kd_deleg_enter_sleep` (core param, 0644) | 3 | the same for a mutex |
+| `kd_deleg_enter_sleep` (core param, 0644) | 3 | the same for a mutex, and for the queue of rwsem and rwlock writers |
+| `kd_deleg_streak` (core param, 0644) | 3 | samples of high contention in a row (per lock, `kd_hot_note()`) before a spinlock or mutex switches to delegation mode and before rwsem and rwlock writers offer their sections; as many low samples in a row stop the writers again. Up to kdall29 the first deep sample switched, and rwsem and rwlock writers offered at any contention |
 | `kd_deleg_exit` (core param, 0644) | 2 | a session leaves delegation mode with fewer waiters queued behind it |
 | `kd_xchg` (core param, 0644) | 1 | role exchange after a handback: 0 never, 1 mutex and rwsem writer, 2 every family |
 | `KD_PROBE_PERIOD` / `KD_VOTE_PERIOD` | 128 / 32 | contended acquisitions per depth sample in plain mode / sections per sample in a session |

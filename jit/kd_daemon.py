@@ -25,10 +25,12 @@ printed once each, which also shows which sites a workload contends.
 Without --allow every contended lock user gets an image as soon as the
 kernel asks for it. A deny list takes sites out again: patterns given
 with --deny, and automatically (kept in the state file) a site whose image
-the translator cannot build, and a site the kernel switched off
---deny-after times in a row for handing back more than kd_site_bad_pct
-percent of its sections while nothing new was learned about it. A denied
-site's image is dropped and its waiters queue plainly from then on.
+the translator cannot build, and a site whose complete image (nothing
+learned since it was built) the kernel switched off --deny-after times in
+a row for handing back more than kd_site_bad_pct percent of its sections.
+A denied site's image is dropped and its waiters queue plainly. The first
+kind stays denied; the second for --deny-time seconds, doubled at each
+repeat, because how much a site hands back depends on the workload.
 
 Every build is based on one text generation; if modules come or go before
 the image is loaded, the kernel refuses it and the site is built again.
@@ -95,8 +97,11 @@ class Daemon:
                 self.deny = [l.split("#")[0].strip() for l in f]
             self.deny = [p for p in self.deny if p]
         self.denied = {}        # site -> reason
+        self.denied_until = {}  # site -> time the denial ends (handback denials)
+        self.deny_count = {}    # site -> times denied for handing back
         self.learn_gen = {}     # site -> number of things learned
-        self.offs = {}          # site -> (switch-offs in a row, learn_gen then)
+        self.loaded_gen = {}    # site -> learn_gen of the image now loaded
+        self.offs = {}          # site -> switch-offs in a row of an up-to-date image
         self.stop = False
         self._load_state()
 
@@ -114,6 +119,7 @@ class Daemon:
         for site, learned in data.get("sites", {}).items():
             self.sites[int(site)] = Learned.from_json(learned)
         if not self.args.retry_denied:
+            # Only what the translator could not build is kept across runs.
             self.denied = {int(s): why for s, why in data.get("denied", {}).items()}
             for site in self.denied:
                 self.sites.pop(site, None)
@@ -121,10 +127,15 @@ class Daemon:
         now = time.monotonic()
         for site in self.sites:
             self.dirty[site] = now - self.args.settle
-        # A changed allow list applies to stored sites as well.
+        # A changed allow list applies to stored sites as well, and to
+        # their images, which an earlier daemon may have left loaded.
         for site in [s for s in self.sites if not self.allowed(s)]:
             del self.sites[site]
             self.dirty.pop(site, None)
+            try:
+                self.dev.site_drop(site)
+            except OSError:
+                pass
 
     def _save_state(self):
         path = self.args.state
@@ -132,7 +143,8 @@ class Daemon:
             return
         data = {"release": self.release,
                 "sites": {str(s): l.to_json() for s, l in self.sites.items()},
-                "denied": {str(s): why for s, why in self.denied.items()}}
+                "denied": {str(s): why for s, why in self.denied.items()
+                           if s not in self.denied_until}}
         tmp = path + ".tmp"
         with open(tmp, "w") as f:
             json.dump(data, f)
@@ -184,9 +196,14 @@ class Daemon:
         return self.allow is None or \
             any(fnmatch.fnmatchcase(n, p) for n in names for p in self.allow)
 
-    def _deny(self, site, why):
-        """Give a site up: no image, and none again while the state lasts."""
+    def _deny(self, site, why, seconds=None):
+        """Give a site up: no image. For good when the translator cannot
+        build one; for @seconds when it handed back too much, because that
+        depends on what runs (an unmap completes in the copy until the
+        memory was touched and it has a TLB to flush)."""
         self.denied[site] = why
+        if seconds:
+            self.denied_until[site] = time.monotonic() + seconds
         self.sites.pop(site, None)
         self.dirty.pop(site, None)
         try:
@@ -226,6 +243,12 @@ class Daemon:
                 else:
                     print("site %#x: handback at %s, exit %#x" % (site, self._where(ip), target))
             return
+        if site in self.denied_until and time.monotonic() >= self.denied_until[site]:
+            del self.denied_until[site]
+            del self.denied[site]
+            self.offs.pop(site, None)
+            if self.args.verbose:
+                print("site %#x (%s): denial over" % (site, self._where(site)))
         if site in self.failed or site in self.denied:
             return
         if site in self.refused:
@@ -268,29 +291,37 @@ class Daemon:
         elif kind == KD_EV_SITE_OFF:
             # The kernel found more than kd_site_bad_pct percent of the
             # last sections handed back and stopped using the image for a
-            # while. While the site still learns, that is expected; the
-            # same image switched off --deny-after times in a row will not
-            # get better.
-            gen = self.learn_gen.get(site, 0)
-            n, at = self.offs.get(site, (0, None))
-            n = n + 1 if at == gen else 1
-            self.offs[site] = (n, gen)
+            # while. While the site still learns, that is expected: the
+            # image in the kernel is older than what is known (a rebuild
+            # is pending or queued behind other sites), and the same miss
+            # repeats until it arrives. Only an image that has everything
+            # learned and is switched off --deny-after times in a row will
+            # not get better by itself.
+            current = site not in self.dirty and \
+                self.loaded_gen.get(site) == self.learn_gen.get(site, 0)
+            n = self.offs.get(site, 0) + 1 if current else 0
+            self.offs[site] = n
             if self.args.verbose:
-                print("site %#x switched off by the kernel (%d in a row, %d handed back)" %
-                      (site, n, target))
+                print("site %#x switched off by the kernel (%d handed back; %s)" %
+                      (site, target, "%d in a row" % n if current else "still learning"))
             if self.args.deny_after and n >= self.args.deny_after:
-                self._deny(site, "handed back too much: switched off %d times "
-                                 "with nothing new learned" % n)
+                k = self.deny_count.get(site, 0)
+                self.deny_count[site] = k + 1
+                seconds = self.args.deny_time * (1 << min(k, 4))
+                self._deny(site, "handed back too much: a complete image switched off "
+                                 "%d times in a row; denied for %d s" % (n, seconds), seconds)
 
     # ---- publication ----------------------------------------------------------
 
     def publish(self, site, gen):
         """Build, link for the kernel-chosen address, and load one image."""
         try:
+            built_gen = self.learn_gen.get(site, 0)
             image = self.translator.build(site, self.sites[site])
             image_id, base = self.dev.image_alloc(image.size)
             text, entry = image.link(base)
             self.dev.image_load(image_id, site, entry, text, gen)
+            self.loaded_gen[site] = built_gen
         except OSError as err:
             if err.errno == errno.ESTALE:
                 # Modules came or went during the build: build again.
@@ -377,6 +408,12 @@ def main():
                     help="deny a site the kernel switched off this many times in a "
                          "row with nothing new learned (0: never; default 3, "
                          "or $KD_DENY_AFTER)")
+    ap.add_argument("--deny-time", type=float,
+                    default=float(os.environ.get("KD_DENY_TIME", "60")),
+                    help="seconds a site stays denied for handing back too much, "
+                         "doubled each time up to 16 times (default 60, or "
+                         "$KD_DENY_TIME); what the translator cannot build stays "
+                         "denied")
     ap.add_argument("--retry-denied", action="store_true",
                     help="forget the sites denied in the state file")
     ap.add_argument("--poll", type=float, default=0.01, help="idle poll interval, seconds")

@@ -108,7 +108,7 @@ static __always_inline void kd_write_release(struct kd_rwlock *rw)
 void kd_write_lock_plain(struct kd_rwlock *rw)
 {
 	if (unlikely(!kd_q_trylock_fifo(&rw->wait)))
-		kd_q_lock_plain(&rw->wait);
+		kd_q_lock_plain_sampled(&rw->wait);
 	kd_rw_post(rw, NULL);
 	kd_q_unlock(&rw->wait);
 }
@@ -129,7 +129,7 @@ bool kd_write_lock_slow(struct kd_rwlock *rw, unsigned long site)
 		if (atomic_try_cmpxchg_acquire(&rw->cnts, &c, KD_RW_WLOCKED))
 			return true;
 	}
-	if (kd_can_offer(site))
+	if (kd_hot(&rw->wait) && kd_can_offer(site))
 		return false;
 	kd_stat_plain_inc();
 	kd_write_lock_plain(rw);

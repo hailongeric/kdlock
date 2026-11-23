@@ -546,10 +546,18 @@ continuation, which is more than the native lock pays.
 * **Leaving.** A session counts the waiters still queued behind it every 32
   sections and when it ends; below `kd_deleg_exit` (2) the lock goes back to
   plain mode.
-* **rwlock and rwsem writers always publish** when they can
-  (`kd_family.always_deleg`). There a session saves more than cache
-  transfers: the writers it serves share one wait for the readers to leave.
-  A depth threshold kept rwsem writers from delegating at all (measured).
+* **rwlock and rwsem writers have no mode** (`kd_family.always_deleg`):
+  they publish while their lock counts as contended (`kd_hot()`). There a
+  session saves more than cache transfers: the writers it serves share one
+  wait for the readers to leave. A depth taken by the queue head alone kept
+  rwsem writers from delegating at all (measured), so the queue is sampled
+  by every head, also the plain ones, and `kd_hot()` remembers the result.
+* **Three samples in a row** (`kd_deleg_streak`): a lock is high
+  contention only after that many deep samples in a row, so a lock that is
+  deep once in a while neither switches mode nor gets its users translated
+  (the daemon is asked only from delegation mode). The per-lock counts live
+  in a small table by lock address; a collision resets them (later, never
+  earlier).
 * `kd_adapt=0` keeps every lock in delegation mode.
 
 The thresholds were chosen by A/B in one boot. The break-even depth really

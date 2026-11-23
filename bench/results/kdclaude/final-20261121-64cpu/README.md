@@ -247,3 +247,59 @@ passes, two runs per point (`data/gx-runs.txt`, `data/gx-checks.txt`):
   in all, `done_in_region` 0, no kernel complaint. The correctness suites
   (`run_corr.py`, locktorture, mm_stress) have not been run with these
   three sites delegated.
+
+## 7. No allow list, and the stricter delegation rule (2026-11-22)
+
+User requests of 2026-11-22: every lock user allowed by default with a deny
+list for what cannot be delegated or hands back too much (`kd_daemon.py`
+`--deny`, automatic entries), and delegation only after the queue was found
+deep several samples in a row (`kd_deleg_streak`, also for rwsem and rwlock
+writers, which before offered at any contention). Kernel `kdall30`.
+
+**Runs.** `allow_all.sh` in one boot: kd off (`aa0`), two learning passes
+and one measured pass with no allow list (`al1`, `al2`, `aa2`; state
+`kds_all.json`), then the allow lists from a copy of that state (`aa1`);
+`rule_sweep.sh` after it in the same boot. 8-64 workers, one run per point.
+Tables: `data/aa-tables.md` (`aa_tables.py`); checks `data/aa-checks.txt`,
+`data/sweep.txt`. A first attempt of this round is not used: the first
+version of the automatic deny list counted switch-offs of images that were
+still waiting for their rebuild and denied mmap, munmap, brk and epoll ctl
+in the first seconds; a second attempt ran twice at once (a late ssh
+command and its retry, both passing the start guard) and the guest ran out
+of memory (stacked tmpfs mounts of two FxMark runs; serial log kept on A,
+`~/vm/kdall30-oom-panic-serial-20261122.log`). The drivers now use
+`mkdir` guards.
+
+**Thresholds** (sweep, on/off at 4-64 workers, allow lists): the sleepable
+depth decides mmap1 at 8-32 workers (1.20-1.21 with 2 or 3 waiters,
+0.95-0.97 with 4 or 6); mmap2 needs 4 or less; the spin depth (4-6) and the
+streak (1 or 3) change nothing measurable on mmap1, mmap2, brk1, lock1,
+epoll ctl and small-allocs. Defaults now: `kd_deleg_enter` 6,
+`kd_deleg_enter_sleep` 3, `kd_deleg_streak` 3 (before 5, 3, 1, and writers
+unconditional). The trial itself ran with 6, 6, 3, which is why mmap1 and
+mmap2 show no gain below 48 workers there.
+
+**No allow list against the allow lists** (on/off, same boot): mostly the
+same numbers; 55 sites got images instead of about 37, among them slab,
+page allocator, list_lru, `dput`, `do_exit`, `dup_mmap`, `do_mprotect_pkey`.
+Lower without the list: Psearchy at 64 workers 0.89 (0.98), mmap2 at 48-64
+0.83-0.84 (0.90-0.92); higher: brk1 at 8-16 (1.49-1.80 against 1.38-1.49).
+The automatic deny list took out, for a minute or more at a time,
+`genl_rcv_msg`, `filename_unlinkat`, `__vm_munmap`, `__start_renaming`,
+`path_openat`, `shmem_file_write_iter` (complete images switched off three
+times in a row); nothing was denied for good.
+
+**Not safe to switch on by default.**
+
+* `done_in_region` 91756 after the passes without an allow list (0 with the
+  lists before): a section of the `list_lru` walk
+  (`__list_lru_walk_one`, a site only "everything" has) completes inside a
+  region at `shadow_lru_isolate+0x91`, preempt count +2, interrupts off.
+  The isolate callback drops and retakes locks around its work, which the
+  copy completes with the region of the executor still raised. Not looked
+  at further.
+* The `obj_stock` byte (section 3a) again, CPU 30, in the `vms2` step of
+  the pass with the allow lists: the daemon line for that CPU 30 s before
+  is the same exit, `drain_obj_stock+0x21c` (`obj_cgroup_release`), site
+  `__filemap_add_folio`. A second, independent catch of the same cause.
+* No kernel complaint in the whole boot.
