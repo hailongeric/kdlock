@@ -1,0 +1,19 @@
+a1 start 7.0.0-38-kdall36 15:57:55 | obj_stock 0 [] memcg_stock 0 [] | delegated 0 handback 0 done_in_region 0 hb_region 0 hb_frontier 0 hb_pinned 0 hb_miss 0  | complaints 0
+a1-off grid 16:07:47 | obj_stock 0 [] memcg_stock 0 [] | delegated 0 handback 0 done_in_region 0 hb_region 0 hb_frontier 0 hb_pinned 0 hb_miss 0  | complaints 0
+a1-off leveldb 16:10:04 | obj_stock 0 [] memcg_stock 0 [] | delegated 0 handback 0 done_in_region 0 hb_region 0 hb_frontier 0 hb_pinned 0 hb_miss 0  | complaints 0
+a1-off fio 16:10:44 | obj_stock 0 [] memcg_stock 0 [] | delegated 0 handback 0 done_in_region 0 hb_region 0 hb_frontier 0 hb_pinned 0 hb_miss 0  | complaints 0
+a1 prof off 16:14:20 | obj_stock 0 [] memcg_stock 0 [] | delegated 0 handback 0 done_in_region 0 hb_region 0 hb_frontier 0 hb_pinned 0 hb_miss 0  | complaints 0
+a1-learn1 grid 16:19:34 | obj_stock 0 [] memcg_stock 0 [] | delegated 286882125 handback 33476 done_in_region 0 hb_region 79 hb_frontier 1161 hb_pinned 0 hb_miss 32313  | complaints 0
+a1-learn1 leveldb 16:20:51 | obj_stock 0 [] memcg_stock 0 [] | delegated 286882186 handback 43349 done_in_region 0 hb_region 861 hb_frontier 2873 hb_pinned 0 hb_miss 40474  | complaints 0
+a1-learn1 fio 16:21:20 | obj_stock 0 [] memcg_stock 0 [] | delegated 286882186 handback 44491 done_in_region 0 hb_region 861 hb_frontier 3159 hb_pinned 0 hb_miss 41330  | complaints 0
+a1-learn2 grid 16:26:35 | obj_stock 0 [] memcg_stock 0 [] | delegated 635885666 handback 74894 done_in_region 0 hb_region 2940 hb_frontier 6363 hb_pinned 0 hb_miss 68529  | complaints 0
+a1-learn2 leveldb 16:27:51 | obj_stock 0 [] memcg_stock 0 [] | delegated 636658999 handback 85579 done_in_region 0 hb_region 4385 hb_frontier 6720 hb_pinned 0 hb_miss 78857  | complaints 0
+a1-learn2 fio 16:28:20 | obj_stock 0 [] memcg_stock 0 [] | delegated 636658999 handback 85579 done_in_region 0 hb_region 4385 hb_frontier 6720 hb_pinned 0 hb_miss 78857  | complaints 0
+a1-learn3 grid 16:33:27 | obj_stock 0 [] memcg_stock 0 [] | delegated 1015124761 handback 538382 done_in_region 0 hb_region 8414 hb_frontier 14606 hb_pinned 0 hb_miss 523774  | complaints 0
+a1-learn3 leveldb 16:34:44 | obj_stock 0 [] memcg_stock 0 [] | delegated 1016010270 handback 544714 done_in_region 0 hb_region 8566 hb_frontier 15002 hb_pinned 0 hb_miss 529710  | complaints 0
+a1-learn3 fio 16:35:20 | obj_stock 0 [] memcg_stock 0 [] | delegated 1016010270 handback 546646 done_in_region 0 hb_region 8566 hb_frontier 15288 hb_pinned 0 hb_miss 531356  | complaints 0
+a1-on grid 16:45:21 | obj_stock 0 [] memcg_stock 0 [] | delegated 1410685928 handback 584370 done_in_region 0 hb_region 15536 hb_frontier 27739 hb_pinned 0 hb_miss 556629  | complaints 0
+a1-on leveldb 16:47:36 | obj_stock 0 [] memcg_stock 0 [] | delegated 1412006105 handback 592328 done_in_region 0 hb_region 16510 hb_frontier 28199 hb_pinned 0 hb_miss 564127  | complaints 0
+a1-on fio 16:48:24 | obj_stock 0 [] memcg_stock 0 [] | delegated 1412006105 handback 594492 done_in_region 0 hb_region 16510 hb_frontier 30363 hb_pinned 0 hb_miss 564127  | complaints 0
+a1 prof on 16:54:50 | obj_stock 0 [] memcg_stock 0 [] | delegated 1692329756 handback 612432 done_in_region 0 hb_region 16973 hb_frontier 33463 hb_pinned 0 hb_miss 578967  | complaints 0
+DA_DONE 2026-11-23_16:54:50

@@ -1,0 +1,41 @@
+counters over 4 s: before sessions 14069725 delegated 1963211789 handback 638962 offered 1989421858 plain 2002674237 hb_frontier 36284 hb_pinned 0 hb_miss 602668  | after sessions 14071898 delegated 1963213216 handback 640495 offered 1989430573 plain 2002921332 hb_frontier 36287 hb_pinned 0 hb_miss 604198 
+# Samples: 88K of event 'cpu/cycles/P'
+    48.01%  [k] kd_wait_sleepable
+     6.06%  [k] kd_rwsem_spin_for
+     2.72%  [.] _PyEval_EvalFrameDefault
+     1.93%  [k] kd_mutex_sleep
+     1.83%  [k] smp_call_function_many_cond
+     0.78%  [k] asm_sysvec_call_function
+     0.77%  [k] pv_native_safe_halt
+     0.73%  [k] next_uptodate_folio
+     0.64%  [k] unmap_page_range
+     0.62%  [.] leveldb::(anonymous namespace)::ShardedLRUCache::Lookup(leveldb::Slice const&)
+     0.57%  [.] pthread_mutex_lock
+     0.56%  [k] pvclock_clocksource_read_nowd
+     0.51%  [k] native_apic_msr_eoi
+     0.50%  [.] leveldb::port::AcceleratedCRC32C(unsigned int, char const*, unsigned long)
+     0.48%  [k] __flush_smp_call_function_queue
+     0.45%  [k] switch_mm_irqs_off
+     0.44%  [k] kd_rwsem_steal_wait
+     0.39%  [.] leveldb::Block::Iter::Seek(leveldb::Slice const&)
+     0.39%  [k] flush_tlb_func
+     0.38%  [.] pthread_mutex_unlock
+     0.37%  [.] 0x00000000001b0dd2
+     0.37%  [k] lapic_next_deadline
+     0.36%  [k] llist_reverse_order
+     0.32%  [k] kd_q_lock_slow
+     0.30%  [.] leveldb::ReadBlock(leveldb::RandomAccessFile*, leveldb::ReadOptions const&, leveldb::BlockHandle const&, leveldb::BlockContents*)
+     0.30%  [k] asm_exc_page_fault
+     0.28%  [k] mas_walk
+     0.28%  [.] _PyObject_GenericGetAttrWithDict
+     0.28%  [k] x2apic_send_IPI
+     0.27%  [.] malloc
+     0.27%  [k] kd_arch_spin_lock
+     0.27%  [k] kd_spin_lock
+     0.26%  [k] kd_mutex_can_spin
+     0.26%  [.] leveldb::FindFile(leveldb::InternalKeyComparator const&, std::vector<leveldb::FileMetaData*, std::allocator<leveldb::FileMetaData*> > const&, leveldb::Slice const&)
+     0.24%  [k] native_flush_tlb_one_user
+     0.24%  [k] mas_empty_area_rev
+     0.24%  [k] asm_sysvec_call_function_single
+     0.23%  [k] filemap_map_pages
+     0.23%  [k] shmem_add_to_page_cache

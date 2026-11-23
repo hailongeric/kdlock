@@ -1,0 +1,15 @@
+    62.62%  [k] kd_wait_spin
+            |
+            ---getdents64
+               main_work
+               0x40
+    29.62%  [k] kd_wait_sleepable
+            |
+            ---0x7f5f604a03a6
+               open64
+               pre_work
+               0x696468735f6e2f6d
+     0.65%  [k] kd_mutex_sleep
+     0.19%  [k] kd_session
+     0.02%  [k] kd_q_lock_slow
+     0.00%  [k] kd_rwsem_spin_for

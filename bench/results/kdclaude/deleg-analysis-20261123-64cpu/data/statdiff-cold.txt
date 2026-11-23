@@ -1,0 +1,13 @@
+== mmap1 
+sessions 2695 handback 2695 handback_pinned 2 hb_region 2 offered 2706 plain 8152127 stop_plain 10 no_spin 569 abandon 248 head_sleep 2173 parked 2935 handoff 94 xchg_offer 1676 xchg_taken 874 xchg_declined 802 hb_frontier 2 hb_miss 2693 rd_behind 27 wr_steal 6464 vdown 238 vdown_hb 238 site_retry 8 era_gate 379416 era_claim 12001 era_start 10 
+== mmap2 
+sessions 2758 delegated 58 handback 2758 handback_pinned 65 hb_region 7 nested_local 60 offered 2827 plain 8675929 stop_plain 8 no_spin 140 abandon 223 head_sleep 926 parked 1235 handoff 27 xchg_offer 918 xchg_taken 915 xchg_declined 3 hb_frontier 65 hb_miss 2693 rd_behind 31 rd_queue 1 wr_steal 439 vdown 1347 vdown_hb 1347 site_retry 8 era_gate 379960 era_claim 11988 era_start 7 
+== brk1 
+sessions 893 delegated 534 handback 891 nested_local 438 offered 1434 plain 8294962 numa_local 7 stop_plain 10 no_spin 362 abandon 214 head_sleep 1041 parked 4185 handoff 105 xchg_offer 511 xchg_taken 381 xchg_declined 130 hb_miss 891 rd_behind 55 wr_steal 421 site_retry 4 era_gate 378496 era_claim 12018 era_start 10 
+== lock1 
+sessions 62 delegated 57 handback 62 handback_pinned 62 hb_region 3 nested_local 60 offered 475 plain 33504909 numa_deferred 1 stop_plain 293 mode_enter 558 mode_exit 9 xchg_offer 31 xchg_taken 31 hb_frontier 62 rd_behind 1 
+== MWRM 
+sessions 24430 delegated 779749 offered 849351 plain 3792726 numa_deferred 301764 numa_local 22282 stop_plain 15082 stop_budget 3 abandon 382 head_sleep 75 parked 468 handoff 2 mode_enter 2090 mode_exit 3505 rd_behind 19 era_gate 5 era_claim 1 era_start 1 
+== MRDM 
+sessions 1438 delegated 3076707 handback 791 handback_pinned 791 hb_region 224 nested_local 8 offered 3079036 plain 29234359 numa_deferred 27854 stop_resched 38 stop_handoff 153 stop_budget 430 abandon 930 head_sleep 35 parked 981 handoff 66 mode_enter 1 xchg_offer 477 xchg_taken 477 hb_frontier 791 wr_steal 9 era_gate 231 era_claim 7 era_start 5 
+SD_DONE

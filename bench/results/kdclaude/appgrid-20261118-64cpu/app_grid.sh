@@ -105,7 +105,7 @@ b_wis() {
 b_fxmark() {
 	local t n s0 r M=/root/fxm
 	mkdir -p $M
-	for t in MWRM MRDM; do
+	for t in ${FX_TYPES:-MWRM MRDM}; do
 		for n in $WORKERS; do
 			mount -t tmpfs -o mode=0777,size=16G tmpfs $M
 			s0=$(st)

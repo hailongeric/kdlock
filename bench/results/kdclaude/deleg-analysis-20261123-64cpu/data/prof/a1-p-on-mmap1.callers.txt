@@ -1,0 +1,40 @@
+    47.35%  [k] kd_rw_era_wait
+            |
+            ---kd_down_write_slow_killable
+               kd_down_write_killable
+               |          
+               |--23.85%--ksys_mmap_pgoff
+               |          __x64_sys_mmap
+               |          x64_sys_call
+               |          do_syscall_64
+               |          entry_SYSCALL_64_after_hwframe
+               |          mmap
+               |          
+                --23.50%--__x64_sys_munmap
+                          x64_sys_call
+                          do_syscall_64
+                          entry_SYSCALL_64_after_hwframe
+                          __munmap
+                          pre_trampoline
+    47.16%  [k] kd_wait_sleepable
+            |          
+             --47.11%--kd_down_write_slow_killable
+                       kd_down_write_killable
+                       |          
+                       |--23.58%--ksys_mmap_pgoff
+                       |          __x64_sys_mmap
+                       |          x64_sys_call
+                       |          do_syscall_64
+                       |          entry_SYSCALL_64_after_hwframe
+                       |          mmap
+                       |          
+                        --23.53%--__x64_sys_munmap
+                                  x64_sys_call
+                                  do_syscall_64
+                                  entry_SYSCALL_64_after_hwframe
+                                  __munmap
+                                  pre_trampoline
+     1.10%  [k] kd_rwsem_spin_for
+     0.14%  [k] kd_q_lock_slow
+     0.01%  [k] kd_q_lock_plain
+     0.00%  [k] kd_mutex_sleep

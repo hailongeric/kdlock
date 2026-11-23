@@ -1,0 +1,24 @@
+    49.28%  [k] kd_rw_era_wait
+            |
+            ---kd_down_write_slow_killable
+               kd_down_write_killable
+               __x64_sys_brk
+               x64_sys_call
+               do_syscall_64
+               entry_SYSCALL_64_after_hwframe
+               brk
+               pre_trampoline
+    46.29%  [k] kd_wait_sleepable
+            |
+            ---kd_down_write_slow_killable
+               kd_down_write_killable
+               __x64_sys_brk
+               x64_sys_call
+               do_syscall_64
+               entry_SYSCALL_64_after_hwframe
+               brk
+               pre_trampoline
+     0.98%  [k] kd_rwsem_spin_for
+     0.06%  [k] kd_q_lock_slow
+     0.01%  [k] kd_q_lock_plain
+     0.00%  [k] kd_mutex_sleep

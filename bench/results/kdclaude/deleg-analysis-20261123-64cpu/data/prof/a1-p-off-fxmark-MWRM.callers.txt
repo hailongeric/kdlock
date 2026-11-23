@@ -1,0 +1,13 @@
+    97.64%  [k] kd_wait_sleepable
+            |
+            ---kd_mutex_lock_slow
+               kd_mutex_lock
+               filename_renameat2
+               __x64_sys_rename
+               x64_sys_call
+               do_syscall_64
+               entry_SYSCALL_64_after_hwframe
+               rename
+     0.02%  [k] kd_q_lock_slow
+     0.00%  [k] kd_q_lock_plain
+     0.00%  [k] kd_mutex_sleep

@@ -1,0 +1,22 @@
+    18.00%  [k] kd_rwsem_spin_for
+            |          
+             --17.97%--__kd_down_write_sleep
+                       kd_down_write_slow
+                       kd_down_write
+                       vfs_write
+                       __x64_sys_pwrite64
+                       x64_sys_call
+                       do_syscall_64
+                       entry_SYSCALL_64_after_hwframe
+     6.88%  [k] kd_mutex_sleep
+            |          
+             --6.87%--__kd_down_write_sleep
+                       kd_down_write_slow
+                       kd_down_write
+                       vfs_write
+                       __x64_sys_pwrite64
+                       x64_sys_call
+                       do_syscall_64
+                       entry_SYSCALL_64_after_hwframe
+     0.76%  [k] kd_q_lock_plain
+     0.06%  [k] kd_q_lock_slow

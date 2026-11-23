@@ -1,0 +1,41 @@
+counters over 4 s: before sessions 13901336 delegated 1692329323 handback 609829 offered 1718252878 plain 1843689043 hb_frontier 33432 hb_pinned 0 hb_miss 576395  | after sessions 13901949 delegated 1692329454 handback 610364 offered 1718255022 plain 1843953348 hb_frontier 33453 hb_pinned 0 hb_miss 576909 
+# Samples: 88K of event 'cpu/cycles/P'
+    45.57%  [k] kd_wait_sleepable
+     6.28%  [k] kd_rwsem_spin_for
+     3.00%  [.] _PyEval_EvalFrameDefault
+     2.00%  [k] kd_mutex_sleep
+     1.78%  [k] smp_call_function_many_cond
+     0.89%  [k] pv_native_safe_halt
+     0.82%  [k] next_uptodate_folio
+     0.74%  [k] asm_sysvec_call_function
+     0.66%  [.] leveldb::(anonymous namespace)::ShardedLRUCache::Lookup(leveldb::Slice const&)
+     0.65%  [k] pvclock_clocksource_read_nowd
+     0.62%  [k] unmap_page_range
+     0.59%  [.] pthread_mutex_lock
+     0.55%  [.] leveldb::port::AcceleratedCRC32C(unsigned int, char const*, unsigned long)
+     0.50%  [k] native_apic_msr_eoi
+     0.49%  [k] __flush_smp_call_function_queue
+     0.47%  [k] kd_rwsem_steal_wait
+     0.46%  [k] switch_mm_irqs_off
+     0.44%  [k] flush_tlb_func
+     0.43%  [.] leveldb::Block::Iter::Seek(leveldb::Slice const&)
+     0.38%  [k] llist_reverse_order
+     0.37%  [.] 0x00000000001b0dd2
+     0.36%  [.] _PyObject_GenericGetAttrWithDict
+     0.34%  [k] lapic_next_deadline
+     0.33%  [.] malloc
+     0.33%  [k] mas_walk
+     0.32%  [.] pthread_mutex_unlock
+     0.28%  [k] asm_exc_page_fault
+     0.28%  [k] kd_mutex_can_spin
+     0.28%  [.] leveldb::ReadBlock(leveldb::RandomAccessFile*, leveldb::ReadOptions const&, leveldb::BlockHandle const&, leveldb::BlockContents*)
+     0.27%  [.] leveldb::FindFile(leveldb::InternalKeyComparator const&, std::vector<leveldb::FileMetaData*, std::allocator<leveldb::FileMetaData*> > const&, leveldb::Slice const&)
+     0.27%  [k] filemap_map_pages
+     0.27%  [k] shmem_add_to_page_cache
+     0.26%  [k] kd_q_lock_slow
+     0.25%  [k] kd_arch_spin_lock
+     0.25%  [k] kd_spin_lock
+     0.25%  [k] x2apic_send_IPI
+     0.24%  [k] xas_load
+     0.23%  [k] asm_sysvec_call_function_single
+     0.23%  [k] mas_empty_area_rev
