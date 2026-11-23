@@ -97,3 +97,30 @@ list refuses the same variables as the allow list did (`runqueues`,
 `timer_bases`, `hrtimer_bases`, `tick_cpu_sched`, `sched_change_ctx`,
 perf, `irq_work_NMI_resume`, watchdog, `ne_fit_preload_node`,
 `cea_exception_stacks`, `nbcon_*`, `audit_cache`) and `kernel_fpu_allowed`.
+
+### Applications with the deny list (`apps_deny.sh d1`, kdall31, one boot)
+
+kd off, two learning passes (16/48/64 workers), kd on; one run per point
+(`data/apps-d1-runs.txt`, `data/apps-d1-checks.txt`). on/off and the
+sections delegated / handed back during the "on" point:
+
+| case | 8 | 16 | 32 | 48 | 64 |
+|---|---|---|---|---|---|
+| lock1 | 1.06 | 0.95 | 0.98 | 2.74 (109 M / 0) | 3.06 (113 M / 48) |
+| FxMark MRDM | 0.91 | 1.00 | 1.02 | 1.46 (45 M / 1.9 k) | 1.28 (36 M / 1.1 k) |
+| FxMark MWRM | 0.99 | 0.99 | 0.99 | 0.98 (0.5 M / 0) | 0.98 (1.3 M / 0) |
+| Metis (time) | 1.29 | 0.97 | 1.00 | 0.92 | 0.82 |
+| Apache, one process | 1.05 | 0.99 | 0.96 | 0.99 | 0.99 |
+| LevelDB ivm | 0.98 | 0.99 | 0.99 | 0.95 | 1.02 |
+
+Apache's default configuration (one point): 0.98. Metis, Apache and
+LevelDB delegated nothing (0 to 45 sections per point): their sections
+were handed back, mostly at code not yet learned (`ktime_get_coarse_real_
+ts64_mg`, `get_cached_acl`, the shmem and ext4 mmap and lookup paths, the
+maple tree and vma interval tree) and at the usual frontiers
+(`tlb_flush_mmu_tlbonly`, `d_same_name`); the deny list refused only
+scheduler and tick variables in reclaim paths (16 static refusals, none
+seen at run time). Two short learning passes are not enough for those
+images; Metis's losses at 48-64 workers come with the daemon still
+rebuilding images during the measurement. Per-CPU lock bytes 0 after
+every step, no kernel complaint.

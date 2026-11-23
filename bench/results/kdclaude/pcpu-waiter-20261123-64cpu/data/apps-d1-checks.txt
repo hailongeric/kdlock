@@ -1,0 +1,10 @@
+d1 start 7.0.0-38-kdall31 10:34:13 | obj_stock 0 [] memcg_stock 0 [] | delegated 0 handback 0 done_in_region 0 hb_region 0 hb_frontier 0 hb_miss 0  | complaints 0
+d1-off grid 10:40:14 | obj_stock 0 [] memcg_stock 0 [] | delegated 0 handback 0 done_in_region 0 hb_region 0 hb_frontier 0 hb_miss 0  | complaints 0
+d1-off leveldb 10:42:06 | obj_stock 0 [] memcg_stock 0 [] | delegated 0 handback 0 done_in_region 0 hb_region 0 hb_frontier 0 hb_miss 0  | complaints 0
+d1-learn1 grid 10:45:57 | obj_stock 0 [] memcg_stock 0 [] | delegated 284410380 handback 15325 done_in_region 0 hb_region 3 hb_frontier 1084 hb_miss 14241  | complaints 0
+d1-learn1 leveldb 10:47:15 | obj_stock 0 [] memcg_stock 0 [] | delegated 284410472 handback 24098 done_in_region 0 hb_region 3 hb_frontier 1165 hb_miss 22933  | complaints 0
+d1-learn2 grid 10:51:04 | obj_stock 0 [] memcg_stock 0 [] | delegated 591374563 handback 38318 done_in_region 0 hb_region 25 hb_frontier 2387 hb_miss 35931  | complaints 0
+d1-learn2 leveldb 10:52:22 | obj_stock 0 [] memcg_stock 0 [] | delegated 591374837 handback 47118 done_in_region 0 hb_region 801 hb_frontier 2684 hb_miss 44434  | complaints 0
+d1-on grid 10:58:33 | obj_stock 0 [] memcg_stock 0 [] | delegated 895833694 handback 70151 done_in_region 0 hb_region 810 hb_frontier 5222 hb_miss 64922  | complaints 0
+d1-on leveldb 11:00:30 | obj_stock 0 [] memcg_stock 0 [] | delegated 895833695 handback 75553 done_in_region 0 hb_region 810 hb_frontier 5991 hb_miss 69555  | complaints 0
+AD_DONE 2026-11-23_11:00:30
