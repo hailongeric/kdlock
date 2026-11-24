@@ -81,7 +81,15 @@ struct kdb_run {
 	__u32 first_cpu;
 	__u32 ms;
 	__u32 cpus;		/* CPUs the workers share; 0: one each */
-	__u32 pad;
+	/*
+	 * KDB_LAYOUT_ARRAY (0): the body increments `lines` counters, each in
+	 * a block of its own (1..16). KDB_LAYOUT_LIST (1): it walks a linked
+	 * list of `lines` nodes (1..256), each in a block of its own, linked
+	 * in a random order over eight times as many blocks, and increments
+	 * every node: one dependent load after the other, so on a lock whose
+	 * holders change CPU every node is a cache miss of its own.
+	 */
+	__u32 layout;
 	/* out */
 	__u64 elapsed_ns;
 	__u64 ops;
@@ -93,6 +101,8 @@ struct kdb_run {
 };
 
 #define KDB_IOC_RUN	_IOWR('B', 1, struct kdb_run)
+#define KDB_LAYOUT_ARRAY	0
+#define KDB_LAYOUT_LIST		1
 /*
  * Single-task check of every kd lock API variant: each call must leave the
  * lock state, the interrupt flag and the preempt count as the native

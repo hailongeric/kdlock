@@ -26,6 +26,8 @@ MAXW = 64
 IN_FMT = "<10I"
 OUT_FMT = "<5Q" + "Q" * MAXW + "Q" * MAXW
 RUN_FMT = IN_FMT + OUT_FMT[1:]
+# struct kdb_run.layout (kd_bench_uapi.h)
+LAYOUT = {"array": 0, "list": 1}
 FAMILY = {"spin": 0, "mutex": 1, "rwlock": 2, "rwsem": 3,
           # test bodies (nesting, handback); see kd_bench_uapi.h
           "nest_spin": 4, "nest_mutex": 5, "mix": 6,
@@ -52,7 +54,7 @@ def kd_stats():
 def run_once(fd, args, workers, ms):
     req = struct.pack(IN_FMT, FAMILY[args.family], BACKEND[args.backend], args.lines,
                       args.write_pct, args.post, workers, args.first_cpu, ms,
-                      getattr(args, "cpus", 0) or 0, 0)
+                      getattr(args, "cpus", 0) or 0, LAYOUT[getattr(args, "layout", "array")])
     buf = bytearray(req + bytes(struct.calcsize(RUN_FMT) - len(req)))
     fcntl.ioctl(fd, IOC, buf, True)
     f = struct.unpack(RUN_FMT, bytes(buf))
@@ -75,7 +77,11 @@ def main():
                     help="run the single-task check of every kd API variant and exit")
     ap.add_argument("--family", choices=FAMILY)
     ap.add_argument("--backend", choices=BACKEND)
-    ap.add_argument("--lines", type=int, default=1, help="1..16; the ww body needs 2")
+    ap.add_argument("--lines", type=int, default=1,
+                    help="array: counters 1..16 (the ww body needs 2); list: nodes 1..256")
+    ap.add_argument("--layout", choices=LAYOUT, default="array",
+                    help="array: counters in blocks of their own; list: a linked list in "
+                         "random order, walked node by node (spin, mutex, rwlock, rwsem)")
     ap.add_argument("--write-pct", type=int, default=100,
                     help="rwlock/rwsem: writer share; nest_*: outer share; "
                          "spin, mutex and mix are always 100")

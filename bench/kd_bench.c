@@ -27,6 +27,7 @@
 #include <linux/interrupt.h>
 #include <linux/stringhash.h>
 #include <linux/vmalloc.h>
+#include <linux/random.h>
 #include <asm/special_insns.h>
 #include <asm/processor-flags.h>
 #include <kdlock/kd_api.h>
@@ -53,6 +54,95 @@ struct kdb_line {
 static struct kdb_line cnt[MAX_LINES];
 static unsigned int g_lines KDB_BLOCK = 1;
 
+/*
+ * KDB_LAYOUT_LIST: the protected data is a linked list of g_lines nodes,
+ * picked at random among MAX_LIST * LIST_SPREAD blocks and linked in that
+ * random order, so that no prefetcher guesses the next node. A section
+ * walks the list, each load depending on the one before: a lock whose
+ * holder moves to another CPU every time pays one cache miss per node, in
+ * a row; a combiner keeps the nodes in its own cache. Rebuilt per run.
+ */
+#define MAX_LIST	256
+#define LIST_SPREAD	8
+
+struct kdb_lnode {
+	struct kdb_lnode *next;
+	u64 v;
+} KDB_BLOCK;
+
+static struct kdb_lnode lpool[MAX_LIST * LIST_SPREAD];
+static struct {
+	struct kdb_lnode *head;
+	unsigned int layout;
+} g_list KDB_BLOCK;
+
+/* The write and read bodies of DEFINE_OPS, for both layouts. */
+static __always_inline void kdb_write_body(void)
+{
+	unsigned int i;
+
+	if (unlikely(g_list.layout)) {
+		struct kdb_lnode *p;
+
+		for (p = g_list.head; p; p = p->next)
+			p->v++;
+		return;
+	}
+	for (i = 0; i < g_lines; i++)
+		cnt[i].v++;
+}
+
+static __always_inline bool kdb_read_body(void)
+{
+	unsigned int i;
+	bool bad = false;
+	u64 a;
+
+	if (unlikely(g_list.layout)) {
+		struct kdb_lnode *p = g_list.head;
+
+		a = p->v;
+		for (p = p->next; p; p = p->next)
+			if (p->v != a)
+				bad = true;
+		return bad;
+	}
+	a = cnt[0].v;
+	for (i = 1; i < g_lines; i++)
+		if (cnt[i].v != a)
+			bad = true;
+	return bad;
+}
+
+/* A fresh list of @n nodes in a fresh random order; no worker runs. */
+static int kdb_list_build(unsigned int n)
+{
+	unsigned int slots = ARRAY_SIZE(lpool), i, j, *perm;
+	struct kdb_lnode *prev = NULL;
+
+	perm = kvmalloc_array(slots, sizeof(*perm), GFP_KERNEL);
+	if (!perm)
+		return -ENOMEM;
+	for (i = 0; i < slots; i++)
+		perm[i] = i;
+	for (i = slots - 1; i > 0; i--) {
+		j = get_random_u32_below(i + 1);
+		swap(perm[i], perm[j]);
+	}
+	memset(lpool, 0, sizeof(lpool));
+	for (i = 0; i < n; i++) {
+		struct kdb_lnode *x = &lpool[perm[i]];
+
+		if (prev)
+			prev->next = x;
+		else
+			g_list.head = x;
+		prev = x;
+	}
+	kvfree(perm);
+	return 0;
+}
+
 static spinlock_t n_spin KDB_BLOCK = __SPIN_LOCK_UNLOCKED(n_spin);
 static struct mutex n_mutex KDB_BLOCK = __MUTEX_INITIALIZER(n_mutex);
 static rwlock_t n_rwl KDB_BLOCK = __RW_LOCK_UNLOCKED(n_rwl);
@@ -66,22 +156,15 @@ static struct kd_rwsem k_rwsem KDB_BLOCK;
 #define DEFINE_OPS(name, WLOCK, WUNLOCK, RLOCK, RUNLOCK)		\
 static noinline void name##_w(void)					\
 {									\
-	unsigned int i;							\
 	WLOCK;								\
-	for (i = 0; i < g_lines; i++)					\
-		cnt[i].v++;						\
+	kdb_write_body();						\
 	WUNLOCK;							\
 }									\
 static noinline bool name##_r(void)					\
 {									\
-	unsigned int i;							\
-	u64 a;								\
-	bool bad = false;						\
+	bool bad;							\
 	RLOCK;								\
-	a = cnt[0].v;							\
-	for (i = 1; i < g_lines; i++)					\
-		if (cnt[i].v != a)					\
-			bad = true;					\
+	bad = kdb_read_body();						\
 	RUNLOCK;							\
 	return bad;							\
 }
@@ -508,6 +591,13 @@ static u64 counter_sum(void)
 	u64 s = 0;
 	unsigned int i;
 
+	if (g_list.layout) {
+		struct kdb_lnode *p;
+
+		for (p = g_list.head; p; p = p->next)
+			s += p->v;
+		return s;
+	}
 	for (i = 0; i < MAX_LINES; i++)
 		s += cnt[i].v;
 	return s;
@@ -525,7 +615,10 @@ static int do_run(struct kdb_run *r)
 	int ret = 0, started = 0;
 
 	if (r->family >= KDB_NR_FAMILY || r->backend > KDB_TCLOCK || r->lines < 1 ||
-	    r->lines > MAX_LINES || !r->workers || r->workers > KDB_MAX_WORKERS ||
+	    r->layout > KDB_LAYOUT_LIST ||
+	    r->lines > (r->layout == KDB_LAYOUT_LIST ? MAX_LIST : MAX_LINES) ||
+	    (r->layout == KDB_LAYOUT_LIST && r->family > KDB_RWSEM) ||
+	    !r->workers || r->workers > KDB_MAX_WORKERS ||
 	    cpus > r->workers || r->first_cpu + cpus > nr_cpu_ids || !r->ms)
 		return -EINVAL;
 	for (i = 0; i < cpus; i++)
@@ -548,6 +641,12 @@ static int do_run(struct kdb_run *r)
 	 * No worker is running here.
 	 */
 	memset(cnt, 0, sizeof(cnt));
+	g_list.layout = r->layout;
+	if (r->layout == KDB_LAYOUT_LIST) {
+		ret = kdb_list_build(r->lines);
+		if (ret)
+			goto out;
+	}
 	ocnt.v = 0;
 	hb_bad.v = 0;
 	if (r->family == KDB_SPIN_ZP) {

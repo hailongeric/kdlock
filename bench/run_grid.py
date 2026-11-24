@@ -27,7 +27,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import run_nano  # noqa: E402
 
-# name: (family, lines, write_pct, post)
+# name: (family, lines, write_pct, post[, layout])
 PROFILES = {
     "spin_c01": ("spin", 1, 100, 64),
     "spin_c08": ("spin", 8, 100, 64),
@@ -66,6 +66,18 @@ PROFILES = {
     "rwsem_c01_hb": ("rwsem_hb", 1, 100, 256),
     "mutex_c01_hb": ("mix", 1, 100, 256),
 }
+# Linked lists walked node by node (KDB_LAYOUT_LIST): l04/l16/l64 nodes,
+# writers only for the rw families and once with 20% writes. The case most
+# favourable to delegation: every node a dependent cache miss for a lock
+# whose holder moves (2026-11-24).
+for _f, _post in (("spin", 64), ("mutex", 256)):
+    for _n in (4, 16, 64):
+        PROFILES["%s_l%02d" % (_f, _n)] = (_f, _n, 100, _post, "list")
+for _f in ("rwlock", "rwsem"):
+    for _n in (4, 16, 64):
+        PROFILES["%s_l%02d_w100" % (_f, _n)] = (_f, _n, 100, 256, "list")
+    PROFILES["%s_l16_w20" % _f] = (_f, 16, 20, 256, "list")
+LIST = [p for p in PROFILES if len(PROFILES[p]) > 4]
 # The default grid; the other profiles are run on request.
 C08 = ["mutex_c08", "rwsem_c08_w1", "rwsem_c08_w20", "rwlock_c08_w1", "rwlock_c08_w20"]
 GRID = [p for p in PROFILES
@@ -98,7 +110,8 @@ def identity():
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--out", required=True, help="JSON lines file (appended)")
-    ap.add_argument("--profiles", nargs="+", default=GRID, choices=list(PROFILES) + ["appgrid"])
+    ap.add_argument("--profiles", nargs="+", default=GRID,
+                    choices=list(PROFILES) + ["appgrid", "list"])
     ap.add_argument("--workers", type=int, nargs="+", default=WORKERS)
     ap.add_argument("--rounds", type=int, default=1)
     ap.add_argument("--ms", type=int, default=2000)
@@ -110,6 +123,8 @@ def main():
     args = ap.parse_args()
     if "appgrid" in args.profiles:
         args.profiles = [p for p in args.profiles if p != "appgrid"] + APPGRID
+    if "list" in args.profiles:
+        args.profiles = [p for p in args.profiles if p != "list"] + LIST
 
     ident = identity()
     if args.commit:
@@ -119,18 +134,20 @@ def main():
     with open(args.out, "a") as out:
         for rnd in range(args.rounds):
             for name in args.profiles:
-                family, lines, wpct, post = PROFILES[name]
+                family, lines, wpct, post = PROFILES[name][:4]
+                layout = PROFILES[name][4] if len(PROFILES[name]) > 4 else "array"
                 for n in args.workers:
                     k = (rnd + n) % len(args.backends)
                     order = args.backends[k:] + args.backends[:k]
                     for backend in order:
                         a = argparse.Namespace(family=family, backend=backend, lines=lines,
-                                               write_pct=wpct, post=post, first_cpu=0)
+                                               write_pct=wpct, post=post, first_cpu=0,
+                                               layout=layout)
                         run_nano.run_once(fd, a, n, args.warmup_ms)
                         before = run_nano.kd_stats() if backend == "kd" else {}
                         res = run_nano.run_once(fd, a, n, args.ms)
                         after = run_nano.kd_stats() if backend == "kd" else {}
-                        res.update(ident, profile=name, family=family, lines=lines,
+                        res.update(ident, profile=name, family=family, lines=lines, layout=layout,
                                    write_pct=wpct, post=post, workers=n, round=rnd,
                                    backend=backend, ms=args.ms, time=time.time(),
                                    kd_delta={k: after[k] - before.get(k, 0)
