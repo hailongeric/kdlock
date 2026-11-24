@@ -40,5 +40,7 @@ done
 WRK_D=16s prof apache "httpd" bash $R/appgrid-20261118-64cpu/app_grid.sh $MODE $TAG-ap apache
 prof leveldb "db_bench" bash $R/plain-20261119-64cpu/ivm_apps.sh $MODE $TAG-ldb leveldb
 DUR=16 PN=64 ONLY='^fio-randwrite-shared$' prof fio "fio " bash $R/paper-apps-20261120-64cpu/cases.sh $MODE $TAG-fio fio
-echo "PROF_DONE $(date +%T)" >> $O/$TAG-$MODE.done
 UDP_S=16 prof udp "udp_shared" bash $R/appgrid-20261118-64cpu/app_grid.sh $MODE $TAG-udp udp
+FUTEX_S=16 FUTEX_MODES=wait prof futex-wait "futex_shared" bash $R/appgrid-20261118-64cpu/app_grid.sh $MODE $TAG-fxw futex
+FUTEX_S=16 FUTEX_MODES=mutex prof futex-mutex "futex_shared" bash $R/appgrid-20261118-64cpu/app_grid.sh $MODE $TAG-fxm futex
+echo "PROF_DONE $(date +%T)" >> $O/$TAG-$MODE.done

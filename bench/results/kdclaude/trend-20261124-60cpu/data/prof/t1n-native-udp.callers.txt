@@ -1,0 +1,10 @@
+    90.09%  [k] native_queued_spin_lock_slowpath
+            |          
+             --88.97%--_raw_spin_lock_bh
+                       __skb_recv_udp
+                       udp_recvmsg
+                       inet_recvmsg
+                       sock_recvmsg
+                       __sys_recvfrom
+                       __x64_sys_recvfrom
+                       x64_sys_call

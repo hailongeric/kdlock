@@ -27,6 +27,8 @@
 #include <linux/interrupt.h>
 #include <linux/stringhash.h>
 #include <linux/vmalloc.h>
+#include <asm/special_insns.h>
+#include <asm/processor-flags.h>
 #include <kdlock/kd_api.h>
 #include "kd_bench_uapi.h"
 
@@ -143,25 +145,23 @@ DEFINE_OPS(kspin_raw, kd_raw_spin_lock(&k_spin), kd_spin_unlock(&k_spin),
 
 /*
  * Write sections of which every sixteenth meets something only its own
- * task may run: an instruction with a fault fixup for the spin class,
- * yield() for the rwsem. A delegated section is handed back there.
+ * task may run: a control-register read for the spin class, yield() for
+ * the rwsem. A delegated section is handed back there. (The spin class
+ * used copy_from_kernel_nofault() until kdall39; since kdall40 the copy
+ * runs that itself, with its fixup in the image's exception table.)
  */
-#define KDB_HB_FIXUP	do {						\
-	if (!(cnt[0].v & 15)) {						\
-		u64 t;							\
-		if (copy_from_kernel_nofault(&t, &cnt[0].v, sizeof(t)) || \
-		    t != cnt[0].v)					\
-			hb_bad.v++;					\
-	}								\
+#define KDB_HB_CR	do {						\
+	if (!(cnt[0].v & 15) && !(native_read_cr4() & X86_CR4_PAE))	\
+		hb_bad.v++;						\
 } while (0)
 #define KDB_HB_YIELD	do { if (!(cnt[0].v & 15)) yield(); } while (0)
 
 static struct kdb_line hb_bad;
 
-DEFINE_CUR(nspin_hb, spin_lock(&n_spin), spin_unlock(&n_spin), KDB_HB_FIXUP)
-DEFINE_CUR(kspin_hb, kd_spin_lock(&k_spin), kd_spin_unlock(&k_spin), KDB_HB_FIXUP)
-DEFINE_CUR(nrwl_hb, write_lock(&n_rwl), write_unlock(&n_rwl), KDB_HB_FIXUP)
-DEFINE_CUR(krwl_hb, kd_write_lock(&k_rwl), kd_write_unlock(&k_rwl), KDB_HB_FIXUP)
+DEFINE_CUR(nspin_hb, spin_lock(&n_spin), spin_unlock(&n_spin), KDB_HB_CR)
+DEFINE_CUR(kspin_hb, kd_spin_lock(&k_spin), kd_spin_unlock(&k_spin), KDB_HB_CR)
+DEFINE_CUR(nrwl_hb, write_lock(&n_rwl), write_unlock(&n_rwl), KDB_HB_CR)
+DEFINE_CUR(krwl_hb, kd_write_lock(&k_rwl), kd_write_unlock(&k_rwl), KDB_HB_CR)
 DEFINE_CUR(nrwsem_hb, down_write(&n_rwsem), up_write(&n_rwsem), KDB_HB_YIELD)
 DEFINE_CUR(krwsem_hb, kd_down_write(&k_rwsem), kd_up_write(&k_rwsem), KDB_HB_YIELD)
 

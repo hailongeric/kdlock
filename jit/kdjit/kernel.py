@@ -42,8 +42,10 @@ KD_IOC_ENABLE = _ioc(_IOC_WRITE, 6, 4)
 KD_IOC_TEXT = _ioc(_IOC_READ | _IOC_WRITE, 7, struct.calcsize(TEXT_FMT))
 KD_IOC_FIXUP = _ioc(_IOC_READ | _IOC_WRITE, 8, struct.calcsize(FIXUP_FMT))
 
-KD_ABI_VERSION = 7
+KD_ABI_VERSION = 8
 KD_X_OP_PINNED = 1      # frontier op of the guard of a pinned origin's per-CPU access
+KD_X_OP_USER = 2        # frontier op of the guard in front of a stac (user access)
+KD_LOAD_USER = 1        # kd_image_load.flags: the image guards user accesses
 
 # Exit codes (kd_uapi.h).
 KD_X_UNLOCK, KD_X_ACQUIRE, KD_X_MISS_CODE, KD_X_MISS_IND = 1, 2, 3, 4
@@ -71,6 +73,7 @@ class Info:
          self.pcpu_exit_code, self.src_current_task, self.src_stack_canary,
          self.src_stack_top, self.pcpu_anc) = f[2:15]
         self.pcpu_pinned = f[15]       # u32 kd_cpu.pinned (0: not provided)
+        self.task_pf_off = f[16]       # task_struct.pagefault_disabled (0: no user accesses)
         syms = f[19:]
         # addr -> (class, op, alternative entry for generated code)
         self.syms = {syms[4 * i]: (syms[4 * i + 2], syms[4 * i + 3], syms[4 * i + 1])
@@ -110,7 +113,7 @@ class Device:
         _, base, image_id, _ = struct.unpack(ALLOC_FMT, buf)
         return image_id, base
 
-    def image_load(self, image_id, site, entry_off, text, gen, ex=()):
+    def image_load(self, image_id, site, entry_off, text, gen, ex=(), flags=0):
         """Publish an image. Fails with ESTALE if text changed since `gen`.
 
         `ex`: (insn_off, fixup_off, orig) exception-table entries of the
@@ -120,7 +123,7 @@ class Device:
         exb = b"".join(struct.pack(EX_FMT, *e) for e in ex)
         exbuf = ctypes.create_string_buffer(exb, max(len(exb), 1))
         req = struct.pack(LOAD_FMT, image_id, gen, site & MASK64, entry_off, len(text),
-                          ctypes.addressof(buf), ctypes.addressof(exbuf), len(ex), 0)
+                          ctypes.addressof(buf), ctypes.addressof(exbuf), len(ex), flags)
         fcntl.ioctl(self.fd, KD_IOC_IMAGE_LOAD, req)
 
     def fixup(self, addr):

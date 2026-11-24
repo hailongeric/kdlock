@@ -1,0 +1,11 @@
+    83.61%  [k] osq_lock
+            |          
+             --83.53%--__mutex_lock.constprop.0
+                       __mutex_lock_slowpath
+                       mutex_lock
+                       __start_renaming
+                       filename_renameat2
+                       __x64_sys_rename
+                       x64_sys_call
+                       do_syscall_64
+     0.03%  [k] native_queued_spin_lock_slowpath

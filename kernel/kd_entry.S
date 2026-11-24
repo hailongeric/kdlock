@@ -32,6 +32,7 @@
 #include <asm/percpu.h>
 #include <asm/nospec-branch.h>
 #include <asm/unwind_hints.h>
+#include <asm/smap.h>
 #include "kd_asm.h"
 
 #define KC(off)		PER_CPU_VAR(kd_cpu + (off))
@@ -390,6 +391,7 @@ SYM_CODE_START(kd_nested_exit)
 	movq	%rsp, KD_R_rsp(%rdx)
 	pushfq
 	popq	KD_R_rflags(%rdx)
+	ASM_CLAC		/* AC, if set, is the origin's: see kd_jit_exit */
 	movq	KC(KD_CPU_host_rsp), %rsp
 	cld
 	popq	%r15
@@ -430,6 +432,12 @@ SYM_CODE_START(kd_jit_exit)
 	movq	%r15, KD_R_r15(%rax)
 	pushfq
 	popq	KD_R_rflags(%rax)
+	/*
+	 * An exit inside a user access window (between the copy's stac and
+	 * clac) leaves AC set: the origin gets it back with the flags when it
+	 * resumes there, the executor must not keep it.
+	 */
+	ASM_CLAC
 	movq	KC(KD_CPU_tmp), %rbx
 	movq	%rbx, KD_R_rax(%rax)
 	movq	KC(KD_CPU_host_rsp), %rsp

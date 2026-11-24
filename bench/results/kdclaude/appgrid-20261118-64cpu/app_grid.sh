@@ -32,6 +32,13 @@
 #             one shared loopback UDP socket and receiving from it; round
 #             trips per second over UDP_S seconds (default 10), datagrams
 #             lost in the extra field. Not in the default set.
+#   futex     bench/futex_shared.c (added 2026-11-24): N threads on one futex
+#             word, thread i on CPU i; variants wait (FUTEX_WAIT_PRIVATE with
+#             a value the word never has: the bucket lock around a user read)
+#             and mutex (a futex mutex around a counter, checked: "ok" or
+#             "MISMATCH" in the extra field; a lost wake-up ends the run
+#             without a value). FUTEX_S seconds (default 10). Not in the
+#             default set.
 # One line per point is appended to /root/appgrid/runs.txt:
 #   TAG MODE BENCH VARIANT N VALUE UNIT [extra] | kd counters before | after
 # The counters are: delegated handback hb_frontier hb_miss offered plain
@@ -197,6 +204,18 @@ b_udp() {
 		s0=$(st)
 		r=$(timeout 120 $U -t $n -s ${UDP_S:-10} -b 16 2>&1)
 		line "udp shared $n $(echo "$r" | sed -n 's/^average://p') ops/s $(echo "$r" | sed -n 's/.*lost:\([0-9]*\).*/lost=\1/p') | $s0| $(st)"
+	done
+}
+
+b_futex() {
+	local n s0 r v U=$A/futex_shared S=/root/host_fs/kdlock/bench/futex_shared.c
+	[ $U -nt $S ] || gcc -O2 -Wall -pthread -o $U $S || return
+	for v in ${FUTEX_MODES:-wait mutex}; do
+		for n in $WORKERS; do
+			s0=$(st)
+			r=$(timeout 120 $U -t $n -s ${FUTEX_S:-10} -m $v 2>&1)
+			line "futex $v $n $(echo "$r" | sed -n 's/^average://p') ops/s $(echo "$r" | grep -o 'ok$\|MISMATCH' | head -1) | $s0| $(st)"
+		done
 	done
 }
 

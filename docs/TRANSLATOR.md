@@ -287,6 +287,44 @@ types sit mostly on instructions that work on the CPU or the task:
 futex user-word atomics, segment moves and `xsave`; `EX_TYPE_UACCESS` on
 user accesses and `copy_from_kernel_nofault()`. They stay frontiers.
 
+**User accesses in the copy** (since 2026-11-24, kdall40, at the user's
+request; translator setting `user_access`). A user access runs with AC set
+after a `stac`, so the copy reaches one only after its own `stac`, and
+every `stac` is guarded (`_user_guard()`). The access is the origin's only
+if three things hold, and otherwise the origin continues at the `stac`
+(`KD_X_OP_USER`, counted in `hb_user`):
+
+1. this CPU runs the origin's address space: the executor is a thread of
+   the origin's process (`current->mm` equal; a task in a system call has
+   its own mm loaded and is not lazy);
+2. with the origin's protection keys: PKRU is per thread, and the origin
+   records its own when it queues (`kd_regs.pkru`);
+3. natively, too, a fault there would not be handled, so that the copy's
+   fixup gives the native result (the executor runs pinned and never
+   handles a user fault): the section holds a spin-class lock
+   (`in_atomic()` natively), or the origin has page faults disabled
+   (`task_struct.pagefault_disabled`, which the copy's own
+   `pagefault_disable()` raised through the substituted `current`).
+
+The kernel computes 1 and 2 once per section into bit 2 of
+`kd_cpu.pinned`, and 3's lock class into bit 3 (`kd_user_bits()`; only for
+sites whose image guards, `KD_LOAD_USER`, otherwise bit 2 is set and the
+guards hand back). The guard tests the two bits and, for a sleepable lock,
+reads `pagefault_disabled` of `kd_cpu.task` (offset in `kd_info`). The
+accesses themselves (`EX_TYPE_UACCESS`, `EX_TYPE_UCOPY_LEN`,
+`EX_TYPE_IMM_REG`: loads, stores, `rep movs` copies, futex word atomics)
+are copied byte for byte with entries in the image's exception table; a
+fixup that is not the next instruction is an edge of the copy to the copy
+of its target (or an exit to the origin there), and the per-CPU region walk
+follows it. An exit inside a `stac ... clac` window gives the origin its AC
+back with the flags; `kd_jit_exit` clears AC on the executor. With these
+types allowed, `copy_from_kernel_nofault()` (a `UACCESS` entry on a kernel
+address, no `stac`) also runs in the copy. Allowed only with SMAP, which
+makes a user access without the guarded `stac` impossible. Instructions
+with segment-register operands are frontiers (some carry `EX_TYPE_IMM_REG`
+entries; a selector is the executor's task's). Out-of-line helpers
+(`__get_user_*`, `copy_user_*`, `_copy_from_user`) stay frontiers.
+
 **TLB shootdown in the copy** (`native_flush`, since 2026-11-23,
 `kdall37`). `flush_tlb_mm_range()` is called natively on the executor
 instead of being a frontier: it flushes for the mm it is given from any

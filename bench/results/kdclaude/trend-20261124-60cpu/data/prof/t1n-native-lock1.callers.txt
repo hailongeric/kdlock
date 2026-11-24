@@ -1,0 +1,10 @@
+    96.00%  [k] native_queued_spin_lock_slowpath
+            |          
+             --95.64%--_raw_spin_lock
+                       fcntl_setlk
+                       do_fcntl
+                       __x64_sys_fcntl
+                       x64_sys_call
+                       do_syscall_64
+                       entry_SYSCALL_64_after_hwframe
+                       0x7ffff7cac7c2

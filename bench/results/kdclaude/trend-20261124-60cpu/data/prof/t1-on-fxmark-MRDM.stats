@@ -1,0 +1,1 @@
+sessions 5896 delegated 22515369 handback 77 handback_pinned 77 hb_region 77 nested_local 19 offered 22521635 plain 27377 numa_deferred 169231 stop_plain 242 stop_resched 110 stop_handoff 38 stop_budget 5497 abandon 250 head_sleep 30 parked 277 handoff 10 mode_enter 2 xchg_offer 57 xchg_taken 57 hb_frontier 77 wr_steal 4 

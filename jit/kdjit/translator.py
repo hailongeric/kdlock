@@ -46,7 +46,7 @@ from collections import defaultdict
 import capstone
 from capstone import x86_const as X
 
-from .kernel import (MASK64, KD_X_REGION, KD_X_OP_PINNED, KD_SYM_ACQUIRE, KD_SYM_LOCAL, KD_SYM_NESTED, KD_SYM_UNLOCK,
+from .kernel import (MASK64, KD_X_REGION, KD_X_OP_PINNED, KD_X_OP_USER, KD_SYM_ACQUIRE, KD_SYM_LOCAL, KD_SYM_NESTED, KD_SYM_UNLOCK,
                      KD_X_ACQUIRE,
                      KD_X_FRONTIER, KD_X_MISS_CODE, KD_X_MISS_IND, KD_X_MISS_RET, KD_X_TAIL,
                      KD_X_UNLOCK, KD_X_UNLOCK_ANC)
@@ -121,9 +121,14 @@ DEFAULT_CONFIG = {
     # Interrupts must be on for the shootdown, natively as in the copy.
     "native_flush": ["flush_tlb_mm_range"],
     # Zero-padded loads (load_unaligned_zeropad()) run in the copy with an
-    # entry in the image's exception table (_zeropad_load()); false makes
+    # entry in the image's exception table (_carried_fixup()); false makes
     # them frontiers again, as every instruction with a fixup was before.
     "zeropad_loads": True,
+    # User accesses (stac ... clac windows, futex word atomics) run in the
+    # copy behind a guard in front of each stac (_user_guard()), with
+    # entries in the image's exception table for the accesses; false makes
+    # stac and every user access frontiers again.
+    "user_access": True,
     # A per-CPU access whose variable is not known statically: %gs with a
     # register (this_cpu_*() of a dynamically allocated variable: percpu
     # refcounts and counters, slab CPU caches), and this_cpu_ptr() whose
@@ -223,8 +228,9 @@ DEFAULT_CONFIG = {
     ],
 }
 
+# STAC is handled in _decode_one(): guarded (_user_guard()) or a frontier.
 _FRONTIER_INSNS = (
-    "STAC", "SWAPGS", "WRMSR", "IRET", "IRETD", "IRETQ", "SYSRET", "SYSRETQ",
+    "SWAPGS", "WRMSR", "IRET", "IRETD", "IRETQ", "SYSRET", "SYSRETQ",
     "SYSCALL", "SYSENTER", "SYSEXIT", "SYSEXITQ", "HLT", "INT", "INT1", "INT3",
     "INTO", "UD0", "UD1", "UD2", "UD2B", "WRGSBASE", "WRFSBASE", "RDGSBASE",
     "RDFSBASE", "INVLPG", "INVPCID", "LGDT", "LIDT", "LLDT", "LTR", "RETF",
@@ -234,6 +240,7 @@ _FRONTIER_INSNS = (
     "XRSTORS64", "FXSAVE", "FXSAVE64", "FXRSTOR", "FXRSTOR64",
 )
 FRONTIER_IDS = {getattr(X, "X86_INS_" + n) for n in _FRONTIER_INSNS if hasattr(X, "X86_INS_" + n)}
+_SEGMENT_REGS = frozenset(("cs", "ds", "es", "fs", "gs", "ss"))
 
 _SHORT_ONLY = ("JCXZ", "JECXZ", "JRCXZ", "LOOP", "LOOPE", "LOOPNE")
 SHORT_ONLY_IDS = {getattr(X, "X86_INS_" + n) for n in _SHORT_ONLY if hasattr(X, "X86_INS_" + n)}
@@ -333,7 +340,7 @@ def _loc(addr):
 class Ins:
     __slots__ = ("addr", "size", "raw", "kind", "target", "op", "falls", "depth",
                  "reg", "mem", "patch", "pcpu", "plevel", "pdec", "orig", "guard", "irqguard",
-                 "zeropad")
+                 "exfix")
 
     def __init__(self, addr, raw, depth):
         self.addr = addr
@@ -350,7 +357,7 @@ class Ins:
         self.pcpu = False       # derives this CPU's identity (per-CPU base or CPU number)
         self.guard = False      # per-CPU access behind the pinned-origin guard (_pinned_guard)
         self.irqguard = False   # native TLB shootdown behind the origin's interrupt guard
-        self.zeropad = False    # load_unaligned_zeropad(): an entry in the image's exception table
+        self.exfix = None       # fixup target: the image carries an exception-table entry (_carried_fixup)
         self.plevel = 0         # +1 opens a preempt/IRQ-off region, -1 closes one
         self.orig = None        # native target of a nested-class lock call
         self.pdec = False       # decrements the preempt count (sets ZF at zero)
@@ -495,13 +502,18 @@ class Translator:
 
         # Text that may go away or is unknown stays with the origin, and so
         # does an instruction with a fault fixup (found by its own address),
-        # unless it is a zero-padded load: the image carries an entry for it.
+        # unless the image carries an entry for it (_carried_fixup()).
         if not self.kv.in_text(addr) or cs.id in FRONTIER_IDS:
             return frontier()
-        if self.kv.has_fixup(addr):
-            if not (self.cfg["zeropad_loads"] and self._zeropad_load(cs)):
+        if cs.id == X.X86_INS_STAC:
+            if not self._user_access():
                 return frontier()
-            ins.zeropad = True
+            ins.kind = "stac"           # behind _user_guard()
+            return ins, ()
+        if self.kv.has_fixup(addr):
+            ins.exfix = self._carried_fixup(cs)
+            if ins.exfix is None:
+                return frontier()
         # A scheduling point, whatever its static call is patched to. Patched
         # to a real call, it is a frontier. Patched to `xor %eax,%eax` or a
         # NOP, it is copied behind a check of the origin's need_resched
@@ -514,7 +526,11 @@ class Translator:
             ins.kind = "resched_point"
             return ins, ()
         for op in cs.operands:
-            if op.type == X.X86_OP_REG and cs.reg_name(op.reg)[:2] in ("cr", "dr"):
+            # Control, debug and segment registers are the CPU's (a
+            # segment selector in kernel mode is what the executor's own
+            # task left there).
+            if op.type == X.X86_OP_REG and (cs.reg_name(op.reg)[:2] in ("cr", "dr") or
+                                            cs.reg_name(op.reg) in _SEGMENT_REGS):
                 return frontier()
 
         ops = cs.operands
@@ -636,26 +652,62 @@ class Translator:
             return frontier()
         ins.guard = self._needs_guard(cs)
         self._pcpu_note(cs, ins)
+        if ins.exfix is not None and ins.exfix != nxt:
+            # The fault path is an edge of the copy: its target is decoded
+            # with the rest (or exits to the origin there, _ref()).
+            return ins, [(ins.exfix, depth)]
         return ins, ()
 
-    def _zeropad_load(self, cs):
-        """A load_unaligned_zeropad() whose entry the image may carry.
+    _EX_ZEROPAD = 20
+    _EX_USER = (3, 17, 19)      # EX_TYPE_UACCESS, EX_TYPE_IMM_REG, EX_TYPE_UCOPY_LEN
 
-        The kernel allows the entry type (KD_IOC_FIXUP: EX_TYPE_ZEROPAD only,
-        whose handler works the same on any CPU and for any task). Its fixup
-        is the next instruction, and ex_handler_zeropad() decodes the
-        faulting one: the copy is the instruction byte for byte, with the
-        image's fixup label right after it (_plain()). A plain word load
-        from memory addressed by registers has nothing to relocate.
+    def _user_access(self):
+        return bool(self.cfg["user_access"] and getattr(self.info, "task_pf_off", 0))
+
+    def _carried_fixup(self, cs):
+        """The fixup target of an instruction whose exception-table entry the
+        image may carry, or None: the instruction is a frontier.
+
+        The kernel decides which types (KD_IOC_FIXUP): their handlers work
+        the same on any CPU and for any task. The copy is the instruction
+        byte for byte (the kernel checks it at load), so it must have
+        nothing to relocate and must not branch.
+
+        EX_TYPE_ZEROPAD (load_unaligned_zeropad()): a word load whose fixup
+        is the next instruction; ex_handler_zeropad() decodes the faulting
+        one, and the image's fixup label is right after the copy (_plain()).
+
+        The user-access types: loads, stores and copies of user memory and
+        futex word atomics. They run with AC set, after the copy's own stac,
+        which is guarded (_user_guard()); a fixup lands on the copy of its
+        target (an error path, or the next instruction for a copy).
+        UACCESS entries without a stac are kernel-address accesses
+        (copy_from_kernel_nofault()), the same from any CPU.
         """
-        fixup, _data, allowed = self.kv.fixup_entry(cs.address)
-        if not allowed or fixup != cs.address + cs.size:
-            return False
-        ops = cs.operands
-        return (cs.id == X.X86_INS_MOV and len(ops) == 2 and
-                ops[0].type == X.X86_OP_REG and ops[1].type == X.X86_OP_MEM and
-                ops[1].size == 8 and ops[1].mem.segment == X.X86_REG_INVALID and
-                ops[1].mem.base != X.X86_REG_RIP)
+        fixup, data, allowed = self.kv.fixup_entry(cs.address)
+        if not allowed:
+            return None
+        kind = data & 0xFF
+        if kind == self._EX_ZEROPAD:
+            ops = cs.operands
+            ok = (self.cfg["zeropad_loads"] and fixup == cs.address + cs.size and
+                  cs.id == X.X86_INS_MOV and len(ops) == 2 and
+                  ops[0].type == X.X86_OP_REG and ops[1].type == X.X86_OP_MEM and
+                  ops[1].size == 8 and ops[1].mem.segment == X.X86_REG_INVALID and
+                  ops[1].mem.base != X.X86_REG_RIP)
+            return fixup if ok else None
+        if kind not in self._EX_USER or not self._user_access():
+            return None
+        for g in (X.X86_GRP_JUMP, X.X86_GRP_CALL, X.X86_GRP_RET, X.X86_GRP_INT, X.X86_GRP_IRET):
+            if cs.group(g):
+                return None
+        for op in cs.operands:
+            if op.type == X.X86_OP_MEM and (op.mem.base == X.X86_REG_RIP or
+                                           op.mem.segment != X.X86_REG_INVALID):
+                return None
+            if op.type == X.X86_OP_REG and cs.reg_name(op.reg) in _SEGMENT_REGS:
+                return None
+        return fixup
 
     # Opening and closing a preempt-off or IRQ-off region, for _pcpu_spans().
     _PLEVEL = {X.X86_INS_INC: 1, X.X86_INS_DEC: -1, X.X86_INS_ADD: 1, X.X86_INS_SUB: -1}
@@ -880,6 +932,48 @@ class Translator:
         self.guards += 1
         self.guards_pf += live
 
+    def _user_guard(self, ins):
+        """In front of a stac: the copy may access user memory only if this
+        CPU runs the origin's address space with the origin's protection
+        keys (bit 2 of kd_cpu.pinned clear, kd_user_bits()), and if natively,
+        too, a fault there would not be handled: the section holds a
+        spin-class lock (bit 3) or the origin has page faults disabled
+        (task_struct.pagefault_disabled, which the copy's own
+        pagefault_disable() raised through the substituted current).
+        Otherwise the origin continues at the stac (KD_X_OP_USER).
+
+            testb $4, %gs:pinned;  jnz hb
+            testb $8, %gs:pinned;  jnz ok
+            push %rax;  mov %gs:task, %rax;  cmpl $0, pf(%rax);  pop %rax
+            je hb
+          ok:
+        With live flags, pushfq/popfq around it. stac only sets AC, so the
+        flags are live here when they are after it (from inline assembly,
+        which clobbers them, they are not)."""
+        nxt = self.ins.get(ins.addr + ins.size)
+        live = nxt is None or self._flags_live(nxt)
+        hb, ok = "userhb_%x" % ins.addr, "userok_%x" % ins.addr
+        pinned = _gs_abs_modrm(self.info.pcpu_pinned)
+        if live:
+            self.asm.raw(b"\x9c")                          # pushfq
+        self.asm.raw(b"\x65\xf6" + pinned + b"\x04")
+        self._jcc(0x5, hb)
+        self.asm.raw(b"\x65\xf6" + pinned + b"\x08")
+        self._jcc(0x5, ok)
+        self.asm.raw(b"\x50" +                              # push %rax
+                     b"\x65\x48\x8b" + _gs_abs_modrm(self.info.pcpu_task) +
+                     b"\x83\xb8" + _s32(self.info.task_pf_off) + b"\x00" +
+                     b"\x58")                               # pop %rax
+        self._jcc(0x4, hb)
+        self.asm.label(ok)
+        if live:
+            self.asm.raw(b"\x9d")                          # popfq
+        self.asm.label(hb, cold=True)
+        if live:
+            self.asm.raw(b"\x9d", cold=True)
+        self._exit(KD_X_FRONTIER | (KD_X_OP_USER << 8), ins.addr, cold=True)
+        self.user_guards += 1
+
     def _irq_guard(self, ins):
         """testb $2, %gs:kd_cpu.pinned; jnz -> frontier exit at `ins`: the
         origin waits with interrupts off and could not answer the IPIs of
@@ -1096,7 +1190,7 @@ class Translator:
     # inside a region the section opened, done_in_region).
 
     _SPIN_RELEASE_OPS = frozenset((1, 2, 3, 4))     # KD_OP_UNLOCK .. KD_OP_UNLOCK_BH
-    _FLOW = frozenset(("plain", "skip", "native_call", "jmp", "jcc", "jshort", "call", "ret"))
+    _FLOW = frozenset(("plain", "stac", "skip", "native_call", "jmp", "jcc", "jshort", "call", "ret"))
     _SPAN_STEPS = 200000
     _LEVEL_SAT = 4
 
@@ -1219,7 +1313,9 @@ class Translator:
                 if j is not None and j.kind == "jcc" and j.op in (4, 5):
                     push(j.addr + j.size if j.op == 4 else j.target, level)
                     continue
-            if kind in ("plain", "skip", "native_call") or \
+            if kind == "plain" and ins.exfix is not None and ins.exfix != nxt:
+                push(ins.exfix, level)          # the fault path (_carried_fixup())
+            if kind in ("plain", "stac", "skip", "native_call") or \
                     (kind == "unlock_call" and ins.op in self._SPIN_RELEASE_OPS):
                 push(nxt, level)
             elif kind == "jmp":
@@ -1675,15 +1771,21 @@ class Translator:
     def _plain(self, ins):
         if ins.guard:
             self._pinned_guard(ins)
-        if ins.zeropad:
+        if ins.exfix is not None:
             # The image's exception-table entry (Image.ex_entries): this
-            # copy, and the fixup right after it, where execution continues
-            # anyway (the next instruction, or the jump to it).
+            # copy, and its fixup. A fixup at the next instruction is the
+            # position right after the copy, where execution continues
+            # anyway (the next instruction, or the jump to it); any other
+            # is the copy of the target, or an exit to it.
             n = len(self.ex)
-            self.ex.append(ins.addr)
             self.asm.label("ex_%d" % n)
             self.asm.raw(ins.raw)
-            self.asm.label("exfix_%d" % n)
+            if ins.exfix == ins.addr + ins.size:
+                fix = "exfix_%d" % n
+                self.asm.label(fix)
+            else:
+                fix = self._ref(ins.exfix)
+            self.ex.append((ins.addr, "ex_%d" % n, fix))
             return
         if ins.patch is None:
             self.asm.raw(ins.raw)
@@ -1741,6 +1843,9 @@ class Translator:
             self._exit(KD_X_FRONTIER, ins.addr)
         elif kind == "resched_point":
             self._resched_point(ins)
+        elif kind == "stac":
+            self._user_guard(ins)
+            self.asm.raw(ins.raw)
         else:
             raise TranslationError("unknown instruction kind %s" % kind)
 
@@ -1761,7 +1866,8 @@ class Translator:
         self.native_flushes = 0
         self.missing = set()
         self.ret_pads = set()
-        self.ex = []                # source addresses of the image's exception-table entries
+        self.ex = []                # (source address, copy label, fixup label): exception-table entries
+        self.user_guards = 0
 
         addrs = sorted(self.ins)
         for i, addr in enumerate(addrs):
@@ -1786,6 +1892,7 @@ class Translator:
         image.guards_pf = self.guards_pf
         image.native_flushes = self.native_flushes
         image.ex = list(self.ex)
+        image.user_guards = self.user_guards
         return image
 
 
@@ -1797,6 +1904,7 @@ class Image:
         self.size = asm.size()
         self.ex = []
         self.ex_entries = []
+        self.user_guards = 0
 
     def alloc_size(self):
         """Bytes to reserve: the code, then the exception table the kernel
@@ -1809,6 +1917,6 @@ class Image:
         """Returns (bytes, offset of the site's entry) for load address `base`,
         and sets ex_entries: (insn_off, fixup_off, orig) for the kernel."""
         text, labels = self.asm.link(base)
-        self.ex_entries = [(labels["ex_%d" % i] - base, labels["exfix_%d" % i] - base, orig)
-                           for i, orig in enumerate(self.ex)]
+        self.ex_entries = [(labels[insn] - base, labels[fix] - base, orig)
+                           for orig, insn, fix in self.ex]
         return text, labels[_loc(self.site)] - base

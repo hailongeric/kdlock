@@ -18,9 +18,9 @@ device. Structures are in `include/kdlock/kd_uapi.h` and
 | `KD_IOC_SITE_DROP` | unpublish a site (image freed after an RCU grace period) |
 | `KD_IOC_ENABLE` | global delegation switch (static key) |
 | `KD_IOC_TEXT` | for an address: the text region holding it (core kernel text, or one module's text / init text while it is coming), every instruction in that region with an exception-table entry, and the current text generation. Address 0 reads only the generation |
-| `KD_IOC_FIXUP` | for an instruction: its kernel or module exception-table entry (fixup address, type and operands) and whether an image may carry it (only `EX_TYPE_ZEROPAD`) |
+| `KD_IOC_FIXUP` | for an instruction: its kernel or module exception-table entry (fixup address, type and operands) and whether an image may carry it (`EX_TYPE_ZEROPAD`; with SMAP also `EX_TYPE_UACCESS`, `EX_TYPE_UCOPY_LEN`, `EX_TYPE_IMM_REG`) |
 
-ABI version is `KD_ABI_VERSION` (7 since 2026-11-24: image exception tables and `KD_IOC_FIXUP`; 6 added `pcpu_pinned`; version 4 had a release class and an exit for the clobber entries, removed 2026-11-19); the translator refuses a mismatch.
+ABI version is `KD_ABI_VERSION` (8 since 2026-11-24: user-access types in image exception tables, `kd_info.task_pf_off`, `KD_LOAD_USER`, `KD_X_OP_USER`; 7: image exception tables and `KD_IOC_FIXUP`; 6 added `pcpu_pinned`; version 4 had a release class and an exit for the clobber entries, removed 2026-11-19); the translator refuses a mismatch.
 
 ### Text generation
 
@@ -133,7 +133,7 @@ Test bodies (correctness, not workloads; both backends from the same macro):
 | `spin_curw`, `mutex_curw` | the same plus `rcu_read_lock(); rcu_read_unlock()`, which with preemptible RCU count in the task structure |
 | `ww` (kd only, 2 counters) | two of four ww mutexes in random order under one acquire context, backing off on `-EDEADLK` |
 | `spin_raw` | the spin body through `kd_raw_spin_lock` (the plain path alone); with the native backend, the native queued spinlock code on the kd lock object |
-| `spin_hb`, `rwlock_hb` | write sections of which every sixteenth meets an instruction with a fault fixup (`copy_from_kernel_nofault`): handed back there |
+| `spin_hb`, `rwlock_hb` | write sections of which every sixteenth meets an instruction only the origin's CPU may run (a CR4 read; `copy_from_kernel_nofault` until kdall39, which the copy now runs): handed back there |
 | `spin_zp` | spin write sections that each hash a 3-byte name ending at the last byte of a vmalloc page: `full_name_hash()`'s word load faults on the guard page and is fixed up (in a delegated section through the image's exception table, counted in `img_fixup`); a hash different from the one of the same bytes in a flat buffer is a mismatch |
 | `rwsem_hb` | write sections of which every sixteenth calls `yield()` |
 

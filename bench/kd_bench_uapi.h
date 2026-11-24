@@ -45,8 +45,8 @@ enum { KDB_SPIN, KDB_MUTEX, KDB_RWLOCK, KDB_RWSEM,
 	 * Handback bodies: every sixteenth write section meets something only
 	 * its own task may run, so the section is handed back in the middle
 	 * and the role exchange is exercised.
-	 *   SPIN_HB, RWLOCK_HB  an instruction with a fault fixup
-	 *                       (copy_from_kernel_nofault)
+	 *   SPIN_HB, RWLOCK_HB  a control-register read (native_read_cr4();
+	 *                       copy_from_kernel_nofault() until kdall39)
 	 *   RWSEM_HB            yield()
 	 */
 	KDB_SPIN_HB, KDB_RWLOCK_HB, KDB_RWSEM_HB,

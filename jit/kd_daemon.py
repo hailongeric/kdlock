@@ -60,7 +60,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from kdjit.kernel import (Device, KernelView, KD_EV_MISS_CODE, KD_EV_MISS_IND,  # noqa: E402
                           KD_EV_MISS_RET, KD_EV_REQUEST, KD_EV_SITE_OFF, KD_EV_TEXT_GONE,
-                          KD_EV_HANDBACK, KD_X_OPEN, KD_X_UNLOCK)
+                          KD_EV_HANDBACK, KD_X_OPEN, KD_X_UNLOCK, KD_LOAD_USER)
 from kdjit.translator import Learned, TranslationError, Translator  # noqa: E402
 
 
@@ -332,7 +332,8 @@ class Daemon:
             image = self.translator.build(site, self.sites[site])
             image_id, base = self.dev.image_alloc(image.alloc_size())
             text, entry = image.link(base)
-            self.dev.image_load(image_id, site, entry, text, gen, image.ex_entries)
+            self.dev.image_load(image_id, site, entry, text, gen, image.ex_entries,
+                                KD_LOAD_USER if image.user_guards else 0)
             self.loaded_gen[site] = built_gen
         except OSError as err:
             if err.errno == errno.ESTALE:
@@ -351,10 +352,10 @@ class Daemon:
             return
         if self.args.verbose:
             print("site %#x: %d instructions, %d bytes at %#x, %d pinned guards (%d saving flags), "
-                  "%d native TLB flushes, %d zero-padded loads" %
+                  "%d native TLB flushes, %d exception-table entries, %d user access guards" %
                   (site, image.insns, len(text), base, getattr(image, "guards", 0),
                    getattr(image, "guards_pf", 0), getattr(image, "native_flushes", 0),
-                   len(image.ex)))
+                   len(image.ex), image.user_guards))
             # Per-CPU regions the origin runs (translator _pcpu_spans()).
             for addr, why in image.pcpu_frontiers:
                 print("site %#x: per-CPU frontier at %s: %s" %

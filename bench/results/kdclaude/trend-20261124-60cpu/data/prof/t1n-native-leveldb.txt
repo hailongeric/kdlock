@@ -1,0 +1,41 @@
+counters over 4 s: before sessions 0 delegated 0 handback 0 offered 0 plain 0 hb_frontier 0 hb_miss 0  | after sessions 0 delegated 0 handback 0 offered 0 plain 0 hb_frontier 0 hb_miss 0 
+# Samples: 85K of event 'cpu/cycles/P'
+     3.57%  [k] smp_call_function_many_cond
+     2.63%  [k] pv_native_safe_halt
+     2.40%  [k] osq_lock
+     2.13%  [k] rwsem_down_write_slowpath
+     2.03%  [k] next_uptodate_folio
+     1.85%  [k] pvclock_clocksource_read_nowd
+     1.70%  [k] unmap_page_range
+     1.64%  [.] leveldb::(anonymous namespace)::ShardedLRUCache::Lookup(leveldb::Slice const&)
+     1.61%  [.] pthread_mutex_lock
+     1.39%  [k] native_queued_spin_lock_slowpath
+     1.38%  [k] _raw_spin_lock
+     1.38%  [k] switch_mm_irqs_off
+     1.36%  [.] leveldb::port::AcceleratedCRC32C(unsigned int, char const*, unsigned long)
+     1.33%  [k] rwsem_spin_on_owner
+     1.30%  [k] lapic_next_deadline
+     1.14%  [.] 0x00000000001b0dd2
+     1.01%  [k] native_apic_msr_eoi
+     1.01%  [.] leveldb::Block::Iter::Seek(leveldb::Slice const&)
+     0.96%  [k] asm_sysvec_call_function
+     0.95%  [.] pthread_mutex_unlock
+     0.87%  [k] x2apic_send_IPI
+     0.87%  [k] enqueue_task_fair
+     0.85%  [.] leveldb::ReadBlock(leveldb::RandomAccessFile*, leveldb::ReadOptions const&, leveldb::BlockHandle const&, leveldb::BlockContents*)
+     0.85%  [k] __flush_smp_call_function_queue
+     0.84%  [k] asm_exc_page_fault
+     0.75%  [k] __update_load_avg_se
+     0.74%  [k] mas_walk
+     0.73%  [.] leveldb::FindFile(leveldb::InternalKeyComparator const&, std::vector<leveldb::FileMetaData*, std::allocator<leveldb::FileMetaData*> > const&, leveldb::Slice const&)
+     0.73%  [k] asm_sysvec_call_function_single
+     0.72%  [k] __sched_balance_update_blocked_averages
+     0.69%  [k] llist_reverse_order
+     0.66%  [k] __schedule
+     0.64%  [k] filemap_map_pages
+     0.63%  [.] malloc
+     0.63%  [.] 0x00000000001a7425
+     0.60%  [k] shmem_add_to_page_cache
+     0.58%  [k] mas_empty_area_rev
+     0.58%  [k] __rcu_read_lock
+     0.58%  [k] xas_load

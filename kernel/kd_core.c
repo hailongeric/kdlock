@@ -26,6 +26,7 @@
 #include <asm/current.h>
 #include <linux/stackprotector.h>
 #include <asm/stackprotector.h>
+#include <asm/pkru.h>
 #include "kd_internal.h"
 
 /* busy starts set: no CPU publishes before kd_core_init() gave it a wait stack. */
@@ -573,8 +574,31 @@ static __always_inline void kd_demote_packet(struct kd_regs *r, unsigned int how
 		kd_demote((void *)(r->rsp - 128), 448);
 }
 
+/*
+ * Bits 2 and 3 of kd_cpu.pinned, read by the guard in front of each stac of
+ * the copy (translator _user_guard()). A user address means the same
+ * memory on this CPU only if it runs the origin's address space: the
+ * executor is a thread of the origin's process (a task in a system call
+ * has its own mm loaded and is not lazy), and its protection keys are the
+ * origin's (PKRU is per thread). Bit 2: either differs, or the image is not
+ * known to guard its user accesses (then nothing is compared). Bit 3: the
+ * section holds a spin-class lock, so natively, too, a fault on a user
+ * address is not handled (in_atomic()) and the access is atomic; for a
+ * sleepable lock the guard asks the origin's pagefault_disabled instead.
+ */
+static u32 kd_user_bits(const struct kd_regs *r, bool spin)
+{
+	struct mm_struct *mm = current->mm;
+	u32 b = spin ? 8 : 0;
+
+	if (!r->site || !READ_ONCE(r->site->user) || !mm ||
+	    mm != READ_ONCE(r->task->mm) || read_pkru() != r->pkru)
+		b |= 4;
+	return b;
+}
+
 static bool kd_exec_one(void *root, struct kd_node *n, const struct kd_family *f,
-			struct kd_irq_hold *hold)
+			struct kd_irq_hold *hold, bool spin)
 {
 	struct kd_cpu *kc = this_cpu_ptr(&kd_cpu);
 	struct kd_regs *r = n->regs;
@@ -585,7 +609,7 @@ static bool kd_exec_one(void *root, struct kd_node *n, const struct kd_family *f
 	bool done = false, native = true, bh = false, planned = false;
 	int pc0, d, i, ret, rcu0;
 	u8 lb0;
-	u32 x;
+	u32 x, user = kd_user_bits(r, spin);
 
 	local_save_flags(flags);
 	/*
@@ -622,7 +646,7 @@ static bool kd_exec_one(void *root, struct kd_node *n, const struct kd_family *f
 		kc->root = root;
 		kc->anc = level;
 		WRITE_ONCE(kc->task, r->task);
-		kc->pinned = r->pinned | (r->wait_irqoff << 1);
+		kc->pinned = r->pinned | (r->wait_irqoff << 1) | user;
 
 		kd_jit_enter(r, code);
 
@@ -781,6 +805,8 @@ static bool kd_exec_one(void *root, struct kd_node *n, const struct kd_family *f
 			kd_stat_inc(kc, KD_STAT_HB_FRONTIER);
 			if (op == KD_X_OP_PINNED)
 				kd_stat_inc(kc, KD_STAT_HB_PINNED);
+			else if (op == KD_X_OP_USER)
+				kd_stat_inc(kc, KD_STAT_HB_USER);
 			break;
 		case KD_X_MISS_CODE:
 		case KD_X_MISS_IND:
@@ -1381,7 +1407,7 @@ static bool kd_session(struct kd_qlock *q, struct kd_node *me, void *root,
 		 */
 
 		hold.no_offer = false;
-		handed = !kd_exec_one(root, n, f, &hold);
+		handed = !kd_exec_one(root, n, f, &hold, !sleepable);
 		if (nn) {
 			struct kd_regs *nr = READ_ONCE(nn->regs);
 
@@ -1551,6 +1577,7 @@ static void kd_prepare_offer(struct kd_cpu *kc, struct kd_node *me, bool spin)
 	r->rcu_depth = rcu_preempt_depth();
 	r->pinned = spin && kd_pinned_before(r);
 	r->wait_irqoff = !(r->rflags & X86_EFLAGS_IF);
+	r->pkru = read_pkru();		/* kd_user_bits() */
 	me->regs = r;
 	kd_stat_inc(kc, KD_STAT_OFFERED);
 	return;

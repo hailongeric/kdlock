@@ -142,6 +142,12 @@ struct kd_regs {
 	/* ---- lines 2 and 3 ---- */
 	unsigned long rbx, rcx, rdx, rsi, rdi;
 	unsigned long r8, r9, r10, r11, r12, r13, r14, r15;
+	/*
+	 * The origin's protection-key register when it queued (0 without
+	 * OSPKE). In line 3 with the registers, which every executor reads.
+	 */
+	u32 pkru;
+	u32 pad;
 };
 
 enum {
@@ -240,6 +246,7 @@ enum {
 	/* Handbacks by reason. */
 	KD_STAT_HB_FRONTIER,	/* instruction or callee only the origin may run */
 	KD_STAT_HB_PINNED,	/* ... of which: a per-CPU access of a pinned origin (KD_X_PINNED) */
+	KD_STAT_HB_USER,	/* ... of which: a user access the copy may not make (KD_X_OP_USER) */
 	KD_STAT_HB_MISS,	/* unknown code, indirect or return target (learnable) */
 	KD_STAT_HB_ACQUIRE,	/* sleeping acquire that could not be completed here */
 	KD_STAT_HB_DOWNGRADE,	/* rwsem downgrade: the read-side remainder is the origin's */
@@ -601,6 +608,7 @@ struct kd_site {
 	void		*entry;		/* NULL: site known but not delegable now */
 	struct kd_image	*img;
 	void		*entry_saved;	/* ->entry of the loaded image while the site is switched off */
+	bool		user;		/* the image guards user accesses (KD_LOAD_USER) */
 
 	u32		ok ____cacheline_aligned_in_smp;	/* approximate, combiner-updated */
 	u32		bad;

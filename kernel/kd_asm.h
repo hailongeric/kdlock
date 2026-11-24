@@ -26,7 +26,7 @@
 #define KD_R_r13		224
 #define KD_R_r14		232
 #define KD_R_r15		240
-#define KD_R_SIZE		248
+#define KD_R_SIZE		256
 
 /* struct kd_cpu */
 #define KD_CPU_task		0

@@ -1,0 +1,10 @@
+    89.25%  [k] kd_q_lock_slow
+            |          
+             --88.39%--kd_spin_lock_bh
+                       udp_recvmsg
+                       inet_recvmsg
+                       sock_recvmsg
+                       __sys_recvfrom
+                       __x64_sys_recvfrom
+                       x64_sys_call
+                       do_syscall_64

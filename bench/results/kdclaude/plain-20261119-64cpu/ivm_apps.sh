@@ -46,7 +46,7 @@ d_on() {
 	# comparison of allow lists in one boot needs a state of its own).
 	(cd /root/host_fs/kdlock/jit || exit 1
 	 setsid nohup /root/kdvenv/bin/python -u kd_daemon.py --state ${KD_STATE:-/root/kds_cmp.json} \
-		--allow ${KD_ALLOW:-/root/allow_cmp.txt} -v >> $O/kdd-$TAG.log 2>&1 < /dev/null &
+		--allow ${KD_ALLOW:-/root/allow_cmp.txt} -v $KD_DAEMON_ARGS >> $O/kdd-$TAG.log 2>&1 < /dev/null &
 	 echo $! > /root/kdd_ivm.pid)
 	sleep 10
 }

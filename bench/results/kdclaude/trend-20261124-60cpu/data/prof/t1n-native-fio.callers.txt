@@ -1,0 +1,12 @@
+    83.18%  [k] osq_lock
+            |          
+             --83.02%--rwsem_down_write_slowpath
+                       down_write
+                       shmem_file_write_iter
+                       vfs_write
+                       __x64_sys_pwrite64
+                       x64_sys_call
+                       do_syscall_64
+                       entry_SYSCALL_64_after_hwframe
+     0.14%  [k] native_queued_spin_lock_slowpath
+     0.13%  [k] rwsem_down_write_slowpath

@@ -309,17 +309,36 @@ static unsigned long kd_ex_fixup(const struct exception_table_entry *e)
 
 /*
  * Whether a copy may carry this entry: its handler must give the same
- * result on any CPU and for any task. Only EX_TYPE_ZEROPAD qualifies here
- * (load_unaligned_zeropad(): a word load from kernel memory that zero-fills
- * the bytes past the end of a mapping; name hashing and comparison in the
- * dcache and path walk). Most entries of the other types are on
- * instructions that work on the CPU or the task (MSRs, segment registers,
- * FPU and shadow-stack state, user memory), which an executor does not
- * share with the origin.
+ * result on any CPU and for any task, and the instruction must mean the
+ * same on the executor.
+ *
+ * EX_TYPE_ZEROPAD (load_unaligned_zeropad(): a word load from kernel
+ * memory that zero-fills the bytes past the end of a mapping; name hashing
+ * and comparison in the dcache and path walk).
+ *
+ * With SMAP, the user-access types: EX_TYPE_UACCESS (user loads and stores,
+ * also copy_from_kernel_nofault() on kernel addresses), EX_TYPE_UCOPY_LEN
+ * (copy loops) and EX_TYPE_IMM_REG (futex word atomics, -EFAULT into a
+ * register). Their handlers only set registers and the resume address. A
+ * user access needs AC, so in the copy it follows the copy's own stac,
+ * and the translator guards every stac (kd_user_bits(): the executor runs
+ * the origin's address space and protection keys, and a fault would not be
+ * handled natively either). The translator keeps segment-register and
+ * FPU instructions, which also carry EX_TYPE_IMM_REG entries, as
+ * frontiers. The other types are on instructions that work on the CPU or
+ * the task (MSRs, shadow stack, MCE-safe copies).
  */
 static bool kd_ex_allowed(const struct exception_table_entry *e)
 {
-	return FIELD_GET(EX_DATA_TYPE_MASK, e->data) == EX_TYPE_ZEROPAD;
+	switch (FIELD_GET(EX_DATA_TYPE_MASK, e->data)) {
+	case EX_TYPE_ZEROPAD:
+		return true;
+	case EX_TYPE_UACCESS:
+	case EX_TYPE_UCOPY_LEN:
+	case EX_TYPE_IMM_REG:
+		return cpu_feature_enabled(X86_FEATURE_SMAP);
+	}
+	return false;
 }
 
 /*
@@ -360,9 +379,11 @@ static int kd_ex_cmp(const void *a, const void *b)
  * the entries' 32-bit self-relative offsets reach the copied instructions
  * (as BPF places a program's table in its image). Called before the image
  * becomes read-only. Each entry names an original instruction with an
- * allowed entry; the copy must be that instruction byte for byte and the
- * fixup must follow it, as in the original: the allowed type continues at
- * the next instruction, and ex_handler_zeropad() decodes the faulting one.
+ * allowed entry, and the copy must be that instruction byte for byte. For
+ * EX_TYPE_ZEROPAD the fixup must follow it, as in the original:
+ * ex_handler_zeropad() decodes the faulting instruction and continues at
+ * the next one. The other fixups land where the translator put the copy of
+ * the original fixup target (or an exit to it).
  */
 static int kd_image_extable(struct kd_image *img, const struct kd_image_load *l)
 {
@@ -389,13 +410,22 @@ static int kd_image_extable(struct kd_image *img, const struct kd_image_load *l)
 	for (i = 0; i < n; i++) {
 		/* Text is live: kd_image_mutex is held and the generation matched. */
 		const struct exception_table_entry *e = kd_orig_extable(x[i].orig);
-		u64 len = x[i].fixup_off - x[i].insn_off;
+		struct insn insn;
+		u64 len;
 
 		if (!e || !kd_ex_allowed(e) ||
 		    (i && x[i].insn_off == x[i - 1].insn_off) ||
-		    x[i].fixup_off >= l->len || x[i].fixup_off <= x[i].insn_off ||
-		    len > MAX_INSN_SIZE || kd_ex_fixup(e) != x[i].orig + len ||
-		    memcmp(img->text + x[i].insn_off, (void *)x[i].orig, len)) {
+		    x[i].insn_off >= l->len || x[i].fixup_off >= l->len ||
+		    insn_decode_kernel(&insn, (void *)x[i].orig)) {
+			ret = -EINVAL;
+			goto out;
+		}
+		len = insn.length;
+		if (x[i].insn_off + len > l->len ||
+		    memcmp(img->text + x[i].insn_off, (void *)x[i].orig, len) ||
+		    (FIELD_GET(EX_DATA_TYPE_MASK, e->data) == EX_TYPE_ZEROPAD &&
+		     (kd_ex_fixup(e) != x[i].orig + len ||
+		      x[i].fixup_off != x[i].insn_off + len))) {
 			ret = -EINVAL;
 			goto out;
 		}
@@ -603,6 +633,8 @@ static long kd_image_load(struct kd_image_load __user *uarg)
 	img = NULL;
 	WRITE_ONCE(site->ok, 0);
 	WRITE_ONCE(site->bad, 0);
+	/* With the image; see kd_user_bits() for a waiter of the old one. */
+	WRITE_ONCE(site->user, !!(l.flags & KD_LOAD_USER));
 	atomic_set(&site->miss_budget, KD_MISS_BUDGET);
 	atomic_set(&site->hb_budget, 256);
 	atomic_set(&site->rg_budget, KD_RG_BUDGET);
@@ -903,6 +935,8 @@ static long kd_get_info(struct kd_info __user *uarg)
 	info->pcpu_exit_code = KD_PCPU(exit_code);
 	info->pcpu_anc = KD_PCPU(anc);
 	info->pcpu_pinned = KD_PCPU(pinned);
+	if (cpu_feature_enabled(X86_FEATURE_SMAP))
+		info->task_pf_off = offsetof(struct task_struct, pagefault_disabled);
 	info->src_current_task = (unsigned long)&current_task;
 #ifdef CONFIG_STACKPROTECTOR
 	info->src_stack_canary = (unsigned long)&__stack_chk_guard;

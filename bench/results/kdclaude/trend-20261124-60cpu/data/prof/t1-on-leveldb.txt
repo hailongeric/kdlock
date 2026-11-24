@@ -1,0 +1,41 @@
+counters over 4 s: before sessions 13770033 delegated 2618918362 handback 2333063 offered 2648699374 plain 2223110233 hb_frontier 1390707 hb_pinned 0 hb_miss 942351  | after sessions 13772353 delegated 2618921218 handback 2334078 offered 2648710163 plain 2223360946 hb_frontier 1391722 hb_pinned 0 hb_miss 942351 
+# Samples: 86K of event 'cpu/cycles/P'
+    51.06%  [k] kd_wait_sleepable
+     6.03%  [k] kd_rwsem_spin_for
+     2.63%  [.] _PyEval_EvalFrameDefault
+     1.80%  [k] kd_mutex_sleep
+     1.67%  [k] smp_call_function_many_cond
+     0.73%  [k] asm_sysvec_call_function
+     0.70%  [k] pv_native_safe_halt
+     0.70%  [k] next_uptodate_folio
+     0.64%  [k] unmap_page_range
+     0.57%  [k] pvclock_clocksource_read_nowd
+     0.56%  [.] leveldb::(anonymous namespace)::ShardedLRUCache::Lookup(leveldb::Slice const&)
+     0.56%  [k] native_apic_msr_eoi
+     0.48%  [.] pthread_mutex_lock
+     0.46%  [k] switch_mm_irqs_off
+     0.46%  [k] __flush_smp_call_function_queue
+     0.40%  [k] flush_tlb_func
+     0.39%  [.] leveldb::port::AcceleratedCRC32C(unsigned int, char const*, unsigned long)
+     0.39%  [k] llist_reverse_order
+     0.38%  [.] leveldb::Block::Iter::Seek(leveldb::Slice const&)
+     0.36%  [k] kd_rwsem_steal_wait
+     0.34%  [k] lapic_next_deadline
+     0.32%  [k] kd_spin_lock
+     0.31%  [.] pthread_mutex_unlock
+     0.31%  [k] asm_exc_page_fault
+     0.29%  [.] leveldb::ReadBlock(leveldb::RandomAccessFile*, leveldb::ReadOptions const&, leveldb::BlockHandle const&, leveldb::BlockContents*)
+     0.27%  [.] leveldb::FindFile(leveldb::InternalKeyComparator const&, std::vector<leveldb::FileMetaData*, std::allocator<leveldb::FileMetaData*> > const&, leveldb::Slice const&)
+     0.27%  [k] kd_mutex_can_spin
+     0.27%  [k] shmem_add_to_page_cache
+     0.26%  [k] mas_walk
+     0.26%  [k] x2apic_send_IPI
+     0.26%  [k] filemap_map_pages
+     0.25%  [.] 0x00000000001b0dd2
+     0.25%  [k] kd_q_lock_slow
+     0.25%  [.] malloc
+     0.24%  [.] _PyObject_GenericGetAttrWithDict
+     0.24%  [k] xas_load
+     0.23%  [k] asm_sysvec_call_function_single
+     0.21%  [k] kd_arch_spin_lock
+     0.20%  [k] __schedule

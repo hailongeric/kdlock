@@ -1,0 +1,10 @@
+    74.35%  [k] kd_wait_spin
+            |
+            ---0x7ffff7cac7c2
+               fcntl64
+               testcase
+               pre_trampoline
+               0x7ffff7ca3dba
+               0x7ffff7d3758c
+     0.96%  [k] kd_session
+     0.68%  [k] kd_q_lock_slow

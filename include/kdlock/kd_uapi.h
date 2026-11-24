@@ -9,7 +9,7 @@
 #include <linux/types.h>
 #include <linux/ioctl.h>
 
-#define KD_ABI_VERSION		7
+#define KD_ABI_VERSION		8
 
 /* ---- exit codes written by generated code ----------------------------- */
 
@@ -39,6 +39,13 @@
  * the section's origin was pinned before its lock call (kd_regs.pinned).
  */
 #define KD_X_OP_PINNED		1
+/*
+ * Frontier operation of the guard in front of a stac (user memory access):
+ * the executor does not run the origin's address space with its protection
+ * keys, or a fault there would be handled natively but not in the copy
+ * (kd_cpu.pinned bits 2 and 3, translator _user_guard()).
+ */
+#define KD_X_OP_USER		2
 /*
  * Set by kd_exec_one() in the report of a KD_X_REGION exit that was taken
  * with the region open (never by the translator): KD_EV_HANDBACK then
@@ -106,8 +113,19 @@ struct kd_info {
 	__u64 src_stack_canary;
 	__u64 src_stack_top;
 	__u64 pcpu_anc;			/* u32: number of outer session roots of the running section */
-	__u64 pcpu_pinned;		/* u32: bit 0 origin pinned (kd_regs.pinned), bit 1 origin waits with interrupts off */
-	__u64 reserved[3];
+	/*
+	 * u32 kd_cpu.pinned: bit 0 origin pinned (kd_regs.pinned), bit 1
+	 * origin waits with interrupts off, bit 2 the copy must not access
+	 * user memory (address space or protection keys differ), bit 3 the
+	 * section holds a spin-class lock (natively, faults are not handled).
+	 */
+	__u64 pcpu_pinned;
+	/*
+	 * offsetof(struct task_struct, pagefault_disabled), for the guard in
+	 * front of a stac; 0: user accesses stay frontiers (no SMAP).
+	 */
+	__u64 task_pf_off;
+	__u64 reserved[2];
 	struct kd_sym syms[KD_MAX_SYMS];
 };
 
@@ -135,8 +153,11 @@ struct kd_image_load {
 	__u64 buf;			/* user pointer to image bytes */
 	__u64 ex_buf;			/* user pointer to struct kd_ex_entry[ex_count] */
 	__u32 ex_count;
-	__u32 pad;
+	__u32 flags;			/* KD_LOAD_* */
 };
+
+/* The image guards its user accesses (kd_site.user, kd_exec_one()). */
+#define KD_LOAD_USER		1
 
 /*
  * An exception-table entry of an image: a copied instruction that has one
@@ -152,7 +173,13 @@ struct kd_ex_entry {
 	__u64 orig;
 };
 
-/* KD_IOC_FIXUP: the original exception-table entry of an instruction. */
+/*
+ * KD_IOC_FIXUP: the original exception-table entry of an instruction.
+ * Allowed: EX_TYPE_ZEROPAD, and with SMAP the user-access types
+ * EX_TYPE_UACCESS, EX_TYPE_UCOPY_LEN and EX_TYPE_IMM_REG, which the copy
+ * reaches only behind a guarded stac (or, for UACCESS, on kernel
+ * addresses: copy_from_kernel_nofault()).
+ */
 struct kd_fixup_query {
 	__u64 addr;			/* in */
 	__u64 fixup;			/* out: fixup address, 0: no entry */

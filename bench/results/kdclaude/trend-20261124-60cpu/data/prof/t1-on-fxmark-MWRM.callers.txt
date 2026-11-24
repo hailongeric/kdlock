@@ -1,0 +1,8 @@
+    83.65%  [k] kd_wait_sleepable
+            |          
+             --83.11%--rename
+     2.78%  [k] kd_mutex_sleep
+     0.21%  [k] kd_session
+     0.08%  [k] kd_q_lock_slow
+     0.02%  [k] kd_rw_era_wait
+     0.01%  [k] kd_q_lock_plain
