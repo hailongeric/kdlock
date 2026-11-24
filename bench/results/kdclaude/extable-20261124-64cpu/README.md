@@ -158,6 +158,24 @@ for a long sleepable-lock section on one node, not the fixup mechanism; a
 spinlock already delegates only with a waiter of another node queued
 (`kd_deleg_numa`), the rwsem writer of `lock_rename()` does not.
 
+**Repeated from kernels without images** (2026-11-24, kdall40, `mwrm_ab.sh mw2`,
+`data/mwrm-ab2-*.txt`). A daemon that exits leaves its images published, and
+the next daemon runs them for every site it does not publish itself
+(`bench/vm/kd_drop_sites.py`); in mw1 the B runs could have run A's images.
+mw2 unpublishes every site and warms its configuration up before each
+delegated run:
+
+| N | off (2 runs) | A (2 runs) | B (2 runs) | A/off | B/off | **A/B** | A delegated (handback) | B delegated (handback) |
+|---|---|---|---|---|---|---|---|---|
+| 8 | 368697 / 367471 | 348079 / 345467 | 367897 / 368857 | 0.942 | 1.001 | **0.941** | 2.66 M (150) / 2.78 M (134) | 0 (786) / 0 (786) |
+| 16 | 365906 / 363739 | 339694 / 343068 | 355024 / 359268 | 0.936 | 0.979 | **0.956** | 2.82 M (242) / 2.80 M (144) | 324 (0) / 333 (0) |
+| 32 | 342981 / 339556 | 329312 / 330087 | 345228 / 346275 | 0.966 | 1.013 | **0.954** | 2.57 M (103) / 2.87 M (23) | 0.12 M (0) / 84590 (0) |
+| 48 | 319172 / 321252 | 327280 / 325858 | 322427 / 320751 | 1.020 | 1.004 | **1.015** | 2.31 M (121) / 2.41 M (25) | 0.34 M (0) / 0.45 M (0) |
+| 64 | 312324 / 311910 | 322630 / 327008 | 308195 / 310071 | 1.041 | 0.990 | **1.051** | 2.75 M (93) / 2.71 M (31) | 0.88 M (0) / 0.42 M (0) |
+
+The same picture as mw1: 0.94-0.96 of handing back on one node, 1.02-1.05
+across nodes.
+
 ## Files
 
 | file | content |
@@ -165,5 +183,6 @@ spinlock already delegates only with a waiter of another node queued
 | `extypes.py`, `data/extypes-kdall37.txt` | the audit of exception-table types |
 | `zp_check.sh`, `data/zp-*` | the `spin_zp` check (k38b: workers on both nodes) |
 | `compare.py`, `data/compare.md`, `data/runs-points.txt`, `data/runs.txt` | the eight benchmarks on kdall38 against kdall37 |
-| `mwrm_ab.sh`, `data/mwrm-ab-points.txt`, `data/mwrm-ab-steps.txt` | MWRM A/B in one boot |
+| `mwrm_ab.sh`, `data/mwrm-ab-points.txt`, `data/mwrm-ab-steps.txt` | MWRM A/B in one boot (mw1, kdall38) |
+| `data/mwrm-ab2-points.txt`, `data/mwrm-ab2-steps.txt` | the same from kernels without images (mw2, kdall40) |
 | `data/kdall38-correctness.txt`, `data/kdall38-corr-tails.txt` | the correctness checks |

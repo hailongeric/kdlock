@@ -1,0 +1,13 @@
+mw2-learnA1 11:42:35 | delegated 1545586595 handback 105454 img_fixup 575 hb_frontier 16518 hb_miss 88932 | complaints 0
+mw2-learnB1 11:43:36 | delegated 1546359263 handback 106578 img_fixup 575 hb_frontier 17642 hb_miss 88932 | complaints 0
+mw2-learnA2 11:44:37 | delegated 1547528498 handback 110674 img_fixup 575 hb_frontier 17642 hb_miss 93028 | complaints 0
+mw2-learnB2 11:45:38 | delegated 1548470206 handback 112112 img_fixup 575 hb_frontier 19080 hb_miss 93028 | complaints 0
+mw2-learnA3 11:46:37 | delegated 1552833565 handback 196790 img_fixup 575 hb_frontier 19149 hb_miss 177637 | complaints 0
+mw2-learnB3 11:47:37 | delegated 1553939094 handback 198220 img_fixup 575 hb_frontier 20579 hb_miss 177637 | complaints 0
+mw2-off1 11:48:47 | delegated 1553939094 handback 198220 img_fixup 575 hb_frontier 20579 hb_miss 177637 | complaints 0
+mw2-A1 11:50:23 | delegated 1568476215 handback 198957 img_fixup 575 hb_frontier 21314 hb_miss 177639 | complaints 0
+mw2-B1 11:52:05 | delegated 1570255708 handback 200371 img_fixup 575 hb_frontier 22728 hb_miss 177639 | complaints 0
+mw2-off2 11:53:14 | delegated 1570255708 handback 200371 img_fixup 575 hb_frontier 22728 hb_miss 177639 | complaints 0
+mw2-A2 11:54:51 | delegated 1585385828 handback 200768 img_fixup 575 hb_frontier 23125 hb_miss 177639 | complaints 0
+mw2-B2 11:56:32 | delegated 1587136789 handback 202170 img_fixup 575 hb_frontier 24527 hb_miss 177639 | complaints 0
+MW_DONE 2026-11-24_11:56:32

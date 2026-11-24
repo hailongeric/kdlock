@@ -65,10 +65,11 @@ result READMEs it points to are the maintained record.
    `~/vm/qemu-scripts/run_claude_vm.sh start`, then `pin`.
    `bench/results/kdclaude/appgrid-20261118-64cpu/drivers/repro_drive.sh`
    does all of it for a reproduction (`KERNEL=`, `CYCLES=`).
-5. Before measuring: the host CPU frequency on A is fixed at 3.0 GHz (2.7
-   GHz until 2026-11-23, at the user's request) with
+5. Before measuring: the host CPU frequency on A is fixed at 2.8 GHz (3.0
+   on 2026-11-23-24, 2.7 before; the user's requests: with all 64 CPUs busy
+   the clock fell below 3.0) with
    turbo on (`/sys/devices/system/cpu/intel_pstate/no_turbo` = 0,
-   `scaling_min_freq` = `scaling_max_freq` = 3000000); it does not survive a
+   `scaling_min_freq` = `scaling_max_freq` = 2800000); it does not survive a
    host reboot, so check it. `sync` in the guest before anything that may
    take it down (a panic once left freshly built `.ko` files empty).
    TCLock's spinlock with more than one worker per CPU panics the guest;
@@ -168,6 +169,23 @@ result READMEs it points to are the maintained record.
   page_fault2 segfault were the test programs' own races.
 
 ## 4. What is next, in order
+
+000000. **State on 2026-11-24 evening: kdall40.** Spinlocks delegate on
+   high contention alone (`kd_deleg_numa` 0, the user's decision); the copy
+   runs zero-padded loads and, behind a guard at each `stac`, atomic user
+   accesses and futex words (TRANSLATOR.md). Results:
+   `bench/results/kdclaude/trend-20261124-60cpu/` (why native falls at 60
+   workers, per case), `useraccess-20261124-60cpu/` (futex 1.7x at 48-60),
+   `extable-20261124-64cpu/`. Points are at 1 8 16 32 48 60 workers (not
+   64). New cases: `app_grid.sh udp` and `futex`. **An A/B of two
+   configurations in one boot must start each delegated run from a kernel
+   without images** (`bench/vm/kd_drop_sites.py`): a daemon leaves its
+   images published, and the next one runs them for sites it does not
+   publish. `perf record -a` makes mm sections hand back
+   (`perf_event_mmap`), so kd-on profiles of the mm cases are not usable.
+   Open for the user: mmap1/mmap2 lose to the rwsem eras at 48-60
+   (0.84-0.95), MWRM loses 4-6 % on one node; LevelDB and Apache have no
+   dominant kernel lock.
 
 00000. **Zero-padded loads in the copy (2026-11-24, kdall38).** Images carry
    exception-table entries for `load_unaligned_zeropad()` copies (the only

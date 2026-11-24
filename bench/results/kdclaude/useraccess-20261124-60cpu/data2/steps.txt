@@ -1,0 +1,20 @@
+ua2 start 7.0.0-38-kdall40 10:58:58 | obj_stock 0 [] memcg_stock 0 [] | delegated 0 handback 0 done_in_region 0 hb_region 0 img_fixup 0 hb_frontier 0 hb_pinned 0 hb_user 0 hb_miss 0  | complaints 0
+ua2-off grid 11:02:23 | obj_stock 0 [] memcg_stock 0 [] | delegated 0 handback 0 done_in_region 0 hb_region 0 img_fixup 0 hb_frontier 0 hb_pinned 0 hb_user 0 hb_miss 0  | complaints 0
+ua2-off leveldb 11:04:20 | obj_stock 0 [] memcg_stock 0 [] | delegated 0 handback 0 done_in_region 0 hb_region 0 img_fixup 0 hb_frontier 0 hb_pinned 0 hb_user 0 hb_miss 0  | complaints 0
+ua2-learnA1 grid 11:07:17 | obj_stock 0 [] memcg_stock 0 [] | delegated 244219944 handback 12921 done_in_region 0 hb_region 3 img_fixup 104 hb_frontier 3 hb_pinned 0 hb_user 0 hb_miss 12918  | complaints 0
+ua2-learnA1 leveldb 11:08:33 | obj_stock 0 [] memcg_stock 0 [] | delegated 244220394 handback 21660 done_in_region 0 hb_region 6 img_fixup 104 hb_frontier 6 hb_pinned 0 hb_user 0 hb_miss 21654  | complaints 0
+ua2-learnB1 grid 11:11:30 | obj_stock 0 [] memcg_stock 0 [] | delegated 312763352 handback 35494 done_in_region 0 hb_region 9 img_fixup 104 hb_frontier 1755 hb_pinned 0 hb_user 0 hb_miss 33739  | complaints 0
+ua2-learnB1 leveldb 11:12:45 | obj_stock 0 [] memcg_stock 0 [] | delegated 312763698 handback 46941 done_in_region 0 hb_region 784 img_fixup 104 hb_frontier 2046 hb_pinned 0 hb_user 0 hb_miss 44895  | complaints 0
+ua2-learnA2 grid 11:15:43 | obj_stock 0 [] memcg_stock 0 [] | delegated 580485807 handback 58685 done_in_region 0 hb_region 828 img_fixup 255 hb_frontier 2090 hb_pinned 0 hb_user 0 hb_miss 56595  | complaints 0
+ua2-learnA2 leveldb 11:16:57 | obj_stock 0 [] memcg_stock 0 [] | delegated 581138637 handback 65321 done_in_region 0 hb_region 2622 img_fixup 255 hb_frontier 2115 hb_pinned 0 hb_user 0 hb_miss 63206  | complaints 0
+ua2-learnB2 grid 11:19:55 | obj_stock 0 [] memcg_stock 0 [] | delegated 665550748 handback 75928 done_in_region 0 hb_region 2679 img_fixup 255 hb_frontier 3918 hb_pinned 0 hb_user 0 hb_miss 72008  | complaints 0
+ua2-learnB2 leveldb 11:21:13 | obj_stock 0 [] memcg_stock 0 [] | delegated 666396869 handback 86420 done_in_region 0 hb_region 4044 img_fixup 255 hb_frontier 4307 hb_pinned 0 hb_user 0 hb_miss 82111  | complaints 0
+ua2-learnA3 grid 11:24:06 | obj_stock 0 [] memcg_stock 0 [] | delegated 939709145 handback 86698 done_in_region 0 hb_region 4316 img_fixup 436 hb_frontier 4583 hb_pinned 0 hb_user 0 hb_miss 82113  | complaints 0
+ua2-learnA3 leveldb 11:25:21 | obj_stock 0 [] memcg_stock 0 [] | delegated 940794286 handback 90344 done_in_region 0 hb_region 5630 img_fixup 436 hb_frontier 5114 hb_pinned 0 hb_user 0 hb_miss 85228  | complaints 0
+ua2-learnB3 grid 11:28:14 | obj_stock 0 [] memcg_stock 0 [] | delegated 1025673692 handback 93263 done_in_region 0 hb_region 5958 img_fixup 436 hb_frontier 7193 hb_pinned 0 hb_user 0 hb_miss 86068  | complaints 0
+ua2-learnB3 leveldb 11:29:29 | obj_stock 0 [] memcg_stock 0 [] | delegated 1026764818 handback 94848 done_in_region 0 hb_region 7257 img_fixup 436 hb_frontier 8776 hb_pinned 0 hb_user 0 hb_miss 86070  | complaints 0
+ua2-A grid 11:33:38 | obj_stock 0 [] memcg_stock 0 [] | delegated 1420476366 handback 95352 done_in_region 0 hb_region 7726 img_fixup 575 hb_frontier 9254 hb_pinned 0 hb_user 0 hb_miss 86094  | complaints 0
+ua2-A leveldb 11:35:33 | obj_stock 0 [] memcg_stock 0 [] | delegated 1421723696 handback 97442 done_in_region 0 hb_region 9816 img_fixup 575 hb_frontier 11344 hb_pinned 0 hb_user 0 hb_miss 86094  | complaints 0
+ua2-B grid 11:39:42 | obj_stock 0 [] memcg_stock 0 [] | delegated 1543782939 handback 100678 done_in_region 0 hb_region 10266 img_fixup 575 hb_frontier 14580 hb_pinned 0 hb_user 0 hb_miss 86094  | complaints 0
+ua2-B leveldb 11:41:37 | obj_stock 0 [] memcg_stock 0 [] | delegated 1544808048 handback 102616 done_in_region 0 hb_region 12204 img_fixup 575 hb_frontier 16518 hb_pinned 0 hb_user 0 hb_miss 86094  | complaints 0
+UA_DONE 2026-11-24_11:41:37
