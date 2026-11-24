@@ -55,6 +55,7 @@ static const char * const kd_stat_names[KD_STAT_NR] = {
 	[KD_STAT_DONE_IN_REGION]	= "done_in_region",
 	[KD_STAT_HB_REGION]		= "hb_region",
 	[KD_STAT_PCPU_REPAIR]		= "pcpu_repair",
+	[KD_STAT_IMG_FIXUP]		= "img_fixup",
 	[KD_STAT_NESTED_LOCAL]		= "nested_local",
 	[KD_STAT_NESTED_DELEGATED]	= "nested_delegated",
 	[KD_STAT_OFFERED]		= "offered",

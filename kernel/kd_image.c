@@ -41,6 +41,11 @@
 #include <linux/notifier.h>
 #include <asm/sections.h>
 #include <asm/stackprotector.h>
+#include <linux/bitfield.h>
+#include <linux/sort.h>
+#include <asm/extable.h>
+#include <asm/insn.h>
+#include <kdlock/kd_extable.h>
 #include "kd_internal.h"
 
 #define KD_SITE_BITS		10
@@ -60,6 +65,11 @@ struct kd_image {
 	size_t		size;
 	u32		id;
 	bool		loaded;
+	bool		ex_listed;	/* on kd_ex_images */
+	u32		ex_count;
+	/* The image's exception table, in its tail past the code. */
+	const struct exception_table_entry *ex;
+	struct list_head ex_link;
 };
 
 static struct hlist_head kd_sites[1 << KD_SITE_BITS];
@@ -69,6 +79,12 @@ static u32 kd_next_id = 1;
 static u32 kd_text_gen = 1;		/* under kd_image_mutex */
 
 extern struct exception_table_entry __start___ex_table[], __stop___ex_table[];
+
+/* Loaded images with exception-table entries; kd_search_extables() walks it. */
+static LIST_HEAD(kd_ex_images);
+static DEFINE_SPINLOCK(kd_ex_lock);
+/* At most this many exception-table entries per image. */
+#define KD_EX_MAX		4096
 
 /* ---- site lookup (waiter side, any context, preemption off) ----------------- */
 
@@ -273,10 +289,147 @@ ssize_t kd_event_read(char __user *buf, size_t len)
 
 /* ---- images ----------------------------------------------------------------- */
 
+/* ---- exception-table entries of images ---------------------------------------- */
+
+/* The kernel's or a module's entry for an instruction, not an image's. */
+static const struct exception_table_entry *kd_orig_extable(unsigned long addr)
+{
+	const struct exception_table_entry *e;
+
+	e = search_kernel_exception_table(addr);
+	if (!e)
+		e = search_module_extables(addr);
+	return e;
+}
+
+static unsigned long kd_ex_fixup(const struct exception_table_entry *e)
+{
+	return (unsigned long)&e->fixup + e->fixup;
+}
+
+/*
+ * Whether a copy may carry this entry: its handler must give the same
+ * result on any CPU and for any task. Only EX_TYPE_ZEROPAD qualifies here
+ * (load_unaligned_zeropad(): a word load from kernel memory that zero-fills
+ * the bytes past the end of a mapping; name hashing and comparison in the
+ * dcache and path walk). Most entries of the other types are on
+ * instructions that work on the CPU or the task (MSRs, segment registers,
+ * FPU and shadow-stack state, user memory), which an executor does not
+ * share with the origin.
+ */
+static bool kd_ex_allowed(const struct exception_table_entry *e)
+{
+	return FIELD_GET(EX_DATA_TYPE_MASK, e->data) == EX_TYPE_ZEROPAD;
+}
+
+/*
+ * search_exception_tables() after the kernel's, the modules' and BPF's
+ * tables. Only an image's own code faults at an address inside it, and an
+ * image is freed only after no executor can be running it, so the entry
+ * stays valid while its fault is fixed up. Other faults do not reach here
+ * unless no other table has their address (the oops path), and then pay
+ * for one walk of a short list.
+ */
+const struct exception_table_entry *kd_search_extables(unsigned long addr)
+{
+	const struct exception_table_entry *e = NULL;
+	struct kd_image *img;
+
+	rcu_read_lock();
+	list_for_each_entry_rcu(img, &kd_ex_images, ex_link) {
+		if (addr - (unsigned long)img->text < img->size) {
+			e = search_extable(img->ex, img->ex_count, addr);
+			break;
+		}
+	}
+	rcu_read_unlock();
+	if (e)
+		kd_stat_cpu_inc(KD_STAT_IMG_FIXUP);
+	return e;
+}
+
+static int kd_ex_cmp(const void *a, const void *b)
+{
+	const struct kd_ex_entry *x = a, *y = b;
+
+	return x->insn_off < y->insn_off ? -1 : x->insn_off > y->insn_off;
+}
+
+/*
+ * Write the image's exception table into its tail past the code, so that
+ * the entries' 32-bit self-relative offsets reach the copied instructions
+ * (as BPF places a program's table in its image). Called before the image
+ * becomes read-only. Each entry names an original instruction with an
+ * allowed entry; the copy must be that instruction byte for byte and the
+ * fixup must follow it, as in the original: the allowed type continues at
+ * the next instruction, and ex_handler_zeropad() decodes the faulting one.
+ */
+static int kd_image_extable(struct kd_image *img, const struct kd_image_load *l)
+{
+	struct exception_table_entry *t;
+	struct kd_ex_entry *x;
+	unsigned long toff;
+	u32 i, n = l->ex_count;
+	int ret = 0;
+
+	if (!n)
+		return 0;
+	toff = ALIGN(l->len, sizeof(u64));
+	if (n > KD_EX_MAX || toff + (u64)n * sizeof(*t) > img->size)
+		return -EINVAL;
+	x = kvmalloc_array(n, sizeof(*x), GFP_KERNEL);
+	if (!x)
+		return -ENOMEM;
+	if (copy_from_user(x, u64_to_user_ptr(l->ex_buf), n * sizeof(*x))) {
+		ret = -EFAULT;
+		goto out;
+	}
+	sort(x, n, sizeof(*x), kd_ex_cmp, NULL);
+	t = img->text + toff;
+	for (i = 0; i < n; i++) {
+		/* Text is live: kd_image_mutex is held and the generation matched. */
+		const struct exception_table_entry *e = kd_orig_extable(x[i].orig);
+		u64 len = x[i].fixup_off - x[i].insn_off;
+
+		if (!e || !kd_ex_allowed(e) ||
+		    (i && x[i].insn_off == x[i - 1].insn_off) ||
+		    x[i].fixup_off >= l->len || x[i].fixup_off <= x[i].insn_off ||
+		    len > MAX_INSN_SIZE || kd_ex_fixup(e) != x[i].orig + len ||
+		    memcmp(img->text + x[i].insn_off, (void *)x[i].orig, len)) {
+			ret = -EINVAL;
+			goto out;
+		}
+		t[i].insn = (long)(img->text + x[i].insn_off) - (long)&t[i].insn;
+		t[i].fixup = (long)(img->text + x[i].fixup_off) - (long)&t[i].fixup;
+		t[i].data = e->data;
+	}
+	img->ex = t;
+	img->ex_count = n;
+out:
+	kvfree(x);
+	return ret;
+}
+
+/* Take the image off kd_ex_images; the caller waits for a grace period. */
+static bool kd_image_unlist(struct kd_image *img)
+{
+	if (!img || !img->ex_listed)
+		return false;
+	spin_lock(&kd_ex_lock);
+	list_del_rcu(&img->ex_link);
+	spin_unlock(&kd_ex_lock);
+	img->ex_listed = false;
+	return true;
+}
+
+/* No executor may be running the image any more (a grace period passed). */
 static void kd_image_free(struct kd_image *img)
 {
 	if (!img)
 		return;
+	/* A search may still be walking past it. */
+	if (kd_image_unlist(img))
+		synchronize_rcu();
 	execmem_free(img->text);
 	kfree(img);
 }
@@ -417,10 +570,20 @@ static long kd_image_load(struct kd_image_load __user *uarg)
 	}
 	/* Pad with int3 so a stray jump stops immediately. */
 	memset(img->text + l.len, 0xcc, img->size - l.len);
+	ret = kd_image_extable(img, &l);
+	if (ret)
+		goto out;
 	ret = set_memory_rox((unsigned long)img->text, img->size >> PAGE_SHIFT);
 	if (ret)
 		goto out;
 	img->loaded = true;
+	/* Searchable before the image is published. */
+	if (img->ex_count) {
+		spin_lock(&kd_ex_lock);
+		list_add_tail_rcu(&img->ex_link, &kd_ex_images);
+		img->ex_listed = true;
+		spin_unlock(&kd_ex_lock);
+	}
 
 	site = kd_site_find(l.site);
 	if (!site) {
@@ -470,6 +633,7 @@ static void kd_text_gone(unsigned long start, unsigned long end)
 	struct hlist_node *tmp;
 	unsigned long flags;
 	unsigned int b;
+	bool any;
 	u32 gen;
 
 	mutex_lock(&kd_image_mutex);
@@ -483,6 +647,12 @@ static void kd_text_gone(unsigned long start, unsigned long end)
 	raw_spin_unlock_irqrestore(&kd_site_switch, flags);
 	/* Waiters hold preemption off from lookup until they resume. */
 	synchronize_rcu();
+	/* One more grace period for all exception-table searches, not one each. */
+	for (b = 0, any = false; b < ARRAY_SIZE(kd_sites); b++)
+		hlist_for_each_entry(s, &kd_sites[b], hash)
+			any |= kd_image_unlist(s->img);
+	if (any)
+		synchronize_rcu();
 	for (b = 0; b < ARRAY_SIZE(kd_sites); b++) {
 		hlist_for_each_entry_safe(s, tmp, &kd_sites[b], hash) {
 			hlist_del_rcu(&s->hash);
@@ -781,6 +951,23 @@ static long kd_set_enable(u32 __user *uarg)
 	return 0;
 }
 
+static long kd_fixup_query(struct kd_fixup_query __user *uarg)
+{
+	const struct exception_table_entry *e;
+	struct kd_fixup_query q;
+
+	if (copy_from_user(&q, uarg, sizeof(q)))
+		return -EFAULT;
+	/* Module text cannot go away meanwhile (kd_text_gone()). */
+	mutex_lock(&kd_image_mutex);
+	e = kd_orig_extable(q.addr);
+	q.fixup = e ? kd_ex_fixup(e) : 0;
+	q.data = e ? e->data : 0;
+	q.allowed = e && kd_ex_allowed(e);
+	mutex_unlock(&kd_image_mutex);
+	return copy_to_user(uarg, &q, sizeof(q)) ? -EFAULT : 0;
+}
+
 long kd_image_ioctl(unsigned int cmd, unsigned long arg)
 {
 	void __user *uarg = (void __user *)arg;
@@ -800,6 +987,8 @@ long kd_image_ioctl(unsigned int cmd, unsigned long arg)
 		return kd_set_enable(uarg);
 	case KD_IOC_TEXT:
 		return kd_text_query(uarg);
+	case KD_IOC_FIXUP:
+		return kd_fixup_query(uarg);
 	}
 	return -ENOTTY;
 }

@@ -34,4 +34,6 @@ fi
 python3 "$here/integration/apply_api.py" "$tree"
 # Whole-kernel lock API switch (CONFIG_KDLOCK_ALL); inert while the option is off.
 python3 "$here/integration/apply_all.py" "$tree"
+# Exception-table lookup of the images (CONFIG_KDLOCK).
+python3 "$here/integration/apply_extable.py" "$tree"
 echo "kdlock placed in $tree"

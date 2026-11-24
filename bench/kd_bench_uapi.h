@@ -50,6 +50,13 @@ enum { KDB_SPIN, KDB_MUTEX, KDB_RWLOCK, KDB_RWSEM,
 	 *   RWSEM_HB            yield()
 	 */
 	KDB_SPIN_HB, KDB_RWLOCK_HB, KDB_RWSEM_HB,
+	/*
+	 * Spin write sections that each hash a name ending at the last byte of
+	 * a vmalloc page: the word load (load_unaligned_zeropad()) reaches the
+	 * guard page and is fixed up, in a delegated section through the
+	 * image's own exception-table entry. A wrong hash is a mismatch.
+	 */
+	KDB_SPIN_ZP,
 	KDB_NR_FAMILY };
 /*
  * KDB_TCLOCK: the original TCLock locks from tclock_backend/ (komb_*),

@@ -32,7 +32,8 @@ FAMILY = {"spin": 0, "mutex": 1, "rwlock": 2, "rwsem": 3,
           # `current` inside the section (read / write); ww mutex test body
           "spin_curr": 7, "spin_curw": 8, "mutex_curr": 9, "mutex_curw": 10, "ww": 11,
           # raw (never delegated) spin acquire; handback bodies
-          "spin_raw": 12, "spin_hb": 13, "rwlock_hb": 14, "rwsem_hb": 15}
+          "spin_raw": 12, "spin_hb": 13, "rwlock_hb": 14, "rwsem_hb": 15,
+          "spin_zp": 16}
 BACKEND = {"native": 0, "kd": 1, "tclock": 2}
 # _IOWR('B', 1, struct kdb_run)
 IOC = (3 << 30) | (struct.calcsize(RUN_FMT) << 16) | (ord("B") << 8) | 1

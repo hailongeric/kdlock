@@ -25,6 +25,8 @@
 #include <linux/rcupdate.h>
 #include <linux/ww_mutex.h>
 #include <linux/interrupt.h>
+#include <linux/stringhash.h>
+#include <linux/vmalloc.h>
 #include <kdlock/kd_api.h>
 #include "kd_bench_uapi.h"
 
@@ -162,6 +164,23 @@ DEFINE_CUR(nrwl_hb, write_lock(&n_rwl), write_unlock(&n_rwl), KDB_HB_FIXUP)
 DEFINE_CUR(krwl_hb, kd_write_lock(&k_rwl), kd_write_unlock(&k_rwl), KDB_HB_FIXUP)
 DEFINE_CUR(nrwsem_hb, down_write(&n_rwsem), up_write(&n_rwsem), KDB_HB_YIELD)
 DEFINE_CUR(krwsem_hb, kd_down_write(&k_rwsem), kd_up_write(&k_rwsem), KDB_HB_YIELD)
+
+/*
+ * KDB_SPIN_ZP: the name's last byte is the last byte of a vmalloc page
+ * (set up per run), so full_name_hash()'s word load faults on the guard
+ * page behind it and its fixup zero-fills the rest of the word.
+ */
+#define KDB_ZP_LEN	3
+static char *zp_page;
+static const char *zp_name;
+static unsigned int zp_hash;
+#define KDB_ZP	do {							\
+	if (full_name_hash(NULL, zp_name, KDB_ZP_LEN) != zp_hash)	\
+		hb_bad.v++;						\
+} while (0)
+
+DEFINE_CUR(nspin_zp, spin_lock(&n_spin), spin_unlock(&n_spin), KDB_ZP)
+DEFINE_CUR(kspin_zp, kd_spin_lock(&k_spin), kd_spin_unlock(&k_spin), KDB_ZP)
 
 #ifdef KDB_WITH_TCLOCK
 /*
@@ -400,7 +419,7 @@ static const struct ops op_table[3][KDB_NR_FAMILY] = {
 			 { nmutex_curr_w, nmutex_r }, { nmutex_curw_w, nmutex_r },
 			 { }, { nkspin_w, nkspin_r },
 			 { nspin_hb_w, nspin_r }, { nrwl_hb_w, nrwl_r },
-			 { nrwsem_hb_w, nrwsem_r } },
+			 { nrwsem_hb_w, nrwsem_r }, { nspin_zp_w, nspin_r } },
 	[KDB_KD]     = { { kspin_w, kspin_r }, { kmutex_w, kmutex_r },
 			 { krwl_w, krwl_r }, { krwsem_w, krwsem_r },
 			 { .t = knest_spin_t }, { .t = knest_mutex_t },
@@ -409,7 +428,7 @@ static const struct ops op_table[3][KDB_NR_FAMILY] = {
 			 { kmutex_curr_w, kmutex_r }, { kmutex_curw_w, kmutex_r },
 			 { .t = kww_t }, { kspin_raw_w, kspin_raw_r },
 			 { kspin_hb_w, kspin_r }, { krwl_hb_w, krwl_r },
-			 { krwsem_hb_w, krwsem_r } },
+			 { krwsem_hb_w, krwsem_r }, { kspin_zp_w, kspin_r } },
 #ifdef KDB_WITH_TCLOCK
 	[KDB_TCLOCK] = { { tspin_w, tspin_r },
 			 { tmutex_w, tmutex_r, .reg = tc_mutex_worker_register,
@@ -531,6 +550,19 @@ static int do_run(struct kdb_run *r)
 	memset(cnt, 0, sizeof(cnt));
 	ocnt.v = 0;
 	hb_bad.v = 0;
+	if (r->family == KDB_SPIN_ZP) {
+		/* Expected: the same bytes hashed where no load faults. */
+		char flat[16] = "kdz";
+
+		zp_page = vmalloc(PAGE_SIZE);
+		if (!zp_page) {
+			ret = -ENOMEM;
+			goto out;
+		}
+		memcpy(zp_page + PAGE_SIZE - KDB_ZP_LEN, flat, KDB_ZP_LEN);
+		zp_name = zp_page + PAGE_SIZE - KDB_ZP_LEN;
+		zp_hash = full_name_hash(NULL, flat, KDB_ZP_LEN);
+	}
 	kd_spin_lock_init(&k_spin);
 	kd_spin_lock_init(&k_spin2);
 	kd_mutex_init(&k_mutex2);
@@ -620,6 +652,9 @@ static int do_run(struct kdb_run *r)
 		r->mismatches += ocnt.v > outer ? ocnt.v - outer : outer - ocnt.v;
 	r->sum_delta = counter_sum() - before;
 out:
+	/* Workers have exited (or never started). */
+	vfree(zp_page);
+	zp_page = NULL;
 	kfree(ws);
 	return ret;
 }

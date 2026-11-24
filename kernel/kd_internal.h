@@ -210,6 +210,7 @@ enum {
 	KD_STAT_DONE_IN_REGION,	/* completed with the preempt count or IRQ-off raised by the section */
 	KD_STAT_HB_REGION,	/* handback at a KD_X_REGION exit with the region open */
 	KD_STAT_PCPU_REPAIR,	/* per-CPU lock bytes left set by such a handback, cleared */
+	KD_STAT_IMG_FIXUP,	/* faults fixed up in an image (its own exception table) */
 	KD_STAT_NESTED_LOCAL,	/* contended inner locks the executor obtained itself */
 	KD_STAT_NESTED_DELEGATED,/* inner sections advanced by the inner lock's combiner */
 	KD_STAT_OFFERED,	/* waiters queued with generated code */

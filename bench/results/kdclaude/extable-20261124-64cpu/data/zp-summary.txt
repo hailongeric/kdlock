@@ -1,0 +1,18 @@
+native spin_zp native w=8  Mops/s=1.512   ok=True mismatches=0 deleg=None hb=None hb_frontier=None img_fixup=None sessions=None
+native spin_zp native w=48 Mops/s=1.216   ok=True mismatches=0 deleg=None hb=None hb_frontier=None img_fixup=None sessions=None
+native spin_zp native w=64 Mops/s=1.176   ok=True mismatches=0 deleg=None hb=None hb_frontier=None img_fixup=None sessions=None
+warm   spin_zp kd     w=64 Mops/s=1.237   ok=True mismatches=0 deleg=3794361 hb=0 hb_frontier=0 img_fixup=3794361 sessions=941
+kd     spin_zp kd     w=8  Mops/s=1.525   ok=True mismatches=0 deleg=0 hb=0 hb_frontier=0 img_fixup=0 sessions=0
+kd     spin_zp kd     w=8  Mops/s=1.524   ok=True mismatches=0 deleg=0 hb=0 hb_frontier=0 img_fixup=0 sessions=0
+kd     spin_zp kd     w=48 Mops/s=1.291   ok=True mismatches=0 deleg=3879195 hb=0 hb_frontier=0 img_fixup=3879195 sessions=957
+kd     spin_zp kd     w=48 Mops/s=1.295   ok=True mismatches=0 deleg=3934844 hb=0 hb_frontier=0 img_fixup=3934844 sessions=969
+kd     spin_zp kd     w=64 Mops/s=1.230   ok=True mismatches=0 deleg=3813012 hb=0 hb_frontier=0 img_fixup=3813012 sessions=943
+kd     spin_zp kd     w=64 Mops/s=1.233   ok=True mismatches=0 deleg=3892968 hb=0 hb_frontier=0 img_fixup=3892968 sessions=963
+hb     spin_hb kd     w=48 Mops/s=1.787   ok=True mismatches=0 deleg=5100305 hb=340201 hb_frontier=340201 img_fixup=0 sessions=340240
+hb     spin_hb kd     w=64 Mops/s=1.373   ok=True mismatches=0 deleg=3914542 hb=260983 hb_frontier=260983 img_fixup=0 sessions=263824
+      1 instructions, 4515 bytes at 0xffffffffc0c4b000, 0 pinned guards (0 saving flags), 0 native TLB flushes, 0 zero-padded loads
+      1 instructions, 4515 bytes at 0xffffffffc0c4e000, 0 pinned guards (0 saving flags), 0 native TLB flushes, 0 zero-padded loads
+      1 instructions, 91992 bytes at 0xffffffffc0d2f000, 19 pinned guards (5 saving flags), 0 native TLB flushes, 2 zero-padded loads
+      1 instructions, 91992 bytes at 0xffffffffc0d47000, 19 pinned guards (5 saving flags), 0 native TLB flushes, 2 zero-padded loads
+complaints: 0
+ZP_DONE

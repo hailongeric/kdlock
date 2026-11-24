@@ -26,7 +26,9 @@ KD_MAX_SYMS = 96
 INFO_FMT = "<II" + "Q" * 17 + "QQII" * KD_MAX_SYMS
 READ_FMT = "<QQQ"
 ALLOC_FMT = "<QQII"
-LOAD_FMT = "<IIQQQQ"
+LOAD_FMT = "<IIQQQQQII"
+EX_FMT = "<QQQ"
+FIXUP_FMT = "<QQII"
 SITE_FMT = "<Q"
 EVENT_FMT = "<IIQQQ"
 TEXT_FMT = "<QQIIQQII"
@@ -38,8 +40,9 @@ KD_IOC_IMAGE_LOAD = _ioc(_IOC_WRITE, 4, struct.calcsize(LOAD_FMT))
 KD_IOC_SITE_DROP = _ioc(_IOC_WRITE, 5, struct.calcsize(SITE_FMT))
 KD_IOC_ENABLE = _ioc(_IOC_WRITE, 6, 4)
 KD_IOC_TEXT = _ioc(_IOC_READ | _IOC_WRITE, 7, struct.calcsize(TEXT_FMT))
+KD_IOC_FIXUP = _ioc(_IOC_READ | _IOC_WRITE, 8, struct.calcsize(FIXUP_FMT))
 
-KD_ABI_VERSION = 6
+KD_ABI_VERSION = 7
 KD_X_OP_PINNED = 1      # frontier op of the guard of a pinned origin's per-CPU access
 
 # Exit codes (kd_uapi.h).
@@ -107,12 +110,26 @@ class Device:
         _, base, image_id, _ = struct.unpack(ALLOC_FMT, buf)
         return image_id, base
 
-    def image_load(self, image_id, site, entry_off, text, gen):
-        """Publish an image. Fails with ESTALE if text changed since `gen`."""
+    def image_load(self, image_id, site, entry_off, text, gen, ex=()):
+        """Publish an image. Fails with ESTALE if text changed since `gen`.
+
+        `ex`: (insn_off, fixup_off, orig) exception-table entries of the
+        copy (struct kd_ex_entry); the kernel writes them past the code.
+        """
         buf = ctypes.create_string_buffer(text, len(text))
+        exb = b"".join(struct.pack(EX_FMT, *e) for e in ex)
+        exbuf = ctypes.create_string_buffer(exb, max(len(exb), 1))
         req = struct.pack(LOAD_FMT, image_id, gen, site & MASK64, entry_off, len(text),
-                          ctypes.addressof(buf))
+                          ctypes.addressof(buf), ctypes.addressof(exbuf), len(ex), 0)
         fcntl.ioctl(self.fd, KD_IOC_IMAGE_LOAD, req)
+
+    def fixup(self, addr):
+        """(fixup address, data, allowed) of the instruction's exception-table
+        entry (fixup 0: none); `allowed`: an image may carry it."""
+        buf = bytearray(struct.pack(FIXUP_FMT, addr & MASK64, 0, 0, 0))
+        fcntl.ioctl(self.fd, KD_IOC_FIXUP, buf, True)
+        _, fixup, data, allowed = struct.unpack(FIXUP_FMT, buf)
+        return fixup, data, bool(allowed)
 
     def text(self, addr, max_fixups=4096):
         """(start, end, gen, fixups) for the text region holding addr.
@@ -172,6 +189,7 @@ class KernelView:
         gen = self.dev.text_gen()
         if gen != self.gen:
             self.regions = []       # (start, end, fixups)
+            self.fixups = {}        # address -> Device.fixup()
             self.sc_sites = {}      # static call name -> call site addresses
             self._load_symbols()
             self.gen = gen
@@ -308,3 +326,9 @@ class KernelView:
         """
         region = self._region(addr)
         return region is not None and addr in region[2]
+
+    def fixup_entry(self, addr):
+        """(fixup address, data, allowed) of the entry at addr (Device.fixup)."""
+        if addr not in self.fixups:
+            self.fixups[addr] = self.dev.fixup(addr)
+        return self.fixups[addr]

@@ -15,6 +15,8 @@ done
 for f in /root/host_fs/kdlock/include/kdlock/*.h; do
 	cmp -s $f src/include/kdlock/$(basename $f) || { cp $f src/include/kdlock/; echo "copied inc $(basename $f)"; }
 done
+# The images' exception-table lookup in kernel/extable.c (applied once).
+python3 /root/host_fs/kdlock/integration/apply_extable.py src || { echo BUILDK_DONE; exit 1; }
 cd src
 # KD_CONFIG: arguments for scripts/config on the output directory's .config,
 # e.g. KD_CONFIG="--disable KDLOCK_STATS" (and "--enable" again afterwards:

@@ -1,0 +1,49 @@
+7.0.0-38-kdall38 #43 SMP PREEMPT_DYNAMIC Tue Nov 24 05:05:13 UTC 2026
+== 1. wakeups
+7.0.0-38-kdall38 #43 SMP PREEMPT_DYNAMIC Tue Nov 24 05:05:13 UTC 2026
+writers 128
+Writes:  Total: 48783078  Max/Min: 526492/223948 ???  Fail: 0 
+context switches 265681 in 20 s
+-- calls per second while profiling (16 s), all CPUs
+  schedule               7665 /s
+  wake_up_q              7179 /s
+  try_to_wake_up        10235 /s
+-- kd counters over the run
+  abandon          18489
+  handoff          1141
+  head_sleep       13879
+  no_spin          6618
+  numa_local       185667
+  parked           31987
+  plain            37413886
+MWAKE_DONE
+== 2. locktorture, no daemon
+ww_mutex_lock 1 Writes:  Total: 22018161  Max/Min: 290143/98584 ???  Fail: 0  End of test: SUCCESS:  
+mutex_lock 1 Writes:  Total: 75312553  Max/Min: 767609/429016   Fail: 0  End of test: SUCCESS:  
+rwsem_lock 1 Writes:  Total: 472161  Max/Min: 16818/1633 ???  Fail: 0  End of test: SUCCESS:  
+ww_mutex_lock 2 Writes:  Total: 23470438  Max/Min: 264971/98924 ???  Fail: 0  End of test: SUCCESS:  
+mutex_lock 2 Writes:  Total: 70034560  Max/Min: 687097/417755   Fail: 0  End of test: SUCCESS:  
+rwsem_lock 2 Writes:  Total: 363423  Max/Min: 13384/335 ???  Fail: 0  End of test: SUCCESS:  
+== 3. rwsem era bound
+skipped (ERA=0)
+== 4. correctness
+corr plain exit 0
+api test: 0 failed checks
+246 points, 0 failed, 0 kernel complaints
+corr deleg exit 0
+api test: 0 failed checks
+246 points, 0 failed, 0 kernel complaints
+test-ww_mutex modprobe 0
+      1 All ww mutex selftests passed
+      1 Beginning ww (die) mutex selftests
+      1 Beginning ww (wound) mutex selftests
+      1 stress (stress_inorder_work) failed with -35
+7.0.0-38-kdall38 #43 SMP PREEMPT_DYNAMIC Tue Nov 24 05:05:13 UTC 2026
+counters: delegated handback hb_frontier hb_miss hb_acquire hb_downgrade hb_other offered
+mm_stress 16: threads 16 seconds 30 ops 58381 pages 15049566 forks 7239 ok | 30908117 429863 429577 286 0 0 0 31613733 | 30908117 429863 429577 286 0 0 0 31613733 
+mm_stress 32: threads 32 seconds 30 ops 54014 pages 13900112 forks 5516 ok | 30908117 429863 429577 286 0 0 0 31613733 | 30908117 429863 429577 286 0 0 0 31613733 
+mm_stress 64: threads 64 seconds 30 ops 44520 pages 11466625 forks 2504 ok | 30908117 429863 429577 286 0 0 0 31613733 | 30908117 429863 429577 286 0 0 0 31613733 
+complaints:
+CHECK_DONE
+complaints 0
+KDC_DONE

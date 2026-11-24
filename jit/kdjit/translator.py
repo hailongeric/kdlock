@@ -120,6 +120,10 @@ DEFAULT_CONFIG = {
     # the call when it does not (bit 1 of kd_cpu.pinned, kd_regs.wait_irqoff).
     # Interrupts must be on for the shootdown, natively as in the copy.
     "native_flush": ["flush_tlb_mm_range"],
+    # Zero-padded loads (load_unaligned_zeropad()) run in the copy with an
+    # entry in the image's exception table (_zeropad_load()); false makes
+    # them frontiers again, as every instruction with a fixup was before.
+    "zeropad_loads": True,
     # A per-CPU access whose variable is not known statically: %gs with a
     # register (this_cpu_*() of a dynamically allocated variable: percpu
     # refcounts and counters, slab CPU caches), and this_cpu_ptr() whose
@@ -328,7 +332,8 @@ def _loc(addr):
 
 class Ins:
     __slots__ = ("addr", "size", "raw", "kind", "target", "op", "falls", "depth",
-                 "reg", "mem", "patch", "pcpu", "plevel", "pdec", "orig", "guard", "irqguard")
+                 "reg", "mem", "patch", "pcpu", "plevel", "pdec", "orig", "guard", "irqguard",
+                 "zeropad")
 
     def __init__(self, addr, raw, depth):
         self.addr = addr
@@ -345,6 +350,7 @@ class Ins:
         self.pcpu = False       # derives this CPU's identity (per-CPU base or CPU number)
         self.guard = False      # per-CPU access behind the pinned-origin guard (_pinned_guard)
         self.irqguard = False   # native TLB shootdown behind the origin's interrupt guard
+        self.zeropad = False    # load_unaligned_zeropad(): an entry in the image's exception table
         self.plevel = 0         # +1 opens a preempt/IRQ-off region, -1 closes one
         self.orig = None        # native target of a nested-class lock call
         self.pdec = False       # decrements the preempt count (sets ZF at zero)
@@ -487,10 +493,15 @@ class Translator:
             ins.falls = False
             return ins, ()
 
-        # Text that may go away or is unknown, and instructions with a
-        # fault fixup (found by their own address), stay with the origin.
-        if not self.kv.in_text(addr) or self.kv.has_fixup(addr) or cs.id in FRONTIER_IDS:
+        # Text that may go away or is unknown stays with the origin, and so
+        # does an instruction with a fault fixup (found by its own address),
+        # unless it is a zero-padded load: the image carries an entry for it.
+        if not self.kv.in_text(addr) or cs.id in FRONTIER_IDS:
             return frontier()
+        if self.kv.has_fixup(addr):
+            if not (self.cfg["zeropad_loads"] and self._zeropad_load(cs)):
+                return frontier()
+            ins.zeropad = True
         # A scheduling point, whatever its static call is patched to. Patched
         # to a real call, it is a frontier. Patched to `xor %eax,%eax` or a
         # NOP, it is copied behind a check of the origin's need_resched
@@ -626,6 +637,25 @@ class Translator:
         ins.guard = self._needs_guard(cs)
         self._pcpu_note(cs, ins)
         return ins, ()
+
+    def _zeropad_load(self, cs):
+        """A load_unaligned_zeropad() whose entry the image may carry.
+
+        The kernel allows the entry type (KD_IOC_FIXUP: EX_TYPE_ZEROPAD only,
+        whose handler works the same on any CPU and for any task). Its fixup
+        is the next instruction, and ex_handler_zeropad() decodes the
+        faulting one: the copy is the instruction byte for byte, with the
+        image's fixup label right after it (_plain()). A plain word load
+        from memory addressed by registers has nothing to relocate.
+        """
+        fixup, _data, allowed = self.kv.fixup_entry(cs.address)
+        if not allowed or fixup != cs.address + cs.size:
+            return False
+        ops = cs.operands
+        return (cs.id == X.X86_INS_MOV and len(ops) == 2 and
+                ops[0].type == X.X86_OP_REG and ops[1].type == X.X86_OP_MEM and
+                ops[1].size == 8 and ops[1].mem.segment == X.X86_REG_INVALID and
+                ops[1].mem.base != X.X86_REG_RIP)
 
     # Opening and closing a preempt-off or IRQ-off region, for _pcpu_spans().
     _PLEVEL = {X.X86_INS_INC: 1, X.X86_INS_DEC: -1, X.X86_INS_ADD: 1, X.X86_INS_SUB: -1}
@@ -1645,6 +1675,16 @@ class Translator:
     def _plain(self, ins):
         if ins.guard:
             self._pinned_guard(ins)
+        if ins.zeropad:
+            # The image's exception-table entry (Image.ex_entries): this
+            # copy, and the fixup right after it, where execution continues
+            # anyway (the next instruction, or the jump to it).
+            n = len(self.ex)
+            self.ex.append(ins.addr)
+            self.asm.label("ex_%d" % n)
+            self.asm.raw(ins.raw)
+            self.asm.label("exfix_%d" % n)
+            return
         if ins.patch is None:
             self.asm.raw(ins.raw)
             return
@@ -1721,6 +1761,7 @@ class Translator:
         self.native_flushes = 0
         self.missing = set()
         self.ret_pads = set()
+        self.ex = []                # source addresses of the image's exception-table entries
 
         addrs = sorted(self.ins)
         for i, addr in enumerate(addrs):
@@ -1744,6 +1785,7 @@ class Translator:
         image.guards = self.guards
         image.guards_pf = self.guards_pf
         image.native_flushes = self.native_flushes
+        image.ex = list(self.ex)
         return image
 
 
@@ -1753,8 +1795,20 @@ class Image:
         self.asm = asm
         self.insns = insns
         self.size = asm.size()
+        self.ex = []
+        self.ex_entries = []
+
+    def alloc_size(self):
+        """Bytes to reserve: the code, then the exception table the kernel
+        writes at its 8-byte aligned end (12 bytes an entry)."""
+        if not self.ex:
+            return self.size
+        return ((self.size + 7) & ~7) + 12 * len(self.ex)
 
     def link(self, base):
-        """Returns (bytes, offset of the site's entry) for load address `base`."""
+        """Returns (bytes, offset of the site's entry) for load address `base`,
+        and sets ex_entries: (insn_off, fixup_off, orig) for the kernel."""
         text, labels = self.asm.link(base)
+        self.ex_entries = [(labels["ex_%d" % i] - base, labels["exfix_%d" % i] - base, orig)
+                           for i, orig in enumerate(self.ex)]
         return text, labels[_loc(self.site)] - base

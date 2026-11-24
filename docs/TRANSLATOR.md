@@ -138,7 +138,8 @@ the text, and until build #70 the knowledge of earlier builds was
 republished as images for addresses that were no longer lock calls.
 
 **Frontiers** are: instructions with an exception-table entry (they rely on
-their own address being in the table), text outside a live text region,
+their own address being in the table), except zero-padded loads (below), text
+outside a live text region,
 privileged/CPU-state instructions
 (`stac`, `swapgs`, `wrmsr`, `iret*`, `sys*`, `hlt`, `int*`, `ud*`, `invlpg`,
 `invpcid`, descriptor-table loads, `mwait`, VM instructions, `xsave*`,
@@ -257,6 +258,34 @@ be a defect of the redirection; the sites of the fork and exit paths
 read through on 2026-11-20 and have none (counters, softirq and preempt
 state, NUMA node, slab and page allocator caches, `int_active_memcg`).
 The list is static: it includes code the section never reaches.
+
+**Zero-padded loads in the copy** (since 2026-11-24). An instruction with an
+exception-table entry is found by its own address, so a relocated copy has
+no entry unless the image carries one. An image carries one for
+`load_unaligned_zeropad()` (`EX_TYPE_ZEROPAD`): word-at-a-time name hashing
+and comparison (`d_same_name`, `__d_lookup_rcu`, `full_name_hash`,
+`hashlen_string`, `link_path_walk`, `__siphash_unaligned` in Linux 7.0).
+Its handler reads the aligned word of kernel memory below the fault, shifts
+it into the destination register and continues at the next instruction; it
+uses nothing of the CPU or the task. The copy is the `mov` byte for byte
+with the fixup label right after it, which the kernel checks at load
+(`KD_IOC_IMAGE_LOAD`), writes the entry into the image's tail past its code
+and adds the image to the list `kd_search_extables()` walks, hooked into
+`search_exception_tables()` after the kernel's, modules' and BPF's tables
+(KERNEL_INTEGRATION.md). The list holds only images with entries, and a
+freed image leaves it one grace period before its memory goes. Taken fixups
+are counted in `img_fixup`. No code is added to the copy. Translator setting
+`zeropad_loads` (default true; false hands them back as before). Effect
+(`bench/results/kdclaude/extable-20261124-64cpu/`): FxMark MWRM's rename
+sections, handed back at `d_same_name` before, delegate whole; in one boot
+that is 0.95-0.97 of handing back on one node (8-32 workers) and 1.03-1.07
+across both nodes (48, 64).
+The kernel allows no other type (`KD_IOC_FIXUP`). In Linux 7.0 the other
+types sit mostly on instructions that work on the CPU or the task:
+`EX_TYPE_DEFAULT` on shadow-stack writes, `rdmsr`/`wrmsr`, a segment load,
+`fwait` and `copy_mc`; `EX_TYPE_FAULT` on TDX calls; `EX_TYPE_IMM_REG` on
+futex user-word atomics, segment moves and `xsave`; `EX_TYPE_UACCESS` on
+user accesses and `copy_from_kernel_nofault()`. They stay frontiers.
 
 **TLB shootdown in the copy** (`native_flush`, since 2026-11-23,
 `kdall37`). `flush_tlb_mm_range()` is called natively on the executor

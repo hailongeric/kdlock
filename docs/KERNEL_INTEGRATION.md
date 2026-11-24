@@ -19,14 +19,21 @@ in `integration/kd_linux_map.h`; this page is the procedure and the status.
 ## 2. Placing the code
 
 `integration/apply_to_tree.sh <kernel-source>` copies `include/kdlock/*.h` to
-`include/kdlock/` and `kernel/*` to `kernel/locking/kdlock/`, and adds three
+`include/kdlock/` and `kernel/*` to `kernel/locking/kdlock/`, and adds four
 hooks (idempotent):
 
 * `source "kernel/locking/kdlock/Kconfig"` in `kernel/Kconfig.locks`;
 * `obj-$(CONFIG_KDLOCK) += kdlock/` in `kernel/locking/Makefile`;
 * `#include <kdlock/kd_api.h>` in `arch/x86/include/asm/asm-prototypes.h`
   (symbols exported from assembly need C prototypes under
-  MODVERSIONS/gendwarfksyms).
+  MODVERSIONS/gendwarfksyms);
+* `kd_search_extables()` in `search_exception_tables()` (`kernel/extable.c`,
+  `integration/apply_extable.py`, since 2026-11-24): after the kernel's, the
+  modules' and BPF's tables, the exception-table entries an image carries
+  for its copies of `load_unaligned_zeropad()` (TRANSLATOR.md). It is the
+  only edit of core kernel code outside the lock API; without
+  `CONFIG_KDLOCK` it is an inline `NULL`. `bench/vm/buildk.sh` applies it to
+  the VM's tree.
 
 ## 3. Configuration
 
@@ -416,6 +423,11 @@ paths were exercised only by the ordinary load; CPU hotplug was not tested.
 * `execmem_alloc(EXECMEM_BPF, ...)` + `set_memory_rox()` for image memory.
   The range must be within rel32 of kernel text; otherwise use the module
   text type.
+* x86 exception tables: `struct exception_table_entry` with self-relative
+  `insn`/`fixup` and `data` holding the type (`EX_TYPE_ZEROPAD` = 20 in
+  Linux 7.0), `search_kernel_exception_table()`, `search_module_extables()`,
+  `search_extable()`. An image's table lies in the image's own memory past
+  its code, so its 32-bit offsets reach the copies.
 * `wake_q_add`, `owner_on_cpu` and scheduler helpers for the mutex.
 
 ## 6. Scope of kernel use for the project goal

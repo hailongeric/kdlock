@@ -9,7 +9,7 @@
 #include <linux/types.h>
 #include <linux/ioctl.h>
 
-#define KD_ABI_VERSION		6
+#define KD_ABI_VERSION		7
 
 /* ---- exit codes written by generated code ----------------------------- */
 
@@ -133,6 +133,31 @@ struct kd_image_load {
 	__u64 entry_off;		/* offset of the site's entry in the image */
 	__u64 len;
 	__u64 buf;			/* user pointer to image bytes */
+	__u64 ex_buf;			/* user pointer to struct kd_ex_entry[ex_count] */
+	__u32 ex_count;
+	__u32 pad;
+};
+
+/*
+ * An exception-table entry of an image: a copied instruction that has one
+ * in the kernel (orig), where its copy is and where its fixup lands in the
+ * image. The kernel takes the type and its operands from the original
+ * entry, writes the image's table past its code (the image must have room:
+ * ex_count entries of 12 bytes at the 8-byte aligned end of the code), and
+ * accepts only the types KD_IOC_FIXUP reports as allowed.
+ */
+struct kd_ex_entry {
+	__u64 insn_off;
+	__u64 fixup_off;
+	__u64 orig;
+};
+
+/* KD_IOC_FIXUP: the original exception-table entry of an instruction. */
+struct kd_fixup_query {
+	__u64 addr;			/* in */
+	__u64 fixup;			/* out: fixup address, 0: no entry */
+	__u32 data;			/* out: type and its operands */
+	__u32 allowed;			/* out: an image may carry this entry */
 };
 
 struct kd_site_ctl {
@@ -170,6 +195,7 @@ struct kd_text_query {
 #define KD_IOC_SITE_DROP	_IOW(KD_IOC_MAGIC, 5, struct kd_site_ctl)
 #define KD_IOC_ENABLE		_IOW(KD_IOC_MAGIC, 6, __u32)
 #define KD_IOC_TEXT		_IOWR(KD_IOC_MAGIC, 7, struct kd_text_query)
+#define KD_IOC_FIXUP		_IOWR(KD_IOC_MAGIC, 8, struct kd_fixup_query)
 
 /* ---- events returned by read() ----------------------------------------- */
 

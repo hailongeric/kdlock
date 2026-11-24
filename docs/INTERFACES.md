@@ -14,12 +14,13 @@ device. Structures are in `include/kdlock/kd_uapi.h` and
 | `KD_IOC_INFO` | `struct kd_info`: ABI version, address of `kd_jit_exit`, GS-relative addresses of the `kd_cpu` fields generated code uses (`pcpu_task`, `canary`, `stack_top`, `root`, `exit_ip`, `resume`, `aux`, `exit_code`, `anc`), the kernel per-CPU symbols to redirect, and up to 96 `struct kd_sym` (address, class, op, alternative entry) for the lock API |
 | `KD_IOC_READ` | copy kernel text/data to user space (the translator's only view of the kernel) |
 | `KD_IOC_IMAGE_ALLOC` | allocate executable memory of a given size; returns the address the image will run at and an id |
-| `KD_IOC_IMAGE_LOAD` | copy image bytes, make them read-only executable, bind them to a site, publish the entry. Carries the text generation the image was built from: `-ESTALE` if text changed since, `-ENOENT` if the site is not in live text. A refused image is freed |
+| `KD_IOC_IMAGE_LOAD` | copy image bytes, make them read-only executable, bind them to a site, publish the entry. Carries the text generation the image was built from: `-ESTALE` if text changed since, `-ENOENT` if the site is not in live text. A refused image is freed. Also carries the image's exception-table entries (`struct kd_ex_entry`: copy, fixup, original instruction); the kernel checks each against the original entry (allowed type, copy identical, fixup right after it), writes the table past the code and makes it searchable before publishing (`-EINVAL` if one fails) |
 | `KD_IOC_SITE_DROP` | unpublish a site (image freed after an RCU grace period) |
 | `KD_IOC_ENABLE` | global delegation switch (static key) |
 | `KD_IOC_TEXT` | for an address: the text region holding it (core kernel text, or one module's text / init text while it is coming), every instruction in that region with an exception-table entry, and the current text generation. Address 0 reads only the generation |
+| `KD_IOC_FIXUP` | for an instruction: its kernel or module exception-table entry (fixup address, type and operands) and whether an image may carry it (only `EX_TYPE_ZEROPAD`) |
 
-ABI version is `KD_ABI_VERSION` (5; version 4 had a release class and an exit for the clobber entries, removed 2026-11-19); the translator refuses a mismatch.
+ABI version is `KD_ABI_VERSION` (7 since 2026-11-24: image exception tables and `KD_IOC_FIXUP`; 6 added `pcpu_pinned`; version 4 had a release class and an exit for the clobber entries, removed 2026-11-19); the translator refuses a mismatch.
 
 ### Text generation
 
@@ -133,6 +134,7 @@ Test bodies (correctness, not workloads; both backends from the same macro):
 | `ww` (kd only, 2 counters) | two of four ww mutexes in random order under one acquire context, backing off on `-EDEADLK` |
 | `spin_raw` | the spin body through `kd_raw_spin_lock` (the plain path alone); with the native backend, the native queued spinlock code on the kd lock object |
 | `spin_hb`, `rwlock_hb` | write sections of which every sixteenth meets an instruction with a fault fixup (`copy_from_kernel_nofault`): handed back there |
+| `spin_zp` | spin write sections that each hash a 3-byte name ending at the last byte of a vmalloc page: `full_name_hash()`'s word load faults on the guard page and is fixed up (in a delegated section through the image's exception table, counted in `img_fixup`); a hash different from the one of the same bytes in a flat buffer is a mismatch |
 | `rwsem_hb` | write sections of which every sixteenth calls `yield()` |
 
 For these, `torn_reads` also counts broken outer/`current` checks and any

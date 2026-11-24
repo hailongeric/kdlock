@@ -169,6 +169,17 @@ result READMEs it points to are the maintained record.
 
 ## 4. What is next, in order
 
+00000. **Zero-padded loads in the copy (2026-11-24, kdall38).** Images carry
+   exception-table entries for `load_unaligned_zeropad()` copies (the only
+   CPU- and task-independent fixup type; audit and checks in
+   `bench/results/kdclaude/extable-20261124-64cpu/`). Correct (`spin_zp`:
+   every delegated section fixed up in the copy, 0 mismatches). MWRM now
+   delegates its rename sections: 0.95-0.97 of handing back on one node,
+   1.03-1.07 across nodes (one-boot A/B). Open: whether long sleepable
+   sections like this should delegate on one node (the user's call);
+   translator setting `zeropad_loads` false restores the old behaviour.
+   Host A runs at 3.0 GHz since 2026-11-23.
+
 0000. **Per-CPU accesses on the waiter's CPU: tried and parked (2026-11-23).**
    Branch `pcpu-waiter` (`refs/archive/kdclaude-pcpu-waiter-20261123`),
    results `bench/results/kdclaude/pcpu-waiter-20261123-64cpu/`. master

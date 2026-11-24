@@ -1,0 +1,40 @@
+type  1 DEFAULT             13
+type  2 FAULT                3
+type  3 UACCESS            479
+type  5 ?                   14
+type  6 ?                    7
+type  8 ?                  547
+type  9 ?                  360
+type 10 ?                   38
+type 11 ?                   57
+type 12 ?                    1
+type 13 ?                    1
+type 14 DEFAULT_MCE_SAFE     4
+type 15 FAULT_MCE_SAFE      11
+type 17 IMM_REG             89
+type 18 ?                   24
+type 20 ZEROPAD             11
+type 21 ?                    1
+
+== DEFAULT
+  wrussq           5  setup_signal_shadow_stack, alloc_shstk, shstk_push, shstk_update_last_frame
+  mov              4  copy_mc_fragile, asm_load_gs_index
+  wait             1  fpu__drop
+  rdmsr            1  rdmsr_safe_regs
+  wrmsr            1  wrmsr_safe_regs
+  prefetcht0       1  csum_partial_copy_generic
+
+== FAULT
+  encls            3  __seamcall, __seamcall_ret, __seamcall_saved_ret
+
+== IMM_REG
+  mov             64  efi_thunk_query_variable_info_nonblocking, efi_thunk_query_variable_info, efi_thunk_reset_system, efi_thunk_set_variable_nonblocking, efi_thunk_set_variable, efi_thunk_get_next_variable
+  ?               11  __switch_to, start_thread_common.constprop.0, do_arch_prctl_64, ia32_restore_sigcontext, do_set_thread_area, mm_release
+  lock cmpxchg     9  futex_wake_op, futex_lock_pi_atomic, futex_unlock_pi, handle_futex_death, __fixup_pi_state_owner
+  xsave64          2  save_fpregs_to_fpstate, __fpu_restore_sig
+  fxrstor64        1  __fpu_restore_sig
+  lock xadd        1  futex_wake_op
+  xchg             1  futex_wake_op
+
+== ZEROPAD
+  mov             11  hashlen_string, link_path_walk, full_name_hash, d_same_name, __d_lookup_rcu, __siphash_unaligned

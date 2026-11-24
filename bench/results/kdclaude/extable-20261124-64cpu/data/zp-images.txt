@@ -1,0 +1,4 @@
+site 0xffffffffc09804b9: 15290 instructions, 91992 bytes at 0xffffffffc0d2f000, 19 pinned guards (5 saving flags), 0 native TLB flushes, 2 zero-padded loads
+site 0xffffffffc09804b9: 15290 instructions, 91992 bytes at 0xffffffffc0d47000, 19 pinned guards (5 saving flags), 0 native TLB flushes, 2 zero-padded loads
+site 0xffffffffc0980bd5: 643 instructions, 4515 bytes at 0xffffffffc0c4b000, 0 pinned guards (0 saving flags), 0 native TLB flushes, 0 zero-padded loads
+site 0xffffffffc0980bd5: 643 instructions, 4515 bytes at 0xffffffffc0c4e000, 0 pinned guards (0 saving flags), 0 native TLB flushes, 0 zero-padded loads

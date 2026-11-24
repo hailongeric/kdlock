@@ -330,9 +330,9 @@ class Daemon:
         try:
             built_gen = self.learn_gen.get(site, 0)
             image = self.translator.build(site, self.sites[site])
-            image_id, base = self.dev.image_alloc(image.size)
+            image_id, base = self.dev.image_alloc(image.alloc_size())
             text, entry = image.link(base)
-            self.dev.image_load(image_id, site, entry, text, gen)
+            self.dev.image_load(image_id, site, entry, text, gen, image.ex_entries)
             self.loaded_gen[site] = built_gen
         except OSError as err:
             if err.errno == errno.ESTALE:
@@ -351,9 +351,10 @@ class Daemon:
             return
         if self.args.verbose:
             print("site %#x: %d instructions, %d bytes at %#x, %d pinned guards (%d saving flags), "
-                  "%d native TLB flushes" %
+                  "%d native TLB flushes, %d zero-padded loads" %
                   (site, image.insns, len(text), base, getattr(image, "guards", 0),
-                   getattr(image, "guards_pf", 0), getattr(image, "native_flushes", 0)))
+                   getattr(image, "guards_pf", 0), getattr(image, "native_flushes", 0),
+                   len(image.ex)))
             # Per-CPU regions the origin runs (translator _pcpu_spans()).
             for addr, why in image.pcpu_frontiers:
                 print("site %#x: per-CPU frontier at %s: %s" %
