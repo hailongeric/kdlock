@@ -66,18 +66,28 @@ PROFILES = {
     "rwsem_c01_hb": ("rwsem_hb", 1, 100, 256),
     "mutex_c01_hb": ("mix", 1, 100, 256),
 }
-# Linked lists walked node by node (KDB_LAYOUT_LIST): l04/l16/l64 nodes,
-# writers only for the rw families and once with 20% writes. The case most
-# favourable to delegation: every node a dependent cache miss for a lock
-# whose holder moves (2026-11-24).
+# Linked lists walked node by node (KDB_LAYOUT_LIST): 2, 4 and 8 nodes
+# (the user, 2026-11-24: at most 8), writers only for the rw families and
+# once with 20% writes at 8 nodes. Every node is a dependent cache miss for
+# a lock whose holder moves.
 for _f, _post in (("spin", 64), ("mutex", 256)):
-    for _n in (4, 16, 64):
+    for _n in (2, 4, 8):
         PROFILES["%s_l%02d" % (_f, _n)] = (_f, _n, 100, _post, "list")
 for _f in ("rwlock", "rwsem"):
-    for _n in (4, 16, 64):
+    for _n in (2, 4, 8):
         PROFILES["%s_l%02d_w100" % (_f, _n)] = (_f, _n, 100, 256, "list")
-    PROFILES["%s_l16_w20" % _f] = (_f, 16, 20, 256, "list")
-LIST = [p for p in PROFILES if len(PROFILES[p]) > 4]
+    PROFILES["%s_l08_w20" % _f] = (_f, 8, 20, 256, "list")
+LIST = [p for p in PROFILES if len(PROFILES[p]) > 4 and PROFILES[p][4] == "list"]
+# TCLock's rcuht hash table (KDB_LAYOUT_HT), as its run scripts use it: spin
+# and mutex with writes only, the rw families with 1 % and 20 % writes, and
+# writes only as well; no work between operations (upstream's thread loop
+# only draws the random values).
+for _f in ("spin", "mutex", "rwlock", "rwsem"):
+    PROFILES["%s_ht_w100" % _f] = (_f, 1, 100, 0, "ht")
+for _f in ("rwlock", "rwsem"):
+    for _w in (20, 1):
+        PROFILES["%s_ht_w%d" % (_f, _w)] = (_f, 1, _w, 0, "ht")
+HT = [p for p in PROFILES if len(PROFILES[p]) > 4 and PROFILES[p][4] == "ht"]
 # The default grid; the other profiles are run on request.
 C08 = ["mutex_c08", "rwsem_c08_w1", "rwsem_c08_w20", "rwlock_c08_w1", "rwlock_c08_w20"]
 GRID = [p for p in PROFILES
@@ -111,7 +121,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--out", required=True, help="JSON lines file (appended)")
     ap.add_argument("--profiles", nargs="+", default=GRID,
-                    choices=list(PROFILES) + ["appgrid", "list"])
+                    choices=list(PROFILES) + ["appgrid", "list", "ht"])
     ap.add_argument("--workers", type=int, nargs="+", default=WORKERS)
     ap.add_argument("--rounds", type=int, default=1)
     ap.add_argument("--ms", type=int, default=2000)
@@ -125,6 +135,8 @@ def main():
         args.profiles = [p for p in args.profiles if p != "appgrid"] + APPGRID
     if "list" in args.profiles:
         args.profiles = [p for p in args.profiles if p != "list"] + LIST
+    if "ht" in args.profiles:
+        args.profiles = [p for p in args.profiles if p != "ht"] + HT
 
     ident = identity()
     if args.commit:

@@ -88,6 +88,7 @@ struct kdb_run {
 	 * in a random order over eight times as many blocks, and increments
 	 * every node: one dependent load after the other, so on a lock whose
 	 * holders change CPU every node is a cache miss of its own.
+	 * KDB_LAYOUT_HT (2): rcuht, see below.
 	 */
 	__u32 layout;
 	/* out */
@@ -103,6 +104,15 @@ struct kdb_run {
 #define KDB_IOC_RUN	_IOWR('B', 1, struct kdb_run)
 #define KDB_LAYOUT_ARRAY	0
 #define KDB_LAYOUT_LIST		1
+/*
+ * TCLock's rcuht benchmark, table-lock variant (rs3lab/TCLocks
+ * src/kernel/rcuht, rcuhashbash): one lock over a hash table of 1024 buckets
+ * and 4096 entries, values in [0, 8192). A write moves the entry of one
+ * random value to another random value, a read looks one up, both under the
+ * lock. `lines` is ignored; the sum check does not apply (the table is
+ * checked instead: 4096 distinct values in range, each in its bucket).
+ */
+#define KDB_LAYOUT_HT		2
 /*
  * Single-task check of every kd lock API variant: each call must leave the
  * lock state, the interrupt flag and the preempt count as the native

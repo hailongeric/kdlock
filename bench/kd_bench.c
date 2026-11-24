@@ -114,6 +114,102 @@ static __always_inline bool kdb_read_body(void)
 	return bad;
 }
 
+/*
+ * KDB_LAYOUT_HT: TCLock's rcuht benchmark in its table-lock form
+ * (rs3lab/TCLocks bbfb9f00, src/kernel/rcuht/rcuht.c: rcuhashbash by Josh
+ * Triplett; rcuhashbash_write_lock() and rcuhashbash_read_lock() with a
+ * table_* lock, defaults buckets 1024, entries 4096, ranges 2 x entries).
+ * The entry keeps upstream's layout (node, rcu_head, value) so that entries
+ * share cache lines as theirs do. The random values are drawn before the
+ * lock, as upstream's thread loop does.
+ */
+#define HT_BUCKETS	1024
+#define HT_ENTRIES	4096
+#define HT_RANGE	(2 * HT_ENTRIES)
+
+struct kdb_ht_entry {
+	struct hlist_node node;
+	struct rcu_head rcu_head;	/* unused: upstream's layout */
+	u32 value;
+};
+
+static struct hlist_head ht_table[HT_BUCKETS] KDB_BLOCK;
+static struct kdb_ht_entry ht_entries[HT_ENTRIES] KDB_BLOCK;
+
+/* rcuhashbash_write_lock(): 0 moved, 1 no source, 2 destination in use. */
+static __always_inline int kdb_ht_move(u32 src_value, u32 dst_value)
+{
+	u32 sb = src_value % HT_BUCKETS, db = dst_value % HT_BUCKETS;
+	struct kdb_ht_entry *e, *src = NULL;
+	bool same = sb == db, in_use = false;
+
+	hlist_for_each_entry(e, &ht_table[sb], node) {
+		if (e->value == src_value)
+			src = e;
+		if (same && e->value == dst_value)
+			in_use = true;
+	}
+	if (!src)
+		return 1;
+	if (in_use)
+		return 2;
+	if (same) {
+		src->value = dst_value;
+		return 0;
+	}
+	hlist_for_each_entry(e, &ht_table[db], node)
+		if (e->value == dst_value)
+			return 2;
+	hlist_del(&src->node);
+	src->value = dst_value;
+	hlist_add_head(&src->node, &ht_table[db]);
+	return 0;
+}
+
+/* rcuhashbash_read_lock(): is @value in the table? */
+static __always_inline bool kdb_ht_lookup(u32 value)
+{
+	struct kdb_ht_entry *e;
+
+	hlist_for_each_entry(e, &ht_table[value % HT_BUCKETS], node)
+		if (e->value == value)
+			return true;
+	return false;
+}
+
+static void kdb_ht_build(void)
+{
+	unsigned int i;
+
+	for (i = 0; i < HT_BUCKETS; i++)
+		INIT_HLIST_HEAD(&ht_table[i]);
+	for (i = 0; i < HT_ENTRIES; i++) {
+		ht_entries[i].value = i;
+		hlist_add_head(&ht_entries[i].node, &ht_table[i % HT_BUCKETS]);
+	}
+}
+
+/* After a run: every entry once, in its bucket, with a value in range and no
+ * value twice. Returns the number of violations. */
+static u64 kdb_ht_check(void)
+{
+	static unsigned long seen[BITS_TO_LONGS(HT_RANGE)];
+	struct kdb_ht_entry *e;
+	unsigned int i, n = 0;
+	u64 bad = 0;
+
+	bitmap_zero(seen, HT_RANGE);
+	for (i = 0; i < HT_BUCKETS; i++)
+		hlist_for_each_entry(e, &ht_table[i], node) {
+			if (++n > HT_ENTRIES)
+				return bad + 1;		/* a cycle */
+			if (e->value >= HT_RANGE || e->value % HT_BUCKETS != i ||
+			    test_and_set_bit(e->value, seen))
+				bad++;
+		}
+	return bad + (n != HT_ENTRIES);
+}
+
 /* A fresh list of @n nodes in a fresh random order; no worker runs. */
 static int kdb_list_build(unsigned int n)
 {
@@ -167,6 +263,22 @@ static noinline bool name##_r(void)					\
 	bad = kdb_read_body();						\
 	RUNLOCK;							\
 	return bad;							\
+}									\
+static noinline __maybe_unused int name##_hw(u32 s, u32 d)		\
+{									\
+	int ret;							\
+	WLOCK;								\
+	ret = kdb_ht_move(s, d);					\
+	WUNLOCK;							\
+	return ret;							\
+}									\
+static noinline __maybe_unused bool name##_hr(u32 v)			\
+{									\
+	bool ret;							\
+	RLOCK;								\
+	ret = kdb_ht_lookup(v);						\
+	RUNLOCK;							\
+	return ret;							\
 }
 
 DEFINE_OPS(nspin, spin_lock(&n_spin), spin_unlock(&n_spin),
@@ -488,14 +600,18 @@ static u32 kmix_t(u32 r, u32 pct)
 struct ops {
 	void (*w)(void);
 	bool (*r)(void);
+	int (*hw)(u32 src, u32 dst);	/* KDB_LAYOUT_HT write and read */
+	bool (*hr)(u32 v);
 	u32 (*t)(u32 r, u32 pct);	/* test bodies; w/r unused when set */
 	int (*reg)(void);		/* per-worker registration before the first lock */
 	int (*drain)(void);		/* after all workers exited */
 };
 
 static const struct ops op_table[3][KDB_NR_FAMILY] = {
-	[KDB_NATIVE] = { { nspin_w, nspin_r }, { nmutex_w, nmutex_r },
-			 { nrwl_w, nrwl_r }, { nrwsem_w, nrwsem_r },
+	[KDB_NATIVE] = { { nspin_w, nspin_r, nspin_hw, nspin_hr },
+			 { nmutex_w, nmutex_r, nmutex_hw, nmutex_hr },
+			 { nrwl_w, nrwl_r, nrwl_hw, nrwl_hr },
+			 { nrwsem_w, nrwsem_r, nrwsem_hw, nrwsem_hr },
 			 { .t = nnest_spin_t }, { .t = nnest_mutex_t },
 			 { .t = nmix_t },
 			 { nspin_curr_w, nspin_r }, { nspin_curw_w, nspin_r },
@@ -503,8 +619,10 @@ static const struct ops op_table[3][KDB_NR_FAMILY] = {
 			 { }, { nkspin_w, nkspin_r },
 			 { nspin_hb_w, nspin_r }, { nrwl_hb_w, nrwl_r },
 			 { nrwsem_hb_w, nrwsem_r }, { nspin_zp_w, nspin_r } },
-	[KDB_KD]     = { { kspin_w, kspin_r }, { kmutex_w, kmutex_r },
-			 { krwl_w, krwl_r }, { krwsem_w, krwsem_r },
+	[KDB_KD]     = { { kspin_w, kspin_r, kspin_hw, kspin_hr },
+			 { kmutex_w, kmutex_r, kmutex_hw, kmutex_hr },
+			 { krwl_w, krwl_r, krwl_hw, krwl_hr },
+			 { krwsem_w, krwsem_r, krwsem_hw, krwsem_hr },
 			 { .t = knest_spin_t }, { .t = knest_mutex_t },
 			 { .t = kmix_t },
 			 { kspin_curr_w, kspin_r }, { kspin_curw_w, kspin_r },
@@ -513,11 +631,13 @@ static const struct ops op_table[3][KDB_NR_FAMILY] = {
 			 { kspin_hb_w, kspin_r }, { krwl_hb_w, krwl_r },
 			 { krwsem_hb_w, krwsem_r }, { kspin_zp_w, kspin_r } },
 #ifdef KDB_WITH_TCLOCK
-	[KDB_TCLOCK] = { { tspin_w, tspin_r },
-			 { tmutex_w, tmutex_r, .reg = tc_mutex_worker_register,
+	[KDB_TCLOCK] = { { tspin_w, tspin_r, tspin_hw, tspin_hr },
+			 { tmutex_w, tmutex_r, tmutex_hw, tmutex_hr,
+			   .reg = tc_mutex_worker_register,
 			   .drain = tc_mutex_workers_drain },
-			 { trwl_w, trwl_r },
-			 { trwsem_w, trwsem_r, .reg = tc_rwsem_worker_register,
+			 { trwl_w, trwl_r, trwl_hw, trwl_hr },
+			 { trwsem_w, trwsem_r, trwsem_hw, trwsem_hr,
+			   .reg = tc_rwsem_worker_register,
 			   .drain = tc_rwsem_workers_drain } },
 #endif
 };
@@ -564,6 +684,16 @@ static int worker_fn(void *arg)
 			w->writes++;
 			w->bad += f & KDB_T_BAD;
 			w->outer += !!(f & KDB_T_OUTER);
+		} else if (g_list.layout == KDB_LAYOUT_HT) {
+			/* As rcuhashbash_rw_thread(): values drawn before the lock. */
+			u64 r2 = rng * 0x9e3779b97f4a7c15ULL;
+
+			if (w->pct >= 100 || (u32)(rng >> 32) % 100 < w->pct) {
+				w->ops->hw((u32)rng % HT_RANGE, (u32)(r2 >> 32) % HT_RANGE);
+				w->writes++;
+			} else {
+				w->ops->hr((u32)rng % HT_RANGE);
+			}
 		} else if (w->pct >= 100 || (u32)(rng >> 32) % 100 < w->pct) {
 			w->ops->w();
 			w->writes++;
@@ -591,6 +721,8 @@ static u64 counter_sum(void)
 	u64 s = 0;
 	unsigned int i;
 
+	if (g_list.layout == KDB_LAYOUT_HT)
+		return 0;			/* checked by kdb_ht_check() */
 	if (g_list.layout) {
 		struct kdb_lnode *p;
 
@@ -615,9 +747,9 @@ static int do_run(struct kdb_run *r)
 	int ret = 0, started = 0;
 
 	if (r->family >= KDB_NR_FAMILY || r->backend > KDB_TCLOCK || r->lines < 1 ||
-	    r->layout > KDB_LAYOUT_LIST ||
+	    r->layout > KDB_LAYOUT_HT ||
 	    r->lines > (r->layout == KDB_LAYOUT_LIST ? MAX_LIST : MAX_LINES) ||
-	    (r->layout == KDB_LAYOUT_LIST && r->family > KDB_RWSEM) ||
+	    (r->layout != KDB_LAYOUT_ARRAY && r->family > KDB_RWSEM) ||
 	    !r->workers || r->workers > KDB_MAX_WORKERS ||
 	    cpus > r->workers || r->first_cpu + cpus > nr_cpu_ids || !r->ms)
 		return -EINVAL;
@@ -647,6 +779,8 @@ static int do_run(struct kdb_run *r)
 		if (ret)
 			goto out;
 	}
+	if (r->layout == KDB_LAYOUT_HT)
+		kdb_ht_build();
 	ocnt.v = 0;
 	hb_bad.v = 0;
 	if (r->family == KDB_SPIN_ZP) {
@@ -746,6 +880,8 @@ static int do_run(struct kdb_run *r)
 		outer += ws[i].outer;
 	}
 	r->mismatches += hb_bad.v;
+	if (r->layout == KDB_LAYOUT_HT)
+		r->mismatches += kdb_ht_check();
 	/* Lost or extra outer-counter updates. */
 	if (ocnt.v != outer)
 		r->mismatches += ocnt.v > outer ? ocnt.v - outer : outer - ocnt.v;

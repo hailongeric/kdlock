@@ -27,7 +27,7 @@ IN_FMT = "<10I"
 OUT_FMT = "<5Q" + "Q" * MAXW + "Q" * MAXW
 RUN_FMT = IN_FMT + OUT_FMT[1:]
 # struct kdb_run.layout (kd_bench_uapi.h)
-LAYOUT = {"array": 0, "list": 1}
+LAYOUT = {"array": 0, "list": 1, "ht": 2}
 FAMILY = {"spin": 0, "mutex": 1, "rwlock": 2, "rwsem": 3,
           # test bodies (nesting, handback); see kd_bench_uapi.h
           "nest_spin": 4, "nest_mutex": 5, "mix": 6,
@@ -61,7 +61,10 @@ def run_once(fd, args, workers, ms):
     elapsed, ops, writes, bad, delta = f[10:15]
     wops, wwr = f[15:15 + MAXW][:workers], f[15 + MAXW:15 + 2 * MAXW][:workers]
     lines = args.lines
-    ok = all(wops) and bad == 0 and delta == writes * lines
+    # The ht layout has no counter sum; the kernel checks the table instead
+    # and counts its violations as mismatches.
+    ok = all(wops) and bad == 0 and \
+        (getattr(args, "layout", "array") == "ht" or delta == writes * lines)
     res = {"ok": ok, "mops": ops / elapsed * 1e3 if elapsed else 0.0, "ops": ops,
            "writes": writes, "torn_reads": bad, "sum_delta": delta,
            "min_worker_ops": min(wops), "max_worker_ops": max(wops)}
@@ -81,7 +84,8 @@ def main():
                     help="array: counters 1..16 (the ww body needs 2); list: nodes 1..256")
     ap.add_argument("--layout", choices=LAYOUT, default="array",
                     help="array: counters in blocks of their own; list: a linked list in "
-                         "random order, walked node by node (spin, mutex, rwlock, rwsem)")
+                         "random order, walked node by node; ht: TCLock's rcuht hash table "
+                         "(spin, mutex, rwlock, rwsem)")
     ap.add_argument("--write-pct", type=int, default=100,
                     help="rwlock/rwsem: writer share; nest_*: outer share; "
                          "spin, mutex and mix are always 100")
