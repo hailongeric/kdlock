@@ -229,6 +229,7 @@ enum {
 	KD_STAT_STOP_HANDOFF,	/* a parked mutex/rwsem waiter asked for the lock */
 	KD_STAT_STOP_CTX,	/* next waiter's IRQ/BH state cannot be honored here */
 	KD_STAT_STOP_BUDGET,	/* kd_batch executions reached */
+	KD_STAT_STOP_ERA,	/* another node took the lock's era over (kd_rw_era_session()) */
 	/* Sleepable families: how waiting ended up off the queue. */
 	KD_STAT_NO_SPIN,	/* did not queue: owner off CPU or resched pending */
 	KD_STAT_ABANDON,	/* queued waiter withdrew to sleep */
@@ -424,6 +425,7 @@ u32 kd_rw_era_drain(const void *lock);
 u32 kd_rw_era_queue(const void *lock);
 void kd_rw_era_queue_note(const void *lock, int queued);
 void kd_rw_era_parked(const void *lock, int d);
+bool kd_rw_era_session(const void *lock);
 
 /*
  * Does this rwlock queue head take the era measurements? One write
@@ -490,7 +492,16 @@ struct kd_family {
 	 * (queue handoff, family post, a reader phase for an rwsem).
 	 */
 	unsigned int numa_after;
+	/*
+	 * Called every KD_SESSION_TICK sections of a combining session;
+	 * false ends it. Reader-writer locks keep the era of the session's
+	 * node alive from here and end the session once another node has
+	 * taken the era over (kd_rw_era_session()).
+	 */
+	bool (*session_tick)(void *root);
 };
+
+#define KD_SESSION_TICK		64
 
 /* kd_entry.S */
 void kd_jit_enter(struct kd_regs *regs, void *code);

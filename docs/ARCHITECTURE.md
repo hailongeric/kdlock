@@ -439,6 +439,21 @@ Three properties make it safe to leave on:
   waiter spins with preemption off, as it would in the queue; its wait ends
   at `need_resched()` like the rwsem's, and it does not wait at all with
   interrupts or bottom halves off.
+* **Delegated sessions keep their node's era** (since kdall41,
+  `kd_rw_era_session`). A queue head measures pressure when it takes the
+  lock, and with delegation that is once per session of thousands of
+  sections; the era it starts runs out after a tick or two, long before the
+  session ends. The other node's writers then find no era, queue, and are
+  passed over by NUMA order: they spin with preemption off for the rest of
+  the session, and every RCU grace period waits for them (165-210 ms
+  instead of 12-13 ms; the maple tree nodes munmap frees through RCU pile
+  up, and the copies run slower the longer the session). A session now
+  renews its node's era every 64 sections (`kd_family.session_tick`, one
+  store per tick at most) and ends when another node has taken it over, so
+  the other node's writers wait at the gate with preemption enabled.
+  will-it-scale mmap1 and mmap2, 32 threads as 16+16 and 60 threads, one
+  boot: 1.10-1.22 over the sessions without it, 1.02-1.10 over kd off; one
+  node unchanged (`bench/results/kdclaude/numa-mm-20261124-64cpu/`).
 * **Why the rwsem's bound is longer.** An rwsem caller waits for its era
   with preemption enabled, and an era of the mmap lock is one session of
   delegated writers of one node. At 200 us such a session ended after about

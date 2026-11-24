@@ -433,6 +433,11 @@ static void kd_rwsem_grant_downgrade(void *root)
 	kd_downgrade_write(root);
 }
 
+static bool kd_rwsem_session_tick(void *root)
+{
+	return kd_rw_era_session(root);
+}
+
 static const struct kd_family kd_rwsem_family = {
 	.post		= kd_rwsem_post,
 	.release	= kd_rwsem_release_queue,
@@ -447,6 +452,7 @@ static const struct kd_family kd_rwsem_family = {
 	 * 20% writers (2.34 -> 1.82), where sessions serve 6-11 writers.
 	 */
 	.numa_after	= 32,
+	.session_tick	= kd_rwsem_session_tick,
 };
 
 /* Called by the entry stub on the wait stack. */

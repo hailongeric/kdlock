@@ -66,6 +66,7 @@ static const char * const kd_stat_names[KD_STAT_NR] = {
 	[KD_STAT_STOP_RESCHED]		= "stop_resched",
 	[KD_STAT_STOP_HANDOFF]		= "stop_handoff",
 	[KD_STAT_STOP_CTX]		= "stop_ctx",
+	[KD_STAT_STOP_ERA]		= "stop_era",
 	[KD_STAT_STOP_BUDGET]		= "stop_budget",
 	[KD_STAT_NO_SPIN]		= "no_spin",
 	[KD_STAT_ABANDON]		= "abandon",

@@ -170,6 +170,17 @@ result READMEs it points to are the maintained record.
 
 ## 4. What is next, in order
 
+0000000. **Preliminary confirmed version (the user, 2026-11-24): kdall41.**
+   kdall40 plus delegated rwsem sessions that keep their node's era
+   (`kd_rw_era_session`): mmap1/mmap2/brk1 at 48-60 workers 1.17-1.21 over
+   kdall40's sessions, one node unchanged
+   (`bench/results/kdclaude/numa-mm-20261124-64cpu/`, which also explains
+   why delegation lost across nodes: stretched RCU grace periods). Tools:
+   `bench/vm/ksample.c` (profiles without perturbing delegation),
+   `rcu_lat.c`, `kd_daemon.py --image-map`. Next (user): nano benchmarks
+   with linked-list sections, native/kd/TCLock, all four locks
+   (`nano-list-20261124-60cpu/`).
+
 000000. **State on 2026-11-24 evening: kdall40.** Spinlocks delegate on
    high contention alone (`kd_deleg_numa` 0, the user's decision); the copy
    runs zero-padded loads and, behind a guard at each `stac`, atomic user

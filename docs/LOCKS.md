@@ -517,6 +517,7 @@ sees neither effect.
 | `kd_numa` (core param, 0644) | 1 | NUMA-ordered sessions |
 | `kd_numa_after` (core param, 0644) | 32 | rwsem: waiters a session serves in queue order before it defers other nodes' (ARCHITECTURE 7) |
 | `kd_numa_plain` (core param, 0644) | 16 | mutex and rwsem writer queue in plain mode: how often a waiter may be passed by a queue head that moves a waiter of its own node to the front (at most 255); 0: arrival order (ARCHITECTURE 7a) |
+| `kd_rw_era_session` (core param, 0644) | 1 | rwsem: a combining session keeps its node's era fresh every 64 sections and ends when another node has taken the era over (kdall41, ARCHITECTURE 7b); 0: eras come from the queue heads' measurements only, as up to kdall40 |
 | `kd_rw_era_ns` (core param, 0644) | 200000 | rwlock: the era bound (a waiter waits at most twice this); 0: no eras in either family, and the queue heads measure nothing (ARCHITECTURE 7b) |
 | `kd_rwsem_era_ns` (core param, 0644) | 1000000 | rwsem: the era bound; 0: use `kd_rw_era_ns` (ARCHITECTURE 7b) |
 | `kd_rw_era_sample` (core param, 0644) | 16 | rwlock: a CPU's queue heads take the era measurements at one write acquisition in this many (section 3); 1: at every one |

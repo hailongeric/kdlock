@@ -80,6 +80,12 @@
 unsigned int kd_rw_era_ns __read_mostly = 200000;
 core_param(kd_rw_era_ns, kd_rw_era_ns, uint, 0644);
 /*
+ * Combining sessions of an rwsem keep their node's era (kd_rw_era_session());
+ * 0: eras come from the queue heads' measurements only, as up to kdall40.
+ */
+static bool kd_rw_era_session_on __read_mostly = true;
+core_param(kd_rw_era_session, kd_rw_era_session_on, bool, 0644);
+/*
  * rwlock: the queue heads of a CPU take the era measurements at one write
  * acquisition in this many (kd_rw_era_sampled()); 1: at every one.
  */
@@ -275,6 +281,40 @@ out:
  * node, rwsem with 20% writes): 0.72 of the rate without eras, because every
  * meeting of the two then cost a wait.
  */
+/*
+ * A combining session of a reader-writer lock, every KD_SESSION_TICK
+ * sections (kd_family.session_tick). The queue head measures pressure when
+ * it takes the lock (kd_rw_era_writer()), which in delegation mode is once
+ * per session of thousands of sections; the era it starts runs out after a
+ * tick or two, long before the session ends. The other node's writers then
+ * find no era, queue, and are passed over by the session (NUMA order): they
+ * spin with preemption off for the rest of it, which also holds back every
+ * RCU grace period (numa-mm-20261124-64cpu: 165-210 ms instead of 12-13 ms
+ * with eras, mmap1 32 workers as 16+16, and the maple tree nodes that
+ * munmap frees through RCU pile up). A session exists because writers
+ * queued deep, which is the pressure an era needs: it keeps its node's era
+ * fresh, so that the other nodes' writers wait at the era gate with
+ * preemption enabled (kd_rw_era_wait()), and it ends once they have taken
+ * the era over after their bound, which hands the lock to their node.
+ * At most one store per tick, as in kd_rw_era_writer().
+ */
+bool kd_rw_era_session(const void *lock)
+{
+	u32 *era = kd_rw_era(lock), old = READ_ONCE(*era), v;
+
+	if (!READ_ONCE(kd_rw_era_ns) || !READ_ONCE(kd_rw_era_session_on))
+		return true;
+	if (kd_era_fresh(old) && KD_ERA_NODE(old) != kd_era_node())
+		return false;
+	v = (((u32)jiffies & KD_ERA_STAMP_MAX) << 8) | kd_era_node();
+	if (v != old) {
+		WRITE_ONCE(*era, v);
+		if (!kd_era_fresh(old))
+			kd_stat_inc(raw_cpu_ptr(&kd_cpu), KD_STAT_ERA_START);
+	}
+	return true;
+}
+
 void kd_rw_era_writer(const void *lock, long nr, int queued, u64 drain_ns)
 {
 	struct kd_rw_era_avg *a = &kd_rw_era_avgs[hash_ptr((void *)lock, KD_RW_ERA_BITS)];

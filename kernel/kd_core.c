@@ -1297,6 +1297,11 @@ static bool kd_session(struct kd_qlock *q, struct kd_node *me, void *root,
 			kd_stat_inc(kc, KD_STAT_STOP_BUDGET);
 			break;
 		}
+		if (f && f->session_tick && served && !(served & (KD_SESSION_TICK - 1)) &&
+		    !f->session_tick(root)) {
+			kd_stat_inc(kc, KD_STAT_STOP_ERA);
+			break;
+		}
 		if (!n->entry) {
 			kd_stat_inc(kc, KD_STAT_STOP_PLAIN);
 			break;
