@@ -1,0 +1,20 @@
+    82.84%  [k] osq_lock
+            |          
+             --82.68%--rwsem_down_write_slowpath
+                       down_write_killable
+                       |          
+                       |--41.55%--__vm_munmap
+                       |          __x64_sys_munmap
+                       |          x64_sys_call
+                       |          do_syscall_64
+                       |          entry_SYSCALL_64_after_hwframe
+                       |          __munmap
+                       |          
+                        --41.13%--vm_mmap_pgoff
+                                  ksys_mmap_pgoff
+                                  __x64_sys_mmap
+                                  x64_sys_call
+                                  do_syscall_64
+                                  entry_SYSCALL_64_after_hwframe
+     0.17%  [k] rwsem_down_write_slowpath
+     0.09%  [k] native_queued_spin_lock_slowpath

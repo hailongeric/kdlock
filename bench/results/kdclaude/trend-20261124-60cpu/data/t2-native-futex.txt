@@ -1,0 +1,25 @@
+t2: 12 sites, 12 published after 26 s
+PD_DONE 10:48:19
+t2n-native native futex wait 1 3775605 ops/s  | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+t2n-native native futex wait 8 3726900 ops/s  | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+t2n-native native futex wait 16 4099646 ops/s  | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+t2n-native native futex wait 32 3729029 ops/s  | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+t2n-native native futex wait 48 2332497 ops/s  | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+t2n-native native futex wait 60 2121649 ops/s  | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+t2n-native native futex mutex 1 41120023 ops/s ok | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+t2n-native native futex mutex 8 8480803 ops/s ok | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+t2n-native native futex mutex 16 9243399 ops/s ok | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+t2n-native native futex mutex 32 8756400 ops/s ok | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+t2n-native native futex mutex 48 7895180 ops/s ok | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+t2n-native native futex mutex 60 6619000 ops/s ok | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+t2n-mmap1 native wis mmap1 60 168205 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+t2n-mmap2 native wis mmap2 60 198641 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+t2n-brk1 native wis brk1 60 411881 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+t2n-lock1 native wis lock1 60 5765791 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+t2n-fxMWRM native fxmark MWRM 60 258321.676855 works/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+t2n-fxMRDM native fxmark MRDM 60 3315782.225381 works/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+t2n-ap native apache single 60 31114.70 req/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+t2n-ap native apache default 0 140676.27 req/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+t2n-udp native udp shared 60 1667039 ops/s lost=0 | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+t2n-fxw native futex wait 60 2111933 ops/s  | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+t2n-fxm native futex mutex 60 7303706 ops/s ok | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 

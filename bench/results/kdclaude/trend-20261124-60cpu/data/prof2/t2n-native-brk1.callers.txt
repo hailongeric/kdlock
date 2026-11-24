@@ -1,0 +1,12 @@
+    82.46%  [k] osq_lock
+            |          
+             --82.30%--rwsem_down_write_slowpath
+                       down_write_killable
+                       __do_sys_brk
+                       __x64_sys_brk
+                       x64_sys_call
+                       do_syscall_64
+                       entry_SYSCALL_64_after_hwframe
+                       brk
+     0.26%  [k] native_queued_spin_lock_slowpath
+     0.26%  [k] rwsem_down_write_slowpath

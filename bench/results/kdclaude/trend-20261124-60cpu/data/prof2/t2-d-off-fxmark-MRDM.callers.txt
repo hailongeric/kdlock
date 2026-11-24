@@ -1,0 +1,15 @@
+    94.85%  [k] kd_wait_sleepable
+            |          
+             --94.74%--kd_down_write_slow
+                       kd_down_write
+                       do_file_open
+                       do_sys_openat2
+                       __x64_sys_openat
+                       x64_sys_call
+                       do_syscall_64
+                       entry_SYSCALL_64_after_hwframe
+     1.19%  [k] kd_rwsem_spin_for
+     0.03%  [k] kd_q_lock_slow
+     0.00%  [k] kd_mutex_sleep
+     0.00%  [k] kd_session
+     0.00%  [k] kd_q_lock_plain

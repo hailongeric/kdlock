@@ -1,0 +1,19 @@
+    94.01%  [k] native_queued_spin_lock_slowpath
+            |          
+             --93.97%--_raw_spin_lock
+                       |          
+                       |--50.23%--futex_wake
+                       |          do_futex
+                       |          __x64_sys_futex
+                       |          x64_sys_call
+                       |          do_syscall_64
+                       |          entry_SYSCALL_64_after_hwframe
+                       |          syscall
+                       |          
+                        --43.74%--futex_q_lock
+                                  futex_wait_setup
+                                  __futex_wait
+                                  futex_wait
+                                  do_futex
+                                  __x64_sys_futex
+                                  x64_sys_call

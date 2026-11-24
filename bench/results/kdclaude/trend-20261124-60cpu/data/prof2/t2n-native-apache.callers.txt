@@ -1,0 +1,4 @@
+     3.16%  [k] native_queued_spin_lock_slowpath
+     1.49%  [k] rwsem_down_write_slowpath
+     0.93%  [k] osq_lock
+     0.18%  [k] rwsem_down_read_slowpath

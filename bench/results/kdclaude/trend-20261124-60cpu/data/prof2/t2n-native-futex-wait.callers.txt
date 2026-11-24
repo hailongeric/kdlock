@@ -1,0 +1,10 @@
+    96.60%  [k] native_queued_spin_lock_slowpath
+            |          
+             --96.60%--_raw_spin_lock
+                       futex_q_lock
+                       futex_wait_setup
+                       __futex_wait
+                       futex_wait
+                       do_futex
+                       __x64_sys_futex
+                       x64_sys_call

@@ -1,0 +1,7 @@
+    91.22%  [k] kd_wait_spin
+            |          
+             --91.21%--syscall
+                       0
+     0.18%  [k] kd_session
+     0.02%  [k] kd_q_lock_slow
+     0.00%  [k] kd_q_lock_plain

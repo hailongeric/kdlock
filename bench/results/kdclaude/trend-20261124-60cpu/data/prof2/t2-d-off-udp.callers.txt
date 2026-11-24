@@ -1,0 +1,8 @@
+    74.74%  [k] kd_wait_spin
+            |
+            ---0x74bbfe6ac7c2
+               recv
+               worker
+               0
+     2.23%  [k] kd_q_lock_slow
+     0.56%  [k] kd_session
