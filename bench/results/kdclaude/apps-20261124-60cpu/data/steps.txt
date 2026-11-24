@@ -1,0 +1,14 @@
+mc1n start 7.0.0-38-kdnat22 17:13:45 | delegated 4970779851 handback 0 done_in_region 0 hb_region 0 hb_frontier 0 hb_user 0 hb_miss 0  | complaints 0
+mc1n-native cases 17:30:49 | delegated 4970779851 handback 0 done_in_region 0 hb_region 0 hb_frontier 0 hb_user 0 hb_miss 0  | complaints 0
+mc1n-native metis 17:32:48 | delegated 4970779851 handback 0 done_in_region 0 hb_region 0 hb_frontier 0 hb_user 0 hb_miss 0  | complaints 0
+MACRO_DONE 2026-11-24_17:32:48
+mc1 start 7.0.0-38-kdall41 17:34:23 | delegated 0 handback 0 done_in_region 0 hb_region 0 hb_frontier 0 hb_user 0 hb_miss 0  | complaints 0
+mc1-off cases 17:51:13 | delegated 0 handback 0 done_in_region 0 hb_region 0 hb_frontier 0 hb_user 0 hb_miss 0  | complaints 0
+mc1-off metis 17:53:06 | delegated 0 handback 0 done_in_region 0 hb_region 0 hb_frontier 0 hb_user 0 hb_miss 0  | complaints 0
+mc1-learn1 cases 18:01:44 | delegated 254744594 handback 390 done_in_region 0 hb_region 0 hb_frontier 0 hb_user 0 hb_miss 390  | complaints 0
+mc1-learn1 metis 18:02:18 | delegated 254744594 handback 912 done_in_region 0 hb_region 0 hb_frontier 0 hb_user 0 hb_miss 912  | complaints 0
+mc1-learn2 cases 18:10:54 | delegated 506941712 handback 912 done_in_region 0 hb_region 0 hb_frontier 0 hb_user 0 hb_miss 912  | complaints 0
+mc1-learn2 metis 18:11:28 | delegated 506941712 handback 1691 done_in_region 0 hb_region 0 hb_frontier 0 hb_user 0 hb_miss 1691  | complaints 0
+mc1-on cases 18:28:16 | delegated 853898131 handback 1691 done_in_region 0 hb_region 0 hb_frontier 0 hb_user 0 hb_miss 1691  | complaints 0
+mc1-on metis 18:30:26 | delegated 853898139 handback 2480 done_in_region 0 hb_region 0 hb_frontier 0 hb_user 0 hb_miss 2480  | complaints 0
+MACRO_DONE 2026-11-24_18:30:26

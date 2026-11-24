@@ -1,0 +1,18 @@
+    85.84%  [k] native_queued_spin_lock_slowpath
+            |          
+             --85.73%--_raw_spin_lock
+                       |          
+                       |--48.59%--futex_q_lock
+                       |          futex_wait_setup
+                       |          __futex_wait
+                       |          futex_wait
+                       |          do_futex
+                       |          
+                        --37.13%--futex_wake
+                                  do_futex
+                                  __x64_sys_futex
+                                  x64_sys_call
+                                  do_syscall_64
+     0.10%  [k] rwsem_spin_on_owner
+     0.05%  [k] osq_lock
+     0.01%  [k] rwsem_down_write_slowpath

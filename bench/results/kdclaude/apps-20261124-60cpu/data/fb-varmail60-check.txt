@@ -1,0 +1,19 @@
+run 1: 8 s,  | delegated 853898139 handback 2480 hb_frontier 0 hb_user 0 hb_miss 2480 | delegated 864533198 handback 2480 hb_frontier 0 hb_user 0 hb_miss 2480 
+run 2: 8 s,  | delegated 864533198 handback 2480 hb_frontier 0 hb_user 0 hb_miss 2480 | delegated 874846039 handback 2480 hb_frontier 0 hb_user 0 hb_miss 2480 
+run 3: 5 s,  | delegated 874846039 handback 2480 hb_frontier 0 hb_user 0 hb_miss 2480 | delegated 878600936 handback 2480 hb_frontier 0 hb_user 0 hb_miss 2480 
+run 4: 6 s,  | delegated 878600936 handback 2480 hb_frontier 0 hb_user 0 hb_miss 2480 | delegated 883462748 handback 2480 hb_frontier 0 hb_user 0 hb_miss 2480 
+run 5: 8 s,  | delegated 883462748 handback 2480 hb_frontier 0 hb_user 0 hb_miss 2480 | delegated 893812017 handback 2480 hb_frontier 0 hb_user 0 hb_miss 2480 
+run 6: 8 s,  | delegated 893812017 handback 2480 hb_frontier 0 hb_user 0 hb_miss 2480 | delegated 903430307 handback 2480 hb_frontier 0 hb_user 0 hb_miss 2480 
+FBC_DONE complaints 0
+0.002: Removing bigfileset tree (if exists)
+0.004: Pre-allocating directories in bigfileset tree
+0.004: Pre-allocating files in bigfileset tree
+0.013: Waiting for pre-allocation to finish (in case of a parallel pre-allocation)
+0.013: Population and pre-allocation of filesets completed
+0.013: Starting 1 filereader instances
+1.017: Running...
+5.592: WARNING! Run stopped early:
+                flowop createfile2-1 could not obtain a file. Please
+                reduce runtime, increase fileset entries ($nfiles), or switch modes.
+6.018: Run took 5 seconds...
+6.018: Shutting down processes
