@@ -1,0 +1,21 @@
+    85.83%  [k] kd_q_lock_slow
+            |          
+             --85.81%--kd_spin_lock_irqsave
+                       |          
+                       |--43.05%--sock_wfree
+                       |          loopback_xmit
+                       |          dev_hard_start_xmit
+                       |          __dev_queue_xmit
+                       |          ip_finish_output2
+                       |          __ip_finish_output
+                       |          ip_finish_output
+                       |          ip_output
+                       |          
+                        --42.76%--sock_def_readable
+                                  __udp_enqueue_schedule_skb
+                                  udp_queue_rcv_one_skb
+                                  udp_queue_rcv_skb
+                                  udp_unicast_rcv_skb
+                                  __udp4_lib_rcv
+                                  udp_rcv
+                                  ip_protocol_deliver_rcu
