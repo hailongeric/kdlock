@@ -83,10 +83,11 @@ call.
 * In delegation mode a contended caller of a delegable entry publishes its
   continuation and queues the same way; the queue head, once it holds the
   lock, serves the waiters behind it and then hands the head role on.
-* **A spinlock enters delegation mode only when its queue is deep and
-  holds a waiter of another NUMA node** (`kd_deleg_numa`, default 1;
-  ARCHITECTURE 7a). Within one node the plain lock is the native queued
-  spinlock and a combiner gains nothing over it.
+* **A spinlock enters delegation mode when its queue is deep**
+  (`kd_deleg_enter` waiters, `kd_deleg_streak` samples in a row), on one
+  node as across nodes (`kd_deleg_numa` default 0 since 2026-11-24, the
+  user's decision; with 1 it also needs a waiter of another NUMA node,
+  ARCHITECTURE 7a).
 * **The slow path does not load the lock word on entry.** The entry stub
   passes the value its failed fast path got, as the native slow path gets
   it, and a caller that saw a queue there does not look at the word a
@@ -531,8 +532,8 @@ sees neither effect.
 | `kd_handoff_running` (core param, 0644) | 1 | mutex handoff only to a parked waiter that is running; 0: also to a sleeping one |
 | `kd_mutex_woken` (core param, 0644) | 1 | mutex: a release does not wake a first parked waiter that is awake already (`KD_QF_WOKEN`); 0: the flag is no longer set, and every release with parked waiters wakes the first one |
 | `kd_adapt` (core param, 0644) | 1 | plain mode below the queue depths that follow; 0: always delegation mode |
-| `kd_deleg_enter` (core param, 0644) | 6 | spinlock: waiters behind a queue head that count as high contention (with one of another node, `kd_deleg_numa`) |
-| `kd_deleg_numa` (core param, 0644) | 1 | spinlock: ... and only if one of them is on another NUMA node than the queue head; 0: by depth alone |
+| `kd_deleg_enter` (core param, 0644) | 6 | spinlock: waiters behind a queue head that count as high contention (with `kd_deleg_numa` 1, one of them of another node) |
+| `kd_deleg_numa` (core param, 0644) | 0 | spinlock: 1: ... and only if one of them is on another NUMA node than the queue head (the default up to kdall38); 0: by depth alone |
 | `kd_deleg_enter_sleep` (core param, 0644) | 3 | the same for a mutex, and for the queue of rwsem and rwlock writers |
 | `kd_deleg_streak` (core param, 0644) | 3 | samples of high contention in a row (per lock, `kd_hot_note()`) before a spinlock or mutex switches to delegation mode and before rwsem and rwlock writers offer their sections; as many low samples in a row stop the writers again. Up to kdall29 the first deep sample switched, and rwsem and rwlock writers offered at any contention |
 | `kd_deleg_exit` (core param, 0644) | 2 | a session leaves delegation mode with fewer waiters queued behind it |

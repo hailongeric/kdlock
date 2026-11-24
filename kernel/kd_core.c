@@ -122,8 +122,11 @@ core_param(kd_deleg_streak, kd_deleg_streak, uint, 0644);
 unsigned int kd_deleg_exit __read_mostly = 2;
 core_param(kd_deleg_exit, kd_deleg_exit, uint, 0644);
 /*
- * Spin class: a deep queue switches the lock to delegation mode only if a
- * waiter of another NUMA node is among the waiters the queue head sampled.
+ * Spin class, kd_deleg_numa = 1: a deep queue switches the lock to
+ * delegation mode only if a waiter of another NUMA node is among the
+ * waiters the queue head sampled. Default 0 since 2026-11-24 (the user's
+ * decision): high contention (kd_deleg_enter waiters behind the queue head,
+ * kd_deleg_streak samples in a row) is enough, as for the other classes.
  * What a combiner saves a spinlock is the transfer of the lock's data from
  * holder to holder; within one node that costs about what the transfer of a
  * continuation costs, across nodes several times more. Measured on kdnat12
@@ -134,7 +137,7 @@ core_param(kd_deleg_exit, kd_deleg_exit, uint, 0644);
  * 1.39-1.56 where the plain lock is at 0.87-0.90
  * (bench/results/kdclaude/plain-20261119-64cpu). 0: by depth alone.
  */
-static bool kd_deleg_numa __read_mostly = true;
+static bool kd_deleg_numa __read_mostly;
 core_param(kd_deleg_numa, kd_deleg_numa, bool, 0644);
 
 /*

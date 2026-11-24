@@ -27,6 +27,11 @@
 #   apache    httpd 2.4.62 mpm_event, 64 KiB static page, wrk -t64 -c100
 #             -d10s (IntervalVM, SOSP'25): one server process with N
 #             threads, and the default configuration once per pass
+#   udp       bench/udp_shared.c (added 2026-11-24): N threads of one
+#             process, thread i on CPU i, each sending 16-byte datagrams to
+#             one shared loopback UDP socket and receiving from it; round
+#             trips per second over UDP_S seconds (default 10), datagrams
+#             lost in the extra field. Not in the default set.
 # One line per point is appended to /root/appgrid/runs.txt:
 #   TAG MODE BENCH VARIANT N VALUE UNIT [extra] | kd counters before | after
 # The counters are: delegated handback hb_frontier hb_miss offered plain
@@ -185,6 +190,16 @@ ap_run() {	# ap_run MPMCONF [THREADS]: start httpd, wrk, stop; prints req/s
 		pkill -9 -x httpd; sleep 1
 	fi
 }
+b_udp() {
+	local n s0 r U=$A/udp_shared S=/root/host_fs/kdlock/bench/udp_shared.c
+	[ $U -nt $S ] || gcc -O2 -Wall -pthread -o $U $S || return
+	for n in $WORKERS; do
+		s0=$(st)
+		r=$(timeout 120 $U -t $n -s ${UDP_S:-10} -b 16 2>&1)
+		line "udp shared $n $(echo "$r" | sed -n 's/^average://p') ops/s $(echo "$r" | sed -n 's/.*lost:\([0-9]*\).*/lost=\1/p') | $s0| $(st)"
+	done
+}
+
 b_apache() {
 	local n s0 r
 	for n in $WORKERS; do

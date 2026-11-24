@@ -1,0 +1,12 @@
+# Network lock users (2026-11-24).
+#
+# One UDP socket shared by the threads of a process (bench/udp_shared.c,
+# app_grid.sh "udp"): recv() takes the socket's reader-queue lock with
+# spin_lock_bh() in __skb_recv_udp() (and nests sk_receive_queue.lock when
+# it refills the reader queue). At 60 threads 93 % of all cycles wait there
+# (kdall38, plain mode); it is the only site the case requests.
+__skb_recv_udp
+# The receive-queue lock on the enqueue side (the sender's loopback softirq)
+# and the memory release on dequeue; contended far less.
+__udp_enqueue_schedule_skb
+udp_rmem_release

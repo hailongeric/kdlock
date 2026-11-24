@@ -524,9 +524,10 @@ continuation, which is more than the native lock pays.
   still waits for the holder so that the walk delays nobody). At
   `kd_deleg_enter` (spinlock, 5) or `kd_deleg_enter_sleep` (mutex, 3) the
   lock goes to delegation mode.
-* **A spinlock also needs a waiter of another NUMA node among the sampled
-  ones** (`kd_deleg_numa`, default 1; every queue node carries its CPU's
-  node). What a combiner saves a spinlock is the transfer of the lock's data
+* **Optionally, a spinlock also needs a waiter of another NUMA node among
+  the sampled ones** (`kd_deleg_numa` 1, the default up to kdall38; 0 since
+  2026-11-24 at the user's decision, so depth alone decides; every queue
+  node carries its CPU's node). What a combiner saves a spinlock is the transfer of the lock's data
   from holder to holder. Within one node that costs about as much as the
   transfer of a continuation, across nodes several times more. Against the
   native queued spinlock (kdnat12 and kdnat13, nano, daemon running,

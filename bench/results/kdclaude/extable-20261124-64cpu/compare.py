@@ -14,7 +14,7 @@ def load(path, tag):
         if len(p) < 6 or p[0] not in (tag + "-off", tag + "-on"):
             continue
         mode = p[0][len(tag) + 1:]
-        if len(p) >= 7 and p[2] in ("wis", "fxmark", "apache", "leveldb", "metis"):
+        if len(p) >= 7 and p[2] in ("wis", "fxmark", "apache", "leveldb", "metis", "udp"):
             case, n, val, u = p[2] + " " + p[3], p[4], p[5], p[6]
         else:
             case, n, val, u = p[2], p[3], p[4], p[5]
