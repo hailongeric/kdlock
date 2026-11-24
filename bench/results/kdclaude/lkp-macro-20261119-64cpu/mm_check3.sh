@@ -7,7 +7,7 @@ d() { python3 -c 'import sys
 a = dict(x.split("=") for x in sys.argv[1].split()); b = dict(x.split("=") for x in sys.argv[2].split())
 print(" ".join("%s+%d" % (k, int(b[k]) - int(a.get(k, 0))) for k in b if int(b[k]) != int(a.get(k, 0))))' "$1" "$2"; }
 rm -f /root/kds_test.json
-(cd /root/host_fs/kdlock/jit && setsid nohup /root/kdvenv/bin/python -u kd_daemon.py --state /root/kds_test.json --allow $1 -v > $O/kdd-mmcheck3.log 2>&1 < /dev/null &)
+(cd /root/host_fs/kdlock/jit || exit 1; setsid nohup /root/kdvenv/bin/python -u kd_daemon.py --state /root/kds_test.json --allow $1 -v > $O/kdd-mmcheck3.log 2>&1 < /dev/null &)
 sleep 10
 for r in 1 2 3 4 5 6; do
 	a=$(c); v=$(cd $T && timeout 60 setarch linux64 -R ./build/mmap1_threads -t 16 -s 6 -n 32 | grep "^average:" | cut -d: -f2); echo "$(date +%T) run $r mmap1 16: $v | $(d "$a" "$(c)")"

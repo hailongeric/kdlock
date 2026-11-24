@@ -9,7 +9,7 @@ perf probe -d "probe:wake_up_new_task*" > /dev/null 2>&1
 perf probe -a 'wake_up_new_task mode=+0xd28(%di):s32 filter=+0xd30(%di):x64' > /dev/null 2>&1 || { echo "no probe"; exit 1; }
 if [ $M = on ]; then
 	for a in api torture mm lkp; do cat $AL/$a.txt; done > $O/tmp/on.allow
-	(cd /root/host_fs/kdlock/jit && setsid nohup /root/kdvenv/bin/python -u kd_daemon.py --state /root/kds_secc.json --allow $O/tmp/on.allow -v > $O/kdd-secc-probe.log 2>&1 < /dev/null &)
+	(cd /root/host_fs/kdlock/jit || exit 1; setsid nohup /root/kdvenv/bin/python -u kd_daemon.py --state /root/kds_secc.json --allow $O/tmp/on.allow -v > $O/kdd-secc-probe.log 2>&1 < /dev/null &)
 	sleep 25
 fi
 s0=$(dmesg | grep -c "fatal signal 31"); d0=$(awk '$1=="delegated" {print $2}' /sys/kernel/debug/kdlock_stats)

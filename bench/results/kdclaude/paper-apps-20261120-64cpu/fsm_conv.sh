@@ -11,7 +11,7 @@ fsm() { mkdir -p $M; mountpoint -q $M && umount $M; mount -t tmpfs -o size=8G tm
 	(cd /root && timeout 300 $B/fs_mark/fs_mark -d $M/one -t $1 -n 4000 -s 0 -L 4 -S 0 2>&1 | awk '/^Average Files\/sec:/ {print $3}')
 	cd /; umount $M; }
 for a in api torture mm lkp; do cat $AL/$a.txt; done > $O/tmp/conv.allow
-(cd /root/host_fs/kdlock/jit && setsid nohup /root/kdvenv/bin/python -u kd_daemon.py --state /root/kds_paper.json --allow $O/tmp/conv.allow -v > $O/kdd-$TAG.log 2>&1 < /dev/null &)
+(cd /root/host_fs/kdlock/jit || exit 1; setsid nohup /root/kdvenv/bin/python -u kd_daemon.py --state /root/kds_paper.json --allow $O/tmp/conv.allow -v > $O/kdd-$TAG.log 2>&1 < /dev/null &)
 sleep 60
 z=0
 for i in $(seq 60); do

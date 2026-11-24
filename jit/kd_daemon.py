@@ -360,6 +360,13 @@ class Daemon:
             for addr, why in image.pcpu_frontiers:
                 print("site %#x: per-CPU frontier at %s: %s" %
                       (site, self._where(addr), why))
+        if self.args.image_map:
+            # Where each image is and which source instruction each of its
+            # addresses copies, for profiles (bench/vm/ksample_report.py).
+            with open(self.args.image_map, "a") as f:
+                f.write(json.dumps({"site": site, "base": base, "size": len(text),
+                                    "hot": image.hot_size(), "t": time.time(),
+                                    "map": image.source_map(base)}) + "\n")
         if self.args.gs_report:
             # What per-CPU data the image can touch (Translator.gs_report()),
             # one JSON line per build; the last line of a site is its image.
@@ -444,6 +451,9 @@ def main():
     ap.add_argument("--no-enable", dest="enable", action="store_false",
                     help="do not switch delegation on at start / off at exit")
     ap.add_argument("-v", "--verbose", action="store_true")
+    ap.add_argument("--image-map", default=os.environ.get("KD_IMAGE_MAP"),
+                    help="append to this file, per image published, its address and "
+                         "the source instruction of each of its offsets (or $KD_IMAGE_MAP)")
     ap.add_argument("--gs-report", help="append to this file, per image built, the "
                     "per-CPU (%%gs) data it can touch: symbol, class (origin: redirected "
                     "to the origin; cpu: identity and preempt count; executor: the "

@@ -10,7 +10,7 @@ TAG=${1:?tag}
 S=$(cd "$(dirname "$0")" && pwd)
 ST=/root/kds_da.json L=/root/da/kdd-$TAG.log
 n=$(python3 -c "import json; print(len(json.load(open('$ST'))['sites']))")
-(cd /root/host_fs/kdlock/jit && setsid nohup /root/kdvenv/bin/python -u kd_daemon.py --state $ST \
+(cd /root/host_fs/kdlock/jit || exit 1; setsid nohup /root/kdvenv/bin/python -u kd_daemon.py --state $ST \
 	--allow /root/allow_da.txt -v > $L 2>&1 < /dev/null & echo $! > /root/da/kdd.pid)
 for i in $(seq 300); do [ $(grep -c "instructions," $L) -ge $n ] && break; sleep 1; done
 echo "$TAG: $n sites, $(grep -c "instructions," $L) published after $i s" >> /root/da/$TAG.done

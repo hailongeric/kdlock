@@ -5,7 +5,7 @@ B=/root/lkpbench/stress-ng/stress-ng; O=/root/lkpres
 sysctl -q kernel.print-fatal-signals=1; ulimit -c 0
 mkdir -p /root/lkpsng; mountpoint -q /root/lkpsng || mount -t tmpfs -o size=8G tmpfs /root/lkpsng
 rm -f /root/kds_secc.json
-(cd /root/host_fs/kdlock/jit && setsid nohup /root/kdvenv/bin/python -u kd_daemon.py --state /root/kds_secc.json --allow $O/tmp/secc-B.allow -v > $O/kdd-secc-T.log 2>&1 < /dev/null &)
+(cd /root/host_fs/kdlock/jit || exit 1; setsid nohup /root/kdvenv/bin/python -u kd_daemon.py --state /root/kds_secc.json --allow $O/tmp/secc-B.allow -v > $O/kdd-secc-T.log 2>&1 < /dev/null &)
 sleep 10
 s0=$(dmesg | grep -c "fatal signal 31")
 for i in $(seq 40); do

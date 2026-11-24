@@ -22,7 +22,7 @@ for i in 1 2; do
 done
 L=$O/kdd-$TAG.log
 n=$(python3 -c "import json; print(len(json.load(open('$KD_STATE'))['sites']))")
-(cd /root/host_fs/kdlock/jit && setsid nohup /root/kdvenv/bin/python -u kd_daemon.py --state $KD_STATE \
+(cd /root/host_fs/kdlock/jit || exit 1; setsid nohup /root/kdvenv/bin/python -u kd_daemon.py --state $KD_STATE \
 	--allow $KD_ALLOW -v > $L 2>&1 < /dev/null & echo $! > $O/kdd.pid)
 for i in $(seq 400); do [ $(grep -c "instructions," $L) -ge $n ] && break; sleep 1; done
 echo "$TAG: $n sites, $(grep -c "instructions," $L) published after $i s" >> $O/$TAG.done

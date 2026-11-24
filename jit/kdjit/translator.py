@@ -1919,4 +1919,22 @@ class Image:
         text, labels = self.asm.link(base)
         self.ex_entries = [(labels[insn] - base, labels[fix] - base, orig)
                            for orig, insn, fix in self.ex]
+        self.labels = labels
         return text, labels[_loc(self.site)] - base
+
+    def source_map(self, base):
+        """(image offset, source address) of every copied instruction, by
+        offset, after link(): an address in the image belongs to the last
+        source instruction at or below it (guards and exit stubs to the one
+        they serve or follow)."""
+        out = []
+        for name, addr in self.labels.items():
+            if name.startswith("loc_"):
+                out.append((addr - base, int(name[4:], 16)))
+        out.sort()
+        return out
+
+    def hot_size(self):
+        """Bytes of the hot section; the cold one (exit stubs, landing pads,
+        return pads) follows it."""
+        return sum(size for size, _ in self.asm.sec[0])

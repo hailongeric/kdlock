@@ -11,7 +11,7 @@ sysctl -q kernel.print-fatal-signals=1; ulimit -c 0
 mkdir -p /root/lkpsng; mountpoint -q /root/lkpsng || mount -t tmpfs -o size=8G tmpfs /root/lkpsng
 for a in api torture mm lkp; do cat $AL/$a.txt; done > $O/tmp/on.allow
 rm -f /root/kds_secc.json $O/gs-secc.jsonl
-(cd /root/host_fs/kdlock/jit && setsid nohup /root/kdvenv/bin/python -u kd_daemon.py --state /root/kds_secc.json --allow $O/tmp/on.allow -v --gs-report $O/gs-secc.jsonl > $O/kdd-secc-gs.log 2>&1 < /dev/null &)
+(cd /root/host_fs/kdlock/jit || exit 1; setsid nohup /root/kdvenv/bin/python -u kd_daemon.py --state /root/kds_secc.json --allow $O/tmp/on.allow -v --gs-report $O/gs-secc.jsonl > $O/kdd-secc-gs.log 2>&1 < /dev/null &)
 sleep 10
 for i in $(seq ${RUNS:-36}); do
 	s0=$(dmesg | grep -c "fatal signal 31"); a=$(c)

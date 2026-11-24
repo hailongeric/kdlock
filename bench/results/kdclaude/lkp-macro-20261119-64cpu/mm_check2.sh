@@ -5,7 +5,7 @@ c() { awk -v k=" $K " 'index(k, " " $1 " ") {printf "%s=%s ", $1, $2}' /sys/kern
 d() { python3 -c 'import sys
 a = dict(x.split("=") for x in sys.argv[1].split()); b = dict(x.split("=") for x in sys.argv[2].split())
 print(" ".join("%s+%d" % (k, int(b[k]) - int(a.get(k, 0))) for k in b if int(b[k]) != int(a.get(k, 0))))' "$1" "$2"; }
-(cd /root/host_fs/kdlock/jit && setsid nohup /root/kdvenv/bin/python -u kd_daemon.py --state /root/kds_lkp.json --allow ${ALLOWF:-$O/tmp/on.allow} -v > $O/kdd-mmcheck2.log 2>&1 < /dev/null &)
+(cd /root/host_fs/kdlock/jit || exit 1; setsid nohup /root/kdvenv/bin/python -u kd_daemon.py --state /root/kds_lkp.json --allow ${ALLOWF:-$O/tmp/on.allow} -v > $O/kdd-mmcheck2.log 2>&1 < /dev/null &)
 sleep 20
 a=$(c); v=$(cd $O/tmp && timeout 60 $W/mmap1_threads -t 64 -s 6 | grep "^average:" | cut -d: -f2); echo "upstream mmap1 64: $v | $(d "$a" "$(c)")"
 a=$(c); v=$(cd $T && timeout 60 setarch linux64 -R ./build/mmap1_threads -t 60 -s 6 -n 32 | grep "^average:" | cut -d: -f2); echo "tclocks mmap1 60: $v | $(d "$a" "$(c)")"

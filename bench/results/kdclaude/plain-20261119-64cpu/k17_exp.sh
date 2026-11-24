@@ -28,7 +28,7 @@ rm -f /root/kds_nomunmap.json
 export KD_ALLOW=/root/allow_nomunmap.txt KD_STATE=/root/kds_nomunmap.json
 WORKERS="8 32" bash $V/ivm_apps.sh on i5nm-learn leveldb > $O/i5nm-learn.out 2>&1
 WORKERS="4 8 16 32 60" bash $V/ivm_apps.sh on i5nm leveldb > $O/i5nm-on.out 2>&1
-(cd /root/host_fs/kdlock/jit && setsid nohup /root/kdvenv/bin/python -u kd_daemon.py --state $KD_STATE --allow $KD_ALLOW -v > $O/kdd-k17nm.log 2>&1 < /dev/null & echo $! > /root/kdd_nm.pid)
+(cd /root/host_fs/kdlock/jit || exit 1; setsid nohup /root/kdvenv/bin/python -u kd_daemon.py --state $KD_STATE --allow $KD_ALLOW -v > $O/kdd-k17nm.log 2>&1 < /dev/null & echo $! > /root/kdd_nm.pid)
 sleep 10
 WORKERS="8 32 60" bash $D/app_grid.sh off k17nm-learn wis apache > /root/appgrid/k17nm-learn.out 2>&1
 WORKERS="4 16 32 48 60" bash $D/app_grid.sh off k17nm wis apache > /root/appgrid/k17nm.out 2>&1

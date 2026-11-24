@@ -11,7 +11,7 @@ run() {
 run "$(uname -r) no daemon"
 if [ -r /dev/kdlock ] && uname -r | grep -q kdall; then
 	for a in api torture mm lkp; do cat $AL/$a.txt; done > $O/tmp/on.allow
-	(cd /root/host_fs/kdlock/jit && setsid nohup /root/kdvenv/bin/python -u kd_daemon.py --state /root/kds_secc.json --allow $O/tmp/on.allow -v > $O/kdd-secc-ends.log 2>&1 < /dev/null &)
+	(cd /root/host_fs/kdlock/jit || exit 1; setsid nohup /root/kdvenv/bin/python -u kd_daemon.py --state /root/kds_secc.json --allow $O/tmp/on.allow -v > $O/kdd-secc-ends.log 2>&1 < /dev/null &)
 	sleep 25
 	run "$(uname -r) daemon"
 	P=$(ps -e -o pid,cmd | awk '/[k]d_daemon.py/ {print $1}' | head -1); kill -INT $P; for j in $(seq 120); do kill -0 $P 2>/dev/null || break; sleep 1; done
