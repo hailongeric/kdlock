@@ -123,6 +123,19 @@ core_param(kd_deleg_streak, kd_deleg_streak, uint, 0644);
 unsigned int kd_deleg_exit __read_mostly = 2;
 core_param(kd_deleg_exit, kd_deleg_exit, uint, 0644);
 /*
+ * Re-entry of a lock that delegated a moment ago (ms; 0: off). A spinlock's
+ * mode lives in its holder's lock byte, so a queue that drains completely
+ * returns the lock to plain mode, and the next contended stretch would
+ * again need kd_deleg_streak deep samples in a row. A lock that is still
+ * hot (it entered delegation and has not had kd_deleg_streak shallow
+ * samples in a row since) and had a deep sample within this time enters
+ * again on its first deep sample. SQLite readers at 32-60 processes
+ * (bench/results/kdclaude/analysis-20261125-60cpu) leave and re-enter
+ * delegation on the file-lock list some 3 500 times a second.
+ */
+unsigned int kd_deleg_rehot __read_mostly = 10;
+core_param(kd_deleg_rehot, kd_deleg_rehot, uint, 0644);
+/*
  * Spin class, kd_deleg_numa = 1: a deep queue switches the lock to
  * delegation mode only if a waiter of another NUMA node is among the
  * waiters the queue head sampled. Default 0 since 2026-11-24 (the user's
@@ -1149,12 +1162,15 @@ static struct kd_hot {
 	u8		high;
 	u8		low;
 	bool		hot;
+	u32		last;		/* jiffies of the last deep sample */
 } kd_hots[1 << KD_HOT_BITS];
 
 /*
  * One sample of @lock's queue, deep (@high) or not. Returns true when it
  * is the kd_deleg_streak-th deep one in a row; the lock stays hot from
- * then until as many shallow samples in a row.
+ * then until as many shallow samples in a row. A deep sample of a lock that
+ * is still hot, within kd_deleg_rehot ms of its previous deep sample,
+ * returns true at once.
  */
 static bool kd_hot_note(const void *lock, bool high)
 {
@@ -1169,9 +1185,13 @@ static bool kd_hot_note(const void *lock, bool high)
 	}
 	if (high) {
 		u8 n = READ_ONCE(e->high) + 1;
+		u32 now = (u32)jiffies, rehot = READ_ONCE(kd_deleg_rehot);
+		bool again = rehot && READ_ONCE(e->hot) &&
+			     now - READ_ONCE(e->last) <= msecs_to_jiffies(rehot);
 
 		WRITE_ONCE(e->low, 0);
-		if (n < need) {
+		WRITE_ONCE(e->last, now);
+		if (n < need && !again) {
 			WRITE_ONCE(e->high, n);
 			return false;
 		}
