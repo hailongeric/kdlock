@@ -538,6 +538,7 @@ sees neither effect.
 | `kd_deleg_enter_sleep` (core param, 0644) | 3 | the same for a mutex, and for the queue of rwsem and rwlock writers |
 | `kd_deleg_streak` (core param, 0644) | 3 | samples of high contention in a row (per lock, `kd_hot_note()`) before a spinlock or mutex switches to delegation mode and before rwsem and rwlock writers offer their sections; as many low samples in a row stop the writers again. Up to kdall29 the first deep sample switched, and rwsem and rwlock writers offered at any contention |
 | `kd_deleg_exit` (core param, 0644) | 2 | a session leaves delegation mode with fewer waiters queued behind it |
+| `kd_deleg_rehot` (core param, 0644) | 10 | ms: a spinlock or mutex that is still hot (entered delegation, not yet `kd_deleg_streak` shallow samples in a row since) and had a deep sample within this time re-enters delegation on its first deep sample; 0: always `kd_deleg_streak` samples. A spinlock's mode lives in its holder's lock byte and is lost whenever its queue drains (SQLite readers: about 3 500 re-entries a second at 60 processes; `bench/results/kdclaude/analysis-20261125-60cpu/`). Since kdall42 |
 | `kd_xchg` (core param, 0644) | 1 | role exchange after a handback: 0 never, 1 mutex and rwsem writer, 2 every family |
 | `KD_PROBE_PERIOD` / `KD_VOTE_PERIOD` | 128 / 32 | contended acquisitions per depth sample in plain mode / sections per sample in a session |
 | `KD_MAX_NODES` | 4 | queue nodes per CPU and class |

@@ -574,6 +574,10 @@ continuation, which is more than the native lock pays.
   (the daemon is asked only from delegation mode). The per-lock counts live
   in a small table by lock address; a collision resets them (later, never
   earlier).
+* **Quick re-entry** (`kd_deleg_rehot`, ms): a spinlock's mode is in its
+  holder's lock byte, so a queue that drains completely leaves the lock in
+  plain mode. A lock that is still hot and had a deep sample within that
+  time re-enters on its first deep sample instead of three.
 * `kd_adapt=0` keeps every lock in delegation mode.
 
 The thresholds were chosen by A/B in one boot. The break-even depth really
