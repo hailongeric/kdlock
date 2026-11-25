@@ -1,5 +1,20 @@
 # Why kd is ahead of TCLock in nano, why some applications gain and others do not (2026-11-25, 60 CPUs)
 
+**Summary.** (1) In nano, kd and TCLock both keep the protected data in
+the combiner's cache; kd's handover costs about 105 ns per section against
+TCLock's 260 (spinlock), because TCLock's combiner moves each waiter's
+context through a chain of dependent remote misses and kd prefetches it a
+section ahead. (2) Applications gain when one delegable lock with shared
+data serialises them (SQLite 3.2-3.4x native, MRDM 1.4x); MWRM, MWUM,
+Apache and LevelDB do not (per-caller data, no dominant lock, or sections
+the copy cannot run). (3) kdall42 lets a lock that delegated a moment ago
+re-enter delegation on its first deep sample: SQLite +7-23 % at 16-48
+processes, lock1 +8-12 % at 16-32, nano spin lists +13-51 % at 8-32
+workers (kd now ahead of TCLock at 8 workers too), nothing worse
+elsewhere; correctness clean. (4) Of the further applications screened
+(PostgreSQL connection storms, xargs, ripgrep, Caddy, FxMark MWCM, MWUM,
+DWOM, MRPM) none is bound by a lock that delegation can speed up.
+
 User request (2026-11-25): analyse the nano benchmark and SQLite, Apache,
 LevelDB and FxMark: why the nano benchmark beats TCLock, why some
 applications gain and others do not; improve what delegation can reach;
@@ -67,11 +82,15 @@ waiter.
 ### 1.3 Where TCLock or Native are ahead
 
 * **8 workers, spin with 4-8 nodes and rwlock writers** (TCLock 1.1-1.5x
-  kd): kd enters delegation only after 3 samples in a row with 6 waiters
-  queued (the entry rule; below it the lock runs the native algorithm). At 8
-  workers the queue is often shorter: kd delegated 56-59 % of the spin
-  sections and none of the rwlock writers' (`data/p1.jsonl`). TCLock combines
-  whenever there is a successor.
+  kd on kdall41/kdnat22): kd enters delegation only after 3 samples in a
+  row with 6 waiters queued (the entry rule; below it the lock runs the
+  native algorithm). At 8 workers the queue is often shorter, and drains
+  now and then, which returns a spinlock to plain mode: kd delegated
+  46-69 % of the spin sections and none of the rwlock writers'
+  (`data/p1.jsonl`, `data/nr1.jsonl`). TCLock combines whenever there is a
+  successor. With kdall42's quick re-entry kd is ahead at 8 workers too
+  (section 5); below 8 workers (4-6) it still does not delegate and
+  TCLock leads on the 8-node spin list (0.54-0.68x).
 * **rcuht rwsem/rwlock with readers** (1 % and 20 % writes, kd 0.9-1.3x
   TCLock): kd does not delegate readers; TCLock's AQS reader admission is as
   good as kd's.
@@ -276,3 +295,66 @@ h1) alternating, 10 s per point (`data/f1.txt`):
   delegated 246 points each, 0 failed; locktorture ww_mutex, mutex and
   rwsem 2 runs each SUCCESS; test-ww_mutex passed; mm_stress 16/32/64 ok;
   0 kernel complaints; per-CPU lock bytes 0 of 64 after every step.
+
+## 5. Nano with the quick re-entry (kdnat23, `nano_rehot.sh` nr1)
+
+kdnat23 = native twin of kdall42 (CONFIG_KDLOCK_ALL off, stats on,
+`virt_spin_lock_key` 0). Per point: Native and TCLock once, kd with
+`kd_deleg_rehot` 10 and 0 twice each in alternating order; 2 s per run
+after 1 s warm-up; every data oracle passed (168 runs), no kernel
+complaint (`data/nr1.jsonl`). Mops/s, kd as the mean of its two runs:
+
+| profile | N | Native | TCLock | kd, rehot 0 | kd, rehot 10 | 10 / 0 | kd (10) / TCLock | share delegated, 0 -> 10 |
+|---|---|---|---|---|---|---|---|---|
+| spin, list of 4 | 4 | 2.85 | 2.93 | 2.64 | 2.74 | 1.04 | 0.93 | 0 -> 0 |
+| | 6 | 2.79 | 3.07 | 2.77 | 2.62 | 0.95 | 0.85 | 0 -> 0 |
+| | 8 | 2.75 | 3.54 | 3.45 | 4.77 | **1.38** | **1.35** | 0.46 -> 0.81 |
+| | 12 | 2.79 | 3.59 | 5.59 | 6.42 | **1.15** | 1.78 | 0.86 -> 0.96 |
+| | 16 | 2.78 | 3.50 | 6.12 | 6.42 | 1.05 | 1.84 | 0.90 -> 0.97 |
+| | 32 | 2.76 | 3.47 | 6.08 | 6.86 | **1.13** | 1.98 | 0.87 -> 0.96 |
+| | 60 | 1.89 | 3.49 | 9.29 | 9.28 | 1.00 | 2.66 | 1.00 -> 1.00 |
+| spin, list of 8 | 4 | 1.59 | 2.22 | 1.49 | 1.50 | 1.01 | 0.68 | 0 -> 0 |
+| | 6 | 1.58 | 2.94 | 1.49 | 1.58 | 1.06 | 0.54 | 0 -> 0 |
+| | 8 | 1.52 | 3.33 | 3.14 | 4.74 | **1.51** | **1.42** | 0.69 -> 0.89 |
+| | 12 | 1.61 | 3.44 | 5.95 | 6.97 | **1.17** | 2.02 | 0.91 -> 0.97 |
+| | 16 | 1.56 | 3.45 | 5.14 | 6.55 | **1.27** | 1.90 | 0.88 -> 0.96 |
+| | 32 | 1.55 | 3.42 | 6.05 | 7.04 | **1.16** | 2.06 | 0.93 -> 0.97 |
+| | 60 | 1.02 | 3.41 | 9.63 | 9.64 | 1.00 | 2.83 | 1.00 -> 1.00 |
+| mutex, list of 8 | 4 | 1.40 | 1.65 | 1.50 | 1.41 | 0.94 | 0.85 | 0 -> 0 |
+| | 6 | 1.35 | 2.41 | 1.90 | 2.40 | **1.26** | 0.99 | 0.43 -> 0.70 |
+| | 8 | 1.45 | 2.78 | 4.43 | 4.47 | 1.01 | 1.61 | 0.99 -> 1.00 |
+| | 16 | 1.39 | 2.79 | 4.39 | 4.86 | 1.11 | 1.74 | 1.00 -> 1.00 |
+| | 32 | 1.40 | 2.97 | 4.37 | 4.72 | 1.08 | 1.59 | 1.00 -> 1.00 |
+| | 60 | 0.94 | 2.73 | 4.49 | 4.50 | 1.00 | 1.65 | 1.00 -> 1.00 |
+| spin, rcuht | 4 | 3.32 | 2.46 | 3.91 | 3.84 | 0.98 | 1.56 | 0 -> 0 |
+| | 8 | 3.11 | 4.07 | 5.12 | 5.79 | **1.13** | 1.42 | 0.84 -> 0.94 |
+| | 16 | 2.93 | 4.12 | 7.86 | 7.88 | 1.00 | 1.91 | 1.00 -> 1.00 |
+| | 60 | 1.69 | 2.80 | 5.90 | 5.91 | 1.00 | 2.11 | 1.00 -> 1.00 |
+
+(mutex at 12 and rcuht at 6, 12, 32: 1.00-1.01, in `data/nr1.jsonl`.)
+
+* At 8 workers kd is now ahead of TCLock on every profile (1.35-1.61x);
+  with rehot 0 it was behind on the spin lists (0.94-0.97x), as in nl2.
+* Where the queue sometimes drains (8-32 workers) the share of sections
+  delegated rises from 46-93 % to 81-97 %, and the rate by 5-51 %. At 60
+  workers the lock never leaves delegation and nothing changes.
+* Below 8 workers kd does not delegate at all (the entry depth of 6
+  waiters), runs Native's rate, and TCLock leads on the 8-node spin list
+  (0.54-0.68x). Entering at a smaller depth would need to know the section
+  length: with one cache line in the section, delegation at 3-4 waiters
+  loses 2-3 % to the plain lock (LOCKS.md, `kd_deleg_enter`); with eight
+  lines TCLock's lead at 4-6 workers suggests it would gain. Open.
+
+## Files
+
+| file | content |
+|---|---|
+| `nano_pmu.sh`, `data/p1.jsonl`, `data/prof-p1/` | nano with hardware counters (not usable, section 1.4) and profiles at 60 |
+| `newapps.sh`, `data/n1-runs.txt`, `data/prof-n1/` | first screening, native (PostgreSQL -C; the MariaDB and FxMark parts failed, section 3) |
+| `newapps2.sh`, `na2_on.sh`, `data/a2-runs.txt`, `data/prof-a2/` | second screening, kdall41 kd off / on |
+| `sq_dive.sh`, `data/d1.txt` | SQLite with delegation: counters, mode rules, NUMA order |
+| `sq_ab2.sh`, `data/q2*.txt` | SQLite kd off call graphs; entry rule A/B |
+| `rehot_ab.sh`, `data/h1.txt` | kdall42: quick re-entry against none |
+| `fx_ab.sh`, `data/f1.txt` | kdall42: kd off against kd on (MWUM, MWRM, SQLite) |
+| `data/k42-correctness.txt` | kdall42 correctness checks |
+| `nano_rehot.sh`, `data/nr1.jsonl`, `data/nr1.txt` | kdnat23: nano with and without the quick re-entry, Native, TCLock |

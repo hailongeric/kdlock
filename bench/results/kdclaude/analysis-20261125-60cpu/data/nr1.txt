@@ -1,0 +1,2 @@
+nr1 start 7.0.0-38-kdnat23 20:13:09
+NR_DONE nr1 20:22:54 complaints 0 daemon left 0

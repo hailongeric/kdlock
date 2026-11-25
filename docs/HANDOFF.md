@@ -174,7 +174,12 @@ result READMEs it points to are the maintained record.
    (`kd_deleg_rehot`, commit 22282c80): a spinlock loses its mode whenever
    its queue drains; a lock that delegated within 10 ms now re-enters on its
    first deep sample. SQLite readers +7-23 % at 16-48 processes, lock1
-   +8-12 % at 16-32, the other delegated cases unchanged (in-boot A/B).
+   +8-12 % at 16-32, the other delegated cases unchanged (in-boot A/B);
+   nano spin lists +13-51 % at 8-32 workers on the native twin `kdnat23`
+   (kd now ahead of TCLock at 8 workers). Open: below 8 workers kd does not
+   delegate (entry depth 6) and TCLock leads on 8-node lists; FxMark MWUM
+   and MWRM delegate but lose 3-13 % (long sections on the caller's own
+   entries).
    Analysis of nano against TCLock, of the applications, and a screening
    of further applications: `bench/results/kdclaude/analysis-20261125-60cpu/`.
    Guest packages added with apt at the user's permission (same procedure
