@@ -1,0 +1,40 @@
+samples 135967, lost records 0
+| node | samples | copy | combining | wait | kernel | user |
+|---|---|---|---|---|---|---|
+| 0 | 71220 | 0.0 % | 6.6 % | 5.7 % | 45.6 % | 42.1 % |
+| 1 | 64747 | 0.0 % | 6.3 % | 5.0 % | 46.7 % | 42.0 % |
+
+copy samples 0: page allocator 0 (0 %), slab 0 (0 %), other 0 (0 %), stubs 0 (0 %)
+
+| share | function |
+|---|---|
+| 42.06 % | [user] |
+| 4.64 % | __inet_hash_connect |
+| 4.52 % | kd_q_lock_slow |
+| 3.20 % | kd_spin_lock |
+| 3.17 % | pvclock_clocksource_read_nowd |
+| 2.46 % | kd_spin_lock_bh |
+| 1.31 % | __inet_check_established |
+| 0.68 % | pv_native_safe_halt |
+| 0.65 % | kd_arch_spin_lock |
+| 0.65 % | __slab_free |
+| 0.61 % | do_syscall_64 |
+| 0.58 % | lapic_next_deadline |
+| 0.54 % | entry_SYSCALL_64 |
+| 0.52 % | __inet_lookup_established |
+| 0.51 % | fdget |
+| 0.51 % | __memcg_slab_free_hook |
+| 0.49 % | kd_wait_sleepable |
+| 0.48 % | clear_bhb_loop |
+| 0.48 % | kd_spin_lock_irqsave |
+| 0.47 % | ktime_get |
+| 0.44 % | asm_sysvec_apic_timer_interrupt |
+| 0.44 % | tcp_twsk_unique |
+| 0.43 % | kmem_cache_free |
+| 0.43 % | __local_bh_enable_ip |
+| 0.42 % | do_epoll_ctl |
+| 0.40 % | __tcp_transmit_skb |
+| 0.39 % | __refill_objects_node |
+| 0.32 % | __rcu_read_lock |
+| 0.31 % | tcp_ack |
+| 0.31 % | kd_wait_spin |

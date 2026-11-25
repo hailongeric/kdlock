@@ -1,0 +1,40 @@
+samples 241783, lost records 0
+| node | samples | copy | combining | wait | kernel | user |
+|---|---|---|---|---|---|---|
+| 0 | 128083 | 0.0 % | 0.0 % | 0.0 % | 2.6 % | 97.4 % |
+| 1 | 113700 | 0.0 % | 0.0 % | 0.0 % | 1.7 % | 98.3 % |
+
+copy samples 0: page allocator 0 (0 %), slab 0 (0 %), other 0 (0 %), stubs 0 (0 %)
+
+| share | function |
+|---|---|
+| 97.80 % | [user] |
+| 0.12 % | asm_exc_page_fault |
+| 0.08 % | lapic_next_deadline |
+| 0.08 % | update_cfs_group |
+| 0.06 % | sync_regs |
+| 0.05 % | kd_arch_spin_lock |
+| 0.05 % | pvclock_clocksource_read_nowd |
+| 0.05 % | aa_dfa_leftmatch |
+| 0.05 % | task_tick_fair |
+| 0.05 % | pv_native_safe_halt |
+| 0.05 % | asm_sysvec_apic_timer_interrupt |
+| 0.04 % | next_uptodate_folio |
+| 0.03 % | copy_mc_enhanced_fast_string |
+| 0.03 % | asm_sysvec_call_function_single |
+| 0.03 % | unmap_page_range |
+| 0.02 % | mas_walk |
+| 0.02 % | native_apic_msr_eoi |
+| 0.02 % | __intel_pmu_enable_all.isra.0 |
+| 0.02 % | intel_pmu_disable_all |
+| 0.02 % | kd_spin_lock |
+| 0.02 % | folio_add_file_rmap_ptes |
+| 0.02 % | filemap_map_pages |
+| 0.02 % | folios_put_refs |
+| 0.02 % | __rcu_read_lock |
+| 0.02 % | update_sd_lb_stats.constprop.0 |
+| 0.01 % | folio_remove_rmap_ptes |
+| 0.01 % | get_jiffies_update |
+| 0.01 % | filemap_get_entry |
+| 0.01 % | kd_q_lock_plain |
+| 0.01 % | kernel_init_pages |

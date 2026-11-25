@@ -1,0 +1,40 @@
+samples 40493, lost records 0
+| node | samples | copy | combining | wait | kernel | user |
+|---|---|---|---|---|---|---|
+| 0 | 19522 | 0.0 % | 0.5 % | 94.9 % | 4.3 % | 0.3 % |
+| 1 | 20971 | 0.0 % | 0.4 % | 76.5 % | 4.1 % | 19.0 % |
+
+copy samples 0: page allocator 0 (0 %), slab 0 (0 %), other 0 (0 %), stubs 0 (0 %)
+
+| share | function |
+|---|---|
+| 42.17 % | kd_wait_sleepable |
+| 42.07 % | kd_rw_era_wait |
+| 9.98 % | [user] |
+| 0.96 % | kd_rwsem_spin_for |
+| 0.69 % | pvclock_clocksource_read_nowd |
+| 0.19 % | kd_spin_lock |
+| 0.15 % | mas_erase |
+| 0.12 % | kd_q_lock_slow |
+| 0.09 % | kd_arch_spin_lock |
+| 0.08 % | __slab_free |
+| 0.08 % | mas_wr_store_type |
+| 0.07 % | link_path_walk |
+| 0.07 % | kd_up_write |
+| 0.07 % | __d_lookup |
+| 0.07 % | kd_down_write |
+| 0.07 % | ihold |
+| 0.06 % | kd_down_write_slow |
+| 0.06 % | rcu_segcblist_enqueue |
+| 0.06 % | iput |
+| 0.06 % | lapic_next_deadline |
+| 0.06 % | kd_mutex_unlock |
+| 0.06 % | kmem_cache_free |
+| 0.05 % | kd_mutex_can_spin |
+| 0.05 % | build_detached_freelist |
+| 0.05 % | __call_rcu_common |
+| 0.04 % | __destroy_inode |
+| 0.04 % | shmem_evict_inode |
+| 0.04 % | kd_rwsem_post |
+| 0.04 % | __d_lookup_rcu |
+| 0.04 % | asm_sysvec_apic_timer_interrupt |

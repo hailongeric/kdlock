@@ -1,0 +1,40 @@
+samples 222513, lost records 0
+| node | samples | copy | combining | wait | kernel | user |
+|---|---|---|---|---|---|---|
+| 0 | 111272 | 0.0 % | 1.2 % | 12.7 % | 25.4 % | 60.8 % |
+| 1 | 111241 | 0.0 % | 1.1 % | 12.4 % | 26.1 % | 60.3 % |
+
+copy samples 0: page allocator 0 (0 %), slab 0 (0 %), other 0 (0 %), stubs 0 (0 %)
+
+| share | function |
+|---|---|
+| 60.54 % | [user] |
+| 11.87 % | kd_q_lock_slow |
+| 0.68 % | kd_wait_spin |
+| 0.53 % | do_syscall_64 |
+| 0.48 % | pvclock_clocksource_read_nowd |
+| 0.46 % | entry_SYSCALL_64 |
+| 0.46 % | skb_release_data |
+| 0.44 % | kd_spin_lock_irqsave |
+| 0.40 % | kd_arch_spin_lock |
+| 0.39 % | clear_bhb_loop |
+| 0.36 % | kd_spin_lock |
+| 0.36 % | tcp_sendmsg_locked |
+| 0.32 % | fdget_pos |
+| 0.29 % | __inet_lookup_established |
+| 0.29 % | filemap_get_entry |
+| 0.28 % | skb_defer_free_flush |
+| 0.28 % | tcp_rcv_established |
+| 0.27 % | __tcp_transmit_skb |
+| 0.26 % | tcp_ack |
+| 0.26 % | __schedule |
+| 0.25 % | fdget |
+| 0.25 % | _copy_to_iter |
+| 0.24 % | begin_current_label_crit_section |
+| 0.23 % | pv_native_safe_halt |
+| 0.23 % | __alloc_skb |
+| 0.22 % | __dev_queue_xmit |
+| 0.21 % | tcp_recvmsg_locked |
+| 0.21 % | __check_object_size |
+| 0.20 % | ep_poll_callback |
+| 0.20 % | x2apic_send_IPI |

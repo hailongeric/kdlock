@@ -1,0 +1,40 @@
+samples 3159, lost records 0
+| node | samples | copy | combining | wait | kernel | user |
+|---|---|---|---|---|---|---|
+| 0 | 1107 | 0.0 % | 5.8 % | 0.3 % | 93.3 % | 0.6 % |
+| 1 | 2052 | 0.0 % | 0.2 % | 0.1 % | 19.7 % | 80.0 % |
+
+copy samples 0: page allocator 0 (0 %), slab 0 (0 %), other 0 (0 %), stubs 0 (0 %)
+
+| share | function |
+|---|---|
+| 52.17 % | [user] |
+| 2.25 % | __slab_free |
+| 1.90 % | rcu_cblist_dequeue |
+| 1.77 % | shmem_evict_inode |
+| 1.65 % | kd_spin_trylock |
+| 1.58 % | __filemap_remove_folio |
+| 1.39 % | __dentry_kill |
+| 1.20 % | __free_one_page |
+| 1.17 % | kd_arch_spin_lock |
+| 1.17 % | clear_inode |
+| 0.85 % | kd_spin_lock |
+| 0.82 % | migrate_pages_batch |
+| 0.79 % | pvclock_clocksource_read_nowd |
+| 0.79 % | kd_spin_lock_irq |
+| 0.79 % | apparmor_inode_free_security |
+| 0.73 % | lru_gen_del_folio.constprop.0 |
+| 0.73 % | lapic_next_deadline |
+| 0.66 % | ___d_drop |
+| 0.66 % | pv_native_safe_halt |
+| 0.60 % | __memcg_slab_free_hook |
+| 0.60 % | rcu_watching_snap_save |
+| 0.57 % | copy_mc_enhanced_fast_string |
+| 0.57 % | page_counter_uncharge |
+| 0.54 % | __call_rcu_common |
+| 0.51 % | isolate_migratepages_block |
+| 0.51 % | kd_spin_lock_irqsave |
+| 0.44 % | shmem_undo_range |
+| 0.44 % | asm_sysvec_apic_timer_interrupt |
+| 0.41 % | kmem_cache_free |
+| 0.41 % | rcu_segcblist_enqueue |

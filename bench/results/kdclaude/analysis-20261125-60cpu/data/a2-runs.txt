@@ -1,0 +1,82 @@
+a2 start 7.0.0-38-kdall41 18:56:29 pcpu obj_stock: acquired set on 0 of 64 CPUs: [] memcg_stock: acquired set on 0 of 64 CPUs: [] 
+a2 off spawn 8 9907 | plain 57061 
+a2 off spawn 16 9924 | plain 63988 wr_steal 5 
+a2 off spawn 32 10056 | plain 56702 wr_steal 5 
+a2 off spawn 48 10028 | plain 56255 wr_steal 4 
+a2 off spawn 60 9641 | plain 45729 
+a2 off rg 8 3.186 | plain 2011 head_sleep 4 parked 4 rd_behind 5 
+a2 off rg 16 5.181 | plain 80655 parked 1 rd_behind 34 rd_queue 2 
+a2 off rg 32 5.150 | plain 65070 numa_local 4 no_spin 21 abandon 1 head_sleep 15 parked 39 handoff 1 rd_behind 73 rd_queue 2 wr_steal 3 
+a2 off rg 48 5.048 | plain 44107 numa_local 7 no_spin 5 head_sleep 16 parked 21 rd_behind 126 rd_queue 1 wr_steal 10 
+a2 off rg 60 5.703 | plain 33794 numa_local 8 no_spin 16 head_sleep 18 parked 38 rd_behind 154 rd_queue 3 wr_steal 17 
+a2 off caddy-ka 8 129693.69 | plain 56381 rd_behind 11 
+a2 off caddy-ka 16 187795.31 | plain 519208 numa_local 8 rd_behind 56 
+a2 off caddy-ka 32 240886.44 | plain 2651302 numa_local 15 no_spin 1 head_sleep 2 parked 4 rd_behind 107 rd_queue 2 
+a2 off caddy-ka 48 247885.34 | plain 3645419 numa_local 13 head_sleep 1 parked 1 rd_behind 275 era_gate 8 era_claim 1 era_start 1 
+a2 off caddy-ka 60 195946.29 | plain 3151315 numa_local 20 head_sleep 8 parked 15 rd_behind 148 rd_queue 9 wr_steal 4 
+a2 off caddy-cl 8 58824.99 | plain 425548 numa_local 108 no_spin 1 head_sleep 4 parked 5 rd_behind 19 
+a2 off caddy-cl 16 50936.57 | plain 524388 numa_local 635 no_spin 1 rd_behind 13 
+a2 off caddy-cl 32 41783.67 | plain 562432 numa_local 765 no_spin 3 head_sleep 1 parked 4 rd_behind 28 
+a2 off caddy-cl 48 40843.70 | plain 761581 numa_local 613 head_sleep 4 parked 4 rd_behind 41 
+a2 off caddy-cl 60 41477.58 | plain 835893 numa_local 1090 no_spin 2 head_sleep 2 parked 2 rd_behind 27 
+a2 off fx-MWCM 8 399519.563033 | plain 1066554 no_spin 11 abandon 11 head_sleep 822 parked 856 handoff 8 wr_steal 822 era_start 6 
+a2 off fx-MWCM 16 408561.159820 | plain 1066529 abandon 3 head_sleep 591 parked 592 handoff 1 wr_steal 359 era_start 1 
+a2 off fx-MWCM 32 388008.310962 | plain 1079230 no_spin 1 abandon 40 head_sleep 884 parked 917 handoff 12 wr_steal 212 era_start 1 
+a2 off fx-MWCM 48 381738.212332 | plain 1076474 no_spin 67 abandon 27 head_sleep 632 parked 719 handoff 22 wr_steal 212 era_gate 65683 era_claim 2788 era_start 3 
+a2 off fx-MWCM 60 369311.209134 | plain 1081305 numa_local 11 no_spin 102 abandon 41 head_sleep 522 parked 659 handoff 16 wr_steal 131 era_gate 84564 era_claim 2880 era_start 6 
+a2 off fx-MWUM 8 666200.007021 | plain 2051501 no_spin 10 abandon 29 head_sleep 387 parked 422 handoff 5 wr_steal 1324 era_start 52 
+a2 off fx-MWUM 16 643379.155029 | plain 2052691 no_spin 3 abandon 170 head_sleep 324 parked 464 handoff 4 wr_steal 902 era_start 41 
+a2 off fx-MWUM 32 595608.011281 | plain 2081558 no_spin 6 abandon 202 head_sleep 780 parked 965 handoff 9 wr_steal 161 era_start 27 
+a2 off fx-MWUM 48 593543.519472 | plain 2096192 no_spin 16 abandon 125 head_sleep 231 parked 337 handoff 21 rd_behind 1 wr_steal 27 era_gate 102227 era_claim 4310 era_start 3 
+a2 off fx-MWUM 60 552551.929982 | plain 2111685 no_spin 18 abandon 296 head_sleep 214 parked 461 handoff 24 era_gate 135136 era_claim 4548 era_start 2 
+a2 off fx-DWOM 8 2320111.148017 | plain 23179191 abandon 4 head_sleep 53 parked 55 handoff 6 wr_steal 15 era_start 1 
+a2 off fx-DWOM 16 2191585.237960 | plain 21882855 abandon 22 head_sleep 92 parked 109 handoff 13 wr_steal 15 era_start 3 
+a2 off fx-DWOM 32 2181873.475245 | plain 21800477 abandon 52 head_sleep 92 parked 130 handoff 16 wr_steal 25 era_start 1 
+a2 off fx-DWOM 48 2079612.781730 | plain 20759101 no_spin 6 abandon 47 head_sleep 57 parked 95 handoff 14 era_gate 239545 era_claim 10617 era_start 1 
+a2 off fx-DWOM 60 2183726.148048 | plain 19871517 no_spin 6 abandon 51 head_sleep 134 parked 165 handoff 27 wr_steal 58 era_gate 299218 era_claim 10708 era_start 2 
+a2 off fx-MRPM 8 8050915.198648 | plain 112 
+a2 off fx-MRPM 16 15809543.804803 | plain 176 
+a2 off fx-MRPM 32 29959390.208881 | plain 354 
+a2 off fx-MRPM 48 38759501.220253 | plain 626 
+a2 off fx-MRPM 60 44990186.021315 | plain 921 
+a2 on spawn 8 9684 | plain 50714 wr_steal 3 
+a2 on spawn 16 9710 | offered 60 plain 45767 wr_steal 5 
+a2 on spawn 32 9692 | offered 77 plain 51500 wr_steal 2 
+a2 on spawn 48 9734 | offered 52 plain 54752 no_spin 1 parked 1 mode_enter 2 wr_steal 2 
+a2 on spawn 60 9323 | offered 55 plain 48086 wr_steal 3 
+a2 on rg 8 3.476 | plain 2142 rd_behind 4 
+a2 on rg 16 4.479 | plain 28488 rd_behind 24 
+a2 on rg 32 6.466 | sessions 955 delegated 12809 offered 14024 plain 88925 numa_deferred 6896 stop_plain 150 no_spin 8 head_sleep 9 parked 24 mode_enter 37 mode_exit 43 rd_behind 87 rd_queue 7 wr_steal 12 
+a2 on rg 48 5.320 | plain 21679 rd_behind 108 
+a2 on rg 60 6.032 | sessions 27 delegated 244 offered 296 plain 39025 numa_deferred 136 numa_local 4 stop_plain 7 no_spin 2 head_sleep 33 parked 51 handoff 1 mode_enter 6 mode_exit 4 rd_behind 149 rd_queue 13 wr_steal 10 
+a2 on caddy-ka 8 129879.43 | plain 60667 parked 1 rd_behind 9 rd_queue 1 
+a2 on caddy-ka 16 182269.51 | plain 492725 numa_local 8 head_sleep 3 parked 3 rd_behind 44 
+a2 on caddy-ka 32 241492.96 | sessions 757 delegated 2049 offered 3440 plain 2562112 numa_deferred 1361 numa_local 8 stop_plain 884 head_sleep 5 parked 6 mode_enter 323 mode_exit 96 rd_behind 102 rd_queue 1 
+a2 on caddy-ka 48 235297.83 | sessions 6241 delegated 19068 handback 739 handback_pinned 739 hb_region 610 offered 29795 plain 3358612 numa_deferred 13534 numa_local 14 stop_plain 7028 head_sleep 1 parked 1 mode_enter 1740 mode_exit 507 hb_frontier 739 rd_behind 79 site_retry 2 
+a2 on caddy-ka 60 193079.85 | sessions 21649 delegated 76473 offered 115307 plain 2868936 numa_deferred 41979 numa_local 17 stop_plain 30580 head_sleep 1 parked 1 mode_enter 2079 mode_exit 1254 rd_behind 84 rd_queue 2 
+a2 on caddy-cl 8 55472.38 | sessions 1 delegated 2 offered 8 plain 388690 numa_local 103 stop_plain 3 no_spin 1 head_sleep 1 parked 2 mode_enter 10 rd_behind 15 
+a2 on caddy-cl 16 50158.25 | sessions 3 delegated 8 offered 19 plain 473474 numa_deferred 4 numa_local 635 stop_plain 8 no_spin 2 head_sleep 3 parked 5 mode_enter 3 rd_behind 15 
+a2 on caddy-cl 32 42974.49 | sessions 281 delegated 843 nested_local 2 offered 1373 plain 646431 numa_deferred 452 numa_local 1046 stop_plain 336 head_sleep 1 parked 1 mode_enter 37 mode_exit 37 rd_behind 30 
+a2 on caddy-cl 48 41495.78 | sessions 2306 delegated 7067 offered 11233 plain 804723 numa_deferred 4073 numa_local 859 stop_plain 2987 no_spin 1 head_sleep 1 parked 2 mode_enter 175 mode_exit 198 rd_behind 54 
+a2 on caddy-cl 60 41696.96 | sessions 4437 delegated 13954 offered 21915 plain 799508 numa_deferred 7792 numa_local 1224 stop_plain 5738 head_sleep 1 parked 1 mode_enter 303 mode_exit 347 rd_behind 65 rd_queue 3 
+a2 on fx-MWCM 8 407828.581897 | sessions 524 handback 524 offered 527 plain 1063975 no_spin 15 abandon 9 head_sleep 636 parked 670 handoff 5 xchg_offer 262 xchg_taken 262 hb_miss 524 wr_steal 1068 site_retry 1 era_start 3 
+a2 on fx-MWCM 16 408217.281612 | sessions 540 handback 540 offered 543 plain 1068550 no_spin 2 abandon 1 head_sleep 829 parked 835 handoff 8 mode_enter 1 xchg_offer 270 xchg_taken 270 hb_miss 540 wr_steal 319 site_retry 1 era_start 1 
+a2 on fx-MWCM 32 384569.941400 | sessions 856 handback 856 offered 858 plain 1077750 stop_plain 1 no_spin 1 abandon 55 head_sleep 686 parked 734 handoff 16 mode_enter 6 xchg_offer 428 xchg_taken 428 hb_miss 856 wr_steal 181 site_retry 1 era_start 4 
+a2 on fx-MWCM 48 384851.279322 | sessions 867 delegated 1 handback 866 offered 880 plain 1074162 stop_plain 2 no_spin 63 abandon 30 head_sleep 400 parked 486 handoff 19 xchg_offer 433 xchg_taken 433 hb_miss 866 wr_steal 67 site_retry 2 era_gate 65148 era_claim 2768 era_start 2 
+a2 on fx-MWCM 60 373871.335182 | sessions 870 handback 870 offered 888 plain 1083060 numa_local 5 no_spin 85 abandon 45 head_sleep 687 parked 811 handoff 22 mode_enter 2 xchg_offer 435 xchg_taken 435 hb_miss 870 wr_steal 266 site_retry 2 era_gate 83813 era_claim 2842 era_start 3 
+a2 on fx-MWUM 8 661892.110905 | sessions 1048 handback 1048 handback_pinned 524 nested_local 524 offered 1052 plain 2070614 no_spin 6 abandon 61 head_sleep 238 parked 297 handoff 1 xchg_offer 524 xchg_taken 524 hb_miss 1048 wr_steal 913 site_retry 2 era_start 40 
+a2 on fx-MWUM 16 646445.173525 | sessions 1076 handback 1076 handback_pinned 540 nested_local 540 offered 1097 plain 2048086 stop_plain 1 stop_handoff 1 no_spin 3 abandon 166 head_sleep 309 parked 465 handoff 5 mode_enter 1 xchg_offer 538 xchg_taken 538 hb_miss 1076 wr_steal 591 site_retry 2 era_start 45 
+a2 on fx-MWUM 32 601917.665625 | sessions 554 handback 554 handback_pinned 286 nested_local 286 offered 554 plain 2082956 no_spin 1 abandon 111 head_sleep 525 parked 601 handoff 11 mode_enter 5 xchg_offer 277 xchg_taken 277 hb_miss 554 wr_steal 364 site_retry 2 era_start 29 
+a2 on fx-MWUM 48 454340.419515 | sessions 1479 handback 1479 handback_pinned 956 nested_local 604 offered 1530 plain 2126373 numa_local 303 stop_handoff 1 no_spin 2 abandon 353 head_sleep 254 parked 556 handoff 12 mode_enter 10 xchg_offer 740 xchg_taken 739 xchg_retract 1 hb_miss 1479 wr_steal 122 site_retry 3 
+a2 on fx-MWUM 60 540759.185638 | sessions 918 delegated 221 handback 918 handback_pinned 672 nested_local 567 offered 1142 plain 2098821 no_spin 13 abandon 301 head_sleep 262 parked 524 handoff 25 mode_enter 6 xchg_offer 459 xchg_taken 459 hb_miss 918 wr_steal 25 site_retry 2 era_gate 137916 era_claim 4658 era_start 2 
+a2 on fx-DWOM 8 2320428.206673 | sessions 786 handback 786 offered 786 plain 23154561 abandon 7 head_sleep 34 parked 39 handoff 3 xchg_offer 393 xchg_taken 393 hb_frontier 786 hb_user 786 rd_behind 1 site_retry 2 era_start 2 
+a2 on fx-DWOM 16 2158811.676307 | sessions 270 handback 270 offered 270 plain 21565461 abandon 15 head_sleep 83 parked 94 handoff 10 xchg_offer 135 xchg_taken 135 hb_frontier 270 hb_user 270 era_start 1 
+a2 on fx-DWOM 32 2178103.972087 | offered 1 plain 21724940 abandon 71 head_sleep 100 parked 152 handoff 19 wr_steal 20 era_start 2 
+a2 on fx-DWOM 48 2170882.939829 | plain 21658393 abandon 40 head_sleep 131 parked 155 handoff 20 mode_enter 1 wr_steal 26 era_gate 239536 era_claim 10869 era_start 2 
+a2 on fx-DWOM 60 2131583.793038 | plain 18745473 no_spin 5 abandon 75 head_sleep 79 parked 125 handoff 6 era_gate 298983 era_claim 10686 era_start 2 
+a2 on fx-MRPM 8 8000896.401401 | plain 43 
+a2 on fx-MRPM 16 15896758.954803 | plain 163 era_start 1 
+a2 on fx-MRPM 32 29906703.344507 | offered 1 plain 315 
+a2 on fx-MRPM 48 39170610.347064 | offered 1 plain 630 
+a2 on fx-MRPM 60 44494534.859898 | plain 833 no_spin 2 head_sleep 1 parked 12 rd_behind 1 rd_queue 9 wr_steal 9 
+NA2ON_DONE a2 daemon left 0 delegation 0 pcpu obj_stock: acquired set on 0 of 64 CPUs: [] memcg_stock: acquired set on 0 of 64 CPUs: []  complaints 0

@@ -1,0 +1,40 @@
+samples 240425, lost records 0
+| node | samples | copy | combining | wait | kernel | user |
+|---|---|---|---|---|---|---|
+| 0 | 128093 | 0.0 % | 0.8 % | 96.8 % | 2.3 % | 0.1 % |
+| 1 | 112332 | 0.0 % | 0.6 % | 96.7 % | 2.6 % | 0.2 % |
+
+copy samples 0: page allocator 0 (0 %), slab 0 (0 %), other 0 (0 %), stubs 0 (0 %)
+
+| share | function |
+|---|---|
+| 48.50 % | kd_wait_sleepable |
+| 47.98 % | kd_rw_era_wait |
+| 0.74 % | pvclock_clocksource_read_nowd |
+| 0.22 % | copy_folio_from_iter_atomic |
+| 0.22 % | kd_rwsem_post |
+| 0.19 % | kd_rwsem_spin_for |
+| 0.19 % | kd_up_write |
+| 0.18 % | kd_down_write |
+| 0.18 % | [user] |
+| 0.14 % | entry_SYSCALL_64 |
+| 0.12 % | clear_bhb_loop |
+| 0.12 % | do_syscall_64 |
+| 0.09 % | vfs_write |
+| 0.06 % | current_time |
+| 0.05 % | kd_down_write_slow |
+| 0.05 % | fdget |
+| 0.04 % | filemap_get_entry |
+| 0.04 % | kd_mutex_unlock |
+| 0.04 % | shmem_get_folio_gfp |
+| 0.04 % | kd_mutex_can_spin |
+| 0.03 % | xas_load |
+| 0.03 % | shmem_write_end |
+| 0.03 % | folio_mark_accessed |
+| 0.03 % | generic_perform_write |
+| 0.03 % | folio_unlock |
+| 0.03 % | local_clock_noinstr |
+| 0.03 % | shmem_file_write_iter |
+| 0.02 % | lapic_next_deadline |
+| 0.02 % | entry_SYSCALL_64_safe_stack |
+| 0.02 % | asm_sysvec_apic_timer_interrupt |

@@ -1,0 +1,8 @@
+    11.42%  [k] kd_q_lock_slow
+            |          
+            |--5.05%--kd_spin_lock_irqsave
+            |          |          
+            |           --4.07%--folio_unlock
+            |          
+             --4.42%--kd_spin_lock_irq
+     0.09%  [k] kd_q_lock_plain

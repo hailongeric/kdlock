@@ -1,0 +1,40 @@
+samples 84161, lost records 0
+| node | samples | copy | combining | wait | kernel | user |
+|---|---|---|---|---|---|---|
+| 0 | 38257 | 0.0 % | 2.7 % | 3.9 % | 84.5 % | 8.9 % |
+| 1 | 45904 | 0.0 % | 2.5 % | 3.3 % | 85.5 % | 8.7 % |
+
+copy samples 0: page allocator 0 (0 %), slab 0 (0 %), other 0 (0 %), stubs 0 (0 %)
+
+| share | function |
+|---|---|
+| 12.06 % | _copy_to_iter |
+| 8.81 % | [user] |
+| 3.55 % | kernel_init_pages |
+| 3.50 % | kd_q_lock_slow |
+| 1.98 % | refresh_cpu_vm_stats |
+| 1.84 % | __d_lookup_rcu |
+| 1.76 % | __filemap_add_folio |
+| 1.67 % | kd_spin_lock |
+| 1.67 % | folio_alloc_noprof |
+| 1.56 % | lapic_next_deadline |
+| 1.41 % | pv_native_safe_halt |
+| 1.32 % | pvclock_clocksource_read_nowd |
+| 1.17 % | find_inode_fast |
+| 1.16 % | __rmqueue_pcplist |
+| 1.13 % | page_cache_ra_order |
+| 0.95 % | ext4_match |
+| 0.93 % | filemap_get_read_batch |
+| 0.72 % | enqueue_task_fair |
+| 0.67 % | kd_arch_spin_lock |
+| 0.66 % | iowrite16 |
+| 0.65 % | __refill_objects_node |
+| 0.63 % | try_charge_memcg |
+| 0.63 % | irq_entries_start |
+| 0.60 % | xas_start |
+| 0.57 % | __schedule |
+| 0.57 % | kd_spin_lock_irqsave |
+| 0.54 % | __update_load_avg_se |
+| 0.53 % | asm_sysvec_apic_timer_interrupt |
+| 0.52 % | do_syscall_64 |
+| 0.52 % | native_apic_msr_eoi |

@@ -1,0 +1,3 @@
+     4.67%  [k] kd_q_lock_slow
+     0.40%  [k] kd_wait_sleepable
+     0.04%  [k] kd_q_lock_plain

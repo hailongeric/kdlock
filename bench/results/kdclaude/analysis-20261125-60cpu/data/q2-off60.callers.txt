@@ -1,0 +1,24 @@
+    96.60%  [k] kd_q_lock_slow
+            |          
+             --96.60%--kd_spin_lock
+                       |          
+                        --96.57%--fcntl_setlk
+                                  do_fcntl
+                                  __x64_sys_fcntl
+                                  x64_sys_call
+                                  do_syscall_64
+                                  entry_SYSCALL_64_after_hwframe
+                                  0x73b30c528d37
+                                  fcntl64
+                                  |          
+                                  |--24.25%--0x73b30bbc2979
+                                  |          0x73b30bbd22bc
+                                  |          
+                                  |--24.25%--0x73b30bbc28f0
+                                  |          0x73b30bbd22bc
+                                  |          
+                                  |--24.19%--0x73b30bbcbaeb
+                                  |          0x73b30bbd0897
+                                  |          
+                                   --23.89%--0x73b30bbc27cc
+                                             0x73b30bbd22bc

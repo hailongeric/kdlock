@@ -1,0 +1,27 @@
+d1 start 7.0.0-38-kdall41 18:52:14 pcpu obj_stock: acquired set on 0 of 64 CPUs: [] memcg_stock: acquired set on 0 of 64 CPUs: [] 
+d1 sqlite 8 427400 | plain 17600724 
+d1 sqlite 16 363436 | sessions 38844 delegated 1439904 offered 1507349 plain 17111901 stop_plain 6287 mode_enter 34694 mode_exit 36758 
+d1 sqlite 32 283315 | sessions 25043 delegated 2506359 offered 2548595 plain 15449140 stop_plain 4119 stop_resched 1 mode_enter 27829 mode_exit 23737 
+d1 sqlite 48 270031 | sessions 90955 delegated 6972614 offered 7077856 plain 16352846 numa_deferred 1170417 stop_plain 8206 stop_resched 2 stop_budget 2 head_sleep 1 parked 17 mode_enter 24124 mode_exit 8939 rd_behind 29 rd_queue 16 wr_steal 2 
+d1 sqlite 60 262891 | sessions 80286 delegated 7643204 offered 7732130 plain 16316245 numa_deferred 1534059 stop_plain 5873 stop_resched 16 stop_budget 109 mode_enter 23490 mode_exit 6207 rd_behind 36 
+d1 cfg base1 exit 2 enter 6 streak 3 numa Y
+d1 base1 sqlite 32 282094 | sessions 25184 delegated 2473569 offered 2516415 plain 15340158 stop_plain 4051 stop_resched 1 mode_enter 27938 mode_exit 23809 
+d1 base1 sqlite 48 265934 | sessions 90439 delegated 6720869 offered 6826179 plain 16095988 numa_deferred 1146580 stop_plain 8021 stop_resched 1 mode_enter 23893 mode_exit 9241 rd_behind 2 
+d1 base1 sqlite 60 395595 | sessions 125319 delegated 14846160 offered 14974589 plain 24168160 numa_deferred 3377675 stop_plain 3323 stop_resched 26 stop_budget 149 no_spin 1 head_sleep 5 parked 88 handoff 1 mode_enter 37936 mode_exit 1929 rd_behind 452 rd_queue 84 wr_steal 4 
+d1 cfg exit1 exit 1 enter 6 streak 3 numa Y
+d1 exit1 sqlite 32 292076 | sessions 27423 delegated 2832219 offered 2876207 plain 16043114 stop_plain 4979 stop_resched 1 mode_enter 28732 mode_exit 24979 
+d1 exit1 sqlite 48 309888 | sessions 133158 delegated 9381790 offered 9534506 plain 18868201 numa_deferred 1591889 stop_plain 11424 stop_resched 7 stop_budget 5 head_sleep 1 parked 51 mode_enter 25676 mode_exit 5279 rd_behind 50 rd_queue 54 wr_steal 10 
+d1 exit1 sqlite 60 345426 | sessions 123804 delegated 11733175 offered 11867895 plain 21627461 numa_deferred 2432759 stop_plain 6049 stop_resched 16 stop_budget 132 head_sleep 7 parked 69 handoff 7 mode_enter 29422 mode_exit 2814 rd_behind 339 rd_queue 62 
+d1 cfg enter4 exit 2 enter 4 streak 1 numa Y
+d1 enter4 sqlite 32 333644 | sessions 59362 delegated 5331819 offered 5426197 plain 20403424 stop_plain 13505 mode_enter 86756 mode_exit 52027 
+d1 enter4 sqlite 48 337038 | sessions 150658 delegated 10704381 offered 10880408 plain 21207003 numa_deferred 1848637 stop_plain 17163 stop_resched 4 mode_enter 57358 mode_exit 15483 rd_behind 6 
+d1 enter4 sqlite 60 415983 | sessions 139446 delegated 16005689 offered 16149529 plain 25672783 numa_deferred 3631273 stop_plain 5131 stop_resched 33 stop_budget 145 mode_enter 87258 mode_exit 2708 rd_behind 14 
+d1 cfg numa0 exit 2 enter 6 streak 3 numa N
+d1 numa0 sqlite 32 281880 | sessions 25123 delegated 2441848 offered 2484256 plain 15392958 stop_plain 4096 mode_enter 28024 mode_exit 23786 
+d1 numa0 sqlite 48 180426 | sessions 14306 delegated 2314673 offered 2337276 plain 10615841 stop_plain 3015 stop_resched 2 mode_enter 18291 mode_exit 12581 
+d1 numa0 sqlite 60 185002 | sessions 12453 delegated 3428997 offered 3448629 plain 11107904 stop_plain 3379 stop_resched 2 mode_enter 17157 mode_exit 10175 rd_behind 29 
+d1 cfg base2 exit 2 enter 6 streak 3 numa Y
+d1 base2 sqlite 32 294666 | sessions 25430 delegated 3037050 offered 3081080 plain 16114573 stop_plain 4697 stop_resched 1 mode_enter 28852 mode_exit 24161 rd_behind 2 
+d1 base2 sqlite 48 247018 | sessions 87856 delegated 5617284 offered 5720523 plain 14855899 numa_deferred 967561 stop_plain 7733 stop_resched 1 mode_enter 22226 mode_exit 9948 
+d1 base2 sqlite 60 400998 | sessions 125925 delegated 15185544 offered 15314437 plain 24391835 numa_deferred 3411664 stop_plain 3198 stop_resched 184 stop_budget 179 mode_enter 38146 mode_exit 1673 rd_behind 8 
+SQD_DONE d1 18:56:28 pcpu obj_stock: acquired set on 0 of 64 CPUs: [] memcg_stock: acquired set on 0 of 64 CPUs: []  daemon left 0 complaints 0
