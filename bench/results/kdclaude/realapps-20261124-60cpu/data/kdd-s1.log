@@ -1,0 +1,1567 @@
+site 0xffffffff817d94b2 (do_mprotect_pkey+0xf2): not allowed (allow or deny list)
+site 0xffffffff81793237: miss code at mas_wr_bnode+0x0 -> -
+site 0xffffffff81793237: miss code at mas_wr_node_store+0x0 -> -
+site 0xffffffff81793237: miss code at anon_vma_name+0x0 -> -
+site 0xffffffff81793237: miss code at anon_vma_name+0x0 -> -
+site 0xffffffff81793237: miss code at anon_vma_name+0x0 -> -
+site 0xffffffff81793237: miss code at anon_vma_name+0x0 -> -
+site 0xffffffff81793237: 54648 instructions, 338279 bytes at 0xffffffffc11a4000, 0 pinned guards (0 saving flags), 2 native TLB flushes, 5 exception-table entries, 0 user access guards
+site 0xffffffff81793237: per-CPU frontier at perf_iterate_sb.constprop.0+0x63: per-CPU variable pmu_sb_events not allowed
+site 0xffffffff81793237: per-CPU frontier at perf_event_exit_task_context+0x194: per-CPU variable perf_cpu_context not allowed
+site 0xffffffff81793237: per-CPU frontier at perf_iterate_ctx+0x8e: per-CPU variable perf_cpu_context not allowed
+site 0xffffffff81793237: per-CPU frontier at psi_memstall_enter+0x48: per-CPU variable runqueues not allowed
+site 0xffffffff81793237: per-CPU frontier at psi_memstall_leave+0x30: per-CPU variable runqueues not allowed
+site 0xffffffff81793237: per-CPU frontier at drain_all_stock.part.0+0x38: per-CPU variable runqueues not allowed
+site 0xffffffff81793237: per-CPU frontier at drain_all_stock.part.0+0x241: per-CPU variable runqueues not allowed
+site 0xffffffff81793237: per-CPU frontier at tick_nohz_tick_stopped+0x6: per-CPU variable tick_cpu_sched not allowed
+site 0xffffffff81793237: per-CPU frontier at __mod_timer+0x1d4: per-CPU variable timer_bases not allowed
+site 0xffffffff81793237: per-CPU frontier at hrtimer_start_range_ns+0x68: per-CPU variable hrtimer_bases not allowed
+site 0xffffffff81793237: per-CPU frontier at sched_change_begin+0x23: per-CPU variable sched_change_ctx not allowed
+site 0xffffffff81793237: per-CPU frontier at perf_iterate_ctx+0x58: unlock_call at 0xffffffff817932a4
+site 0xffffffff81793237: per-CPU frontier at vfree_atomic+0x14: frontier at 0xffffffff8142674f
+site 0xffffffff81793237: per-CPU frontier at drain_all_stock.part.0+0x68: frontier at 0xffffffff81884ed1
+site 0xffffffff818e3aa6: 9 instructions, 49 bytes at 0xffffffffc0c42000, 0 pinned guards (0 saving flags), 0 native TLB flushes, 0 exception-table entries, 0 user access guards
+site 0xffffffff818e3aa6: miss ret at fdget_pos+0x99 -> ksys_write+0x2b
+site 0xffffffff818e3aa6: miss ret at fdget_pos+0x99 -> ksys_write+0x2b
+site 0xffffffff818e3aa6: miss ret at fdget_pos+0x99 -> ksys_write+0x2b
+site 0xffffffff818e3aa6: miss ret at fdget_pos+0x99 -> ksys_write+0x2b
+site 0xffffffff818e3aa6: miss ret at fdget_pos+0x99 -> ksys_write+0x2b
+site 0xffffffff818e3aa6: miss ret at fdget_pos+0x99 -> ksys_write+0x2b
+site 0xffffffff818e3aa6: miss ret at fdget_pos+0x99 -> ksys_write+0x2b
+site 0xffffffff818e3aa6: miss ret at fdget_pos+0x99 -> ksys_write+0x2b
+site 0xffffffff818e3aa6: miss ret at fdget_pos+0x99 -> ksys_write+0x2b
+site 0xffffffff818e3aa6: miss ret at fdget_pos+0x99 -> ksys_write+0x2b
+site 0xffffffff818e3aa6: miss ret at fdget_pos+0x99 -> ksys_write+0x2b
+site 0xffffffff818e3aa6: miss ret at fdget_pos+0x99 -> ksys_write+0x2b
+site 0xffffffff818e3aa6: miss ret at fdget_pos+0x99 -> ksys_write+0x2b
+site 0xffffffff818e3aa6: miss ret at fdget_pos+0x99 -> ksys_write+0x2b
+site 0xffffffff818e3aa6: miss ret at fdget_pos+0x99 -> ksys_write+0x2b
+site 0xffffffff818e3aa6: miss ret at fdget_pos+0x99 -> ksys_write+0x2b
+site 0xffffffff818e3aa6: miss ret at fdget_pos+0x99 -> ksys_write+0x2b
+site 0xffffffff818e3aa6: miss ret at fdget_pos+0x99 -> ksys_write+0x2b
+site 0xffffffff818e3aa6: miss ret at fdget_pos+0x99 -> ksys_write+0x2b
+site 0xffffffff818e3aa6: miss ret at fdget_pos+0x99 -> ksys_write+0x2b
+site 0xffffffff818e3aa6: miss ret at fdget_pos+0x99 -> ksys_write+0x2b
+site 0xffffffff818e3aa6: miss ret at fdget_pos+0x99 -> ksys_write+0x2b
+site 0xffffffff818e3aa6: miss ret at fdget_pos+0x99 -> ksys_write+0x2b
+site 0xffffffff818e3aa6: miss ret at fdget_pos+0x99 -> ksys_write+0x2b
+site 0xffffffff818e3aa6: miss ret at fdget_pos+0x99 -> ksys_write+0x2b
+site 0xffffffff818e3aa6: miss ret at fdget_pos+0x99 -> ksys_write+0x2b
+site 0xffffffff818e3aa6: miss ret at fdget_pos+0x99 -> ksys_write+0x2b
+site 0xffffffff818e3aa6: miss ret at fdget_pos+0x99 -> ksys_write+0x2b
+site 0xffffffff818e3aa6: miss ret at fdget_pos+0x99 -> ksys_write+0x2b
+site 0xffffffff818e3aa6: miss ret at fdget_pos+0x99 -> ksys_write+0x2b
+site 0xffffffff818e3aa6: miss ret at fdget_pos+0x99 -> ksys_write+0x2b
+site 0xffffffff818e3aa6: miss ret at fdget_pos+0x99 -> ksys_write+0x2b
+site 0xffffffff818e3aa6: miss ret at fdget_pos+0x99 -> ksys_write+0x2b
+site 0xffffffff818e3aa6: miss ret at fdget_pos+0x99 -> ksys_write+0x2b
+site 0xffffffff818e3aa6: miss ret at fdget_pos+0x99 -> ksys_write+0x2b
+site 0xffffffff818e3aa6: miss ret at fdget_pos+0x99 -> ksys_write+0x2b
+site 0xffffffff818e3aa6: miss ret at fdget_pos+0x99 -> ksys_write+0x2b
+site 0xffffffff818e3aa6: miss ret at fdget_pos+0x99 -> ksys_write+0x2b
+site 0xffffffff818e3aa6: miss ret at fdget_pos+0x99 -> ksys_write+0x2b
+site 0xffffffff818e3aa6: miss ret at fdget_pos+0x99 -> ksys_write+0x2b
+site 0xffffffff818e3aa6: miss ret at fdget_pos+0x99 -> ksys_write+0x2b
+site 0xffffffff818e3aa6: miss ret at fdget_pos+0x99 -> ksys_write+0x2b
+site 0xffffffff818e3aa6: miss ret at fdget_pos+0x99 -> ksys_write+0x2b
+site 0xffffffff818e3aa6: miss ret at fdget_pos+0x99 -> ksys_write+0x2b
+site 0xffffffff818e3aa6: miss ret at fdget_pos+0x99 -> ksys_write+0x2b
+site 0xffffffff818e3aa6: miss ret at fdget_pos+0x99 -> ksys_write+0x2b
+site 0xffffffff818e3aa6: miss ret at fdget_pos+0x99 -> ksys_write+0x2b
+site 0xffffffff818e3aa6: miss ret at fdget_pos+0x99 -> ksys_write+0x2b
+site 0xffffffff818e3aa6: miss ret at fdget_pos+0x99 -> ksys_write+0x2b
+site 0xffffffff818e3aa6: miss ret at fdget_pos+0x99 -> ksys_write+0x2b
+site 0xffffffff818e3aa6: miss ret at fdget_pos+0x99 -> ksys_write+0x2b
+site 0xffffffff818e3aa6: miss ret at fdget_pos+0x99 -> ksys_write+0x2b
+site 0xffffffff818e3aa6: miss ret at fdget_pos+0x99 -> ksys_write+0x2b
+site 0xffffffff818e3aa6: miss ret at fdget_pos+0x99 -> ksys_write+0x2b
+site 0xffffffff818e3aa6: miss ret at fdget_pos+0x99 -> ksys_write+0x2b
+site 0xffffffff818e3aa6: miss ret at fdget_pos+0x99 -> ksys_write+0x2b
+site 0xffffffff818e3aa6: miss ret at fdget_pos+0x99 -> ksys_write+0x2b
+site 0xffffffff818e3aa6: miss ret at fdget_pos+0x99 -> ksys_write+0x2b
+site 0xffffffff818e3aa6: miss ret at fdget_pos+0x99 -> ksys_write+0x2b
+site 0xffffffff818e3aa6: miss ret at fdget_pos+0x99 -> ksys_write+0x2b
+site 0xffffffff818e3aa6: miss ret at fdget_pos+0x99 -> ksys_write+0x2b
+site 0xffffffff818e3aa6: miss ret at fdget_pos+0x99 -> ksys_write+0x2b
+site 0xffffffff818e3aa6: miss ret at fdget_pos+0x99 -> ksys_write+0x2b
+site 0xffffffff818e3aa6: miss ret at fdget_pos+0x99 -> ksys_write+0x2b
+site 0xffffffff818e3aa6 switched off by the kernel (256 handed back; still learning)
+site 0xffffffff818e3aa6: 38894 instructions, 236297 bytes at 0xffffffffc0d2c000, 0 pinned guards (0 saving flags), 0 native TLB flushes, 0 exception-table entries, 0 user access guards
+site 0xffffffff818e3aa6: per-CPU frontier at task_work_add+0x54: per-CPU variable irq_work_NMI_resume not allowed
+site 0xffffffff818e3aa6: per-CPU frontier at tick_nohz_tick_stopped+0x6: per-CPU variable tick_cpu_sched not allowed
+site 0xffffffff818e3aa6: per-CPU frontier at __mod_timer+0x1d4: per-CPU variable timer_bases not allowed
+site 0xffffffff818e3aa6: per-CPU frontier at sched_change_begin+0x23: per-CPU variable sched_change_ctx not allowed
+site 0xffffffff818e3aa6: per-CPU frontier at hrtimer_start_range_ns+0x68: per-CPU variable hrtimer_bases not allowed
+site 0xffffffff818e3aa6: per-CPU frontier at psi_memstall_enter+0x48: per-CPU variable runqueues not allowed
+site 0xffffffff818e3aa6: per-CPU frontier at psi_memstall_leave+0x30: per-CPU variable runqueues not allowed
+site 0xffffffff818e3aa6: per-CPU frontier at drain_all_stock.part.0+0x38: per-CPU variable runqueues not allowed
+site 0xffffffff818e3aa6: per-CPU frontier at drain_all_stock.part.0+0x241: per-CPU variable runqueues not allowed
+site 0xffffffff818e3aa6: per-CPU frontier at drain_all_stock.part.0+0x68: frontier at 0xffffffff81884ed1
+site 0xffffffff818e3aa6: miss ret at fdget_pos+0x99 -> ksys_write+0x2b
+site 0xffffffff818e3aa6: miss ret at fdget_pos+0x99 -> ksys_write+0x2b
+site 0xffffffff818e3aa6: miss ret at fdget_pos+0x99 -> ksys_write+0x2b
+site 0xffffffff818e3aa6: miss ret at fdget_pos+0x99 -> ksys_write+0x2b
+site 0xffffffff818e3aa6: miss ret at fdget_pos+0x99 -> ksys_write+0x2b
+site 0xffffffff818e3aa6: miss ret at fdget_pos+0x99 -> ksys_write+0x2b
+site 0xffffffff818e3aa6: miss ret at fdget_pos+0x99 -> ksys_write+0x2b
+site 0xffffffff818e3aa6: miss ret at fdget_pos+0x99 -> ksys_write+0x2b
+site 0xffffffff818e3aa6: miss ret at fdget_pos+0x99 -> ksys_write+0x2b
+site 0xffffffff818e3aa6: miss ret at fdget_pos+0x99 -> ksys_write+0x2b
+site 0xffffffff818e3aa6: miss ret at fdget_pos+0x99 -> ksys_write+0x2b
+site 0xffffffff818e3aa6: miss ret at fdget_pos+0x99 -> ksys_write+0x2b
+site 0xffffffff818e3aa6: miss ret at fdget_pos+0x99 -> ksys_write+0x2b
+site 0xffffffff818e3aa6: miss ret at fdget_pos+0x99 -> ksys_write+0x2b
+site 0xffffffff818e3aa6: miss ret at fdget_pos+0x99 -> ksys_write+0x2b
+site 0xffffffff818e3aa6: miss ret at fdget_pos+0x99 -> ksys_write+0x2b
+site 0xffffffff818e3aa6: miss ret at fdget_pos+0x99 -> ksys_write+0x2b
+site 0xffffffff818e3aa6: miss ret at fdget_pos+0x99 -> ksys_write+0x2b
+site 0xffffffff818e3aa6: miss ret at fdget_pos+0x99 -> ksys_write+0x2b
+site 0xffffffff818e3aa6: miss ret at fdget_pos+0x99 -> ksys_write+0x2b
+site 0xffffffff818e3aa6: miss ret at fdget_pos+0x99 -> ksys_write+0x2b
+site 0xffffffff818e3aa6: miss ret at fdget_pos+0x99 -> ksys_write+0x2b
+site 0xffffffff818e3aa6: miss ret at fdget_pos+0x99 -> ksys_write+0x2b
+site 0xffffffff818e3aa6: miss ret at fdget_pos+0x99 -> ksys_write+0x2b
+site 0xffffffff818e3aa6: miss ret at fdget_pos+0x99 -> ksys_write+0x2b
+site 0xffffffff818e3aa6: miss ret at fdget_pos+0x99 -> ksys_write+0x2b
+site 0xffffffff818e3aa6: miss ret at fdget_pos+0x99 -> ksys_write+0x2b
+site 0xffffffff818e3aa6: miss ret at fdget_pos+0x99 -> ksys_write+0x2b
+site 0xffffffff818e3aa6: miss ret at fdget_pos+0x99 -> ksys_write+0x2b
+site 0xffffffff818e3aa6: miss ret at fdget_pos+0x99 -> ksys_write+0x2b
+site 0xffffffff818e3aa6: miss ret at fdget_pos+0x99 -> ksys_write+0x2b
+site 0xffffffff818e3aa6: miss ret at fdget_pos+0x99 -> ksys_write+0x2b
+site 0xffffffff818e3aa6: miss ret at fdget_pos+0x99 -> ksys_write+0x2b
+site 0xffffffff818e3aa6: miss ret at fdget_pos+0x99 -> ksys_write+0x2b
+site 0xffffffff818e3aa6: miss ret at fdget_pos+0x99 -> ksys_write+0x2b
+site 0xffffffff818e3aa6: miss ret at fdget_pos+0x99 -> ksys_write+0x2b
+site 0xffffffff818e3aa6: miss ret at fdget_pos+0x99 -> ksys_write+0x2b
+site 0xffffffff818e3aa6: miss ret at fdget_pos+0x99 -> ksys_write+0x2b
+site 0xffffffff818e3aa6: miss ret at fdget_pos+0x99 -> ksys_write+0x2b
+site 0xffffffff818e3aa6: miss ret at fdget_pos+0x99 -> ksys_write+0x2b
+site 0xffffffff818e3aa6: miss ret at fdget_pos+0x99 -> ksys_write+0x2b
+site 0xffffffff818e3aa6: miss ret at fdget_pos+0x99 -> ksys_write+0x2b
+site 0xffffffff818e3aa6: miss ret at fdget_pos+0x99 -> ksys_write+0x2b
+site 0xffffffff818e3aa6: miss ret at fdget_pos+0x99 -> ksys_write+0x2b
+site 0xffffffff818e3aa6: miss ret at fdget_pos+0x99 -> ksys_write+0x2b
+site 0xffffffff818e3aa6: miss ret at fdget_pos+0x99 -> ksys_write+0x2b
+site 0xffffffff818e3aa6: miss ret at fdget_pos+0x99 -> ksys_write+0x2b
+site 0xffffffff818e3aa6: miss ret at fdget_pos+0x99 -> ksys_write+0x2b
+site 0xffffffff818e3aa6: miss ret at fdget_pos+0x99 -> ksys_write+0x2b
+site 0xffffffff818e3aa6: miss ret at fdget_pos+0x99 -> ksys_write+0x2b
+site 0xffffffff818e3aa6: miss ret at fdget_pos+0x99 -> ksys_write+0x2b
+site 0xffffffff818e3aa6: miss ret at fdget_pos+0x99 -> ksys_write+0x2b
+site 0xffffffff818e3aa6: miss ret at fdget_pos+0x99 -> ksys_write+0x2b
+site 0xffffffff818e3aa6: miss ret at fdget_pos+0x99 -> ksys_write+0x2b
+site 0xffffffff818e3aa6: miss ret at fdget_pos+0x99 -> ksys_write+0x2b
+site 0xffffffff818e3aa6: miss ret at fdget_pos+0x99 -> ksys_write+0x2b
+site 0xffffffff818e3aa6: miss ret at fdget_pos+0x99 -> ksys_write+0x2b
+site 0xffffffff818e3aa6: miss ret at fdget_pos+0x99 -> ksys_write+0x2b
+site 0xffffffff818e3aa6: miss ret at fdget_pos+0x99 -> ksys_write+0x2b
+site 0xffffffff818e3aa6: miss ret at fdget_pos+0x99 -> ksys_write+0x2b
+site 0xffffffff818e3aa6: miss ret at fdget_pos+0x99 -> ksys_write+0x2b
+site 0xffffffff818e3aa6: miss ret at fdget_pos+0x99 -> ksys_write+0x2b
+site 0xffffffff818e3aa6: miss ret at fdget_pos+0x99 -> ksys_write+0x2b
+site 0xffffffff818e3aa6: miss ret at fdget_pos+0x99 -> ksys_write+0x2b
+site 0xffffffff818e3aa6 switched off by the kernel (256 handed back; 1 in a row)
+site 0xffffffff818e3aa6: miss ind at vfs_write+0x256 -> shmem_file_write_iter+0x0
+site 0xffffffff818e3aa6: miss ind at vfs_write+0x256 -> shmem_file_write_iter+0x0
+site 0xffffffff818e3aa6: miss ind at vfs_write+0x256 -> shmem_file_write_iter+0x0
+site 0xffffffff818e3aa6: miss ind at vfs_write+0x256 -> shmem_file_write_iter+0x0
+site 0xffffffff818e3aa6: miss ind at vfs_write+0x256 -> shmem_file_write_iter+0x0
+site 0xffffffff818e3aa6: miss ind at vfs_write+0x256 -> shmem_file_write_iter+0x0
+site 0xffffffff818e3aa6: miss ind at vfs_write+0x256 -> shmem_file_write_iter+0x0
+site 0xffffffff818e3aa6: miss ind at vfs_write+0x256 -> shmem_file_write_iter+0x0
+site 0xffffffff818e3aa6: miss ind at vfs_write+0x256 -> shmem_file_write_iter+0x0
+site 0xffffffff818e3aa6: miss ind at vfs_write+0x256 -> shmem_file_write_iter+0x0
+site 0xffffffff818e3aa6: miss ind at vfs_write+0x256 -> shmem_file_write_iter+0x0
+site 0xffffffff818e3aa6: miss ind at vfs_write+0x256 -> shmem_file_write_iter+0x0
+site 0xffffffff818e3aa6: miss ind at vfs_write+0x256 -> shmem_file_write_iter+0x0
+site 0xffffffff818e3aa6: miss ind at vfs_write+0x256 -> shmem_file_write_iter+0x0
+site 0xffffffff818e3aa6: miss ind at vfs_write+0x256 -> shmem_file_write_iter+0x0
+site 0xffffffff818e3aa6: miss ind at vfs_write+0x256 -> shmem_file_write_iter+0x0
+site 0xffffffff818e3aa6: miss ind at vfs_write+0x256 -> shmem_file_write_iter+0x0
+site 0xffffffff818e3aa6: miss ind at vfs_write+0x256 -> shmem_file_write_iter+0x0
+site 0xffffffff818e3aa6: miss ind at vfs_write+0x256 -> shmem_file_write_iter+0x0
+site 0xffffffff818e3aa6: miss ind at vfs_write+0x256 -> shmem_file_write_iter+0x0
+site 0xffffffff818e3aa6: miss ind at vfs_write+0x256 -> shmem_file_write_iter+0x0
+site 0xffffffff818e3aa6: miss ind at vfs_write+0x256 -> shmem_file_write_iter+0x0
+site 0xffffffff818e3aa6: miss ind at vfs_write+0x256 -> shmem_file_write_iter+0x0
+site 0xffffffff818e3aa6: miss ind at vfs_write+0x256 -> shmem_file_write_iter+0x0
+site 0xffffffff818e3aa6: miss ind at vfs_write+0x256 -> shmem_file_write_iter+0x0
+site 0xffffffff818e3aa6: miss ind at vfs_write+0x256 -> shmem_file_write_iter+0x0
+site 0xffffffff818e3aa6: miss ind at vfs_write+0x256 -> shmem_file_write_iter+0x0
+site 0xffffffff818e3aa6: miss ind at vfs_write+0x256 -> shmem_file_write_iter+0x0
+site 0xffffffff818e3aa6: miss ind at vfs_write+0x256 -> shmem_file_write_iter+0x0
+site 0xffffffff818e3aa6: miss ind at vfs_write+0x256 -> shmem_file_write_iter+0x0
+site 0xffffffff818e3aa6: miss ind at vfs_write+0x256 -> shmem_file_write_iter+0x0
+site 0xffffffff818e3aa6: miss ind at vfs_write+0x256 -> shmem_file_write_iter+0x0
+site 0xffffffff818e3aa6: miss ind at vfs_write+0x256 -> shmem_file_write_iter+0x0
+site 0xffffffff818e3aa6: miss ind at vfs_write+0x256 -> shmem_file_write_iter+0x0
+site 0xffffffff818e3aa6: miss ind at vfs_write+0x256 -> shmem_file_write_iter+0x0
+site 0xffffffff818e3aa6: miss ind at vfs_write+0x256 -> shmem_file_write_iter+0x0
+site 0xffffffff818e3aa6: miss ind at vfs_write+0x256 -> shmem_file_write_iter+0x0
+site 0xffffffff818e3aa6: miss ind at vfs_write+0x256 -> shmem_file_write_iter+0x0
+site 0xffffffff818e3aa6: miss ind at vfs_write+0x256 -> shmem_file_write_iter+0x0
+site 0xffffffff818e3aa6: miss ind at vfs_write+0x256 -> shmem_file_write_iter+0x0
+site 0xffffffff818e3aa6: miss ind at vfs_write+0x256 -> shmem_file_write_iter+0x0
+site 0xffffffff818e3aa6: miss ind at vfs_write+0x256 -> shmem_file_write_iter+0x0
+site 0xffffffff818e3aa6: miss ind at vfs_write+0x256 -> shmem_file_write_iter+0x0
+site 0xffffffff818e3aa6: miss ind at vfs_write+0x256 -> shmem_file_write_iter+0x0
+site 0xffffffff818e3aa6: miss ind at vfs_write+0x256 -> shmem_file_write_iter+0x0
+site 0xffffffff818e3aa6: miss ind at vfs_write+0x256 -> shmem_file_write_iter+0x0
+site 0xffffffff818e3aa6: miss ind at vfs_write+0x256 -> shmem_file_write_iter+0x0
+site 0xffffffff818e3aa6: miss ind at vfs_write+0x256 -> shmem_file_write_iter+0x0
+site 0xffffffff818e3aa6: miss ind at vfs_write+0x256 -> shmem_file_write_iter+0x0
+site 0xffffffff818e3aa6: miss ind at vfs_write+0x256 -> shmem_file_write_iter+0x0
+site 0xffffffff818e3aa6: miss ind at vfs_write+0x256 -> shmem_file_write_iter+0x0
+site 0xffffffff818e3aa6: miss ind at vfs_write+0x256 -> shmem_file_write_iter+0x0
+site 0xffffffff818e3aa6: miss ind at vfs_write+0x256 -> shmem_file_write_iter+0x0
+site 0xffffffff818e3aa6: miss ind at vfs_write+0x256 -> shmem_file_write_iter+0x0
+site 0xffffffff818e3aa6: miss ind at vfs_write+0x256 -> shmem_file_write_iter+0x0
+site 0xffffffff818e3aa6: miss ind at vfs_write+0x256 -> shmem_file_write_iter+0x0
+site 0xffffffff818e3aa6: miss ind at vfs_write+0x256 -> shmem_file_write_iter+0x0
+site 0xffffffff818e3aa6: miss ind at vfs_write+0x256 -> shmem_file_write_iter+0x0
+site 0xffffffff818e3aa6: miss ind at vfs_write+0x256 -> shmem_file_write_iter+0x0
+site 0xffffffff818e3aa6: miss ind at vfs_write+0x256 -> shmem_file_write_iter+0x0
+site 0xffffffff818e3aa6: miss ind at vfs_write+0x256 -> shmem_file_write_iter+0x0
+site 0xffffffff818e3aa6: miss ind at vfs_write+0x256 -> shmem_file_write_iter+0x0
+site 0xffffffff818e3aa6: miss ind at vfs_write+0x256 -> shmem_file_write_iter+0x0
+site 0xffffffff818e3aa6: miss ind at vfs_write+0x256 -> shmem_file_write_iter+0x0
+site 0xffffffff818e3aa6 switched off by the kernel (256 handed back; still learning)
+site 0xffffffff818e3aa6: 44496 instructions, 276335 bytes at 0xffffffffc0d67000, 0 pinned guards (0 saving flags), 0 native TLB flushes, 3 exception-table entries, 3 user access guards
+site 0xffffffff818e3aa6: per-CPU frontier at task_work_add+0x54: per-CPU variable irq_work_NMI_resume not allowed
+site 0xffffffff818e3aa6: per-CPU frontier at tick_nohz_tick_stopped+0x6: per-CPU variable tick_cpu_sched not allowed
+site 0xffffffff818e3aa6: per-CPU frontier at __mod_timer+0x1d4: per-CPU variable timer_bases not allowed
+site 0xffffffff818e3aa6: per-CPU frontier at sched_change_begin+0x23: per-CPU variable sched_change_ctx not allowed
+site 0xffffffff818e3aa6: per-CPU frontier at hrtimer_start_range_ns+0x68: per-CPU variable hrtimer_bases not allowed
+site 0xffffffff818e3aa6: per-CPU frontier at psi_memstall_enter+0x48: per-CPU variable runqueues not allowed
+site 0xffffffff818e3aa6: per-CPU frontier at psi_memstall_leave+0x30: per-CPU variable runqueues not allowed
+site 0xffffffff818e3aa6: per-CPU frontier at drain_all_stock.part.0+0x38: per-CPU variable runqueues not allowed
+site 0xffffffff818e3aa6: per-CPU frontier at drain_all_stock.part.0+0x241: per-CPU variable runqueues not allowed
+site 0xffffffff818e3aa6: per-CPU frontier at drain_all_stock.part.0+0x68: frontier at 0xffffffff81884ed1
+site 0xffffffff818e3aa6: miss ind at vfs_write+0x256 -> shmem_file_write_iter+0x0
+site 0xffffffff818e3aa6: miss ind at vfs_write+0x256 -> shmem_file_write_iter+0x0
+site 0xffffffff818e3aa6: miss ind at vfs_write+0x256 -> shmem_file_write_iter+0x0
+site 0xffffffff818e3aa6: miss ind at vfs_write+0x256 -> shmem_file_write_iter+0x0
+site 0xffffffff818e3aa6: miss ind at vfs_write+0x256 -> shmem_file_write_iter+0x0
+site 0xffffffff818e3aa6: miss ind at vfs_write+0x256 -> shmem_file_write_iter+0x0
+site 0xffffffff818e3aa6: miss ind at vfs_write+0x256 -> shmem_file_write_iter+0x0
+site 0xffffffff818e3aa6: miss ind at vfs_write+0x256 -> shmem_file_write_iter+0x0
+site 0xffffffff818e3aa6: miss ind at vfs_write+0x256 -> shmem_file_write_iter+0x0
+site 0xffffffff818e3aa6: miss ind at vfs_write+0x256 -> shmem_file_write_iter+0x0
+site 0xffffffff818e3aa6: miss ind at vfs_write+0x256 -> shmem_file_write_iter+0x0
+site 0xffffffff818e3aa6: miss ind at vfs_write+0x256 -> shmem_file_write_iter+0x0
+site 0xffffffff818e3aa6: miss ind at vfs_write+0x256 -> shmem_file_write_iter+0x0
+site 0xffffffff818e3aa6: miss ind at vfs_write+0x256 -> shmem_file_write_iter+0x0
+site 0xffffffff818e3aa6: miss ind at vfs_write+0x256 -> shmem_file_write_iter+0x0
+site 0xffffffff818e3aa6: miss ind at vfs_write+0x256 -> shmem_file_write_iter+0x0
+site 0xffffffff818e3aa6: miss ind at vfs_write+0x256 -> shmem_file_write_iter+0x0
+site 0xffffffff818e3aa6: miss ind at vfs_write+0x256 -> shmem_file_write_iter+0x0
+site 0xffffffff818e3aa6: miss ind at vfs_write+0x256 -> shmem_file_write_iter+0x0
+site 0xffffffff818e3aa6: miss ind at vfs_write+0x256 -> shmem_file_write_iter+0x0
+site 0xffffffff818e3aa6: miss ind at vfs_write+0x256 -> shmem_file_write_iter+0x0
+site 0xffffffff818e3aa6: miss ind at vfs_write+0x256 -> shmem_file_write_iter+0x0
+site 0xffffffff818e3aa6: miss ind at vfs_write+0x256 -> shmem_file_write_iter+0x0
+site 0xffffffff818e3aa6: miss ind at vfs_write+0x256 -> shmem_file_write_iter+0x0
+site 0xffffffff818e3aa6: miss ind at vfs_write+0x256 -> shmem_file_write_iter+0x0
+site 0xffffffff818e3aa6: miss ind at vfs_write+0x256 -> shmem_file_write_iter+0x0
+site 0xffffffff818e3aa6: miss ind at vfs_write+0x256 -> shmem_file_write_iter+0x0
+site 0xffffffff818e3aa6: miss ind at vfs_write+0x256 -> shmem_file_write_iter+0x0
+site 0xffffffff818e3aa6: miss ind at vfs_write+0x256 -> shmem_file_write_iter+0x0
+site 0xffffffff818e3aa6: miss ind at vfs_write+0x256 -> shmem_file_write_iter+0x0
+site 0xffffffff818e3aa6: miss ind at vfs_write+0x256 -> shmem_file_write_iter+0x0
+site 0xffffffff818e3aa6: miss ind at vfs_write+0x256 -> shmem_file_write_iter+0x0
+site 0xffffffff818e3aa6: miss ind at vfs_write+0x256 -> shmem_file_write_iter+0x0
+site 0xffffffff818e3aa6: miss ind at vfs_write+0x256 -> shmem_file_write_iter+0x0
+site 0xffffffff818e3aa6: miss ind at vfs_write+0x256 -> shmem_file_write_iter+0x0
+site 0xffffffff818e3aa6: miss ind at vfs_write+0x256 -> shmem_file_write_iter+0x0
+site 0xffffffff818e3aa6: miss ind at vfs_write+0x256 -> shmem_file_write_iter+0x0
+site 0xffffffff818e3aa6: miss ind at vfs_write+0x256 -> shmem_file_write_iter+0x0
+site 0xffffffff818e3aa6: miss ind at vfs_write+0x256 -> shmem_file_write_iter+0x0
+site 0xffffffff818e3aa6: miss ind at vfs_write+0x256 -> shmem_file_write_iter+0x0
+site 0xffffffff818e3aa6: miss ind at vfs_write+0x256 -> shmem_file_write_iter+0x0
+site 0xffffffff818e3aa6: miss ind at vfs_write+0x256 -> shmem_file_write_iter+0x0
+site 0xffffffff818e3aa6: miss ind at vfs_write+0x256 -> shmem_file_write_iter+0x0
+site 0xffffffff818e3aa6: miss ind at vfs_write+0x256 -> shmem_file_write_iter+0x0
+site 0xffffffff818e3aa6: miss ind at vfs_write+0x256 -> shmem_file_write_iter+0x0
+site 0xffffffff818e3aa6: miss ind at vfs_write+0x256 -> shmem_file_write_iter+0x0
+site 0xffffffff818e3aa6: miss ind at vfs_write+0x256 -> shmem_file_write_iter+0x0
+site 0xffffffff818e3aa6: miss ind at vfs_write+0x256 -> shmem_file_write_iter+0x0
+site 0xffffffff818e3aa6: miss ind at vfs_write+0x256 -> shmem_file_write_iter+0x0
+site 0xffffffff818e3aa6: miss ind at vfs_write+0x256 -> shmem_file_write_iter+0x0
+site 0xffffffff818e3aa6: miss ind at vfs_write+0x256 -> shmem_file_write_iter+0x0
+site 0xffffffff818e3aa6: miss ind at vfs_write+0x256 -> shmem_file_write_iter+0x0
+site 0xffffffff818e3aa6: miss ind at vfs_write+0x256 -> shmem_file_write_iter+0x0
+site 0xffffffff818e3aa6: miss ind at vfs_write+0x256 -> shmem_file_write_iter+0x0
+site 0xffffffff818e3aa6: miss ind at vfs_write+0x256 -> shmem_file_write_iter+0x0
+site 0xffffffff818e3aa6: miss ind at vfs_write+0x256 -> shmem_file_write_iter+0x0
+site 0xffffffff818e3aa6: miss ind at vfs_write+0x256 -> shmem_file_write_iter+0x0
+site 0xffffffff818e3aa6: miss ind at vfs_write+0x256 -> shmem_file_write_iter+0x0
+site 0xffffffff818e3aa6: miss ind at vfs_write+0x256 -> shmem_file_write_iter+0x0
+site 0xffffffff818e3aa6: miss ind at vfs_write+0x256 -> shmem_file_write_iter+0x0
+site 0xffffffff818e3aa6: miss ind at vfs_write+0x256 -> shmem_file_write_iter+0x0
+site 0xffffffff818e3aa6: miss ind at vfs_write+0x256 -> shmem_file_write_iter+0x0
+site 0xffffffff818e3aa6: miss ind at vfs_write+0x256 -> shmem_file_write_iter+0x0
+site 0xffffffff818e3aa6: miss ind at vfs_write+0x256 -> shmem_file_write_iter+0x0
+site 0xffffffff818e3aa6 switched off by the kernel (256 handed back; 1 in a row)
+site 0xffffffff818e3aa6: miss code at ktime_get_coarse_real_ts64_mg+0x0 -> -
+site 0xffffffff818e3aa6: miss code at ktime_get_coarse_real_ts64_mg+0x0 -> -
+site 0xffffffff818e3aa6: miss code at ktime_get_coarse_real_ts64_mg+0x0 -> -
+site 0xffffffff818e3aa6: miss code at ktime_get_coarse_real_ts64_mg+0x0 -> -
+site 0xffffffff818e3aa6: miss code at ktime_get_coarse_real_ts64_mg+0x0 -> -
+site 0xffffffff818e3aa6: miss code at ktime_get_coarse_real_ts64_mg+0x0 -> -
+site 0xffffffff818e3aa6: miss code at ktime_get_coarse_real_ts64_mg+0x0 -> -
+site 0xffffffff818e3aa6: miss code at ktime_get_coarse_real_ts64_mg+0x0 -> -
+site 0xffffffff818e3aa6: miss code at ktime_get_coarse_real_ts64_mg+0x0 -> -
+site 0xffffffff818e3aa6: miss code at ktime_get_coarse_real_ts64_mg+0x0 -> -
+site 0xffffffff818e3aa6: miss code at ktime_get_coarse_real_ts64_mg+0x0 -> -
+site 0xffffffff818e3aa6: miss code at ktime_get_coarse_real_ts64_mg+0x0 -> -
+site 0xffffffff818e3aa6: miss code at ktime_get_coarse_real_ts64_mg+0x0 -> -
+site 0xffffffff818e3aa6: miss code at ktime_get_coarse_real_ts64_mg+0x0 -> -
+site 0xffffffff818e3aa6: miss code at ktime_get_coarse_real_ts64_mg+0x0 -> -
+site 0xffffffff818e3aa6: miss code at ktime_get_coarse_real_ts64_mg+0x0 -> -
+site 0xffffffff818e3aa6: miss code at ktime_get_coarse_real_ts64_mg+0x0 -> -
+site 0xffffffff818e3aa6: miss code at ktime_get_coarse_real_ts64_mg+0x0 -> -
+site 0xffffffff818e3aa6: miss code at ktime_get_coarse_real_ts64_mg+0x0 -> -
+site 0xffffffff818e3aa6: miss code at ktime_get_coarse_real_ts64_mg+0x0 -> -
+site 0xffffffff818e3aa6: miss code at ktime_get_coarse_real_ts64_mg+0x0 -> -
+site 0xffffffff818e3aa6: miss code at ktime_get_coarse_real_ts64_mg+0x0 -> -
+site 0xffffffff818e3aa6: miss code at ktime_get_coarse_real_ts64_mg+0x0 -> -
+site 0xffffffff818e3aa6: miss code at ktime_get_coarse_real_ts64_mg+0x0 -> -
+site 0xffffffff818e3aa6: miss code at ktime_get_coarse_real_ts64_mg+0x0 -> -
+site 0xffffffff818e3aa6: miss code at ktime_get_coarse_real_ts64_mg+0x0 -> -
+site 0xffffffff818e3aa6: miss code at ktime_get_coarse_real_ts64_mg+0x0 -> -
+site 0xffffffff818e3aa6: miss code at ktime_get_coarse_real_ts64_mg+0x0 -> -
+site 0xffffffff818e3aa6: miss code at ktime_get_coarse_real_ts64_mg+0x0 -> -
+site 0xffffffff818e3aa6: miss code at ktime_get_coarse_real_ts64_mg+0x0 -> -
+site 0xffffffff818e3aa6: miss code at ktime_get_coarse_real_ts64_mg+0x0 -> -
+site 0xffffffff818e3aa6: miss code at ktime_get_coarse_real_ts64_mg+0x0 -> -
+site 0xffffffff818e3aa6: miss code at ktime_get_coarse_real_ts64_mg+0x0 -> -
+site 0xffffffff818e3aa6: miss code at ktime_get_coarse_real_ts64_mg+0x0 -> -
+site 0xffffffff818e3aa6: miss code at ktime_get_coarse_real_ts64_mg+0x0 -> -
+site 0xffffffff818e3aa6: miss code at ktime_get_coarse_real_ts64_mg+0x0 -> -
+site 0xffffffff818e3aa6: miss code at ktime_get_coarse_real_ts64_mg+0x0 -> -
+site 0xffffffff818e3aa6: miss code at ktime_get_coarse_real_ts64_mg+0x0 -> -
+site 0xffffffff818e3aa6: miss code at ktime_get_coarse_real_ts64_mg+0x0 -> -
+site 0xffffffff818e3aa6: miss code at ktime_get_coarse_real_ts64_mg+0x0 -> -
+site 0xffffffff818e3aa6: miss code at ktime_get_coarse_real_ts64_mg+0x0 -> -
+site 0xffffffff818e3aa6: miss code at ktime_get_coarse_real_ts64_mg+0x0 -> -
+site 0xffffffff818e3aa6: miss code at ktime_get_coarse_real_ts64_mg+0x0 -> -
+site 0xffffffff818e3aa6: miss code at ktime_get_coarse_real_ts64_mg+0x0 -> -
+site 0xffffffff818e3aa6: miss code at ktime_get_coarse_real_ts64_mg+0x0 -> -
+site 0xffffffff818e3aa6: miss code at ktime_get_coarse_real_ts64_mg+0x0 -> -
+site 0xffffffff818e3aa6: miss code at ktime_get_coarse_real_ts64_mg+0x0 -> -
+site 0xffffffff818e3aa6: miss code at ktime_get_coarse_real_ts64_mg+0x0 -> -
+site 0xffffffff818e3aa6: miss code at ktime_get_coarse_real_ts64_mg+0x0 -> -
+site 0xffffffff818e3aa6: miss code at ktime_get_coarse_real_ts64_mg+0x0 -> -
+site 0xffffffff818e3aa6: miss code at ktime_get_coarse_real_ts64_mg+0x0 -> -
+site 0xffffffff818e3aa6: miss code at ktime_get_coarse_real_ts64_mg+0x0 -> -
+site 0xffffffff818e3aa6: miss code at ktime_get_coarse_real_ts64_mg+0x0 -> -
+site 0xffffffff818e3aa6: miss code at ktime_get_coarse_real_ts64_mg+0x0 -> -
+site 0xffffffff818e3aa6: miss code at ktime_get_coarse_real_ts64_mg+0x0 -> -
+site 0xffffffff818e3aa6: miss code at ktime_get_coarse_real_ts64_mg+0x0 -> -
+site 0xffffffff818e3aa6: miss code at ktime_get_coarse_real_ts64_mg+0x0 -> -
+site 0xffffffff818e3aa6: miss code at ktime_get_coarse_real_ts64_mg+0x0 -> -
+site 0xffffffff818e3aa6: miss code at ktime_get_coarse_real_ts64_mg+0x0 -> -
+site 0xffffffff818e3aa6: miss code at ktime_get_coarse_real_ts64_mg+0x0 -> -
+site 0xffffffff818e3aa6: miss code at ktime_get_coarse_real_ts64_mg+0x0 -> -
+site 0xffffffff818e3aa6: miss code at ktime_get_coarse_real_ts64_mg+0x0 -> -
+site 0xffffffff818e3aa6: miss code at ktime_get_coarse_real_ts64_mg+0x0 -> -
+site 0xffffffff818e3aa6: miss code at ktime_get_coarse_real_ts64_mg+0x0 -> -
+site 0xffffffff818e3aa6 switched off by the kernel (256 handed back; still learning)
+site 0xffffffff818e3aa6: 44542 instructions, 276647 bytes at 0xffffffffc0dac000, 0 pinned guards (0 saving flags), 0 native TLB flushes, 3 exception-table entries, 3 user access guards
+site 0xffffffff818e3aa6: per-CPU frontier at task_work_add+0x54: per-CPU variable irq_work_NMI_resume not allowed
+site 0xffffffff818e3aa6: per-CPU frontier at tick_nohz_tick_stopped+0x6: per-CPU variable tick_cpu_sched not allowed
+site 0xffffffff818e3aa6: per-CPU frontier at __mod_timer+0x1d4: per-CPU variable timer_bases not allowed
+site 0xffffffff818e3aa6: per-CPU frontier at sched_change_begin+0x23: per-CPU variable sched_change_ctx not allowed
+site 0xffffffff818e3aa6: per-CPU frontier at hrtimer_start_range_ns+0x68: per-CPU variable hrtimer_bases not allowed
+site 0xffffffff818e3aa6: per-CPU frontier at psi_memstall_enter+0x48: per-CPU variable runqueues not allowed
+site 0xffffffff818e3aa6: per-CPU frontier at psi_memstall_leave+0x30: per-CPU variable runqueues not allowed
+site 0xffffffff818e3aa6: per-CPU frontier at drain_all_stock.part.0+0x38: per-CPU variable runqueues not allowed
+site 0xffffffff818e3aa6: per-CPU frontier at drain_all_stock.part.0+0x241: per-CPU variable runqueues not allowed
+site 0xffffffff818e3aa6: per-CPU frontier at drain_all_stock.part.0+0x68: frontier at 0xffffffff81884ed1
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6 switched off by the kernel (256 handed back; still learning)
+site 0xffffffff818e3aa6: 50917 instructions, 318509 bytes at 0xffffffffc0d2c000, 0 pinned guards (0 saving flags), 0 native TLB flushes, 3 exception-table entries, 3 user access guards
+site 0xffffffff818e3aa6: per-CPU frontier at task_work_add+0x54: per-CPU variable irq_work_NMI_resume not allowed
+site 0xffffffff818e3aa6: per-CPU frontier at tick_nohz_tick_stopped+0x6: per-CPU variable tick_cpu_sched not allowed
+site 0xffffffff818e3aa6: per-CPU frontier at __mod_timer+0x1d4: per-CPU variable timer_bases not allowed
+site 0xffffffff818e3aa6: per-CPU frontier at sched_change_begin+0x23: per-CPU variable sched_change_ctx not allowed
+site 0xffffffff818e3aa6: per-CPU frontier at hrtimer_start_range_ns+0x68: per-CPU variable hrtimer_bases not allowed
+site 0xffffffff818e3aa6: per-CPU frontier at psi_memstall_enter+0x48: per-CPU variable runqueues not allowed
+site 0xffffffff818e3aa6: per-CPU frontier at psi_memstall_leave+0x30: per-CPU variable runqueues not allowed
+site 0xffffffff818e3aa6: per-CPU frontier at drain_all_stock.part.0+0x38: per-CPU variable runqueues not allowed
+site 0xffffffff818e3aa6: per-CPU frontier at drain_all_stock.part.0+0x241: per-CPU variable runqueues not allowed
+site 0xffffffff818e3aa6: per-CPU frontier at drain_all_stock.part.0+0x68: frontier at 0xffffffff81884ed1
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6 switched off by the kernel (256 handed back; 1 in a row)
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6: miss ind at generic_perform_write+0x136 -> shmem_write_begin+0x0
+site 0xffffffff818e3aa6 switched off by the kernel (256 handed back; 2 in a row)
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6 switched off by the kernel (256 handed back; 3 in a row)
+site 0xffffffff818e3aa6 (fdget_pos+0x86): denied: handed back too much: a complete image switched off 3 times in a row; denied for 60 s
+site 0xffffffff8195d975: 36280 instructions, 231722 bytes at 0xffffffffc0d2c000, 215 pinned guards (79 saving flags), 0 native TLB flushes, 0 exception-table entries, 0 user access guards
+site 0xffffffff8195d975: per-CPU frontier at __mod_timer+0x1d4: per-CPU variable timer_bases not allowed
+site 0xffffffff8195d975: per-CPU frontier at sched_change_begin+0x23: per-CPU variable sched_change_ctx not allowed
+site 0xffffffff8195d975: per-CPU frontier at hrtimer_start_range_ns+0x68: per-CPU variable hrtimer_bases not allowed
+site 0xffffffff8195d975: per-CPU frontier at psi_memstall_enter+0x48: per-CPU variable runqueues not allowed
+site 0xffffffff8195d975: per-CPU frontier at psi_memstall_leave+0x30: per-CPU variable runqueues not allowed
+site 0xffffffff8195d975: per-CPU frontier at drain_all_stock.part.0+0x38: per-CPU variable runqueues not allowed
+site 0xffffffff8195d975: per-CPU frontier at drain_all_stock.part.0+0x241: per-CPU variable runqueues not allowed
+site 0xffffffff8195d975: per-CPU frontier at tick_nohz_tick_stopped+0x6: per-CPU variable tick_cpu_sched not allowed
+site 0xffffffff8195d975: per-CPU frontier at drain_all_stock.part.0+0x68: frontier at 0xffffffff81884ed1
+site 0xffffffff81c6a1a1 (lockref_get_not_dead+0x61): not allowed (allow or deny list)
+site 0xffffffff818d72f1 (__dentry_kill+0xb1): not allowed (allow or deny list)
+site 0xffffffff818d93d2 (d_alloc_parallel+0x82): not allowed (allow or deny list)
+site 0xffffffff8195d975: 36280 instructions, 231722 bytes at 0xffffffffc0d66000, 215 pinned guards (79 saving flags), 0 native TLB flushes, 0 exception-table entries, 0 user access guards
+site 0xffffffff8195d975: per-CPU frontier at __mod_timer+0x1d4: per-CPU variable timer_bases not allowed
+site 0xffffffff8195d975: per-CPU frontier at sched_change_begin+0x23: per-CPU variable sched_change_ctx not allowed
+site 0xffffffff8195d975: per-CPU frontier at hrtimer_start_range_ns+0x68: per-CPU variable hrtimer_bases not allowed
+site 0xffffffff8195d975: per-CPU frontier at psi_memstall_enter+0x48: per-CPU variable runqueues not allowed
+site 0xffffffff8195d975: per-CPU frontier at psi_memstall_leave+0x30: per-CPU variable runqueues not allowed
+site 0xffffffff8195d975: per-CPU frontier at drain_all_stock.part.0+0x38: per-CPU variable runqueues not allowed
+site 0xffffffff8195d975: per-CPU frontier at drain_all_stock.part.0+0x241: per-CPU variable runqueues not allowed
+site 0xffffffff8195d975: per-CPU frontier at tick_nohz_tick_stopped+0x6: per-CPU variable tick_cpu_sched not allowed
+site 0xffffffff8195d975: per-CPU frontier at drain_all_stock.part.0+0x68: frontier at 0xffffffff81884ed1
+site 0xffffffff818d869b (dput.part.0+0xeb): not allowed (allow or deny list)
+site 0xffffffff81c6a275 (lockref_get+0x55): not allowed (allow or deny list)
+site 0xffffffff818867ff (folio_lruvec_lock_irq+0x5f): not allowed (allow or deny list)
+site 0xffffffff81793237: miss code at mas_prev_setup.constprop.0+0x0 -> -
+site 0xffffffff81793237: miss code at unmapped_area_topdown+0x0 -> -
+site 0xffffffff81793237: miss code at unmapped_area_topdown+0x0 -> -
+site 0xffffffff81793237: miss code at unmapped_area_topdown+0x0 -> -
+site 0xffffffff81793237: miss code at unmapped_area_topdown+0x0 -> -
+site 0xffffffff81793237: miss code at unmapped_area_topdown+0x0 -> -
+site 0xffffffff81793237: 54854 instructions, 339568 bytes at 0xffffffffc0da0000, 0 pinned guards (0 saving flags), 2 native TLB flushes, 5 exception-table entries, 0 user access guards
+site 0xffffffff81793237: per-CPU frontier at perf_iterate_sb.constprop.0+0x63: per-CPU variable pmu_sb_events not allowed
+site 0xffffffff81793237: per-CPU frontier at perf_event_exit_task_context+0x194: per-CPU variable perf_cpu_context not allowed
+site 0xffffffff81793237: per-CPU frontier at perf_iterate_ctx+0x8e: per-CPU variable perf_cpu_context not allowed
+site 0xffffffff81793237: per-CPU frontier at psi_memstall_enter+0x48: per-CPU variable runqueues not allowed
+site 0xffffffff81793237: per-CPU frontier at psi_memstall_leave+0x30: per-CPU variable runqueues not allowed
+site 0xffffffff81793237: per-CPU frontier at drain_all_stock.part.0+0x38: per-CPU variable runqueues not allowed
+site 0xffffffff81793237: per-CPU frontier at drain_all_stock.part.0+0x241: per-CPU variable runqueues not allowed
+site 0xffffffff81793237: per-CPU frontier at tick_nohz_tick_stopped+0x6: per-CPU variable tick_cpu_sched not allowed
+site 0xffffffff81793237: per-CPU frontier at __mod_timer+0x1d4: per-CPU variable timer_bases not allowed
+site 0xffffffff81793237: per-CPU frontier at hrtimer_start_range_ns+0x68: per-CPU variable hrtimer_bases not allowed
+site 0xffffffff81793237: per-CPU frontier at sched_change_begin+0x23: per-CPU variable sched_change_ctx not allowed
+site 0xffffffff81793237: per-CPU frontier at perf_iterate_ctx+0x58: unlock_call at 0xffffffff817932a4
+site 0xffffffff81793237: per-CPU frontier at vfree_atomic+0x14: frontier at 0xffffffff8142674f
+site 0xffffffff81793237: per-CPU frontier at drain_all_stock.part.0+0x68: frontier at 0xffffffff81884ed1
+site 0xffffffff818e3aa6 (fdget_pos+0x86): denial over
+site 0xffffffff818e3aa6: 50917 instructions, 318509 bytes at 0xffffffffc11a4000, 0 pinned guards (0 saving flags), 0 native TLB flushes, 3 exception-table entries, 3 user access guards
+site 0xffffffff818e3aa6: per-CPU frontier at task_work_add+0x54: per-CPU variable irq_work_NMI_resume not allowed
+site 0xffffffff818e3aa6: per-CPU frontier at tick_nohz_tick_stopped+0x6: per-CPU variable tick_cpu_sched not allowed
+site 0xffffffff818e3aa6: per-CPU frontier at __mod_timer+0x1d4: per-CPU variable timer_bases not allowed
+site 0xffffffff818e3aa6: per-CPU frontier at sched_change_begin+0x23: per-CPU variable sched_change_ctx not allowed
+site 0xffffffff818e3aa6: per-CPU frontier at hrtimer_start_range_ns+0x68: per-CPU variable hrtimer_bases not allowed
+site 0xffffffff818e3aa6: per-CPU frontier at psi_memstall_enter+0x48: per-CPU variable runqueues not allowed
+site 0xffffffff818e3aa6: per-CPU frontier at psi_memstall_leave+0x30: per-CPU variable runqueues not allowed
+site 0xffffffff818e3aa6: per-CPU frontier at drain_all_stock.part.0+0x38: per-CPU variable runqueues not allowed
+site 0xffffffff818e3aa6: per-CPU frontier at drain_all_stock.part.0+0x241: per-CPU variable runqueues not allowed
+site 0xffffffff818e3aa6: per-CPU frontier at drain_all_stock.part.0+0x68: frontier at 0xffffffff81884ed1
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6 switched off by the kernel (256 handed back; still learning)
+site 0xffffffff818e3aa6: 50917 instructions, 318509 bytes at 0xffffffffc11f3000, 0 pinned guards (0 saving flags), 0 native TLB flushes, 3 exception-table entries, 3 user access guards
+site 0xffffffff818e3aa6: per-CPU frontier at task_work_add+0x54: per-CPU variable irq_work_NMI_resume not allowed
+site 0xffffffff818e3aa6: per-CPU frontier at tick_nohz_tick_stopped+0x6: per-CPU variable tick_cpu_sched not allowed
+site 0xffffffff818e3aa6: per-CPU frontier at __mod_timer+0x1d4: per-CPU variable timer_bases not allowed
+site 0xffffffff818e3aa6: per-CPU frontier at sched_change_begin+0x23: per-CPU variable sched_change_ctx not allowed
+site 0xffffffff818e3aa6: per-CPU frontier at hrtimer_start_range_ns+0x68: per-CPU variable hrtimer_bases not allowed
+site 0xffffffff818e3aa6: per-CPU frontier at psi_memstall_enter+0x48: per-CPU variable runqueues not allowed
+site 0xffffffff818e3aa6: per-CPU frontier at psi_memstall_leave+0x30: per-CPU variable runqueues not allowed
+site 0xffffffff818e3aa6: per-CPU frontier at drain_all_stock.part.0+0x38: per-CPU variable runqueues not allowed
+site 0xffffffff818e3aa6: per-CPU frontier at drain_all_stock.part.0+0x241: per-CPU variable runqueues not allowed
+site 0xffffffff818e3aa6: per-CPU frontier at drain_all_stock.part.0+0x68: frontier at 0xffffffff81884ed1
+site 0xffffffff818e3aa6 switched off by the kernel (256 handed back; 1 in a row)
+site 0xffffffff81793237: miss code at mas_empty_area_rev+0x0 -> -
+site 0xffffffff81793237: miss code at mas_empty_area_rev+0x0 -> -
+site 0xffffffff81793237: 55366 instructions, 342068 bytes at 0xffffffffc1242000, 0 pinned guards (0 saving flags), 2 native TLB flushes, 5 exception-table entries, 0 user access guards
+site 0xffffffff81793237: per-CPU frontier at perf_iterate_sb.constprop.0+0x63: per-CPU variable pmu_sb_events not allowed
+site 0xffffffff81793237: per-CPU frontier at perf_event_exit_task_context+0x194: per-CPU variable perf_cpu_context not allowed
+site 0xffffffff81793237: per-CPU frontier at perf_iterate_ctx+0x8e: per-CPU variable perf_cpu_context not allowed
+site 0xffffffff81793237: per-CPU frontier at psi_memstall_enter+0x48: per-CPU variable runqueues not allowed
+site 0xffffffff81793237: per-CPU frontier at psi_memstall_leave+0x30: per-CPU variable runqueues not allowed
+site 0xffffffff81793237: per-CPU frontier at drain_all_stock.part.0+0x38: per-CPU variable runqueues not allowed
+site 0xffffffff81793237: per-CPU frontier at drain_all_stock.part.0+0x241: per-CPU variable runqueues not allowed
+site 0xffffffff81793237: per-CPU frontier at tick_nohz_tick_stopped+0x6: per-CPU variable tick_cpu_sched not allowed
+site 0xffffffff81793237: per-CPU frontier at __mod_timer+0x1d4: per-CPU variable timer_bases not allowed
+site 0xffffffff81793237: per-CPU frontier at hrtimer_start_range_ns+0x68: per-CPU variable hrtimer_bases not allowed
+site 0xffffffff81793237: per-CPU frontier at sched_change_begin+0x23: per-CPU variable sched_change_ctx not allowed
+site 0xffffffff81793237: per-CPU frontier at perf_iterate_ctx+0x58: unlock_call at 0xffffffff817932a4
+site 0xffffffff81793237: per-CPU frontier at vfree_atomic+0x14: frontier at 0xffffffff8142674f
+site 0xffffffff81793237: per-CPU frontier at drain_all_stock.part.0+0x68: frontier at 0xffffffff81884ed1
+site 0xffffffff81793237: miss code at mas_prev_slot+0x0 -> -
+site 0xffffffff81793237: miss code at mas_prev_slot+0x0 -> -
+site 0xffffffff817f7078: 46058 instructions, 277788 bytes at 0xffffffffc0da0000, 0 pinned guards (0 saving flags), 0 native TLB flushes, 0 exception-table entries, 0 user access guards
+site 0xffffffff817f7078: per-CPU frontier at psi_memstall_enter+0x48: per-CPU variable runqueues not allowed
+site 0xffffffff817f7078: per-CPU frontier at psi_memstall_leave+0x30: per-CPU variable runqueues not allowed
+site 0xffffffff817f7078: per-CPU frontier at drain_all_stock.part.0+0x38: per-CPU variable runqueues not allowed
+site 0xffffffff817f7078: per-CPU frontier at drain_all_stock.part.0+0x241: per-CPU variable runqueues not allowed
+site 0xffffffff817f7078: per-CPU frontier at tick_nohz_tick_stopped+0x6: per-CPU variable tick_cpu_sched not allowed
+site 0xffffffff817f7078: per-CPU frontier at __mod_timer+0x1d4: per-CPU variable timer_bases not allowed
+site 0xffffffff817f7078: per-CPU frontier at sched_change_begin+0x23: per-CPU variable sched_change_ctx not allowed
+site 0xffffffff817f7078: per-CPU frontier at hrtimer_start_range_ns+0x68: per-CPU variable hrtimer_bases not allowed
+site 0xffffffff817f7078: per-CPU frontier at vfree_atomic+0x14: frontier at 0xffffffff8142674f
+site 0xffffffff817f7078: per-CPU frontier at drain_all_stock.part.0+0x68: frontier at 0xffffffff81884ed1
+site 0xffffffff81793237: 56446 instructions, 347056 bytes at 0xffffffffc1297000, 0 pinned guards (0 saving flags), 2 native TLB flushes, 5 exception-table entries, 0 user access guards
+site 0xffffffff81793237: per-CPU frontier at perf_iterate_sb.constprop.0+0x63: per-CPU variable pmu_sb_events not allowed
+site 0xffffffff81793237: per-CPU frontier at perf_event_exit_task_context+0x194: per-CPU variable perf_cpu_context not allowed
+site 0xffffffff81793237: per-CPU frontier at perf_iterate_ctx+0x8e: per-CPU variable perf_cpu_context not allowed
+site 0xffffffff81793237: per-CPU frontier at psi_memstall_enter+0x48: per-CPU variable runqueues not allowed
+site 0xffffffff81793237: per-CPU frontier at psi_memstall_leave+0x30: per-CPU variable runqueues not allowed
+site 0xffffffff81793237: per-CPU frontier at drain_all_stock.part.0+0x38: per-CPU variable runqueues not allowed
+site 0xffffffff81793237: per-CPU frontier at drain_all_stock.part.0+0x241: per-CPU variable runqueues not allowed
+site 0xffffffff81793237: per-CPU frontier at tick_nohz_tick_stopped+0x6: per-CPU variable tick_cpu_sched not allowed
+site 0xffffffff81793237: per-CPU frontier at __mod_timer+0x1d4: per-CPU variable timer_bases not allowed
+site 0xffffffff81793237: per-CPU frontier at hrtimer_start_range_ns+0x68: per-CPU variable hrtimer_bases not allowed
+site 0xffffffff81793237: per-CPU frontier at sched_change_begin+0x23: per-CPU variable sched_change_ctx not allowed
+site 0xffffffff81793237: per-CPU frontier at perf_iterate_ctx+0x58: unlock_call at 0xffffffff817932a4
+site 0xffffffff81793237: per-CPU frontier at vfree_atomic+0x14: frontier at 0xffffffff8142674f
+site 0xffffffff81793237: per-CPU frontier at drain_all_stock.part.0+0x68: frontier at 0xffffffff81884ed1
+site 0xffffffff81793237: miss ind at security_vm_enough_memory_mm+0x36 -> cap_vm_enough_memory+0x0
+site 0xffffffff81793237: miss ind at security_vm_enough_memory_mm+0x36 -> cap_vm_enough_memory+0x0
+site 0xffffffff81793237: miss ind at security_vm_enough_memory_mm+0x36 -> cap_vm_enough_memory+0x0
+site 0xffffffff81793237: miss ind at security_vm_enough_memory_mm+0x36 -> cap_vm_enough_memory+0x0
+site 0xffffffff81793237: miss ind at security_vm_enough_memory_mm+0x36 -> cap_vm_enough_memory+0x0
+site 0xffffffff81793237: miss ind at security_vm_enough_memory_mm+0x36 -> cap_vm_enough_memory+0x0
+site 0xffffffff81793237: miss ind at security_vm_enough_memory_mm+0x36 -> cap_vm_enough_memory+0x0
+site 0xffffffff81793237: miss ind at security_vm_enough_memory_mm+0x36 -> cap_vm_enough_memory+0x0
+site 0xffffffff81793237: miss ind at security_vm_enough_memory_mm+0x36 -> cap_vm_enough_memory+0x0
+site 0xffffffff81793237: miss ind at security_vm_enough_memory_mm+0x36 -> cap_vm_enough_memory+0x0
+site 0xffffffff81793237: miss ind at security_vm_enough_memory_mm+0x36 -> cap_vm_enough_memory+0x0
+site 0xffffffff81793237: miss ind at security_vm_enough_memory_mm+0x36 -> cap_vm_enough_memory+0x0
+site 0xffffffff81793237: miss ind at security_vm_enough_memory_mm+0x36 -> cap_vm_enough_memory+0x0
+site 0xffffffff81793237: miss ind at security_vm_enough_memory_mm+0x36 -> cap_vm_enough_memory+0x0
+site 0xffffffff81793237: miss ind at security_vm_enough_memory_mm+0x36 -> cap_vm_enough_memory+0x0
+site 0xffffffff81793237: miss ind at security_vm_enough_memory_mm+0x36 -> cap_vm_enough_memory+0x0
+site 0xffffffff81793237: miss ind at security_vm_enough_memory_mm+0x36 -> cap_vm_enough_memory+0x0
+site 0xffffffff81793237: miss ind at security_vm_enough_memory_mm+0x36 -> cap_vm_enough_memory+0x0
+site 0xffffffff81793237: miss ind at security_vm_enough_memory_mm+0x36 -> cap_vm_enough_memory+0x0
+site 0xffffffff81793237: miss ind at security_vm_enough_memory_mm+0x36 -> cap_vm_enough_memory+0x0
+site 0xffffffff81793237: miss ind at security_vm_enough_memory_mm+0x36 -> cap_vm_enough_memory+0x0
+site 0xffffffff81793237: miss ind at security_vm_enough_memory_mm+0x36 -> cap_vm_enough_memory+0x0
+site 0xffffffff81793237: 56461 instructions, 347217 bytes at 0xffffffffc12ed000, 0 pinned guards (0 saving flags), 2 native TLB flushes, 5 exception-table entries, 0 user access guards
+site 0xffffffff81793237: per-CPU frontier at perf_iterate_sb.constprop.0+0x63: per-CPU variable pmu_sb_events not allowed
+site 0xffffffff81793237: per-CPU frontier at perf_event_exit_task_context+0x194: per-CPU variable perf_cpu_context not allowed
+site 0xffffffff81793237: per-CPU frontier at perf_iterate_ctx+0x8e: per-CPU variable perf_cpu_context not allowed
+site 0xffffffff81793237: per-CPU frontier at psi_memstall_enter+0x48: per-CPU variable runqueues not allowed
+site 0xffffffff81793237: per-CPU frontier at psi_memstall_leave+0x30: per-CPU variable runqueues not allowed
+site 0xffffffff81793237: per-CPU frontier at drain_all_stock.part.0+0x38: per-CPU variable runqueues not allowed
+site 0xffffffff81793237: per-CPU frontier at drain_all_stock.part.0+0x241: per-CPU variable runqueues not allowed
+site 0xffffffff81793237: per-CPU frontier at tick_nohz_tick_stopped+0x6: per-CPU variable tick_cpu_sched not allowed
+site 0xffffffff81793237: per-CPU frontier at __mod_timer+0x1d4: per-CPU variable timer_bases not allowed
+site 0xffffffff81793237: per-CPU frontier at hrtimer_start_range_ns+0x68: per-CPU variable hrtimer_bases not allowed
+site 0xffffffff81793237: per-CPU frontier at sched_change_begin+0x23: per-CPU variable sched_change_ctx not allowed
+site 0xffffffff81793237: per-CPU frontier at perf_iterate_ctx+0x58: unlock_call at 0xffffffff817932a4
+site 0xffffffff81793237: per-CPU frontier at vfree_atomic+0x14: frontier at 0xffffffff8142674f
+site 0xffffffff81793237: per-CPU frontier at drain_all_stock.part.0+0x68: frontier at 0xffffffff81884ed1
+site 0xffffffff81793237: miss code at mas_update_gap.part.0+0x0 -> -
+site 0xffffffff81793237: miss code at is_mergeable_anon_vma+0x0 -> -
+site 0xffffffff81793237: miss code at mas_update_gap.part.0+0x0 -> -
+site 0xffffffff81793237: miss code at mas_mab_cp+0x0 -> -
+site 0xffffffff81793237: miss code at mas_update_gap.part.0+0x0 -> -
+site 0xffffffff81793237: miss code at is_mergeable_anon_vma+0x0 -> -
+site 0xffffffff81793237: miss code at mas_update_gap.part.0+0x0 -> -
+site 0xffffffff81793237: miss code at is_mergeable_anon_vma+0x0 -> -
+site 0xffffffff81793237: miss code at mas_update_gap.part.0+0x0 -> -
+site 0xffffffff81793237: miss code at mas_update_gap.part.0+0x0 -> -
+site 0xffffffff81793237: miss code at mas_mab_cp+0x0 -> -
+site 0xffffffff81793237: miss code at is_mergeable_anon_vma+0x0 -> -
+site 0xffffffff81793237: miss code at mas_update_gap.part.0+0x0 -> -
+site 0xffffffff81793237: miss code at is_mergeable_anon_vma+0x0 -> -
+site 0xffffffff81793237: miss code at mas_update_gap.part.0+0x0 -> -
+site 0xffffffff81793237: miss code at is_mergeable_anon_vma+0x0 -> -
+site 0xffffffff81793237: miss code at is_mergeable_anon_vma+0x0 -> -
+site 0xffffffff81793237: miss code at mas_mab_cp+0x0 -> -
+site 0xffffffff81793237: miss code at is_mergeable_anon_vma+0x0 -> -
+site 0xffffffff81793237: miss code at is_mergeable_anon_vma+0x0 -> -
+site 0xffffffff81793237: handback with a region open at __mod_timer+0x1d4, exit 0x20006, preempt count +0x2, interrupts off, cpu 16, 03:51:10
+site 0xffffffff81793237: miss code at is_mergeable_anon_vma+0x0 -> -
+site 0xffffffff81793237: miss code at is_mergeable_anon_vma+0x0 -> -
+site 0xffffffff81793237: miss code at is_mergeable_anon_vma+0x0 -> -
+site 0xffffffff81793237: miss code at is_mergeable_anon_vma+0x0 -> -
+site 0xffffffff81793237: miss code at is_mergeable_anon_vma+0x0 -> -
+site 0xffffffff81793237: 56976 instructions, 350023 bytes at 0xffffffffc1242000, 0 pinned guards (0 saving flags), 2 native TLB flushes, 5 exception-table entries, 0 user access guards
+site 0xffffffff81793237: per-CPU frontier at perf_iterate_sb.constprop.0+0x63: per-CPU variable pmu_sb_events not allowed
+site 0xffffffff81793237: per-CPU frontier at perf_event_exit_task_context+0x194: per-CPU variable perf_cpu_context not allowed
+site 0xffffffff81793237: per-CPU frontier at perf_iterate_ctx+0x8e: per-CPU variable perf_cpu_context not allowed
+site 0xffffffff81793237: per-CPU frontier at psi_memstall_enter+0x48: per-CPU variable runqueues not allowed
+site 0xffffffff81793237: per-CPU frontier at psi_memstall_leave+0x30: per-CPU variable runqueues not allowed
+site 0xffffffff81793237: per-CPU frontier at drain_all_stock.part.0+0x38: per-CPU variable runqueues not allowed
+site 0xffffffff81793237: per-CPU frontier at drain_all_stock.part.0+0x241: per-CPU variable runqueues not allowed
+site 0xffffffff81793237: per-CPU frontier at tick_nohz_tick_stopped+0x6: per-CPU variable tick_cpu_sched not allowed
+site 0xffffffff81793237: per-CPU frontier at __mod_timer+0x1d4: per-CPU variable timer_bases not allowed
+site 0xffffffff81793237: per-CPU frontier at hrtimer_start_range_ns+0x68: per-CPU variable hrtimer_bases not allowed
+site 0xffffffff81793237: per-CPU frontier at sched_change_begin+0x23: per-CPU variable sched_change_ctx not allowed
+site 0xffffffff81793237: per-CPU frontier at perf_iterate_ctx+0x58: unlock_call at 0xffffffff817932a4
+site 0xffffffff81793237: per-CPU frontier at vfree_atomic+0x14: frontier at 0xffffffff8142674f
+site 0xffffffff81793237: per-CPU frontier at drain_all_stock.part.0+0x68: frontier at 0xffffffff81884ed1
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6: handback at copy_folio_from_iter_atomic+0xb8, exit 0x206
+site 0xffffffff818e3aa6 switched off by the kernel (256 handed back; 2 in a row)
+site 0xffffffff818e3aa6 switched off by the kernel (256 handed back; 3 in a row)
+site 0xffffffff818e3aa6 (fdget_pos+0x86): denied: handed back too much: a complete image switched off 3 times in a row; denied for 120 s
+site 0xffffffff818868a4 (folio_lruvec_lock_irqsave+0x64): not allowed (allow or deny list)
+denied 1 sites:
+  0xffffffff818e3aa6 fdget_pos+0x86: handed back too much: a complete image switched off 3 times in a row; denied for 120 s
+refused 8 sites outside the allow list:
+    1192  0xffffffff818d869b dput.part.0+0xeb
+    1071  0xffffffff818d72f1 __dentry_kill+0xb1
+     939  0xffffffff818d93d2 d_alloc_parallel+0x82
+     672  0xffffffff81c6a1a1 lockref_get_not_dead+0x61
+       7  0xffffffff817d94b2 do_mprotect_pkey+0xf2
+       3  0xffffffff818868a4 folio_lruvec_lock_irqsave+0x64
+       1  0xffffffff81c6a275 lockref_get+0x55
+       1  0xffffffff818867ff folio_lruvec_lock_irq+0x5f

@@ -48,3 +48,172 @@ m2 on mcudp 24 58224 gets/s gets:582245 hits:582245 misses:0 lost:0 | sessions 2
 m2 on mcudp 48 20261 gets/s gets:202622 hits:202622 misses:0 lost:0 | sessions 20818875 delegated 905187128 handback 2483 hb_frontier 0 hb_user 0 hb_miss 2483 | sessions 20818897 delegated 905187187 handback 2483 hb_frontier 0 hb_user 0 hb_miss 2483 
 MC_DONE m2 on 18:52:37
 MCON_DONE m2 daemon left 0 delegation 0 complaints 0
+t0 test mariadb setup failed
+t0 test nginx 1 128172.26 per-s | sessions 20818897 delegated 905187187 handback 2483 hb_frontier 0 hb_user 0 hb_miss 2483 | sessions 20818897 delegated 905187187 handback 2483 hb_frontier 0 hb_user 0 hb_miss 2483 
+t0 test nginx 8 709847.95 per-s | sessions 20818897 delegated 905187187 handback 2483 hb_frontier 0 hb_user 0 hb_miss 2483 | sessions 20818897 delegated 905187187 handback 2483 hb_frontier 0 hb_user 0 hb_miss 2483 
+t0 test sqlite 1 0 per-s | sessions 20818897 delegated 905187187 handback 2483 hb_frontier 0 hb_user 0 hb_miss 2483 | sessions 20818897 delegated 905187187 handback 2483 hb_frontier 0 hb_user 0 hb_miss 2483 
+t0 test sqlite 8 0 per-s | sessions 20818897 delegated 905187187 handback 2483 hb_frontier 0 hb_user 0 hb_miss 2483 | sessions 20818897 delegated 905187187 handback 2483 hb_frontier 0 hb_user 0 hb_miss 2483 
+SV_DONE t0 test 03:39:36
+t1 test mariadb setup failed
+t1 test sqlite 1 137083 per-s | sessions 20818897 delegated 905187187 handback 2483 hb_frontier 0 hb_user 0 hb_miss 2483 | sessions 20818897 delegated 905187187 handback 2483 hb_frontier 0 hb_user 0 hb_miss 2483 
+t1 test sqlite 8 460093 per-s | sessions 20818897 delegated 905187187 handback 2483 hb_frontier 0 hb_user 0 hb_miss 2483 | sessions 20818897 delegated 905187187 handback 2483 hb_frontier 0 hb_user 0 hb_miss 2483 
+SV_DONE t1 test 03:41:23
+t2 test mariadb setup failed
+SV_DONE t2 test 03:41:43
+t3 test mariadb-ps 1 36650.67 per-s | sessions 20818897 delegated 905187187 handback 2483 hb_frontier 0 hb_user 0 hb_miss 2483 | sessions 20818897 delegated 905187187 handback 2483 hb_frontier 0 hb_user 0 hb_miss 2483 
+t3 test mariadb-ps 8 262824.07 per-s | sessions 20818897 delegated 905187187 handback 2483 hb_frontier 0 hb_user 0 hb_miss 2483 | sessions 20818897 delegated 905187187 handback 2483 hb_frontier 0 hb_user 0 hb_miss 2483 
+t3 test mariadb-rw 1 996.35 per-s | sessions 20818897 delegated 905187187 handback 2483 hb_frontier 0 hb_user 0 hb_miss 2483 | sessions 20818897 delegated 905187187 handback 2483 hb_frontier 0 hb_user 0 hb_miss 2483 
+t3 test mariadb-rw 8 7627.29 per-s | sessions 20818897 delegated 905187187 handback 2483 hb_frontier 0 hb_user 0 hb_miss 2483 | sessions 20818897 delegated 905187187 handback 2483 hb_frontier 0 hb_user 0 hb_miss 2483 
+SV_DONE t3 test 03:42:18
+s1 off mariadb-ps 1 36983.64 per-s | sessions 20818897 delegated 905187187 handback 2483 hb_frontier 0 hb_user 0 hb_miss 2483 | sessions 20818897 delegated 905187187 handback 2483 hb_frontier 0 hb_user 0 hb_miss 2483 
+s1 off mariadb-ps 8 261191.52 per-s | sessions 20818897 delegated 905187187 handback 2483 hb_frontier 0 hb_user 0 hb_miss 2483 | sessions 20818897 delegated 905187187 handback 2483 hb_frontier 0 hb_user 0 hb_miss 2483 
+s1 off mariadb-ps 16 518969.37 per-s | sessions 20818897 delegated 905187187 handback 2483 hb_frontier 0 hb_user 0 hb_miss 2483 | sessions 20818897 delegated 905187187 handback 2483 hb_frontier 0 hb_user 0 hb_miss 2483 
+s1 off mariadb-ps 32 971706.45 per-s | sessions 20818897 delegated 905187187 handback 2483 hb_frontier 0 hb_user 0 hb_miss 2483 | sessions 20818897 delegated 905187187 handback 2483 hb_frontier 0 hb_user 0 hb_miss 2483 
+s1 off mariadb-ps 48 1672413.95 per-s | sessions 20818897 delegated 905187187 handback 2483 hb_frontier 0 hb_user 0 hb_miss 2483 | sessions 20818897 delegated 905187187 handback 2483 hb_frontier 0 hb_user 0 hb_miss 2483 
+s1 off mariadb-ps 60 2065198.03 per-s | sessions 20818897 delegated 905187187 handback 2483 hb_frontier 0 hb_user 0 hb_miss 2483 | sessions 20818897 delegated 905187187 handback 2483 hb_frontier 0 hb_user 0 hb_miss 2483 
+s1 off mariadb-rw 1 1034.84 per-s | sessions 20818897 delegated 905187187 handback 2483 hb_frontier 0 hb_user 0 hb_miss 2483 | sessions 20818897 delegated 905187187 handback 2483 hb_frontier 0 hb_user 0 hb_miss 2483 
+s1 off mariadb-rw 8 8011.96 per-s | sessions 20818897 delegated 905187187 handback 2483 hb_frontier 0 hb_user 0 hb_miss 2483 | sessions 20818897 delegated 905187187 handback 2483 hb_frontier 0 hb_user 0 hb_miss 2483 
+s1 off mariadb-rw 16 15158.06 per-s | sessions 20818897 delegated 905187187 handback 2483 hb_frontier 0 hb_user 0 hb_miss 2483 | sessions 20818897 delegated 905187187 handback 2483 hb_frontier 0 hb_user 0 hb_miss 2483 
+s1 off mariadb-rw 32 26184.80 per-s | sessions 20818897 delegated 905187187 handback 2483 hb_frontier 0 hb_user 0 hb_miss 2483 | sessions 20818897 delegated 905187187 handback 2483 hb_frontier 0 hb_user 0 hb_miss 2483 
+s1 off mariadb-rw 48 35294.37 per-s | sessions 20818897 delegated 905187187 handback 2483 hb_frontier 0 hb_user 0 hb_miss 2483 | sessions 20818897 delegated 905187187 handback 2483 hb_frontier 0 hb_user 0 hb_miss 2483 
+s1 off mariadb-rw 60 43783.70 per-s | sessions 20818897 delegated 905187187 handback 2483 hb_frontier 0 hb_user 0 hb_miss 2483 | sessions 20818897 delegated 905187187 handback 2483 hb_frontier 0 hb_user 0 hb_miss 2483 
+s1 off nginx 1 128622.70 per-s | sessions 20818897 delegated 905187187 handback 2483 hb_frontier 0 hb_user 0 hb_miss 2483 | sessions 20818897 delegated 905187187 handback 2483 hb_frontier 0 hb_user 0 hb_miss 2483 
+s1 off nginx 8 753294.39 per-s | sessions 20818897 delegated 905187187 handback 2483 hb_frontier 0 hb_user 0 hb_miss 2483 | sessions 20818897 delegated 905187187 handback 2483 hb_frontier 0 hb_user 0 hb_miss 2483 
+s1 off nginx 16 739330.52 per-s | sessions 20818897 delegated 905187187 handback 2483 hb_frontier 0 hb_user 0 hb_miss 2483 | sessions 20818897 delegated 905187187 handback 2483 hb_frontier 0 hb_user 0 hb_miss 2483 
+s1 off nginx 32 675060.74 per-s | sessions 20818897 delegated 905187187 handback 2483 hb_frontier 0 hb_user 0 hb_miss 2483 | sessions 20818897 delegated 905187187 handback 2483 hb_frontier 0 hb_user 0 hb_miss 2483 
+s1 off nginx 48 635816.64 per-s | sessions 20818897 delegated 905187187 handback 2483 hb_frontier 0 hb_user 0 hb_miss 2483 | sessions 20818897 delegated 905187187 handback 2483 hb_frontier 0 hb_user 0 hb_miss 2483 
+s1 off nginx 60 624310.44 per-s | sessions 20818897 delegated 905187187 handback 2483 hb_frontier 0 hb_user 0 hb_miss 2483 | sessions 20818897 delegated 905187187 handback 2483 hb_frontier 0 hb_user 0 hb_miss 2483 
+s1 off sqlite 1 143453 per-s | sessions 20818897 delegated 905187187 handback 2483 hb_frontier 0 hb_user 0 hb_miss 2483 | sessions 20818897 delegated 905187187 handback 2483 hb_frontier 0 hb_user 0 hb_miss 2483 
+s1 off sqlite 8 473400 per-s | sessions 20818897 delegated 905187187 handback 2483 hb_frontier 0 hb_user 0 hb_miss 2483 | sessions 20818897 delegated 905187187 handback 2483 hb_frontier 0 hb_user 0 hb_miss 2483 
+s1 off sqlite 16 349687 per-s | sessions 20818897 delegated 905187187 handback 2483 hb_frontier 0 hb_user 0 hb_miss 2483 | sessions 20818897 delegated 905187187 handback 2483 hb_frontier 0 hb_user 0 hb_miss 2483 
+s1 off sqlite 32 243222 per-s | sessions 20818897 delegated 905187187 handback 2483 hb_frontier 0 hb_user 0 hb_miss 2483 | sessions 20818897 delegated 905187187 handback 2483 hb_frontier 0 hb_user 0 hb_miss 2483 
+s1 off sqlite 48 146144 per-s | sessions 20818897 delegated 905187187 handback 2483 hb_frontier 0 hb_user 0 hb_miss 2483 | sessions 20818897 delegated 905187187 handback 2483 hb_frontier 0 hb_user 0 hb_miss 2483 
+s1 off sqlite 60 118001 per-s | sessions 20818897 delegated 905187187 handback 2483 hb_frontier 0 hb_user 0 hb_miss 2483 | sessions 20818897 delegated 905187187 handback 2483 hb_frontier 0 hb_user 0 hb_miss 2483 
+SV_DONE s1 off 03:47:07
+s1-learn1 learn mariadb-ps 16 513268.80 per-s | sessions 20818897 delegated 905187187 handback 2483 hb_frontier 0 hb_user 0 hb_miss 2483 | sessions 20818897 delegated 905187187 handback 2483 hb_frontier 0 hb_user 0 hb_miss 2483 
+s1-learn1 learn mariadb-ps 60 2160498.87 per-s | sessions 20818897 delegated 905187187 handback 2483 hb_frontier 0 hb_user 0 hb_miss 2483 | sessions 20818971 delegated 905187739 handback 2483 hb_frontier 0 hb_user 0 hb_miss 2483 
+s1-learn1 learn mariadb-rw 16 15217.15 per-s | sessions 20818971 delegated 905187739 handback 2483 hb_frontier 0 hb_user 0 hb_miss 2483 | sessions 20818971 delegated 905187739 handback 2483 hb_frontier 0 hb_user 0 hb_miss 2483 
+s1-learn1 learn mariadb-rw 60 45131.96 per-s | sessions 20818971 delegated 905187739 handback 2483 hb_frontier 0 hb_user 0 hb_miss 2483 | sessions 20819450 delegated 905198936 handback 2489 hb_frontier 0 hb_user 0 hb_miss 2489 
+s1-learn1 learn nginx 16 688378.82 per-s | sessions 20819450 delegated 905198936 handback 2489 hb_frontier 0 hb_user 0 hb_miss 2489 | sessions 20820780 delegated 905198936 handback 3819 hb_frontier 0 hb_user 0 hb_miss 3819 
+s1-learn1 learn nginx 60 694649.09 per-s | sessions 20820780 delegated 905198936 handback 3819 hb_frontier 0 hb_user 0 hb_miss 3819 | sessions 20821920 delegated 905198936 handback 4959 hb_frontier 292 hb_user 292 hb_miss 4667 
+s1-learn1 learn sqlite 16 356934 per-s | sessions 20821920 delegated 905198936 handback 4959 hb_frontier 292 hb_user 292 hb_miss 4667 | sessions 20836850 delegated 905748742 handback 4959 hb_frontier 292 hb_user 292 hb_miss 4667 
+s1-learn1 learn sqlite 60 398569 per-s | sessions 20836850 delegated 905748742 handback 4959 hb_frontier 292 hb_user 292 hb_miss 4667 | sessions 20912096 delegated 914766925 handback 4959 hb_frontier 292 hb_user 292 hb_miss 4667 
+SV_DONE s1-learn1 learn 03:48:15
+s1-learn2 learn mariadb-ps 16 510091.76 per-s | sessions 20912096 delegated 914766925 handback 4959 hb_frontier 292 hb_user 292 hb_miss 4667 | sessions 20912096 delegated 914766925 handback 4959 hb_frontier 292 hb_user 292 hb_miss 4667 
+s1-learn2 learn mariadb-ps 60 1981066.89 per-s | sessions 20912096 delegated 914766925 handback 4959 hb_frontier 292 hb_user 292 hb_miss 4667 | sessions 20912157 delegated 914767171 handback 4959 hb_frontier 292 hb_user 292 hb_miss 4667 
+s1-learn2 learn mariadb-rw 16 15245.46 per-s | sessions 20912157 delegated 914767171 handback 4959 hb_frontier 292 hb_user 292 hb_miss 4667 | sessions 20912157 delegated 914767171 handback 4959 hb_frontier 292 hb_user 292 hb_miss 4667 
+s1-learn2 learn mariadb-rw 60 41685.63 per-s | sessions 20912157 delegated 914767171 handback 4959 hb_frontier 292 hb_user 292 hb_miss 4667 | sessions 20912575 delegated 914777835 handback 4965 hb_frontier 292 hb_user 292 hb_miss 4673 
+s1-learn2 learn nginx 16 713187.55 per-s | sessions 20912575 delegated 914777835 handback 4965 hb_frontier 292 hb_user 292 hb_miss 4673 | sessions 20912575 delegated 914777835 handback 4965 hb_frontier 292 hb_user 292 hb_miss 4673 
+s1-learn2 learn nginx 60 699331.28 per-s | sessions 20912575 delegated 914777835 handback 4965 hb_frontier 292 hb_user 292 hb_miss 4673 | sessions 20913153 delegated 914777835 handback 5543 hb_frontier 870 hb_user 870 hb_miss 4673 
+s1-learn2 learn sqlite 16 368801 per-s | sessions 20913153 delegated 914777835 handback 5543 hb_frontier 870 hb_user 870 hb_miss 4673 | sessions 20937127 delegated 915661602 handback 5543 hb_frontier 870 hb_user 870 hb_miss 4673 
+s1-learn2 learn sqlite 60 398136 per-s | sessions 20937127 delegated 915661602 handback 5543 hb_frontier 870 hb_user 870 hb_miss 4673 | sessions 21011860 delegated 924662194 handback 5543 hb_frontier 870 hb_user 870 hb_miss 4673 
+SV_DONE s1-learn2 learn 03:49:16
+s1 on mariadb-ps 1 36941.05 per-s | sessions 21011860 delegated 924662194 handback 5543 hb_frontier 870 hb_user 870 hb_miss 4673 | sessions 21011860 delegated 924662194 handback 5543 hb_frontier 870 hb_user 870 hb_miss 4673 
+s1 on mariadb-ps 8 262287.29 per-s | sessions 21011860 delegated 924662194 handback 5543 hb_frontier 870 hb_user 870 hb_miss 4673 | sessions 21011860 delegated 924662194 handback 5543 hb_frontier 870 hb_user 870 hb_miss 4673 
+s1 on mariadb-ps 16 513773.82 per-s | sessions 21011860 delegated 924662194 handback 5543 hb_frontier 870 hb_user 870 hb_miss 4673 | sessions 21011860 delegated 924662194 handback 5543 hb_frontier 870 hb_user 870 hb_miss 4673 
+s1 on mariadb-ps 32 963485.52 per-s | sessions 21011860 delegated 924662194 handback 5543 hb_frontier 870 hb_user 870 hb_miss 4673 | sessions 21011860 delegated 924662194 handback 5543 hb_frontier 870 hb_user 870 hb_miss 4673 
+s1 on mariadb-ps 48 1611430.96 per-s | sessions 21011860 delegated 924662194 handback 5543 hb_frontier 870 hb_user 870 hb_miss 4673 | sessions 21011889 delegated 924662984 handback 5543 hb_frontier 870 hb_user 870 hb_miss 4673 
+s1 on mariadb-ps 60 2088058.71 per-s | sessions 21011889 delegated 924662984 handback 5543 hb_frontier 870 hb_user 870 hb_miss 4673 | sessions 21011946 delegated 924663474 handback 5543 hb_frontier 870 hb_user 870 hb_miss 4673 
+s1 on mariadb-rw 1 1036.12 per-s | sessions 21011946 delegated 924663474 handback 5543 hb_frontier 870 hb_user 870 hb_miss 4673 | sessions 21011946 delegated 924663474 handback 5543 hb_frontier 870 hb_user 870 hb_miss 4673 
+s1 on mariadb-rw 8 8032.06 per-s | sessions 21011946 delegated 924663474 handback 5543 hb_frontier 870 hb_user 870 hb_miss 4673 | sessions 21011946 delegated 924663474 handback 5543 hb_frontier 870 hb_user 870 hb_miss 4673 
+s1 on mariadb-rw 16 15252.90 per-s | sessions 21011946 delegated 924663474 handback 5543 hb_frontier 870 hb_user 870 hb_miss 4673 | sessions 21011948 delegated 924663474 handback 5545 hb_frontier 870 hb_user 870 hb_miss 4675 
+s1 on mariadb-rw 32 26030.37 per-s | sessions 21011948 delegated 924663474 handback 5545 hb_frontier 870 hb_user 870 hb_miss 4675 | sessions 21011966 delegated 924663688 handback 5547 hb_frontier 870 hb_user 870 hb_miss 4677 
+s1 on mariadb-rw 48 35364.75 per-s | sessions 21011966 delegated 924663688 handback 5547 hb_frontier 870 hb_user 870 hb_miss 4677 | sessions 21012106 delegated 924665208 handback 5569 hb_frontier 870 hb_user 870 hb_miss 4699 
+s1 on mariadb-rw 60 43288.14 per-s | sessions 21012106 delegated 924665208 handback 5569 hb_frontier 870 hb_user 870 hb_miss 4699 | sessions 21012415 delegated 924669638 handback 5595 hb_frontier 871 hb_user 870 hb_miss 4724 
+s1 on nginx 1 127088.90 per-s | sessions 21012415 delegated 924669638 handback 5595 hb_frontier 871 hb_user 870 hb_miss 4724 | sessions 21012415 delegated 924669638 handback 5595 hb_frontier 871 hb_user 870 hb_miss 4724 
+s1 on nginx 8 676212.08 per-s | sessions 21012415 delegated 924669638 handback 5595 hb_frontier 871 hb_user 870 hb_miss 4724 | sessions 21012415 delegated 924669638 handback 5595 hb_frontier 871 hb_user 870 hb_miss 4724 
+s1 on nginx 16 705758.38 per-s | sessions 21012415 delegated 924669638 handback 5595 hb_frontier 871 hb_user 870 hb_miss 4724 | sessions 21012943 delegated 924669638 handback 6123 hb_frontier 1399 hb_user 1398 hb_miss 4724 
+s1 on nginx 32 636573.78 per-s | sessions 21012943 delegated 924669638 handback 6123 hb_frontier 1399 hb_user 1398 hb_miss 4724 | sessions 21012943 delegated 924669638 handback 6123 hb_frontier 1399 hb_user 1398 hb_miss 4724 
+s1 on nginx 48 599005.96 per-s | sessions 21012943 delegated 924669638 handback 6123 hb_frontier 1399 hb_user 1398 hb_miss 4724 | sessions 21012943 delegated 924669638 handback 6123 hb_frontier 1399 hb_user 1398 hb_miss 4724 
+s1 on nginx 60 929202.64 per-s | sessions 21012943 delegated 924669638 handback 6123 hb_frontier 1399 hb_user 1398 hb_miss 4724 | sessions 21012943 delegated 924669638 handback 6123 hb_frontier 1399 hb_user 1398 hb_miss 4724 
+s1 on sqlite 1 182003 per-s | sessions 21012943 delegated 924669638 handback 6123 hb_frontier 1399 hb_user 1398 hb_miss 4724 | sessions 21012943 delegated 924669638 handback 6123 hb_frontier 1399 hb_user 1398 hb_miss 4724 
+s1 on sqlite 8 473994 per-s | sessions 21012943 delegated 924669638 handback 6123 hb_frontier 1399 hb_user 1398 hb_miss 4724 | sessions 21012944 delegated 924669648 handback 6123 hb_frontier 1399 hb_user 1398 hb_miss 4724 
+s1 on sqlite 16 370462 per-s | sessions 21012944 delegated 924669648 handback 6123 hb_frontier 1399 hb_user 1398 hb_miss 4724 | sessions 21051883 delegated 926204797 handback 6123 hb_frontier 1399 hb_user 1398 hb_miss 4724 
+s1 on sqlite 32 281602 per-s | sessions 21051883 delegated 926204797 handback 6123 hb_frontier 1399 hb_user 1398 hb_miss 4724 | sessions 21076060 delegated 928692279 handback 6123 hb_frontier 1399 hb_user 1398 hb_miss 4724 
+s1 on sqlite 48 266112 per-s | sessions 21076060 delegated 928692279 handback 6123 hb_frontier 1399 hb_user 1398 hb_miss 4724 | sessions 21170743 delegated 935342627 handback 6123 hb_frontier 1399 hb_user 1398 hb_miss 4724 
+s1 on sqlite 60 317949 per-s | sessions 21170743 delegated 935342627 handback 6123 hb_frontier 1399 hb_user 1398 hb_miss 4724 | sessions 21265789 delegated 946124304 handback 6123 hb_frontier 1399 hb_user 1398 hb_miss 4724 
+SV_DONE s1 on 03:53:47
+SVON_DONE s1 daemon left 0 delegation 0 complaints 0
+n2 off nginx 8 879004.58 per-s | sessions 21265789 delegated 946124304 handback 6123 hb_frontier 1399 hb_user 1398 hb_miss 4724 | sessions 21265789 delegated 946124304 handback 6123 hb_frontier 1399 hb_user 1398 hb_miss 4724 
+n2 off nginx 32 1870586.93 per-s | sessions 21265789 delegated 946124304 handback 6123 hb_frontier 1399 hb_user 1398 hb_miss 4724 | sessions 21265789 delegated 946124304 handback 6123 hb_frontier 1399 hb_user 1398 hb_miss 4724 
+n2 off nginx 60 2152562.49 per-s | sessions 21265789 delegated 946124304 handback 6123 hb_frontier 1399 hb_user 1398 hb_miss 4724 | sessions 21265789 delegated 946124304 handback 6123 hb_frontier 1399 hb_user 1398 hb_miss 4724 
+SV_DONE n2 off 04:00:16
+n3 off nginx 8 905981.98 per-s | sessions 21265789 delegated 946124304 handback 6123 hb_frontier 1399 hb_user 1398 hb_miss 4724 | sessions 21265789 delegated 946124304 handback 6123 hb_frontier 1399 hb_user 1398 hb_miss 4724 
+n3 off nginx 32 1899572.47 per-s | sessions 21265789 delegated 946124304 handback 6123 hb_frontier 1399 hb_user 1398 hb_miss 4724 | sessions 21265789 delegated 946124304 handback 6123 hb_frontier 1399 hb_user 1398 hb_miss 4724 
+n3 off nginx 60 2096209.29 per-s | sessions 21265789 delegated 946124304 handback 6123 hb_frontier 1399 hb_user 1398 hb_miss 4724 | sessions 21265789 delegated 946124304 handback 6123 hb_frontier 1399 hb_user 1398 hb_miss 4724 
+SV_DONE n3 off 04:00:55
+q1-r1 off sqlite 1 181486 per-s | sessions 21265789 delegated 946124304 handback 6123 hb_frontier 1399 hb_user 1398 hb_miss 4724 | sessions 21265789 delegated 946124304 handback 6123 hb_frontier 1399 hb_user 1398 hb_miss 4724 
+q1-r1 off sqlite 8 451928 per-s | sessions 21265789 delegated 946124304 handback 6123 hb_frontier 1399 hb_user 1398 hb_miss 4724 | sessions 21265789 delegated 946124304 handback 6123 hb_frontier 1399 hb_user 1398 hb_miss 4724 
+q1-r1 off sqlite 16 345110 per-s | sessions 21265789 delegated 946124304 handback 6123 hb_frontier 1399 hb_user 1398 hb_miss 4724 | sessions 21265789 delegated 946124304 handback 6123 hb_frontier 1399 hb_user 1398 hb_miss 4724 
+q1-r1 off sqlite 32 243419 per-s | sessions 21265789 delegated 946124304 handback 6123 hb_frontier 1399 hb_user 1398 hb_miss 4724 | sessions 21265789 delegated 946124304 handback 6123 hb_frontier 1399 hb_user 1398 hb_miss 4724 
+q1-r1 off sqlite 48 145236 per-s | sessions 21265789 delegated 946124304 handback 6123 hb_frontier 1399 hb_user 1398 hb_miss 4724 | sessions 21265789 delegated 946124304 handback 6123 hb_frontier 1399 hb_user 1398 hb_miss 4724 
+q1-r1 off sqlite 60 126607 per-s | sessions 21265789 delegated 946124304 handback 6123 hb_frontier 1399 hb_user 1398 hb_miss 4724 | sessions 21265789 delegated 946124304 handback 6123 hb_frontier 1399 hb_user 1398 hb_miss 4724 
+SV_DONE q1-r1 off 04:02:29
+q1-r1 on sqlite 1 181521 per-s | sessions 21265789 delegated 946124304 handback 6123 hb_frontier 1399 hb_user 1398 hb_miss 4724 | sessions 21265789 delegated 946124304 handback 6123 hb_frontier 1399 hb_user 1398 hb_miss 4724 
+q1-r1 on sqlite 8 489327 per-s | sessions 21265789 delegated 946124304 handback 6123 hb_frontier 1399 hb_user 1398 hb_miss 4724 | sessions 21265793 delegated 946124371 handback 6123 hb_frontier 1399 hb_user 1398 hb_miss 4724 
+q1-r1 on sqlite 16 384054 per-s | sessions 21265793 delegated 946124371 handback 6123 hb_frontier 1399 hb_user 1398 hb_miss 4724 | sessions 21306411 delegated 947818700 handback 6123 hb_frontier 1399 hb_user 1398 hb_miss 4724 
+q1-r1 on sqlite 32 292782 per-s | sessions 21306411 delegated 947818700 handback 6123 hb_frontier 1399 hb_user 1398 hb_miss 4724 | sessions 21331848 delegated 950595986 handback 6123 hb_frontier 1399 hb_user 1398 hb_miss 4724 
+q1-r1 on sqlite 48 290613 per-s | sessions 21331848 delegated 950595986 handback 6123 hb_frontier 1399 hb_user 1398 hb_miss 4724 | sessions 21430137 delegated 958719693 handback 6123 hb_frontier 1399 hb_user 1398 hb_miss 4724 
+q1-r1 on sqlite 60 429062 per-s | sessions 21430137 delegated 958719693 handback 6123 hb_frontier 1399 hb_user 1398 hb_miss 4724 | sessions 21549032 delegated 975554901 handback 6123 hb_frontier 1399 hb_user 1398 hb_miss 4724 
+SV_DONE q1-r1 on 04:03:55
+q1-r2 off sqlite 1 180411 per-s | sessions 21549032 delegated 975554901 handback 6123 hb_frontier 1399 hb_user 1398 hb_miss 4724 | sessions 21549032 delegated 975554901 handback 6123 hb_frontier 1399 hb_user 1398 hb_miss 4724 
+q1-r2 off sqlite 8 473741 per-s | sessions 21549032 delegated 975554901 handback 6123 hb_frontier 1399 hb_user 1398 hb_miss 4724 | sessions 21549032 delegated 975554901 handback 6123 hb_frontier 1399 hb_user 1398 hb_miss 4724 
+q1-r2 off sqlite 16 355226 per-s | sessions 21549032 delegated 975554901 handback 6123 hb_frontier 1399 hb_user 1398 hb_miss 4724 | sessions 21549032 delegated 975554901 handback 6123 hb_frontier 1399 hb_user 1398 hb_miss 4724 
+q1-r2 off sqlite 32 250410 per-s | sessions 21549032 delegated 975554901 handback 6123 hb_frontier 1399 hb_user 1398 hb_miss 4724 | sessions 21549032 delegated 975554901 handback 6123 hb_frontier 1399 hb_user 1398 hb_miss 4724 
+q1-r2 off sqlite 48 149150 per-s | sessions 21549032 delegated 975554901 handback 6123 hb_frontier 1399 hb_user 1398 hb_miss 4724 | sessions 21549032 delegated 975554901 handback 6123 hb_frontier 1399 hb_user 1398 hb_miss 4724 
+q1-r2 off sqlite 60 129260 per-s | sessions 21549032 delegated 975554901 handback 6123 hb_frontier 1399 hb_user 1398 hb_miss 4724 | sessions 21549032 delegated 975554901 handback 6123 hb_frontier 1399 hb_user 1398 hb_miss 4724 
+SV_DONE q1-r2 off 04:05:03
+q1-r2 on sqlite 1 181330 per-s | sessions 21549032 delegated 975554901 handback 6123 hb_frontier 1399 hb_user 1398 hb_miss 4724 | sessions 21549032 delegated 975554901 handback 6123 hb_frontier 1399 hb_user 1398 hb_miss 4724 
+q1-r2 on sqlite 8 484764 per-s | sessions 21549032 delegated 975554901 handback 6123 hb_frontier 1399 hb_user 1398 hb_miss 4724 | sessions 21549032 delegated 975554901 handback 6123 hb_frontier 1399 hb_user 1398 hb_miss 4724 
+q1-r2 on sqlite 16 381269 per-s | sessions 21549032 delegated 975554901 handback 6123 hb_frontier 1399 hb_user 1398 hb_miss 4724 | sessions 21589489 delegated 977235309 handback 6123 hb_frontier 1399 hb_user 1398 hb_miss 4724 
+q1-r2 on sqlite 32 292734 per-s | sessions 21589489 delegated 977235309 handback 6123 hb_frontier 1399 hb_user 1398 hb_miss 4724 | sessions 21614659 delegated 980043624 handback 6123 hb_frontier 1399 hb_user 1398 hb_miss 4724 
+q1-r2 on sqlite 48 290650 per-s | sessions 21614659 delegated 980043624 handback 6123 hb_frontier 1399 hb_user 1398 hb_miss 4724 | sessions 21712658 delegated 988152289 handback 6123 hb_frontier 1399 hb_user 1398 hb_miss 4724 
+q1-r2 on sqlite 60 430397 per-s | sessions 21712658 delegated 988152289 handback 6123 hb_frontier 1399 hb_user 1398 hb_miss 4724 | sessions 21832570 delegated 1005032453 handback 6123 hb_frontier 1399 hb_user 1398 hb_miss 4724 
+SV_DONE q1-r2 on 04:06:29
+SQAB_DONE q1 daemon left 0 complaints 0
+sn1 native mariadb-ps 1 36803.16 per-s | sessions 0 delegated 0 handback 0 hb_frontier 0 hb_user 0 hb_miss 0 | sessions 0 delegated 0 handback 0 hb_frontier 0 hb_user 0 hb_miss 0 
+sn1 native mariadb-ps 8 259391.38 per-s | sessions 0 delegated 0 handback 0 hb_frontier 0 hb_user 0 hb_miss 0 | sessions 0 delegated 0 handback 0 hb_frontier 0 hb_user 0 hb_miss 0 
+sn1 native mariadb-ps 16 516876.24 per-s | sessions 0 delegated 0 handback 0 hb_frontier 0 hb_user 0 hb_miss 0 | sessions 0 delegated 0 handback 0 hb_frontier 0 hb_user 0 hb_miss 0 
+sn1 native mariadb-ps 32 964469.23 per-s | sessions 0 delegated 0 handback 0 hb_frontier 0 hb_user 0 hb_miss 0 | sessions 0 delegated 0 handback 0 hb_frontier 0 hb_user 0 hb_miss 0 
+sn1 native mariadb-ps 48 1582630.06 per-s | sessions 0 delegated 0 handback 0 hb_frontier 0 hb_user 0 hb_miss 0 | sessions 0 delegated 0 handback 0 hb_frontier 0 hb_user 0 hb_miss 0 
+sn1 native mariadb-ps 60 2076677.54 per-s | sessions 0 delegated 0 handback 0 hb_frontier 0 hb_user 0 hb_miss 0 | sessions 0 delegated 0 handback 0 hb_frontier 0 hb_user 0 hb_miss 0 
+sn1 native mariadb-rw 1 1023.83 per-s | sessions 0 delegated 0 handback 0 hb_frontier 0 hb_user 0 hb_miss 0 | sessions 0 delegated 0 handback 0 hb_frontier 0 hb_user 0 hb_miss 0 
+sn1 native mariadb-rw 8 7988.74 per-s | sessions 0 delegated 0 handback 0 hb_frontier 0 hb_user 0 hb_miss 0 | sessions 0 delegated 0 handback 0 hb_frontier 0 hb_user 0 hb_miss 0 
+sn1 native mariadb-rw 16 15238.34 per-s | sessions 0 delegated 0 handback 0 hb_frontier 0 hb_user 0 hb_miss 0 | sessions 0 delegated 0 handback 0 hb_frontier 0 hb_user 0 hb_miss 0 
+sn1 native mariadb-rw 32 26103.38 per-s | sessions 0 delegated 0 handback 0 hb_frontier 0 hb_user 0 hb_miss 0 | sessions 0 delegated 0 handback 0 hb_frontier 0 hb_user 0 hb_miss 0 
+sn1 native mariadb-rw 48 34603.07 per-s | sessions 0 delegated 0 handback 0 hb_frontier 0 hb_user 0 hb_miss 0 | sessions 0 delegated 0 handback 0 hb_frontier 0 hb_user 0 hb_miss 0 
+sn1 native mariadb-rw 60 44948.38 per-s | sessions 0 delegated 0 handback 0 hb_frontier 0 hb_user 0 hb_miss 0 | sessions 0 delegated 0 handback 0 hb_frontier 0 hb_user 0 hb_miss 0 
+sn1 native nginx 1 126522.56 per-s | sessions 0 delegated 0 handback 0 hb_frontier 0 hb_user 0 hb_miss 0 | sessions 0 delegated 0 handback 0 hb_frontier 0 hb_user 0 hb_miss 0 
+sn1 native nginx 8 692557.62 per-s | sessions 0 delegated 0 handback 0 hb_frontier 0 hb_user 0 hb_miss 0 | sessions 0 delegated 0 handback 0 hb_frontier 0 hb_user 0 hb_miss 0 
+sn1 native nginx 16 702457.49 per-s | sessions 0 delegated 0 handback 0 hb_frontier 0 hb_user 0 hb_miss 0 | sessions 0 delegated 0 handback 0 hb_frontier 0 hb_user 0 hb_miss 0 
+sn1 native nginx 32 664170.26 per-s | sessions 0 delegated 0 handback 0 hb_frontier 0 hb_user 0 hb_miss 0 | sessions 0 delegated 0 handback 0 hb_frontier 0 hb_user 0 hb_miss 0 
+sn1 native nginx 48 632685.22 per-s | sessions 0 delegated 0 handback 0 hb_frontier 0 hb_user 0 hb_miss 0 | sessions 0 delegated 0 handback 0 hb_frontier 0 hb_user 0 hb_miss 0 
+sn1 native nginx 60 625245.45 per-s | sessions 0 delegated 0 handback 0 hb_frontier 0 hb_user 0 hb_miss 0 | sessions 0 delegated 0 handback 0 hb_frontier 0 hb_user 0 hb_miss 0 
+sn1 native sqlite 1 143326 per-s | sessions 0 delegated 0 handback 0 hb_frontier 0 hb_user 0 hb_miss 0 | sessions 0 delegated 0 handback 0 hb_frontier 0 hb_user 0 hb_miss 0 
+sn1 native sqlite 8 457518 per-s | sessions 0 delegated 0 handback 0 hb_frontier 0 hb_user 0 hb_miss 0 | sessions 0 delegated 0 handback 0 hb_frontier 0 hb_user 0 hb_miss 0 
+sn1 native sqlite 16 351860 per-s | sessions 0 delegated 0 handback 0 hb_frontier 0 hb_user 0 hb_miss 0 | sessions 0 delegated 0 handback 0 hb_frontier 0 hb_user 0 hb_miss 0 
+sn1 native sqlite 32 248799 per-s | sessions 0 delegated 0 handback 0 hb_frontier 0 hb_user 0 hb_miss 0 | sessions 0 delegated 0 handback 0 hb_frontier 0 hb_user 0 hb_miss 0 
+sn1 native sqlite 48 147844 per-s | sessions 0 delegated 0 handback 0 hb_frontier 0 hb_user 0 hb_miss 0 | sessions 0 delegated 0 handback 0 hb_frontier 0 hb_user 0 hb_miss 0 
+sn1 native sqlite 60 127600 per-s | sessions 0 delegated 0 handback 0 hb_frontier 0 hb_user 0 hb_miss 0 | sessions 0 delegated 0 handback 0 hb_frontier 0 hb_user 0 hb_miss 0 
+SV_DONE sn1 native 04:12:33
+sn2 native sqlite 1 142628 per-s | sessions 0 delegated 0 handback 0 hb_frontier 0 hb_user 0 hb_miss 0 | sessions 0 delegated 0 handback 0 hb_frontier 0 hb_user 0 hb_miss 0 
+sn2 native sqlite 8 481247 per-s | sessions 0 delegated 0 handback 0 hb_frontier 0 hb_user 0 hb_miss 0 | sessions 0 delegated 0 handback 0 hb_frontier 0 hb_user 0 hb_miss 0 
+sn2 native sqlite 16 365124 per-s | sessions 0 delegated 0 handback 0 hb_frontier 0 hb_user 0 hb_miss 0 | sessions 0 delegated 0 handback 0 hb_frontier 0 hb_user 0 hb_miss 0 
+sn2 native sqlite 32 251252 per-s | sessions 0 delegated 0 handback 0 hb_frontier 0 hb_user 0 hb_miss 0 | sessions 0 delegated 0 handback 0 hb_frontier 0 hb_user 0 hb_miss 0 
+sn2 native sqlite 48 150522 per-s | sessions 0 delegated 0 handback 0 hb_frontier 0 hb_user 0 hb_miss 0 | sessions 0 delegated 0 handback 0 hb_frontier 0 hb_user 0 hb_miss 0 
+sn2 native sqlite 60 129200 per-s | sessions 0 delegated 0 handback 0 hb_frontier 0 hb_user 0 hb_miss 0 | sessions 0 delegated 0 handback 0 hb_frontier 0 hb_user 0 hb_miss 0 
+sn2 native nginx 1 125937.90 per-s | sessions 0 delegated 0 handback 0 hb_frontier 0 hb_user 0 hb_miss 0 | sessions 0 delegated 0 handback 0 hb_frontier 0 hb_user 0 hb_miss 0 
+sn2 native nginx 8 648268.70 per-s | sessions 0 delegated 0 handback 0 hb_frontier 0 hb_user 0 hb_miss 0 | sessions 0 delegated 0 handback 0 hb_frontier 0 hb_user 0 hb_miss 0 
+sn2 native nginx 16 641670.26 per-s | sessions 0 delegated 0 handback 0 hb_frontier 0 hb_user 0 hb_miss 0 | sessions 0 delegated 0 handback 0 hb_frontier 0 hb_user 0 hb_miss 0 
+sn2 native nginx 32 633820.70 per-s | sessions 0 delegated 0 handback 0 hb_frontier 0 hb_user 0 hb_miss 0 | sessions 0 delegated 0 handback 0 hb_frontier 0 hb_user 0 hb_miss 0 
+sn2 native nginx 48 612988.94 per-s | sessions 0 delegated 0 handback 0 hb_frontier 0 hb_user 0 hb_miss 0 | sessions 0 delegated 0 handback 0 hb_frontier 0 hb_user 0 hb_miss 0 
+sn2 native nginx 60 624038.50 per-s | sessions 0 delegated 0 handback 0 hb_frontier 0 hb_user 0 hb_miss 0 | sessions 0 delegated 0 handback 0 hb_frontier 0 hb_user 0 hb_miss 0 
+SV_DONE sn2 native 04:14:59
+n4 native nginx 8 641022.22 per-s | sessions 0 delegated 0 handback 0 hb_frontier 0 hb_user 0 hb_miss 0 | sessions 0 delegated 0 handback 0 hb_frontier 0 hb_user 0 hb_miss 0 
+n4 native nginx 60 621555.55 per-s | sessions 0 delegated 0 handback 0 hb_frontier 0 hb_user 0 hb_miss 0 | sessions 0 delegated 0 handback 0 hb_frontier 0 hb_user 0 hb_miss 0 
+SV_DONE n4 native 04:17:34
+n5 native sqlite 8 459540 per-s | sessions 0 delegated 0 handback 0 hb_frontier 0 hb_user 0 hb_miss 0 | sessions 0 delegated 0 handback 0 hb_frontier 0 hb_user 0 hb_miss 0 
+n5 native sqlite 60 126937 per-s | sessions 0 delegated 0 handback 0 hb_frontier 0 hb_user 0 hb_miss 0 | sessions 0 delegated 0 handback 0 hb_frontier 0 hb_user 0 hb_miss 0 
+n5 native nginx 8 683585.03 per-s | sessions 0 delegated 0 handback 0 hb_frontier 0 hb_user 0 hb_miss 0 | sessions 0 delegated 0 handback 0 hb_frontier 0 hb_user 0 hb_miss 0 
+n5 native nginx 60 1825645.22 per-s | sessions 0 delegated 0 handback 0 hb_frontier 0 hb_user 0 hb_miss 0 | sessions 0 delegated 0 handback 0 hb_frontier 0 hb_user 0 hb_miss 0 
+SV_DONE n5 native 04:18:23

@@ -34,9 +34,10 @@ mdb_up() {
 	mariadb -S $SOCK -uroot -e "create database sbtest" || return 1
 	sysbench oltp_read_write $DB --threads=8 prepare > $O/sb-prepare.log 2>&1
 }
-mdb_down() {
+mdb_down() {	# until it is gone: a slow shutdown ran into the next application (s1)
 	[ -f /run/mysqld/bench.pid ] && kill $(cat /run/mysqld/bench.pid)
-	for i in $(seq 60); do pgrep -x mariadbd > /dev/null || break; sleep 1; done
+	for i in $(seq 300); do pgrep -x mariadbd > /dev/null || break; sleep 1; done
+	pkill -9 -x mariadbd; while pgrep -x mariadbd > /dev/null; do sleep 1; done
 	umount $MD 2>/dev/null
 }
 mdb_run() {	# TEST N

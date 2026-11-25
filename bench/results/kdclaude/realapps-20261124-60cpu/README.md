@@ -42,3 +42,44 @@ whose callers never offer a section and, as queue heads, start no session.
 With the wakeup site allowed, 8 workers delegate 1.76 M sections without a
 handback (+7 %); at 24-48 workers 45-59 sections. Delegation in softirq
 context would be a new design (a continuation of an interrupted context).
+
+## Servers installed with apt (2026-11-25, `servers.sh`, `servers_on.sh`, `sq_ab.sh`)
+
+MariaDB 11.8 (sysbench 1.0.20 OLTP: point_select, read_write; 8 tables of
+100 000 rows; data on tmpfs, no flush at commit), nginx 1.28 (a 64 KiB file,
+`open_file_cache off`, wrk -t64 -c100 as for Apache) and SQLite 3.46 (N
+processes, each its own connection to one database file in rollback-journal
+mode, point selects by random key; every statement is a read transaction
+that takes and releases a shared fcntl lock on the file). Native on
+`kdnat22`, kd off and on on `kdall41`, 10 s per point.
+
+**SQLite: the one that collapses on a lock kdlock delegates.** At 60
+processes 97 % of kd off's cycles wait in the spinlock of the file's lock
+list (`posix_lock_inode`, `flc_lock`, through `fcntl(F_SETLK)`): every
+reader adds and removes its shared lock in a list that holds the others'.
+Two rounds each (native in its own boot):
+
+| processes | 1 | 8 | 16 | 32 | 48 | 60 |
+|---|---|---|---|---|---|---|
+| native | 143 k / 143 k | 458 k / 481 k | 352 k / 365 k | 249 k / 251 k | 148 k / 151 k | 128 k / 129 k |
+| kd off | 181 k / 180 k | 452 k / 474 k | 345 k / 355 k | 243 k / 250 k | 145 k / 149 k | 127 k / 129 k |
+| kd on | 182 k / 181 k | 489 k / 485 k | 384 k / 381 k | 293 k / 293 k | 291 k / 291 k | 429 k / 430 k |
+| **kd on / native** | **1.27** | **1.04** | **1.07** | **1.17** | **1.95** | **3.35** |
+
+kd on delegated 1.5-10.8 M sections a point with no handback, 39-113 per
+session (s1). One process runs faster on kdall41 than on the native twin
+(181 k against 143 k, both modes); the other points of kd off match
+native within 3 %.
+
+**MariaDB: scales, no kernel lock.** point_select 37 k -> 2.08 M
+transactions/s from 1 to 60 connections, read_write 1.0 k -> 44 k; native,
+kd off and kd on within 3 % of each other at every point; 55-82 % of the
+time in user code.
+
+**nginx: not a kdlock case, and unstable in this VM.** Its workers are
+processes (the user-access guard hands their futex and socket sections back,
+`hb_user`; kd on delegated nothing), and at 60 workers single runs land at
+about 0.62 M or about 2.1 M requests per second, on the native twin as on
+kdall41, independent of what ran before; under `perf record` every run was
+fast. The cause was not found; nginx results are left out.
+
