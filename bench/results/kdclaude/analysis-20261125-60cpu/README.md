@@ -206,3 +206,73 @@ delegation and has not had `kd_deleg_streak` shallow samples in a row
 since) and had a deep sample within that time re-enters delegation on its
 first deep sample. The streak keeps guarding locks that are deep only once
 in a while; a lock that was delegating a moment ago skips it.
+
+### 4.4 kdall42: the change against none, in one boot (`rehot_ab.sh` h1)
+
+kdall42 = kdall41 + `kd_deleg_rehot`. One daemon (allow lists api torture
+mm lkp paper grid net, fresh state, three learning passes and four more of
+MWUM), then `kd_deleg_rehot` 10 and 0 in two rounds of alternating order,
+10 s per point (`data/h1.txt`). Rates of both rounds, and the ratio of the
+means (10 over 0):
+
+| case | 16 | 32 | 48 | 60 |
+|---|---|---|---|---|
+| SQLite readers, queries/s | 386+378 k / 408+407 k (**1.07**) | 299+298 k / 346+344 k (**1.16**) | 287+286 k / 354+352 k (**1.23**) | 415+410 k / 425+421 k (1.02) |
+| lock1, ops/s | 12.7+13.4 M / 14.7+14.4 M (**1.12**) | 17.3+16.4 M / 17.6+18.7 M (**1.08**) | 18.0+18.4 M / 18.2+18.0 M (0.99) | 19.0+19.5 M / 19.5+19.0 M (1.00) |
+| shared UDP socket, round trips/s | 2.51+2.48 M / 2.53+2.43 M (1.00) | 2.87+2.83 M / 2.76+2.87 M (0.99) | 2.98+2.95 M / 2.94+2.80 M (0.97) | 2.95+2.99 M / 2.86+2.96 M (0.98) |
+| futex wait, ops/s | 3.72+3.66 M / 3.79+3.79 M (1.03) | 3.62+3.51 M / 3.59+3.50 M (0.99) | 3.53+3.58 M / 3.58+3.59 M (1.01) | 3.51+3.51 M / 3.57+3.54 M (1.01) |
+| futex mutex, ops/s | 9.69+9.90 M / 9.72+9.03 M (0.96) | 9.45+9.55 M / 10.1+9.17 M (1.01) | 10.1+9.52 M / 9.27+9.54 M (0.96) | 9.23+9.88 M / 9.56+9.31 M (0.99) |
+| FxMark MWRM | 396+362 k / 396+360 k (1.00) | 385+355 k / 387+353 k (1.00) | 273+354 k / 362+347 k (1.13) | 292+348 k / 363+351 k (1.12) |
+| FxMark MWUM | 573+583 k / 582+574 k (1.00) | 547+532 k / 559+559 k (1.04) | 512+511 k / 515+526 k (1.02) | 497+515 k / 506+499 k (0.99) |
+
+* SQLite: with the change the lock re-enters delegation 2-3 times as often
+  (`mode_enter` 83 k against 29 k per point at 32) and twice as many
+  sections are delegated at 32 (5.9 M against 3.0 M) and 1.5 times at 48;
+  0 handbacks in every SQLite point.
+* lock1 (`files->file_lock`) gains at 16 and 32, where its queue drains and
+  refills; at 48-60 it hardly ever leaves delegation (650-2 900 entries
+  per point) and nothing changes.
+* UDP and futex: 1-35 entries per point, the change cannot act; their
+  differences (0.96-1.03) are the spread of single runs.
+* MWRM and MWUM: their first round with rehot 0 still met learning misses
+  (up to 60 k handbacks per point for MWRM and 140 k for MWUM at 48-60,
+  `hb_miss`),
+  which is where their lower values come from, not from the change (the
+  rename mutex re-enters 140-740 times per point either way; MWUM's rwsem
+  has no mode).
+* Delegated runs: `hb_region` 0 in every SQLite, UDP and futex point, at
+  most 5 in lock1, up to 207 in MWRM and 200-300 per point in MWUM (an upper bound of handbacks
+  with a per-CPU region open, AGENTS.md); `done_in_region` 0 everywhere;
+  per-CPU lock bytes 0 of 64 before, after learning and at the end; no
+  kernel complaint.
+
+### 4.5 kdall42, kd off against kd on in one boot (`fx_ab.sh` f1)
+
+Two rounds, off (no daemon: delegation off) and on (the converged state of
+h1) alternating, 10 s per point (`data/f1.txt`):
+
+| case | 32: off / on (on/off) | 48 | 60 |
+|---|---|---|---|
+| SQLite readers, queries/s | 254+255 k / 335+344 k (**1.33**) | 152+152 k / 335+350 k (**2.25**) | 131+132 k / 403+426 k (**3.16**) |
+| FxMark MWUM | 600+607 k / 601+544 k (0.95) | 589+588 k / 509+516 k (0.87) | 559+557 k / 496+490 k (0.88) |
+| FxMark MWRM | 382+382 k / 349+350 k (0.91) | 363+365 k / 353+353 k (0.97) | 361+364 k / 353+352 k (0.97) |
+
+* SQLite delegated 5.2-16.5 M sections per point, 0 handbacks. Against
+  the native twin of kdall41 (kdnat22, other boot, indicator only:
+  250 / 149 / 128 k) kd on is 1.36x / 2.30x / 3.25x; against kdall41's own
+  kd on (q1, other boot) +16-18 % at 32 and 48, the same at 60.
+* MWUM (unlink in one shared tmpfs directory) and MWRM delegate (0.65-2.1
+  M sections per point, 0-550 handbacks, `hb_region` up to 508 per point
+  in MWUM: an upper bound) and lose 3-13 %. Both sections are long (path
+  lookup, dentry and inode work of the file being unlinked or renamed) and
+  mostly touch the calling process's own entries; the combiner must fetch
+  them from the waiter, and only the directory's few shared lines stay in
+  its cache. Without delegation kd's plain rwsem and mutex paths already
+  hold these cases above native. Leaving these two sites plain (out of the
+  allow lists) would give their kd-off rates; not done here, since MWRM
+  delegated was ahead across nodes in an earlier round (1.00-1.05 at
+  48-64, `../extable-20261124-64cpu/`).
+* kdall42 correctness (`data/k42-correctness.txt`): run_corr plain and
+  delegated 246 points each, 0 failed; locktorture ww_mutex, mutex and
+  rwsem 2 runs each SUCCESS; test-ww_mutex passed; mm_stress 16/32/64 ok;
+  0 kernel complaints; per-CPU lock bytes 0 of 64 after every step.

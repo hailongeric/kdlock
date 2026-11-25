@@ -170,6 +170,21 @@ result READMEs it points to are the maintained record.
 
 ## 4. What is next, in order
 
+000000000. **kdall42 (2026-11-25): quick re-entry into delegation**
+   (`kd_deleg_rehot`, commit 22282c80): a spinlock loses its mode whenever
+   its queue drains; a lock that delegated within 10 ms now re-enters on its
+   first deep sample. SQLite readers +7-23 % at 16-48 processes, lock1
+   +8-12 % at 16-32, the other delegated cases unchanged (in-boot A/B).
+   Analysis of nano against TCLock, of the applications, and a screening
+   of further applications: `bench/results/kdclaude/analysis-20261125-60cpu/`.
+   Guest packages added with apt at the user's permission (same procedure
+   as below, services disabled): `ripgrep` 15.1.0, `caddy` 2.6.2
+   (`caddy.service` and `caddy-api.service` disabled, inactive).
+   **Guest memory:** FxMark MWCM on an unbounded tmpfs filled the 24 GiB
+   guest with inodes and ran it out of memory (sshd OOM-killed, VM
+   restarted through the QEMU monitor); bound such tmpfs mounts
+   (`newapps2.sh`: 4 GiB, 1 M inodes).
+
 00000000. **Guest packages installed for real applications (2026-11-25, the
    user's permission):** `mariadb-server` 11.8.6, `nginx` 1.28.3, `sysbench`
    1.0.20, `sqlite3` 3.46.1 with apt in the kdclaude VM, with a temporary
