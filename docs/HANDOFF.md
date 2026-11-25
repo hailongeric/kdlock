@@ -170,6 +170,17 @@ result READMEs it points to are the maintained record.
 
 ## 4. What is next, in order
 
+00000000. **Guest packages installed for real applications (2026-11-25, the
+   user's permission):** `mariadb-server` 11.8.6, `nginx` 1.28.3, `sysbench`
+   1.0.20, `sqlite3` 3.46.1 with apt in the kdclaude VM, with a temporary
+   `policy-rc.d` so nothing started during installation; afterwards
+   `systemctl disable --now mariadb nginx` (their service and socket units
+   are disabled, none runs at boot). The drivers start them by hand:
+   `bench/results/kdclaude/realapps-20261124-60cpu/servers.sh` (MariaDB runs
+   as the mysql user from a tmpfs at `/var/lib/mariadb/bench`, socket
+   `/run/mysqld/bench.sock`: its AppArmor profile allows only those paths
+   and no setuid/dac_override for a root mariadbd).
+
 0000000. **Preliminary confirmed version (the user, 2026-11-24): kdall41.**
    kdall40 plus delegated rwsem sessions that keep their node's era
    (`kd_rw_era_session`): mmap1/mmap2/brk1 at 48-60 workers 1.17-1.21 over
