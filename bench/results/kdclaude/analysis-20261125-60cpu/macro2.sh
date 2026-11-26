@@ -80,13 +80,13 @@ metis1() {	# APP N: runs per second (1 / wall time)
 declare -A METIS_ARGS
 MI=/root/m2in
 METIS_ARGS[wc]=$MI/wc.txt
-METIS_ARGS[hist]=$MI/hist.bmp
+METIS_ARGS[hist]=$MI/hist2g.bmp
 metis_prep() {	# inputs, kept on disk (page cache): 512 MB of the Psearchy text, a 512 MB 24-bit BMP
 	mkdir -p $MI
 	[ -s $MI/wc.txt ] || find $A/text -type f -size +1k 2>/dev/null | while read f; do cat "$f"; done | head -c 536870912 > $MI/wc.txt
-	[ -s $MI/hist.bmp ] || python3 - $MI/hist.bmp <<'PY'
+	[ -s $MI/hist2g.bmp ] || python3 - $MI/hist2g.bmp <<'PY'
 import os, struct, sys
-w, h = 8192, 21845
+w, h = 16384, 43690
 img = w * 3 * h
 with open(sys.argv[1], "wb") as f:
     f.write(b"BM" + struct.pack("<IHHI", 54 + img, 0, 0, 54))
@@ -95,7 +95,7 @@ with open(sys.argv[1], "wb") as f:
     while left:
         k = min(left, 1 << 24); f.write(os.urandom(k)); left -= k
 PY
-	cat $MI/wc.txt $MI/hist.bmp > /dev/null
+	cat $MI/wc.txt $MI/hist2g.bmp > /dev/null
 }
 
 # ---- Exim -------------------------------------------------------------------------
@@ -112,10 +112,8 @@ log_selector = -all
 daemon_smtp_ports = 2525
 local_interfaces = 127.0.0.1
 queue_only = true
-smtp_accept_max = 0
-smtp_accept_max_per_host = 0
+smtp_accept_max = 4096
 smtp_accept_queue_per_connection = 0
-smtp_accept_reserve = 0
 smtp_connect_backlog = 1024
 host_lookup =
 rfc1413_hosts =
@@ -242,7 +240,7 @@ NGX
 	sleep 1
 	/root/appbench/wrk/wrk -t8 -c256 -d3s http://127.0.0.1:8083/api.php > /dev/null 2>&1	# warm OPcache
 	/root/appbench/wrk/wrk -t8 -c256 -d${D}s http://127.0.0.1:8083/api.php 2>&1 | sed -n 's/^Requests\/sec: *//p'
-	nginx -c $PH/nginx.conf -p $PH/run -s quit; sleep 1; pkill -x nginx
+	nginx -c $PH/nginx.conf -p $PH/run -s quit > /dev/null 2>&1; sleep 1; pkill -x nginx
 	kill $(cat $PH/run/fpm.pid) 2>/dev/null; sleep 2; pkill -9 -f "php-fpm: "
 }
 
@@ -302,7 +300,7 @@ LUA
 	nginx -c $NC/nginx.conf -p $NC/run || { echo 0; tmpclean $NC; return; }
 	sleep 1
 	/root/appbench/wrk/wrk -t8 -c256 -d${D}s -s $NC/uniq.lua http://127.0.0.1:8090/ 2>&1 | sed -n 's/^Requests\/sec: *//p'
-	nginx -c $NC/nginx.conf -p $NC/run -s quit; sleep 2; pkill -x nginx
+	nginx -c $NC/nginx.conf -p $NC/run -s quit > /dev/null 2>&1; sleep 2; pkill -x nginx
 	tmpclean $NC
 }
 
