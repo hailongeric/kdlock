@@ -1,0 +1,66 @@
+en1 start 7.0.0-38-kdall42 07:45:13 pcpu obj_stock: acquired set on 0 of 64 CPUs: [] memcg_stock: acquired set on 0 of 64 CPUs: []  complaints 0
+en1 d6s3-r1 sqlite 8 469114 | plain 19911550 
+en1 d6s3-r1 sqlite 16 399451 | sessions 93760 delegated 3778697 offered 3953366 plain 21520038 stop_plain 20306 stop_resched 1 mode_enter 98656 mode_exit 87589 
+en1 d6s3-r1 sqlite 32 341098 | sessions 56266 delegated 6048591 offered 6139845 plain 20924812 stop_plain 13198 mode_enter 81403 mode_exit 49767 
+en1 d6s3-r1 sqlite 48 366213 | sessions 147725 delegated 12514321 offered 12681770 plain 22620935 numa_deferred 2079941 stop_plain 14607 stop_resched 14 stop_budget 47 head_sleep 1 parked 23 mode_enter 59433 mode_exit 11547 rd_behind 153 rd_queue 23 
+en1 d6s3-r1 sqlite 60 423120 | sessions 125083 delegated 16708533 offered 16834428 plain 25034775 numa_deferred 3619744 stop_plain 1969 stop_resched 60 stop_budget 439 no_spin 3 head_sleep 10 parked 73 handoff 1 mode_enter 85365 mode_exit 331 rd_behind 325 rd_queue 62 wr_steal 5 
+en1 d6s3-r1 lock1 8 9806841 | sessions 2 delegated 14 offered 23 plain 78207932 mode_enter 2 mode_exit 2 
+en1 d6s3-r1 lock1 16 14270368 | sessions 175211 delegated 91391337 offered 92821582 plain 21437952 stop_plain 74252 stop_resched 5 stop_budget 145 mode_enter 157662 mode_exit 158360 
+en1 d6s3-r1 lock1 32 18349692 | sessions 96750 delegated 137793482 offered 138917026 plain 8106023 stop_plain 61093 stop_resched 5 stop_budget 12744 mode_enter 57020 mode_exit 57426 
+en1 d3s1-r1 sqlite 8 458619 | sessions 70789 delegated 722097 offered 887260 plain 18849160 stop_plain 20967 mode_enter 56141 mode_exit 70531 
+en1 d3s1-r1 sqlite 16 397638 | sessions 97659 delegated 4032191 offered 4214894 plain 21401963 stop_plain 22918 stop_resched 1 mode_enter 115140 mode_exit 90103 
+en1 d3s1-r1 sqlite 32 345270 | sessions 58443 delegated 6405749 offered 6501221 plain 21092167 stop_plain 14653 mode_enter 87813 mode_exit 50878 
+en1 d3s1-r1 sqlite 48 375128 | sessions 144204 delegated 13100576 offered 13263489 plain 23263000 numa_deferred 2074734 stop_plain 15294 stop_resched 14 stop_budget 89 mode_enter 65961 mode_exit 10739 rd_behind 2 
+en1 d3s1-r1 sqlite 60 420322 | sessions 124384 delegated 16647448 offered 16772428 plain 24695916 numa_deferred 3621863 numa_local 1 stop_plain 1881 stop_resched 57 stop_budget 448 head_sleep 2 parked 30 mode_enter 94341 mode_exit 219 rd_behind 60 rd_queue 28 
+en1 d3s1-r1 lock1 8 9913547 | sessions 537809 delegated 3996130 offered 6064158 plain 71365944 stop_plain 289556 mode_enter 326262 mode_exit 492835 rd_behind 1 
+en1 d3s1-r1 lock1 16 14246648 | sessions 204241 delegated 90639416 offered 92143570 plain 21933798 stop_plain 111675 stop_resched 7 stop_budget 112 mode_enter 163959 mode_exit 163678 rd_behind 1 
+en1 d3s1-r1 lock1 32 19130061 | sessions 75135 delegated 146485240 offered 147053105 plain 4772158 stop_plain 43003 stop_resched 66 stop_budget 22562 mode_enter 33236 mode_exit 32934 rd_behind 2 
+en1 d2s3-r1 sqlite 8 450171 | sessions 119478 delegated 1180035 offered 1454079 plain 17933809 stop_plain 38059 mode_enter 90512 mode_exit 116886 
+en1 d2s3-r1 sqlite 16 394273 | sessions 98886 delegated 4065509 offered 4250440 plain 21210662 stop_plain 23314 mode_enter 119352 mode_exit 91182 
+en1 d2s3-r1 sqlite 32 344626 | sessions 58842 delegated 6384868 offered 6481062 plain 21096165 stop_plain 14606 mode_enter 90715 mode_exit 51408 
+en1 d2s3-r1 sqlite 48 389385 | sessions 135881 delegated 13926461 offered 14078554 plain 24008276 numa_deferred 2013298 stop_plain 13617 stop_resched 21 stop_budget 165 head_sleep 1 parked 2 handoff 1 mode_enter 68064 mode_exit 9115 rd_behind 46 rd_queue 1 
+en1 d2s3-r1 sqlite 60 418121 | sessions 118180 delegated 16548380 offered 16667195 plain 24357434 numa_deferred 3441940 stop_plain 1918 stop_resched 73 stop_budget 586 no_spin 1 head_sleep 5 parked 101 handoff 1 mode_enter 93463 mode_exit 215 rd_behind 288 rd_queue 100 wr_steal 5 
+en1 d2s3-r1 lock1 8 9707676 | sessions 750979 delegated 5751315 offered 8632190 plain 67169352 stop_plain 442792 mode_enter 450530 mode_exit 643738 
+en1 d2s3-r1 lock1 16 14451874 | sessions 229326 delegated 91496568 offered 93077825 plain 22636149 stop_plain 147061 stop_resched 3 stop_budget 79 mode_enter 169281 mode_exit 170307 
+en1 d2s3-r1 lock1 32 19136012 | sessions 79231 delegated 147379656 nested_local 4 offered 147979988 plain 4941791 stop_plain 48623 stop_resched 7 stop_budget 22093 mode_enter 34373 mode_exit 34283 rd_behind 1 
+en1 d2s1-r1 sqlite 8 459444 | sessions 119521 delegated 1096480 offered 1366315 plain 18511306 stop_plain 32219 mode_enter 97369 mode_exit 117972 
+en1 d2s1-r1 sqlite 16 398541 | sessions 99338 delegated 3593903 offered 3770940 plain 21684135 stop_plain 19419 stop_resched 1 mode_enter 122710 mode_exit 91758 
+en1 d2s1-r1 sqlite 32 332772 | sessions 60605 delegated 5451496 offered 5547541 plain 20403053 stop_plain 13690 stop_resched 1 mode_enter 91857 mode_exit 52599 rd_behind 2 
+en1 d2s1-r1 sqlite 48 344306 | sessions 158847 delegated 11025927 offered 11210034 plain 21453644 numa_deferred 1943286 numa_local 10 stop_plain 16617 stop_resched 1 mode_enter 61409 mode_exit 15460 rd_behind 21 
+en1 d2s1-r1 sqlite 60 443029 | sessions 142733 delegated 17380253 offered 17525095 plain 26961464 numa_deferred 3941638 stop_plain 3270 stop_resched 38 stop_budget 154 mode_enter 98902 mode_exit 1147 rd_behind 8 
+en1 d2s1-r1 lock1 8 9639876 | sessions 750287 delegated 5857902 offered 8734861 plain 66815587 stop_plain 441818 mode_enter 448101 mode_exit 642799 rd_behind 1 
+en1 d2s1-r1 lock1 16 14045299 | sessions 201755 delegated 90501738 offered 91934258 plain 20546118 stop_plain 116685 stop_resched 4 stop_budget 153 mode_enter 154112 mode_exit 153934 rd_behind 1 
+en1 d2s1-r1 lock1 32 18821245 | sessions 94334 delegated 142266489 offered 143164619 plain 6588087 stop_plain 65159 stop_resched 6 stop_budget 16807 mode_enter 47195 mode_exit 46632 rd_behind 1 
+en1 d2s1-r2 sqlite 8 457309 | sessions 120844 delegated 1122866 offered 1388686 plain 18434370 stop_plain 31509 mode_enter 98828 mode_exit 119971 
+en1 d2s1-r2 sqlite 16 395394 | sessions 99622 delegated 3557330 offered 3733698 plain 21559467 stop_plain 19442 mode_enter 122271 mode_exit 91996 
+en1 d2s1-r2 sqlite 32 332165 | sessions 60019 delegated 5453908 offered 5549474 plain 20368611 stop_plain 13658 stop_resched 2 mode_enter 91467 mode_exit 52469 
+en1 d2s1-r2 sqlite 48 338375 | sessions 160368 delegated 10610923 offered 10797981 plain 21159132 numa_deferred 1871710 stop_plain 17421 stop_resched 2 mode_enter 60068 mode_exit 16607 rd_behind 3 
+en1 d2s1-r2 sqlite 60 446063 | sessions 148294 delegated 17424391 offered 17575353 plain 27327696 numa_deferred 4046979 stop_plain 3707 stop_resched 24 stop_budget 116 mode_enter 99408 mode_exit 1482 rd_behind 2 
+en1 d2s1-r2 lock1 8 9416172 | sessions 752933 delegated 5872470 offered 8740329 plain 65148219 stop_plain 437226 stop_resched 1 mode_enter 450335 mode_exit 645048 
+en1 d2s1-r2 lock1 16 14517495 | sessions 227650 delegated 92075546 offered 93664966 plain 22593314 stop_plain 146347 stop_resched 3 stop_budget 85 mode_enter 169550 mode_exit 169124 rd_behind 1 
+en1 d2s1-r2 lock1 32 18148344 | sessions 106223 delegated 136091578 offered 137187764 plain 7860209 stop_plain 77347 stop_resched 4 stop_budget 12880 mode_enter 56652 mode_exit 56005 
+en1 d2s3-r2 sqlite 8 459962 | sessions 117923 delegated 1086917 offered 1349040 plain 18564932 stop_plain 31204 mode_enter 93082 mode_exit 116438 
+en1 d2s3-r2 sqlite 16 398668 | sessions 100109 delegated 3618888 offered 3797623 plain 21663524 stop_plain 19433 mode_enter 122521 mode_exit 92524 
+en1 d2s3-r2 sqlite 32 335015 | sessions 60974 delegated 5473335 offered 5570250 plain 20509036 stop_plain 13886 mode_enter 92037 mode_exit 53170 
+en1 d2s3-r2 sqlite 48 336654 | sessions 161519 delegated 10492175 offered 10681161 plain 21105985 numa_deferred 1869435 stop_plain 17908 stop_resched 3 abandon 1 head_sleep 3 parked 46 mode_enter 58657 mode_exit 16979 rd_behind 249 rd_queue 46 
+en1 d2s3-r2 sqlite 60 437377 | sessions 145879 delegated 16923354 offered 17072795 plain 26854400 numa_deferred 3853692 stop_plain 4377 stop_resched 40 stop_budget 158 head_sleep 1 parked 46 mode_enter 93170 mode_exit 2101 rd_behind 170 rd_queue 48 
+en1 d2s3-r2 lock1 8 9541711 | sessions 745684 delegated 5944093 offered 8814638 plain 66047086 stop_plain 433606 mode_enter 450045 mode_exit 639488 
+en1 d2s3-r2 lock1 16 14550962 | sessions 228894 delegated 92326442 offered 93921339 plain 22716918 stop_plain 148755 stop_resched 2 stop_budget 82 mode_enter 169986 mode_exit 170169 
+en1 d2s3-r2 lock1 32 18536705 | sessions 103761 delegated 139772562 offered 140820407 plain 7508923 stop_plain 74878 stop_resched 8 stop_budget 14219 mode_enter 53729 mode_exit 53457 
+en1 d3s1-r2 sqlite 8 474675 | sessions 64785 delegated 664526 offered 812033 plain 19686670 stop_plain 17461 mode_enter 53602 mode_exit 64989 
+en1 d3s1-r2 sqlite 16 405438 | sessions 97321 delegated 3996675 offered 4174542 plain 22015813 stop_plain 20775 mode_enter 117988 mode_exit 90602 
+en1 d3s1-r2 sqlite 32 345277 | sessions 57780 delegated 6293816 offered 6387350 plain 21094476 stop_plain 13643 stop_resched 3 mode_enter 88249 mode_exit 50744 
+en1 d3s1-r2 sqlite 48 374614 | sessions 143778 delegated 12969380 offered 13132299 plain 23209270 numa_deferred 2048931 stop_plain 13915 stop_resched 17 stop_budget 89 no_spin 1 head_sleep 3 parked 51 mode_enter 65569 mode_exit 11278 rd_behind 170 rd_queue 48 
+en1 d3s1-r2 sqlite 60 425100 | sessions 125818 delegated 16828561 offered 16955038 plain 25038904 numa_deferred 3650568 stop_plain 1894 stop_resched 58 stop_budget 445 mode_enter 94993 mode_exit 267 rd_behind 2 
+en1 d3s1-r2 lock1 8 9338508 | sessions 586032 delegated 4773656 offered 7034234 plain 66428653 stop_plain 290636 stop_resched 1 mode_enter 366310 mode_exit 528992 
+en1 d3s1-r2 lock1 16 14538208 | sessions 217398 delegated 91694640 offered 93292325 plain 23118699 stop_plain 127794 stop_resched 7 stop_budget 70 mode_enter 172900 mode_exit 172716 
+en1 d3s1-r2 lock1 32 18479035 | sessions 102794 delegated 139113026 nested_local 2 offered 140219603 plain 7894536 stop_plain 71548 stop_resched 3 stop_budget 13363 mode_enter 56674 mode_exit 56124 rd_behind 1 
+en1 d6s3-r2 sqlite 8 485953 | plain 21040124 
+en1 d6s3-r2 sqlite 16 402406 | sessions 93112 delegated 3796501 offered 3966375 plain 21764634 stop_plain 19330 mode_enter 99430 mode_exit 87220 
+en1 d6s3-r2 sqlite 32 343054 | sessions 56750 delegated 6181035 offered 6273568 plain 21010553 stop_plain 13573 stop_resched 2 mode_enter 81410 mode_exit 49952 
+en1 d6s3-r2 sqlite 48 363645 | sessions 146626 delegated 12294936 offered 12462131 plain 22634886 numa_deferred 2017361 stop_plain 14776 stop_resched 4 stop_budget 31 mode_enter 59050 mode_exit 12214 rd_behind 5 
+en1 d6s3-r2 sqlite 60 430018 | sessions 132482 delegated 16951505 offered 17084989 plain 25709100 numa_deferred 3794873 stop_plain 2203 stop_resched 42 stop_budget 286 head_sleep 7 parked 41 mode_enter 88001 mode_exit 450 rd_behind 175 rd_queue 38 
+en1 d6s3-r2 lock1 8 10005248 | sessions 6 delegated 86 offered 113 plain 79670285 stop_plain 1 mode_enter 5 mode_exit 6 
+en1 d6s3-r2 lock1 16 14430562 | sessions 191883 delegated 90451935 offered 92017980 plain 23451410 stop_plain 87641 stop_resched 5 stop_budget 64 mode_enter 172766 mode_exit 173628 rd_behind 2 
+en1 d6s3-r2 lock1 32 18129166 | sessions 98356 delegated 135083951 offered 136244398 plain 8264511 stop_plain 63089 stop_resched 6 stop_budget 12009 mode_enter 58303 mode_exit 58646 rd_behind 1 
+ENAB_DONE en1 07:59:41 pcpu obj_stock: acquired set on 0 of 64 CPUs: [] memcg_stock: acquired set on 0 of 64 CPUs: []  daemon left 0 complaints 0
