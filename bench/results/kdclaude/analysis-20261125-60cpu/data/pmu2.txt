@@ -1,0 +1,199 @@
+== native l2 1
+mops 10.48 ok True deleg None
+cycles                                      14294283745  per op  454.853  running 56.00%
+instructions                                11014032329  per op  350.474  running 66.00%
+mem_load_l3_hit_retired.xsnp_fwd                  64283  per op    0.002  running 66.00%
+mem_load_l3_hit_retired.xsnp_no_fwd               64314  per op    0.002  running 66.00%
+l2_rqsts.rfo_miss                                 94543  per op    0.003  running 66.00%
+l2_rqsts.demand_data_rd_miss                    1493632  per op    0.048  running 66.00%
+l2_rqsts.all_rfo                                3464131  per op    0.110  running 44.00%
+mem_load_l3_miss_retired.remote_hitm              35484  per op    0.001  running 44.00%
+mem_load_l3_miss_retired.remote_fwd               10112  per op    0.000  running 44.00%
+== native l8 1
+mops 10.48 ok True deleg None
+cycles                                      11769918136  per op  374.248  running 55.00%
+instructions                                11721493052  per op  372.708  running 66.00%
+mem_load_l3_hit_retired.xsnp_fwd                  73105  per op    0.002  running 66.00%
+mem_load_l3_hit_retired.xsnp_no_fwd               66861  per op    0.002  running 66.00%
+l2_rqsts.rfo_miss                                113530  per op    0.004  running 66.00%
+l2_rqsts.demand_data_rd_miss                    1557538  per op    0.050  running 66.00%
+l2_rqsts.all_rfo                                3531994  per op    0.112  running 44.00%
+mem_load_l3_miss_retired.remote_hitm              35395  per op    0.001  running 44.00%
+mem_load_l3_miss_retired.remote_fwd               11040  per op    0.000  running 44.00%
+== kd l2 1
+mops 10.47 ok True deleg 0
+cycles                                       9520376201  per op  303.024  running 55.00%
+instructions                                10778703469  per op  343.075  running 66.00%
+mem_load_l3_hit_retired.xsnp_fwd                  68256  per op    0.002  running 66.00%
+mem_load_l3_hit_retired.xsnp_no_fwd               69576  per op    0.002  running 66.00%
+l2_rqsts.rfo_miss                                 98689  per op    0.003  running 66.00%
+l2_rqsts.demand_data_rd_miss                    1486252  per op    0.047  running 66.00%
+l2_rqsts.all_rfo                                3456750  per op    0.110  running 44.00%
+mem_load_l3_miss_retired.remote_hitm              33828  per op    0.001  running 44.00%
+mem_load_l3_miss_retired.remote_fwd               10323  per op    0.000  running 44.00%
+== kd l8 1
+mops 10.45 ok True deleg 0
+cycles                                      13016466423  per op  415.094  running 55.00%
+instructions                                11439865358  per op  364.816  running 66.00%
+mem_load_l3_hit_retired.xsnp_fwd                  65834  per op    0.002  running 66.00%
+mem_load_l3_hit_retired.xsnp_no_fwd               70212  per op    0.002  running 66.00%
+l2_rqsts.rfo_miss                                 99664  per op    0.003  running 66.00%
+l2_rqsts.demand_data_rd_miss                    1512934  per op    0.048  running 66.00%
+l2_rqsts.all_rfo                                3484249  per op    0.111  running 44.00%
+mem_load_l3_miss_retired.remote_hitm              36685  per op    0.001  running 44.00%
+mem_load_l3_miss_retired.remote_fwd                9627  per op    0.000  running 44.00%
+== tclock l2 1
+mops 10.47 ok True deleg None
+cycles                                      12911013093  per op  411.236  running 55.00%
+instructions                                10918421965  per op  347.769  running 66.00%
+mem_load_l3_hit_retired.xsnp_fwd                  65815  per op    0.002  running 66.00%
+mem_load_l3_hit_retired.xsnp_no_fwd               64742  per op    0.002  running 66.00%
+l2_rqsts.rfo_miss                                102338  per op    0.003  running 66.00%
+l2_rqsts.demand_data_rd_miss                    1515233  per op    0.048  running 66.00%
+l2_rqsts.all_rfo                                3453402  per op    0.110  running 44.00%
+mem_load_l3_miss_retired.remote_hitm              34188  per op    0.001  running 44.00%
+mem_load_l3_miss_retired.remote_fwd               11654  per op    0.000  running 44.00%
+== tclock l8 1
+mops 10.46 ok True deleg None
+cycles                                      13522437395  per op  430.788  running 55.00%
+instructions                                11602604049  per op  369.628  running 66.00%
+mem_load_l3_hit_retired.xsnp_fwd                  68828  per op    0.002  running 66.00%
+mem_load_l3_hit_retired.xsnp_no_fwd               66000  per op    0.002  running 66.00%
+l2_rqsts.rfo_miss                                100069  per op    0.003  running 66.00%
+l2_rqsts.demand_data_rd_miss                    1527477  per op    0.049  running 66.00%
+l2_rqsts.all_rfo                                3484763  per op    0.111  running 44.00%
+mem_load_l3_miss_retired.remote_hitm              34404  per op    0.001  running 44.00%
+mem_load_l3_miss_retired.remote_fwd                9964  per op    0.000  running 44.00%
+== native l2 16
+mops 4.90 ok True deleg None
+cycles                                     122107344812  per op 8308.179  running 55.00%
+instructions                                12522729560  per op  852.046  running 66.00%
+mem_load_l3_hit_retired.xsnp_fwd               85486662  per op    5.817  running 66.00%
+mem_load_l3_hit_retired.xsnp_no_fwd              398834  per op    0.027  running 66.00%
+l2_rqsts.rfo_miss                              50107383  per op    3.409  running 66.00%
+l2_rqsts.demand_data_rd_miss                   87367214  per op    5.944  running 66.00%
+l2_rqsts.all_rfo                               53099468  per op    3.613  running 44.00%
+mem_load_l3_miss_retired.remote_hitm              39328  per op    0.003  running 44.00%
+mem_load_l3_miss_retired.remote_fwd               14369  per op    0.001  running 44.00%
+== native l8 16
+mops 1.51 ok True deleg None
+cycles                                     127097749485  per op 28129.312  running 56.00%
+instructions                                 8743300902  per op 1935.070  running 66.00%
+mem_load_l3_hit_retired.xsnp_fwd               60046924  per op   13.290  running 66.00%
+mem_load_l3_hit_retired.xsnp_no_fwd               85829  per op    0.019  running 66.00%
+l2_rqsts.rfo_miss                              22595222  per op    5.001  running 66.00%
+l2_rqsts.demand_data_rd_miss                   60112851  per op   13.304  running 66.00%
+l2_rqsts.all_rfo                               25597663  per op    5.665  running 44.00%
+mem_load_l3_miss_retired.remote_hitm              37615  per op    0.008  running 44.00%
+mem_load_l3_miss_retired.remote_fwd               12817  per op    0.003  running 44.00%
+== kd l2 16
+mops 7.90 ok True deleg 92656693
+cycles                                     122155899839  per op 5154.033  running 55.00%
+instructions                                34925825010  per op 1473.599  running 66.00%
+mem_load_l3_hit_retired.xsnp_fwd              159113192  per op    6.713  running 66.00%
+mem_load_l3_hit_retired.xsnp_no_fwd             2368128  per op    0.100  running 66.00%
+l2_rqsts.rfo_miss                             260526435  per op   10.992  running 66.00%
+l2_rqsts.demand_data_rd_miss                  253587882  per op   10.699  running 66.00%
+l2_rqsts.all_rfo                              246540639  per op   10.402  running 44.00%
+mem_load_l3_miss_retired.remote_hitm              41775  per op    0.002  running 44.00%
+mem_load_l3_miss_retired.remote_fwd               11497  per op    0.000  running 44.00%
+== kd l8 16
+mops 8.75 ok True deleg 104814699
+cycles                                     123265809334  per op 4695.442  running 55.00%
+instructions                                38700271487  per op 1474.171  running 66.00%
+mem_load_l3_hit_retired.xsnp_fwd              171075015  per op    6.517  running 66.00%
+mem_load_l3_hit_retired.xsnp_no_fwd             1640929  per op    0.063  running 66.00%
+l2_rqsts.rfo_miss                             281313854  per op   10.716  running 66.00%
+l2_rqsts.demand_data_rd_miss                  268333575  per op   10.221  running 66.00%
+l2_rqsts.all_rfo                              286546141  per op   10.915  running 44.00%
+mem_load_l3_miss_retired.remote_hitm              38884  per op    0.001  running 44.00%
+mem_load_l3_miss_retired.remote_fwd               11805  per op    0.000  running 44.00%
+== tclock l2 16
+mops 4.45 ok True deleg None
+cycles                                     123517312440  per op 9258.655  running 55.00%
+instructions                                17992822363  per op 1348.712  running 66.00%
+mem_load_l3_hit_retired.xsnp_fwd               47912598  per op    3.591  running 66.00%
+mem_load_l3_hit_retired.xsnp_no_fwd            21474434  per op    1.610  running 66.00%
+l2_rqsts.rfo_miss                             238758469  per op   17.897  running 66.00%
+l2_rqsts.demand_data_rd_miss                  129118686  per op    9.679  running 66.00%
+l2_rqsts.all_rfo                              239619142  per op   17.961  running 44.00%
+mem_load_l3_miss_retired.remote_hitm              38894  per op    0.003  running 44.00%
+mem_load_l3_miss_retired.remote_fwd               12808  per op    0.001  running 44.00%
+== tclock l8 16
+mops 4.23 ok True deleg None
+cycles                                     121732318316  per op 9582.057  running 55.00%
+instructions                                17926701970  per op 1411.085  running 66.00%
+mem_load_l3_hit_retired.xsnp_fwd               46077752  per op    3.627  running 66.00%
+mem_load_l3_hit_retired.xsnp_no_fwd            15984700  per op    1.258  running 66.00%
+l2_rqsts.rfo_miss                             229695898  per op   18.080  running 66.00%
+l2_rqsts.demand_data_rd_miss                  123427123  per op    9.715  running 66.00%
+l2_rqsts.all_rfo                              231080797  per op   18.189  running 44.00%
+mem_load_l3_miss_retired.remote_hitm              42639  per op    0.003  running 44.00%
+mem_load_l3_miss_retired.remote_fwd               12279  per op    0.001  running 44.00%
+== native l2 60
+mops 3.02 ok True deleg None
+cycles                                     476411117052  per op 52564.540  running 55.00%
+instructions                                30337998865  per op 3347.325  running 66.00%
+mem_load_l3_hit_retired.xsnp_fwd               35374754  per op    3.903  running 66.00%
+mem_load_l3_hit_retired.xsnp_no_fwd              116000  per op    0.013  running 66.00%
+l2_rqsts.rfo_miss                              31516343  per op    3.477  running 66.00%
+l2_rqsts.demand_data_rd_miss                   56676000  per op    6.253  running 66.00%
+l2_rqsts.all_rfo                               33539009  per op    3.701  running 44.00%
+mem_load_l3_miss_retired.remote_hitm           19162679  per op    2.114  running 44.00%
+mem_load_l3_miss_retired.remote_fwd             1242506  per op    0.137  running 44.00%
+== native l8 60
+mops 0.99 ok True deleg None
+cycles                                     457123211458  per op 153793.806  running 55.00%
+instructions                                27142406888  per op 9131.748  running 66.00%
+mem_load_l3_hit_retired.xsnp_fwd               25138077  per op    8.457  running 66.00%
+mem_load_l3_hit_retired.xsnp_no_fwd              120430  per op    0.041  running 66.00%
+l2_rqsts.rfo_miss                              16277358  per op    5.476  running 66.00%
+l2_rqsts.demand_data_rd_miss                   42406252  per op   14.267  running 66.00%
+l2_rqsts.all_rfo                               18258809  per op    6.143  running 44.00%
+mem_load_l3_miss_retired.remote_hitm           14971491  per op    5.037  running 44.00%
+mem_load_l3_miss_retired.remote_fwd             1631161  per op    0.549  running 44.00%
+== kd l2 60
+mops 9.41 ok True deleg 113630538
+cycles                                     557290171634  per op 19736.721  running 55.00%
+instructions                                65208921419  per op 2309.408  running 66.00%
+mem_load_l3_hit_retired.xsnp_fwd              220863461  per op    7.822  running 66.00%
+mem_load_l3_hit_retired.xsnp_no_fwd             3699499  per op    0.131  running 66.00%
+l2_rqsts.rfo_miss                             369472717  per op   13.085  running 66.00%
+l2_rqsts.demand_data_rd_miss                  343339184  per op   12.160  running 66.00%
+l2_rqsts.all_rfo                              368183277  per op   13.039  running 44.00%
+mem_load_l3_miss_retired.remote_hitm             531833  per op    0.019  running 44.00%
+mem_load_l3_miss_retired.remote_fwd               63035  per op    0.002  running 44.00%
+== kd l8 60
+mops 9.35 ok True deleg 112881887
+cycles                                     568162154925  per op 20260.139  running 55.00%
+instructions                                69031604310  per op 2461.603  running 66.00%
+mem_load_l3_hit_retired.xsnp_fwd              224424004  per op    8.003  running 66.00%
+mem_load_l3_hit_retired.xsnp_no_fwd             1506589  per op    0.054  running 66.00%
+l2_rqsts.rfo_miss                             375669818  per op   13.396  running 66.00%
+l2_rqsts.demand_data_rd_miss                  341531021  per op   12.179  running 66.00%
+l2_rqsts.all_rfo                              383004932  per op   13.658  running 44.00%
+mem_load_l3_miss_retired.remote_hitm             582644  per op    0.021  running 44.00%
+mem_load_l3_miss_retired.remote_fwd               60224  per op    0.002  running 44.00%
+== tclock l2 60
+mops 3.83 ok True deleg None
+cycles                                     459040774400  per op 39998.666  running 55.00%
+instructions                                49437152162  per op 4307.722  running 66.00%
+mem_load_l3_hit_retired.xsnp_fwd               40165853  per op    3.500  running 66.00%
+mem_load_l3_hit_retired.xsnp_no_fwd            22174693  per op    1.932  running 66.00%
+l2_rqsts.rfo_miss                             209976070  per op   18.296  running 66.00%
+l2_rqsts.demand_data_rd_miss                  116217302  per op   10.127  running 66.00%
+l2_rqsts.all_rfo                              209357002  per op   18.242  running 44.00%
+mem_load_l3_miss_retired.remote_hitm             466200  per op    0.041  running 44.00%
+mem_load_l3_miss_retired.remote_fwd              293965  per op    0.026  running 44.00%
+== tclock l8 60
+mops 3.53 ok True deleg None
+cycles                                     458457656419  per op 43239.141  running 55.00%
+instructions                                49426621434  per op 4661.640  running 66.00%
+mem_load_l3_hit_retired.xsnp_fwd               36922774  per op    3.482  running 66.00%
+mem_load_l3_hit_retired.xsnp_no_fwd            22593500  per op    2.131  running 66.00%
+l2_rqsts.rfo_miss                             191393071  per op   18.051  running 66.00%
+l2_rqsts.demand_data_rd_miss                  100607286  per op    9.489  running 66.00%
+l2_rqsts.all_rfo                              192871156  per op   18.191  running 44.00%
+mem_load_l3_miss_retired.remote_hitm             503542  per op    0.047  running 44.00%
+mem_load_l3_miss_retired.remote_fwd              232393  per op    0.022  running 44.00%
+PMUALL_DONE

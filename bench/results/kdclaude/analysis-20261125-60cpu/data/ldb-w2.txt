@@ -1,0 +1,4 @@
+w2 start 7.0.0-38-kdnat23 02:48:20 tables 3225
+w2 ivm 16 47056 ops/s | mmap/op 0.934 munmap/op 0.933 futex/op 2.32 cs/op 4.25 | futex (LevelDB mutex)=35% running=25% other: vm_mmap_pgoff=16% other: -=15% other: __vm_munmap=8% other: place_entity=0% other: wake_up_q=0% other: next_uptodate_folio=0%
+w2 ivm 60 42206 ops/s | mmap/op 0.652 munmap/op 0.652 futex/op 2.61 cs/op 4.23 | futex (LevelDB mutex)=59% other: vm_mmap_pgoff=14% other: -=11% other: __vm_munmap=10% running=6% other: native_send_call_func_ipi=0% other: do_syscall_64=0% other: try_to_wake_up=0%
+LW_DONE w2 02:48:58

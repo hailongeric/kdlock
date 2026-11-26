@@ -13,7 +13,18 @@ processes, lock1 +8-12 % at 16-32, nano spin lists +13-51 % at 8-32
 workers (kd now ahead of TCLock at 8 workers too), nothing worse
 elsewhere; correctness clean. (4) Of the further applications screened
 (PostgreSQL connection storms, xargs, ripgrep, Caddy, FxMark MWCM, MWUM,
-DWOM, MRPM) none is bound by a lock that delegation can speed up.
+DWOM, MRPM) none is bound by a lock that delegation can speed up. (5) Per
+handover (section 6), the three locks move about as many cache lines
+(kd 17-21, TCLock 23, Native 9-20 per section), but on the lock holder's
+critical path Native waits for 3-9 transfers in a row, TCLock for about
+2-3, kd for none (everything prefetched a section ahead); 75 ns per
+transfer on one socket and 110 ns across predict Native's times within
+10 %. (6) Many workers beat one only where the work between operations
+(350 ns in the mutex, rwlock and rwsem profiles) runs in parallel and the
+serialised part is shorter (section 7). (7) LevelDB: our two
+configurations are the TCLocks and IntervalVM workloads; their gains come
+from replacing LevelDB's user-space mutex and from range-based
+address-space locking, which no kernel lock replacement does (section 8).
 
 User request (2026-11-25): analyse the nano benchmark and SQLite, Apache,
 LevelDB and FxMark: why the nano benchmark beats TCLock, why some
@@ -358,3 +369,209 @@ complaint (`data/nr1.jsonl`). Mops/s, kd as the mean of its two runs:
 | `fx_ab.sh`, `data/f1.txt` | kdall42: kd off against kd on (MWUM, MWRM, SQLite) |
 | `data/k42-correctness.txt` | kdall42 correctness checks |
 | `nano_rehot.sh`, `data/nr1.jsonl`, `data/nr1.txt` | kdnat23: nano with and without the quick re-entry, Native, TCLock |
+| `pmuall.sh`, `pmutest.sh`, `data/pmu2.txt` | kdnat23: cache-line transfers per section (section 6) |
+| `clattr.sh` | sampling the miss events by function: not usable in the VM (section 6.1) |
+| `post_sweep.sh`, `data/post_sweep.txt` | one worker, 0/64/256 rounds between operations (section 7) |
+| `ldb_wait.sh`, `data/ldb-w1.txt`, `data/ldb-w2.txt` | LevelDB: thread states and system calls per lookup (section 8) |
+
+## 6. Cache lines per handover: kd, TCLock, Native (kdnat23, `pmuall.sh`, `pmutest.sh`, `data/pmu2.txt`)
+
+The user asked (2026-11-26) for the analysis down to the cache lines moved.
+
+### 6.1 Counting that is valid in this VM
+
+`perf stat -a` over 3 s in the middle of a 12-s run (spin, list of 2 and 8
+nodes, 64 rounds between operations, daemon for kd). The window is checked:
+the cycles counted equal workers x 3 s x 2.8 GHz (`busy` 0.91-0.95 at 16
+and 60 workers). The first attempt (`nano_pmu.sh`, section 1.4) started its
+window before many runs had begun; that was the fault, not the PMU.
+Sampling the IP of these events (`clattr.sh`) is not usable here: the
+guest receives the overflow interrupt late, after a VM exit, and the
+samples land in timer code; it also slows the run by 15 %.
+
+Events: loads served by another core's cache in the same socket
+(`mem_load_l3_hit_retired.xsnp_fwd` + `xsnp_no_fwd`), by the other socket
+(`mem_load_l3_miss_retired.remote_hitm` + `remote_fwd`), and stores and
+`prefetchw` that had to fetch a line for ownership (`l2_rqsts.rfo_miss`).
+Per operation (= per critical section):
+
+| workers | lock | list | Mops | ns/op | loads, same socket | loads, other socket | RFO misses | delegated |
+|---|---|---|---|---|---|---|---|---|
+| 1 | all three | 2 or 8 | 10.5 | 95 | 0.00 | 0.00 | 0.00 | - |
+| 16 | Native | 2 | 4.90 | 204 | 5.84 | 0.00 | 3.41 | - |
+| 16 | Native | 8 | 1.51 | 662 | 13.31 | 0.01 | 5.00 | - |
+| 16 | kd | 2 | 7.90 | 127 | 6.81 | 0.00 | 10.99 | 93 M |
+| 16 | kd | 8 | 8.75 | 114 | 6.58 | 0.00 | 10.72 | 105 M |
+| 16 | TCLock | 2 | 4.45 | 225 | 5.20 | 0.00 | 17.90 | - |
+| 16 | TCLock | 8 | 4.23 | 236 | 4.88 | 0.00 | 18.08 | - |
+| 60 | Native | 2 | 3.02 | 331 | 3.92 | 2.25 | 3.48 | - |
+| 60 | Native | 8 | 0.99 | 1010 | 8.50 | 5.59 | 5.48 | - |
+| 60 | kd | 2 | 9.41 | 106 | 7.95 | 0.02 | 13.09 | 114 M |
+| 60 | kd | 8 | 9.35 | 107 | 8.06 | 0.02 | 13.40 | 113 M |
+| 60 | TCLock | 2 | 3.83 | 261 | 5.43 | 0.07 | 18.30 | - |
+| 60 | TCLock | 8 | 3.53 | 283 | 5.61 | 0.07 | 18.05 | - |
+
+The three locks move about as many lines per section: kd 17-21, TCLock
+23, Native 9-20. kd and TCLock move the same number whether the list has 2
+or 8 nodes (the data stays with the combiner); Native moves 7-8 more for 6
+more nodes. TCLock (NUMA order) and kd (NUMA order) keep the handover on
+one socket at 60 workers (0.02-0.07 loads from the other socket); Native
+pulls 2.3-5.6 lines per section from the other socket.
+
+### 6.2 Which lines, and which wait on the lock holder
+
+From the code, per section, in steady state with a deep queue.
+
+**TCLock** (spin port with NUMA order, prefetching and WWJUMP, as built).
+Its queue node is two lines: A (`next`, `rsp`, `cpuid`, `irqs_disabled`,
+`socket_id`) and B (`locked`/`completed`, which the waiter polls).
+
+| who | step | lines | kind | on the holder's critical path |
+|---|---|---|---|---|
+| waiter | fast-path cmpxchg on the lock word, later `xchg_tail` | lock word x2 | RFO x2 | no |
+| waiter | saves 6 registers on its stack and `rsp` in node line A; resets node line B | A, B | RFO x2 | no |
+| waiter | links itself: `prev->next = me` | predecessor's line A | RFO | no |
+| waiter | after completion: reads B, then `rsp` from A | B, A | load x2 | no |
+| waiter | `prefetchw` of its 6 stack lines before it resumes | own stack x6 | RFO x6 | no |
+| combiner | `komb_spin_unlock` reads the lock word | lock word | load | yes |
+| combiner | `get_next_node()`: `next_node->next`, then `check_irq_node(next_node->next)` | line A of the next node, then of the node after it | load x2, **the second depends on the first** | **yes** |
+| combiner | `prefetchw` of the next waiter's 6 stack lines | next waiter's stack x6 | RFO x6 (prefetch) | no (one section ahead) |
+| combiner | context switch stores `rsp` into the served waiter's line A; marks its line B completed | A, B | RFO x2 | buffered |
+| | **sum** | | **5 loads, 19 RFO** | **~2.5 misses in a row** |
+
+Measured: 4.9-5.6 loads and 17.9-18.3 RFO per section.
+
+**kd** (spin class, delegation mode). Its node is one line; the packet four.
+
+| who | step | lines | kind | on the holder's critical path |
+|---|---|---|---|---|
+| waiter | fast-path cmpxchg, the slow path reads the lock word, `xchg` on the tail | lock word | RFO x2, load x1 | no |
+| waiter | stores its continuation into the packet; resets its node; links `prev->next` | packet x~3, own node, predecessor's node | RFO x5 | no |
+| waiter | after RESUME: reads its node, then loads registers from the packet (`kd_finish_resume`) | node, packet x~4 | load x5 | no |
+| combiner | while section n runs: `prefetch` next node, `prefetchw` its packet (4 lines) | node, packet x4 | load x1, RFO x4 (prefetch) | no (one section ahead) |
+| combiner | `state = RESUME` | node | RFO | buffered |
+| combiner | lock word | - | - | not touched per section: the combiner holds the lock for the whole session |
+| | **sum** | | **~7 loads, ~12 RFO** | **0** |
+
+Measured: 6.6-8.1 loads and 10.7-13.4 RFO per section.
+
+### 6.3 Time = misses that wait on each other
+
+A transfer from another core costs about 75 ns on one socket and 110 ns
+across, read off Native itself: each extra list node adds 76 ns at 16
+workers ((662-204)/6) and 113 ns at 60 ((1010-331)/6). Native's holder
+must take the lock word and walk the list, each node's address coming from
+the one before:
+
+| | misses in a row per section | x latency | predicted | measured |
+|---|---|---|---|---|
+| Native, list of 2, 16 workers | 3 (lock word + 2 nodes) | 75 ns | 225 ns | 204 ns |
+| Native, list of 8, 16 workers | 9 | 75 ns | 675 ns | 662 ns |
+| Native, list of 2, 60 workers | 3 | 110 ns | 330 ns | 331 ns |
+| Native, list of 8, 60 workers | 9 | 110 ns | 990 ns | 1010 ns |
+| TCLock, 16 workers | ~2-2.5 (next node, then the node after it; lock word) + its own work | 75 ns | 150-190 ns + work | 225-236 ns |
+| kd, 16-60 workers | 0 + its own work (enter/exit of the copy, the body in L1, session bookkeeping) | - | - | 106-127 ns |
+
+So TCLock is not slower because it moves more data: its combiner waits,
+every section, for the line of the next waiter's node and then for the line
+of the waiter after it (to check its interrupt flag), one after the other;
+kd's combiner has asked for everything it needs a whole section earlier and
+never waits for a line. Native is slowest because every one of its
+transfers sits on that path.
+
+## 7. Why some nano profiles run faster with many workers than with one
+
+The user asked (2026-11-26) why nano throughput with many threads can
+exceed the single-thread rate. One worker, Native (`post_sweep.sh`,
+`data/post_sweep.txt`): the lock, the section (the list, in L1) and the
+unlock take 12-23 ns; the work between two operations (`post`) takes about
+70 ns at 64 rounds and 350 ns at 256 rounds:
+
+| one worker | post 0 | post 64 | post 256 |
+|---|---|---|---|
+| spin, list of 8 | 22.9 ns (43.6 Mops) | 92.7 ns (10.8) | 369.5 ns (2.71) |
+| mutex, list of 8 | 21.1 ns (47.5) | 93.2 ns (10.7) | 370.2 ns (2.70) |
+| rwlock writer, list of 8 | 13.3 ns (75.0) | 92.8 ns (10.8) | 369.4 ns (2.71) |
+
+A single worker does both serially, so its rate is 1 / (section + post).
+With N workers the posts run on N CPUs at once and only the sections, with
+their handovers, queue for the lock, so the rate is at most
+min(N / (section + post + handover), 1 / (section + handover)).
+
+* The grid gives spinlocks 64 rounds (93 ns per operation alone) and the
+  other families 256 (370 ns). A kd combiner serves a section in about 105
+  ns (rwlock writers) to 220 ns (mutex, rwsem, which also wake their
+  waiters): far less than 370 ns, so with enough workers the rate passes the
+  single worker's, up to 1/105 ns = 9.5-10 Mops for rwlock writers (3.5-3.8x
+  the single worker, nl2) and 1/220 ns = 4.5 Mops for mutex and rwsem
+  (1.75x). For spinlocks one worker needs 93 ns and the combiner 104-108,
+  so no spin profile passes its single-worker rate.
+* Native and TCLock pass it only where their handover is short: Native at
+  2 workers on a list of 2 (5.3 Mops, 1.95x: two threads overlap each
+  other's post, and a handover of 3 misses, 225 ns, is less than the 370 ns
+  post), TCLock on rwsem with 20 % writes (readers run in parallel). With 8
+  nodes Native's handover (9 misses) is longer than the post, and it never
+  passes the single worker.
+* rcuht has no work between operations (post 0): nothing runs in parallel
+  outside the lock, so every backend is below its single worker (20-30
+  Mops), except readers of the rw families, which share the lock.
+
+## 8. LevelDB: why the papers gain and kdlock does not (kdnat23, `ldb_wait.sh` w1, w2)
+
+The user asked (2026-11-26) whether our LevelDB workload is wrong, since
+the reference papers report gains. Two papers report LevelDB gains, and
+each changes something other than how a kernel lock hands over:
+
+* **TCLocks (OSDI '23, Fig. 6)** evaluates *user-space* locks: LevelDB's
+  `pthread_mutex` is replaced through LiTL interposition by TCLock's
+  user-space lock, on a stock kernel ("Stock" is the glibc mutex). Its
+  database (1 M keys) stays mapped; the limit is LevelDB's own global
+  mutex (two acquisitions per `Get`) and the cache shard mutexes.
+* **IntervalVM (SOSP '25, Fig. 15b)** makes the address-space lock
+  range-based, so `mmap`/`munmap` of different table files run in
+  parallel. Its workload is 2 M entries of 4 KiB (3 200 tables against a
+  table cache of 990), so lookups keep opening and evicting tables.
+
+Both configurations were reproduced here (`../plain-20261119-64cpu/`
+section 8 and `psearchy-leveldb-published-curves.md`, which has the
+sources): "open50k" keeps every table open (the TCLocks regime), "ivm" is
+IntervalVM's. What the threads do, by 40 samples of every thread's state
+and kernel stack per point, and the system calls per lookup (native kernel
+kdnat23, `data/ldb-w1.txt`, `data/ldb-w2.txt`):
+
+| config | threads | lookups/s | mmap + munmap per lookup | asleep in futex (LevelDB's mutexes) | asleep for `mmap_lock` (in `vm_mmap_pgoff` + `__vm_munmap`) | running | other |
+|---|---|---|---|---|---|---|---|
+| ivm | 4 | 58 k | 1.01 + 1.01 | 20 % | (not split in w1) | 71 % | 9 % |
+| ivm | 16 | 47-54 k | 0.93 + 0.93 | 34 % | 24 % (16 + 8) | 25 % | 17 % |
+| ivm | 60 | 42-44 k | 0.65 + 0.65 | 59 % | 24 % (14 + 10) | 6 % | 11 % |
+| open50k | 4 | 773 k | 0 | 33 % | 0 | 66 % | 1 % |
+| open50k | 16 | 1.30 M | 0 | 7 % | 0 | 90 % | 4 % |
+| open50k | 60 | 645 k | 0 | 2 % | 0 | 91 % | 7 % |
+
+* **ivm: the IntervalVM regime is reproduced** (24 % of thread time asleep
+  for the mmap lock at 16 threads; the paper reports up to 40 % at 12-16 on
+  Linux 6.8, by lock_stat, which also counts time spinning). The futex waits are largely the same problem one level up:
+  LevelDB 1.20's `LRUCache::Insert` evicts the oldest table while holding
+  the cache shard's mutex, and the table's deleter calls `munmap`
+  (`util/cache.cc` `Insert` -> `FinishErase` -> `Unref` -> `DeleteEntry` ->
+  `~PosixMmapReadableFile`). A thread that waits for the mmap lock in
+  munmap holds a LevelDB mutex, and the other threads queue on that mutex.
+  IntervalVM removes the cause (mmap and munmap of different files no
+  longer exclude each other). A different implementation of the same
+  exclusive lock cannot: the sections stay serial, and they are long, since
+  munmap zaps the 2 MB table's page tables and flushes the TLB on every CPU
+  running the process (IPIs to up to 60 CPUs). The TLB flush is a frontier
+  for kd (only the origin may do it), so munmap sections are handed back
+  there; the mmap writers wait for munmap's read-held zap phase and sleep,
+  so the queue holds 2 sections per session. Hence kd on/off 1.00-1.03.
+* **open50k: no kernel lock at all.** 90 % of the threads run in user space
+  at 16 and 60 threads, yet throughput halves from 16 to 60: the cost is
+  LevelDB's own lines (the global mutex, the memtable and version
+  reference counts it guards, the cache shard mutexes) bouncing between
+  cores and sockets. This is what TCLocks' user-space lock combines; a
+  kernel lock cannot reach it.
+
+So our LevelDB workloads are the papers' workloads; the gains in those
+papers come from replacing LevelDB's user-space mutex (TCLocks) or from
+splitting the address-space lock by range (IntervalVM), neither of which a
+kernel lock replacement does.

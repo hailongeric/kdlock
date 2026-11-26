@@ -1,0 +1,13 @@
+spin l08 post 0 native 43.59 Mops 22.9 ns/op
+spin l08 post 64 native 10.78 Mops 92.7 ns/op
+spin l08 post 256 native 2.71 Mops 369.5 ns/op
+mutex l08 post 0 native 47.47 Mops 21.1 ns/op
+mutex l08 post 64 native 10.73 Mops 93.2 ns/op
+mutex l08 post 256 native 2.70 Mops 370.2 ns/op
+rwlock l08 post 0 native 74.95 Mops 13.3 ns/op
+rwlock l08 post 64 native 10.78 Mops 92.8 ns/op
+rwlock l08 post 256 native 2.71 Mops 369.4 ns/op
+spin l02 post 0 native 81.49 Mops 12.3 ns/op
+spin l02 post 64 native 10.78 Mops 92.8 ns/op
+spin l02 post 256 native 2.71 Mops 369.6 ns/op
+POST_DONE

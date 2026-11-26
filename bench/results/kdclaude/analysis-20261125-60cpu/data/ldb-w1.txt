@@ -1,0 +1,8 @@
+w1 start 7.0.0-38-kdnat23 02:46:25 tables 3225
+w1 ivm 4 57545 ops/s | mmap/op 1.010 munmap/op 1.010 futex/op 1.34 cs/op 0.84 | running=71% futex (LevelDB mutex)=20% other: -=8% other: [<0>]=1%
+w1 ivm 16 53570 ops/s | mmap/op 0.836 munmap/op 0.835 futex/op 1.78 cs/op 3.60 | futex (LevelDB mutex)=34% other: [<0>]=29% running=25% other: -=12%
+w1 ivm 60 43995 ops/s | mmap/op 0.585 munmap/op 0.585 futex/op 2.34 cs/op 3.83 | futex (LevelDB mutex)=62% other: [<0>]=27% running=6% other: -=5%
+w1 open50k 4 772548 ops/s | mmap/op 0.000 munmap/op 0.000 futex/op 0.62 cs/op 0.02 | running=66% futex (LevelDB mutex)=33% other: -=1%
+w1 open50k 16 1299020 ops/s | mmap/op 0.000 munmap/op 0.000 futex/op 2.74 cs/op 0.65 | running=90% futex (LevelDB mutex)=7% other: -=4%
+w1 open50k 60 645001 ops/s | mmap/op 0.000 munmap/op 0.000 futex/op 2.96 cs/op 1.02 | running=91% other: -=7% futex (LevelDB mutex)=2% other: [<0>]=0%
+LW_DONE w1 02:48:12
