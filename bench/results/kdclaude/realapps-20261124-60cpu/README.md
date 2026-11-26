@@ -43,6 +43,23 @@ With the wakeup site allowed, 8 workers delegate 1.76 M sections without a
 handback (+7 %); at 24-48 workers 45-59 sections. Delegation in softirq
 context would be a new design (a continuation of an interrupted context).
 
+**Again on kdall43 against its native twin kdnat23 (2026-11-26,
+`data/mu1-runs.txt`; kdall43 in a fresh boot, kd on with the net allow
+list and `__wake_up_sync_key`, two learning passes):**
+
+| memcached workers | 4 | 8 | 16 | 24 | 32 | 40 | 48 |
+|---|---|---|---|---|---|---|---|
+| native (kdnat23) | 386 k | 307 k | 195 k | 58.6 k | 36.1 k | 27.5 k | 20.4 k |
+| kd off | 392 k | 317 k | 204 k | 57.8 k | 36.2 k | 27.3 k | 20.6 k |
+| kd on | 395 k | 331 k | 203 k | 57.3 k | 35.7 k | 26.9 k | 20.0 k |
+| kd on / native | 1.03 | 1.08 | 1.04 | 0.98 | 0.99 | 0.98 | 0.98 |
+| delegated sections (on) | 0 | 1.74 M | 865 k | 105 | 54 | 160 | 62 |
+
+No handback in the measured pass. The collapse (19x from 4 to 48 workers)
+is the same on the native kernel; kdlock gains only where it can
+delegate the task-context side (8-16 workers), not where the collapse is,
+because there the wait-queue lock is taken from softirq context.
+
 ## Servers installed with apt (2026-11-25, `servers.sh`, `servers_on.sh`, `sq_ab.sh`)
 
 MariaDB 11.8 (sysbench 1.0.20 OLTP: point_select, read_write; 8 tables of
