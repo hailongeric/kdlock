@@ -1,0 +1,37 @@
+    43.41%  [k] kd_wait_sleepable
+            |
+            ---kd_down_write_slow
+               kd_down_write
+               |          
+                --43.41%--filename_linkat
+                          __x64_sys_linkat
+                          x64_sys_call
+                          do_syscall_64
+                          entry_SYSCALL_64_after_hwframe
+                          linkat
+    41.55%  [k] kd_rw_era_wait
+            |          
+            |--37.41%--kd_down_read_slow
+            |          kd_down_read
+            |          lookup_slow
+            |          path_lookupat
+            |          filename_lookup
+            |          vfs_statx
+            |          vfs_fstatat
+            |          __do_sys_newfstatat
+            |          __x64_sys_newfstatat
+            |          x64_sys_call
+            |          do_syscall_64
+            |          
+             --4.14%--kd_down_write_slow
+                       kd_down_write
+                       filename_linkat
+                       __x64_sys_linkat
+                       x64_sys_call
+                       do_syscall_64
+                       entry_SYSCALL_64_after_hwframe
+                       linkat
+     1.56%  [k] kd_q_lock_slow
+     1.30%  [k] kd_rwsem_spin_for
+     0.06%  [k] kd_q_lock_plain
+     0.05%  [k] kd_mutex_sleep

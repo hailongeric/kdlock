@@ -1,0 +1,40 @@
+     8.25%  [k] kd_q_lock_slow
+            |          
+            |--4.33%--kd_spin_lock
+            |          
+             --3.92%--kd_spin_lock_irqsave
+                       |          
+                        --3.68%--jbd2_log_wait_commit
+                                  jbd2_complete_transaction
+                                  ext4_fc_commit
+                                  ext4_sync_file
+                                  do_fsync
+                                  __x64_sys_fsync
+                                  x64_sys_call
+                                  do_syscall_64
+                                  entry_SYSCALL_64_after_hwframe
+                                  0x7418c18a03a6
+     6.26%  [k] kd_wait_sleepable
+            |
+            ---kd_mutex_lock_slow_io
+               kd_mutex_lock_io
+               |          
+                --5.22%--add_transaction_credits
+                          start_this_handle
+                          jbd2__journal_start
+                          __ext4_journal_start_sb
+                          |          
+                           --3.59%--ext4_dirty_inode
+                                     __mark_inode_dirty
+     4.32%  [k] kd_q_lock_plain
+            |          
+             --4.18%--kd_read_lock
+                       |          
+                        --3.71%--start_this_handle
+                                  |          
+                                   --3.66%--jbd2__journal_start
+                                             __ext4_journal_start_sb
+                                             |          
+                                              --2.34%--ext4_dirty_inode
+                                                        __mark_inode_dirty
+     1.91%  [k] kd_rw_era_wait

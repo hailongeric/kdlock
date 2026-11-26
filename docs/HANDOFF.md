@@ -186,6 +186,14 @@ result READMEs it points to are the maintained record.
    vips built with GCC 11 (portability changes in section 10 there): dedup
    on the mmap lock in `mprotect`, 1.11x native at 60 from the plain path,
    delegation neutral; vips user-space bound. Neither is a candidate.
+   File-system candidates (section 11 there; samba, samba-testsuite and
+   cifs-utils added with apt, services disabled): **rsync `--link-dest`
+   snapshots into one directory 1.5-2.0x native** from kd's plain
+   rwsem/spinlock paths; delegating its `filename_linkat` sections
+   (`bench/allow/fs.txt`) loses 7-22 % of that, not from writer parking
+   or era sessions (`rsync_ab.sh`), cause open. dbench (ext4: jbd2;
+   tmpfs: none), Samba byte-range locks (Samba's own g_lock) and dedup at
+   80-128 workers (1.07-1.12x from the plain path): no delegation gain.
 
 0000000000. **Baselines (2026-11-26).** TCLock on kernel lock objects: kernel
    `kdtc1` (native locks, `CONFIG_KDLOCK_API`; `kd_api_tc` makes

@@ -1,0 +1,63 @@
+    48.80%  [k] native_queued_spin_lock_slowpath
+            |          
+             --48.24%--_raw_spin_lock
+                       |          
+                       |--14.39%--dput.part.0
+                       |          dput
+                       |          |          
+                       |           --13.83%--terminate_walk
+                       |                     path_lookupat
+                       |                     filename_lookup
+                       |                     vfs_statx
+                       |                     vfs_fstatat
+                       |                     __do_sys_newfstatat
+                       |                     __x64_sys_newfstatat
+                       |                     x64_sys_call
+                       |          
+                       |--13.23%--__dentry_kill
+                       |          finish_dput
+                       |          dput.part.0
+                       |          dput
+                       |          step_into_slowpath
+                       |          path_lookupat
+                       |          filename_lookup
+                       |          vfs_statx
+                       |          vfs_fstatat
+                       |          __do_sys_newfstatat
+                       |          
+                       |--12.40%--lockref_get_not_dead
+                       |          __legitimize_path
+                       |          try_to_unlazy
+                       |          |          
+                       |           --11.98%--complete_walk
+                       |                     __filename_parentat
+                       |                     filename_create
+                       |                     filename_linkat
+                       |                     __x64_sys_linkat
+                       |                     x64_sys_call
+                       |                     do_syscall_64
+                       |          
+                        --7.60%--d_alloc_parallel
+                                  __lookup_slow
+                                  lookup_slow
+                                  path_lookupat
+                                  filename_lookup
+                                  vfs_statx
+                                  vfs_fstatat
+                                  __do_sys_newfstatat
+                                  __x64_sys_newfstatat
+                                  x64_sys_call
+    26.32%  [k] osq_lock
+            |          
+             --26.28%--rwsem_down_write_slowpath
+                       down_write
+                       filename_create
+                       filename_linkat
+                       __x64_sys_linkat
+                       x64_sys_call
+                       do_syscall_64
+                       entry_SYSCALL_64_after_hwframe
+                       linkat
+     1.42%  [k] rwsem_spin_on_owner
+     0.24%  [k] rwsem_down_write_slowpath
+     0.17%  [k] rwsem_down_read_slowpath

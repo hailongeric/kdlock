@@ -882,3 +882,69 @@ per second; git: files per second):
   own locks, the scheduler); vips falls with threads for scheduler and TLB
   work. kd on is 0.85-1.19 of kd off on them (single runs; the
   extremes are mergerfs and git, which delegate next to nothing).
+
+## 11. File-system candidates with kernel lock contention, and dedup at more workers (2026-11-26)
+
+The user's request: look for workloads that contend on kernel locks; try
+Samba byte-range locking over SMB, dbench again, rsync incremental
+snapshots with `--link-dest` into one fresh flat directory, and PARSEC
+dedup at 80, 96 and 128 workers. Guest packages added with apt (services
+disabled and inactive: `smbd`, `nmbd`, `winbind`): `samba` and
+`samba-testsuite` 4.23.6, `cifs-utils` 7.4. Drivers: `macro2.sh`
+(`smb-brl`, `smb-lockbench`, `dbench-tmpfs`, `dbench-ext4`, `rsync-link`;
+descriptions at its top), `brl.c`, `macro2_on.sh` with `M2_ALLOW=fs`
+(`bench/allow/fs.txt`: `filename_linkat` and three jbd2 lock users) and
+`M2_LEARN=4`, `rsync_ab.sh`. Runs: f1 (kdall43, fresh boot: kd off with
+profiles at 60, 4 learning passes, kd on), d2 (kdall43, fresh boot,
+dedup), fn1/dn1 (kdnat23); `data/f1-runs.txt`, profiles in
+`data/prof-fs/`. One run per point, 10 s.
+
+| workload | N | native | kd off | kd on | off/native | on/native | on/off | delegated / handback / hb_region / done_in_region (on) |
+|---|---|---|---|---|---|---|---|---|
+| **rsync link-dest** (files/s) | 8 / 16 / 32 / 48 / 60 | 154 / 176 / 170 / 170 / 161 k | 234 / 292 / 327 / 337 / 317 k | 232 / 273 / 292 / 273 / 257 k | 1.52 / 1.66 / **1.92 / 1.98 / 1.97** | 1.51 / 1.55 / 1.72 / 1.60 / 1.60 | 1.00 / 0.93 / 0.89 / 0.81 / 0.81 | 1.2-2.5 M / 42-166 / 42-166 / 0 |
+| dbench on ext4 (MB/s) | 8-60 | 5591 / 8671 / 11713 / 12139 / 11645 | 0.93-0.99 of native | | 0.93-0.99 | 0.90-1.04 | 0.94-1.05 | 8-37 k / 0-585 / 0 / 0 |
+| dbench on tmpfs (MB/s) | 8-60 | 10.1 / 18.0 / 25.3 / 26.8 / 26.4 k | | | 0.99-1.03 | 0.97-1.01 | 0.97-1.01 | 0-212 / 0 |
+| Samba, own ranges of one file (lock/unlock pairs/s) | 8 / 60 | 9190 / 6644 | | | 1.00-1.02 | 1.00-1.10 | 0.99-1.08 | 0 |
+| Samba, smbtorture raw.bench-lock (locks/s) | 8 / 60 | 6527 / 1141 | | | 0.94-1.03 | 1.01-1.03 | 1.00-1.07 | 0 |
+| PARSEC dedup (runs/s) | 60 / 80 / 96 / 128 | 1.03 / 1.06 / 1.04 / 1.06 | 1.08 / 1.13 / 1.14 / 1.17 | 1.12 / 1.14 / 1.12 / 1.18 | 1.05 / 1.06 / 1.09 / 1.11 | 1.09 / 1.07 / 1.08 / 1.12 | 0.99-1.03 | 26-79 k / 0-51 / 0 / 0 |
+
+Per-CPU lock bytes 0 of 64 after every kd-on pass; no kernel complaint.
+
+* **rsync link-dest is lock-bound and a candidate.** Each job stats the
+  destination name (a negative lookup: `lookup_slow` takes the directory's
+  `i_rwsem` for reading) and then links it (`filename_linkat` takes it for
+  writing). Natively at 60 jobs 49 % of the time spins on the dentry
+  spinlocks of that path walk (`dput`, `__dentry_kill`,
+  `lockref_get_not_dead`) and 26 % in the rwsem's OSQ; with kd's plain
+  paths (kd off) that contention is gone and 85 % of the time is the
+  rwsem wait itself (writers 46 %, readers waiting for their era 39 %),
+  at 1.5-2.0x native. Delegating the link sections loses 7-19 % of that
+  (on/native still 1.5-1.7). An in-boot A/B (`rsync_ab.sh`,
+  `data/ra1-runs.txt`; two rounds, 32 and 60 jobs, a fresh daemon with 4
+  learning passes) rules out the two rwsem policies that act under
+  delegation: delegation with the defaults 0.95 / 0.78 of kd off (the
+  first point at 32 delegated nothing and ran at kd off's rate), with
+  writer parking off 0.90 / 0.78, with `kd_rw_era_session` 0 0.90 / 0.78.
+  The link sections (an image of 38 k instructions) work mostly on the
+  caller's own source inode and new dentry, like Exim's open/rename
+  sections and FxMark MWRM/MWUM. Open: where the delegated session spends
+  the time (a `ksample` profile of the combiner), or keeping such
+  rwsem writer sites plain.
+* **dbench**: on tmpfs nothing contends (34 % of the time is AppArmor's
+  `task_kill` hook: dbench checks with `kill(pid, 0)` whether its parent
+  lives). On ext4 about 25 % is jbd2 waiting: `j_checkpoint_mutex` in
+  `add_transaction_credits` (6.6 %, long sections with I/O),
+  `j_state_lock` readers in `start_this_handle` (3.9 %), the commit wait
+  queue in `jbd2_log_wait_commit` (3.3 %). With those users allowed,
+  8-37 k sections delegate and the rate stays at 0.90-1.04 of native, as
+  in the lkp round (0.90-0.93, nothing delegated then). Not a candidate.
+* **Samba byte-range locks** do not contend on a kernel lock: every
+  client gets its own smbd, but at 8 clients 69 % of the smbd time is
+  `share_mode_do_locked_brl` -> `g_lock_lock` (53 %), Samba's own
+  per-file share-mode lock (a tdb record whose waiters sleep until a
+  message wakes them). The rate falls from 13.4 k pairs/s at one client to
+  6.6 k at 60 with the CPUs mostly idle; the lock ring of
+  `raw.bench-lock` is serial by construction. Not a candidate.
+* **PARSEC dedup at 80-128 workers** (threads kept on CPUs 0-59): 1.07-1.12
+  of native with kd, from the plain rwsem path (kd off 1.06-1.11);
+  delegation of the `mprotect` sections changes nothing (0.99-1.01).

@@ -1,0 +1,147 @@
+s7 off smb-brl 60 6885 complaints 0 | plain 518 
+s7 off smb-lockbench 60 1160 complaints 0 | plain 9507 
+s7 off rsync-link 60 328822 complaints 0 | plain 4820856 numa_local 100 no_spin 595 abandon 88 head_sleep 5123 parked 14431 handoff 914 rd_behind 3261394 rd_queue 558 wr_steal 10120 wr_handoff 1 era_gate 262552 era_claim 9414 era_start 52 
+s7 off dbench-tmpfs 60 26862.8 complaints 0 | plain 104159 no_spin 7 head_sleep 2 parked 14 rd_behind 143 rd_queue 5 wr_steal 29 
+s7 off dbench-ext4 60 11687 complaints 0 | plain 2635149 numa_local 48139 no_spin 2 abandon 4 head_sleep 23 parked 123 rd_behind 82 rd_queue 96 wr_steal 1 era_gate 53700 era_claim 10022 era_start 1172 
+smbsc1 test smb-brl 1 13355 complaints 0 | plain 7 
+smbsc1 test smb-brl 4 12885 complaints 0 | plain 107 
+smbsc1 test smb-brl 8 9501 complaints 0 | plain 81 
+smbsc1 test smb-brl 16 8848 complaints 0 | plain 102 
+smbsc1 test smb-brl 32 8276 complaints 0 | plain 233 
+f1 start 7.0.0-38-kdall43 14:16:26 pcpu obj_stock: acquired set on 0 of 64 CPUs: [] memcg_stock: acquired set on 0 of 64 CPUs: [] 
+f1 off rsync-link 8 233518 complaints 0 | plain 2606871 head_sleep 4 parked 8 rd_behind 2262760 rd_queue 4 wr_steal 6 era_gate 22298 era_claim 3519 era_start 2232 
+f1 off rsync-link 16 291930 complaints 0 | plain 3477936 no_spin 10 abandon 33 head_sleep 41 parked 79 handoff 14 rd_behind 2927024 rd_queue 8 wr_steal 1 era_gate 57012 era_claim 7614 era_start 49 
+f1 off rsync-link 32 326527 complaints 0 | plain 4260818 no_spin 23 abandon 48 head_sleep 253 parked 372 handoff 41 rd_behind 3297729 rd_queue 59 wr_steal 330 era_gate 132229 era_claim 8892 era_start 36 
+f1 off rsync-link 48 337388 complaints 0 | plain 4739334 numa_local 1 no_spin 8 abandon 78 head_sleep 184 parked 338 handoff 39 rd_behind 3426818 rd_queue 62 wr_steal 12 era_gate 211925 era_claim 9443 era_start 27 
+f1 off rsync-link 60 316590 complaints 0 | plain 4694117 numa_local 191 no_spin 1280 abandon 134 head_sleep 8874 parked 20821 handoff 1353 rd_behind 3192972 rd_queue 1218 wr_steal 21022 wr_handoff 2 era_gate 264559 era_claim 9603 era_start 104 
+f1 off dbench-ext4 8 5543.83 complaints 0 | plain 743715 numa_local 41 head_sleep 7 parked 14 rd_behind 12 rd_queue 8 era_gate 36 era_claim 16 era_start 2 
+f1 off dbench-ext4 16 8453.11 complaints 0 | plain 1418696 numa_local 1170 head_sleep 5 parked 29 rd_behind 18 rd_queue 24 wr_steal 3 era_gate 708 era_claim 217 era_start 33 
+f1 off dbench-ext4 32 10999.7 complaints 0 | plain 2045886 numa_local 7753 head_sleep 17 parked 70 handoff 1 rd_behind 50 rd_queue 52 wr_steal 1 era_gate 20200 era_claim 4951 era_start 589 
+f1 off dbench-ext4 48 11314 complaints 0 | plain 2459005 numa_local 33106 abandon 2 head_sleep 31 parked 90 rd_behind 102 rd_queue 59 era_gate 52420 era_claim 11648 era_start 1329 
+f1 off dbench-ext4 60 11230.3 complaints 0 | plain 2386194 numa_local 45199 no_spin 3 abandon 9 head_sleep 34 parked 129 rd_behind 89 rd_queue 88 wr_steal 2 era_gate 47430 era_claim 9097 era_start 1129 
+f1 off dbench-tmpfs 8 10356.5 complaints 0 | plain 2064 rd_behind 8 
+f1 off dbench-tmpfs 16 18107.7 complaints 0 | plain 25285 rd_behind 44 
+f1 off dbench-tmpfs 32 25124.1 complaints 0 | plain 84661 parked 5 rd_behind 93 rd_queue 5 era_start 1 
+f1 off dbench-tmpfs 48 26997.6 complaints 0 | plain 102251 head_sleep 4 parked 27 rd_behind 112 rd_queue 25 
+f1 off dbench-tmpfs 60 26286.2 complaints 0 | plain 115499 head_sleep 3 parked 7 rd_behind 113 rd_queue 5 era_start 3 
+f1 off smb-brl 8 9317 complaints 0 | plain 1305 
+f1 off smb-brl 16 8779 complaints 0 | plain 866 
+f1 off smb-brl 32 8183 complaints 0 | plain 433 
+f1 off smb-brl 48 7661 complaints 0 | plain 459 
+f1 off smb-brl 60 6779 complaints 0 | plain 406 
+f1 off smb-lockbench 8 6529 complaints 0 | plain 1918 era_start 5 
+f1 off smb-lockbench 16 3169 complaints 0 | plain 4855 era_start 8 
+f1 off smb-lockbench 32 1575 complaints 0 | plain 10151 no_spin 28 head_sleep 3 parked 31 wr_steal 1 era_start 6 
+f1 off smb-lockbench 48 1247 complaints 0 | plain 10989 no_spin 33 head_sleep 4 parked 37 wr_steal 1 era_start 4 
+f1 off smb-lockbench 60 1068 complaints 0 | plain 12208 no_spin 52 abandon 4 head_sleep 14 parked 70 wr_steal 51 era_start 3 
+f1-learn1 learn rsync-link 16 289268 complaints 0 | sessions 1822 handback 1822 nested_local 195 offered 1936 plain 2122655 stop_plain 5 no_spin 1 abandon 12 head_sleep 18 parked 36 handoff 4 mode_enter 199 xchg_offer 911 xchg_taken 911 hb_miss 1822 rd_behind 1780492 rd_queue 7 wr_steal 6 site_retry 4 era_gate 35125 era_claim 4719 era_start 28 
+f1-learn1 learn rsync-link 60 335629 complaints 0 | sessions 2224 handback 2224 handback_pinned 1382 nested_local 2442 offered 2330 plain 3119669 numa_local 16 stop_plain 20 stop_handoff 11 no_spin 95 abandon 41 head_sleep 1510 parked 2728 handoff 156 mode_enter 68876 xchg_offer 1112 xchg_taken 1112 hb_miss 2224 rd_behind 2127758 rd_queue 185 wr_steal 1218 site_retry 5 era_gate 169658 era_claim 6065 era_start 19 
+f1-learn1 learn dbench-ext4 16 8148.28 complaints 0 | plain 711444 numa_local 495 head_sleep 5 parked 18 mode_enter 71 rd_behind 36 rd_queue 14 era_gate 848 era_claim 266 era_start 39 
+f1-learn1 learn dbench-ext4 60 11146.4 complaints 0 | plain 1330905 numa_local 22368 no_spin 5 abandon 7 head_sleep 24 parked 95 mode_enter 50268 rd_behind 119 rd_queue 66 wr_steal 1 era_gate 31877 era_claim 6344 era_start 775 
+f1-learn1 learn dbench-tmpfs 16 17452.8 complaints 0 | plain 11850 mode_enter 31 rd_behind 28 
+f1-learn1 learn dbench-tmpfs 60 26143.5 complaints 0 | plain 56672 mode_enter 1041 rd_behind 99 era_gate 1 era_claim 1 era_start 2 
+f1-learn1 learn smb-brl 16 8887 complaints 0 | plain 1492 mode_enter 21 
+f1-learn1 learn smb-brl 60 7405 complaints 0 | plain 1248 mode_enter 17 
+f1-learn1 learn smb-lockbench 16 3200 complaints 0 | plain 2528 mode_enter 15 era_start 4 
+f1-learn1 learn smb-lockbench 60 1394 complaints 0 | plain 10405 no_spin 43 head_sleep 6 parked 49 mode_enter 33 wr_steal 29 era_start 7 
+f1-learn2 learn rsync-link 16 263046 complaints 0 | sessions 183807 delegated 622466 handback 87008 handback_pinned 87008 nested_local 713409 offered 740801 plain 3756908 stop_plain 2926 stop_resched 2 stop_handoff 1 no_spin 7 abandon 26 head_sleep 23 parked 152 handoff 4 mode_enter 126798 xchg_offer 79074 xchg_taken 79074 hb_miss 87008 rd_behind 1383737 rd_queue 148 wr_steal 158 site_retry 1 era_gate 35431 era_claim 4694 era_start 103 
+f1-learn2 learn rsync-link 60 256381 complaints 0 | sessions 206380 delegated 1313827 handback 203637 handback_pinned 203637 nested_local 1696518 offered 1528846 plain 6190094 numa_local 31 stop_plain 154153 stop_resched 2 stop_handoff 3629 no_spin 707 abandon 2298 head_sleep 3503 parked 18639 handoff 2355 mode_enter 109057 xchg_offer 102812 xchg_taken 102812 hb_miss 203637 rd_behind 1553129 rd_queue 12271 wr_steal 8604 site_retry 1 era_gate 126635 era_claim 3769 era_start 880 
+f1-learn2 learn dbench-ext4 16 8158.6 complaints 0 | plain 696396 numa_local 476 head_sleep 6 parked 23 mode_enter 470 rd_behind 37 rd_queue 18 wr_steal 1 era_gate 881 era_claim 278 era_start 37 
+f1-learn2 learn dbench-ext4 60 11498.5 complaints 0 | sessions 242 delegated 571 handback 5 offered 1194 plain 1447316 numa_deferred 345 numa_local 22575 stop_plain 611 no_spin 4 abandon 1 head_sleep 25 parked 97 mode_enter 62685 hb_miss 5 rd_behind 100 rd_queue 71 wr_steal 4 era_gate 35422 era_claim 6900 era_start 809 
+f1-learn2 learn dbench-tmpfs 16 17607.6 complaints 0 | plain 11288 mode_enter 898 rd_behind 41 era_start 1 
+f1-learn2 learn dbench-tmpfs 60 26354.8 complaints 0 | sessions 45 delegated 148 offered 257 plain 58794 numa_deferred 68 stop_plain 92 head_sleep 12 parked 38 mode_enter 3063 rd_behind 169 rd_queue 25 
+f1-learn2 learn smb-brl 16 8910 complaints 0 | plain 1322 mode_enter 32 
+f1-learn2 learn smb-brl 60 7404 complaints 0 | plain 1226 mode_enter 36 
+f1-learn2 learn smb-lockbench 16 3210 complaints 0 | plain 2866 mode_enter 21 era_start 6 
+f1-learn2 learn smb-lockbench 60 1445 complaints 0 | plain 12147 no_spin 35 abandon 1 head_sleep 3 parked 38 mode_enter 31 wr_steal 1 era_start 11 
+f1-learn3 learn rsync-link 16 278848 complaints 0 | sessions 71689 delegated 242357 handback 34327 handback_pinned 34327 nested_local 278409 offered 288519 plain 2790909 stop_plain 1237 stop_handoff 1 no_spin 2 abandon 20 head_sleep 14 parked 104 handoff 5 mode_enter 50397 xchg_offer 31111 xchg_taken 31111 hb_miss 34327 rd_behind 1638579 rd_queue 85 wr_steal 2 site_retry 1 era_gate 35509 era_claim 4724 era_start 75 
+f1-learn3 learn rsync-link 60 333193 complaints 0 | plain 3119410 numa_local 37 no_spin 246 abandon 25 head_sleep 2308 parked 4147 handoff 209 mode_enter 70653 rd_behind 2115476 rd_queue 276 wr_steal 4469 era_gate 169997 era_claim 6089 era_start 25 
+f1-learn3 learn dbench-ext4 16 8407.01 complaints 0 | sessions 5360 delegated 8511 handback 520 offered 24992 plain 723585 numa_deferred 6136 numa_local 636 stop_plain 14433 head_sleep 8 parked 21 mode_enter 278 hb_frontier 520 rd_behind 33 rd_queue 14 era_gate 2042 era_claim 637 era_start 81 
+f1-learn3 learn dbench-ext4 60 11236.5 complaints 0 | sessions 1517 delegated 3667 handback 24 offered 7200 plain 1417740 numa_deferred 1933 numa_local 19594 stop_plain 3406 no_spin 5 abandon 1 head_sleep 21 parked 119 mode_enter 64995 hb_frontier 24 rd_behind 109 rd_queue 94 era_gate 38915 era_claim 7712 era_start 906 
+f1-learn3 learn dbench-tmpfs 16 17527.1 complaints 0 | plain 10669 mode_enter 460 rd_behind 51 
+f1-learn3 learn dbench-tmpfs 60 26525 complaints 0 | plain 67896 no_spin 10 head_sleep 3 parked 25 mode_enter 2012 rd_behind 136 rd_queue 12 wr_steal 13 era_gate 16 era_claim 1 era_start 1 
+f1-learn3 learn smb-brl 16 8847 complaints 0 | plain 1597 mode_enter 37 
+f1-learn3 learn smb-brl 60 7414 complaints 0 | plain 1344 mode_enter 41 era_start 1 
+f1-learn3 learn smb-lockbench 16 3196 complaints 0 | plain 4265 mode_enter 19 era_start 6 
+f1-learn3 learn smb-lockbench 60 1460 complaints 0 | plain 12801 mode_enter 50 era_start 13 
+f1-learn4 learn rsync-link 16 269957 complaints 0 | sessions 126419 delegated 427611 handback 60195 handback_pinned 60195 nested_local 490788 offered 509001 plain 3266920 stop_plain 2212 no_spin 9 abandon 16 head_sleep 50 parked 180 handoff 1 mode_enter 87829 xchg_offer 54659 xchg_taken 54659 hb_miss 60195 rd_behind 1513968 rd_queue 130 wr_steal 7 era_gate 35608 era_claim 4692 era_start 85 
+f1-learn4 learn rsync-link 60 262234 complaints 0 | sessions 96963 delegated 1359390 handback 48063 handback_pinned 48063 hb_region 86 nested_local 1482949 offered 1468500 plain 6012599 numa_deferred 31267 numa_local 350 stop_plain 59617 stop_resched 1 stop_handoff 1038 no_spin 240 abandon 90 head_sleep 479 parked 103356 handoff 2342 mode_enter 80615 xchg_offer 24141 xchg_taken 24141 hb_frontier 86 hb_miss 47977 rd_behind 1441355 rd_queue 114933 wr_steal 1194 wr_handoff 1 site_retry 1 era_gate 132305 era_claim 3867 era_start 1150 
+f1-learn4 learn dbench-ext4 16 8600.52 complaints 0 | plain 805217 numa_local 654 head_sleep 7 parked 24 mode_enter 384 rd_behind 41 rd_queue 18 wr_steal 4 era_gate 926 era_claim 308 era_start 46 
+f1-learn4 learn dbench-ext4 60 11881.7 complaints 0 | plain 1523569 numa_local 24770 abandon 1 head_sleep 28 parked 113 mode_enter 68124 rd_behind 91 rd_queue 84 era_gate 33183 era_claim 6456 era_start 745 
+f1-learn4 learn dbench-tmpfs 16 17549.8 complaints 0 | plain 11247 mode_enter 621 rd_behind 40 
+f1-learn4 learn dbench-tmpfs 60 27207.6 complaints 0 | plain 67411 parked 15 mode_enter 2603 rd_behind 120 rd_queue 15 
+f1-learn4 learn smb-brl 16 8903 complaints 0 | plain 1342 mode_enter 33 
+f1-learn4 learn smb-brl 60 7394 complaints 0 | plain 1267 mode_enter 35 
+f1-learn4 learn smb-lockbench 16 3187 complaints 0 | plain 4295 mode_enter 26 era_start 3 
+f1-learn4 learn smb-lockbench 60 1376 complaints 0 | plain 13040 no_spin 46 abandon 1 head_sleep 7 parked 52 mode_enter 40 era_start 8 
+f1 on rsync-link 8 232375 complaints 0 | sessions 792 delegated 3140 nested_local 3166 offered 4230 plain 2600136 numa_local 1 stop_plain 12 no_spin 4 parked 12 mode_enter 1108 rd_behind 2250006 rd_queue 11 era_gate 22270 era_claim 3538 era_start 2231 
+f1 on rsync-link 16 272745 complaints 0 | sessions 194013 delegated 1172232 handback 42 handback_pinned 42 hb_region 42 nested_local 1177438 offered 1374476 plain 6327519 stop_plain 4583 stop_resched 2 no_spin 2 abandon 21 head_sleep 39 parked 96 handoff 2 mode_enter 234863 xchg_offer 42 xchg_taken 42 hb_frontier 42 rd_behind 2373085 rd_queue 78 wr_steal 25 era_gate 58753 era_claim 7774 era_start 140 
+f1 on rsync-link 32 291945 complaints 0 | sessions 130386 delegated 1883359 handback 84 handback_pinned 84 hb_region 84 nested_local 1941020 offered 2027725 plain 9453425 numa_local 430 stop_plain 22333 stop_handoff 12 no_spin 8 abandon 32 head_sleep 75 parked 37831 handoff 745 mode_enter 155211 xchg_offer 83 xchg_taken 83 hb_frontier 84 rd_behind 2642409 rd_queue 43073 wr_steal 47 era_gate 128043 era_claim 7713 era_start 853 
+f1 on rsync-link 48 272887 complaints 0 | sessions 119360 delegated 2458306 handback 118 handback_pinned 118 hb_region 118 nested_local 2539775 offered 2601007 plain 10710617 numa_deferred 35387 numa_local 308 stop_plain 44530 stop_handoff 207 no_spin 36 abandon 19 head_sleep 91 parked 145474 handoff 2527 mode_enter 128679 xchg_offer 117 xchg_taken 117 hb_frontier 118 rd_behind 2491390 rd_queue 163016 wr_steal 356 era_gate 180148 era_claim 6273 era_start 1835 
+f1 on rsync-link 60 257461 complaints 0 | sessions 107109 delegated 2298047 handback 166 handback_pinned 166 hb_region 166 nested_local 2366682 offered 2431932 plain 9711097 numa_deferred 68805 numa_local 825 stop_plain 48018 stop_resched 1 stop_handoff 1479 no_spin 811 abandon 422 head_sleep 1874 parked 224551 handoff 4780 mode_enter 115251 xchg_offer 165 xchg_taken 165 hb_frontier 166 rd_behind 2189502 rd_queue 250126 wr_steal 5008 era_gate 202764 era_claim 5782 era_start 1986 
+f1 on dbench-ext4 8 5834.98 complaints 0 | plain 667672 numa_local 44 head_sleep 3 parked 6 mode_enter 172 rd_behind 10 rd_queue 4 era_start 2 
+f1 on dbench-ext4 16 7980.23 complaints 0 | sessions 5436 delegated 8141 handback 585 offered 24524 plain 1271478 numa_deferred 6748 numa_local 832 stop_plain 14102 head_sleep 4 parked 22 mode_enter 729 hb_frontier 585 rd_behind 27 rd_queue 20 era_gate 3926 era_claim 1249 era_start 173 
+f1 on dbench-ext4 32 10564.7 complaints 0 | sessions 8232 delegated 16056 handback 211 offered 36892 plain 1746738 numa_deferred 10057 numa_local 5737 stop_plain 19716 head_sleep 10 parked 62 mode_enter 99844 hb_frontier 211 rd_behind 49 rd_queue 50 wr_steal 7 era_gate 34019 era_claim 8424 era_start 1024 
+f1 on dbench-ext4 48 11126.5 complaints 0 | sessions 12920 delegated 36899 handback 102 offered 62106 plain 2428952 numa_deferred 18802 numa_local 30093 stop_plain 22951 no_spin 1 abandon 8 head_sleep 27 parked 94 mode_enter 98060 hb_frontier 102 rd_behind 98 rd_queue 64 era_gate 61896 era_claim 13376 era_start 1484 
+f1 on dbench-ext4 60 11600.7 complaints 0 | sessions 6487 delegated 22818 offered 33870 plain 2420040 numa_deferred 10871 numa_local 36007 stop_plain 9959 abandon 2 head_sleep 19 parked 104 mode_enter 112832 rd_behind 87 rd_queue 78 wr_steal 8 era_gate 67353 era_claim 13218 era_start 1477 
+f1 on dbench-tmpfs 8 10062.3 complaints 0 | plain 1692 mode_enter 87 rd_behind 10 
+f1 on dbench-tmpfs 16 17990.9 complaints 0 | plain 19568 mode_enter 1292 rd_behind 37 
+f1 on dbench-tmpfs 32 24452.6 complaints 0 | plain 69866 mode_enter 4615 rd_behind 101 
+f1 on dbench-tmpfs 48 27093.6 complaints 0 | sessions 51 delegated 212 offered 311 plain 103416 numa_deferred 30 stop_plain 80 no_spin 4 head_sleep 2 parked 6 mode_enter 5496 rd_behind 110 era_start 1 
+f1 on dbench-tmpfs 60 26603.6 complaints 0 | sessions 83 delegated 190 offered 354 plain 97894 numa_deferred 15 stop_plain 116 no_spin 11 head_sleep 5 parked 35 mode_enter 5615 rd_behind 120 rd_queue 22 wr_steal 9 era_start 1 
+f1 on smb-brl 8 9224 complaints 0 | plain 1824 mode_enter 44 
+f1 on smb-brl 16 8783 complaints 0 | plain 990 mode_enter 59 
+f1 on smb-brl 32 8265 complaints 0 | plain 326 mode_enter 25 
+f1 on smb-brl 48 7636 complaints 0 | plain 333 mode_enter 8 
+f1 on smb-brl 60 7300 complaints 0 | plain 300 mode_enter 5 
+f1 on smb-lockbench 8 6661 complaints 0 | plain 1147 mode_enter 16 
+f1 on smb-lockbench 16 3228 complaints 0 | plain 2961 mode_enter 16 era_start 6 
+f1 on smb-lockbench 32 1639 complaints 0 | plain 10986 mode_enter 24 era_start 11 
+f1 on smb-lockbench 48 1244 complaints 0 | plain 11779 mode_enter 39 era_start 2 
+f1 on smb-lockbench 60 1147 complaints 0 | plain 13534 no_spin 10 abandon 1 head_sleep 3 parked 13 mode_enter 52 wr_steal 1 era_start 1 
+M2ON_DONE f1 daemon left 0 delegation 0 pcpu obj_stock: acquired set on 0 of 64 CPUs: [] memcg_stock: acquired set on 0 of 64 CPUs: []  complaints 0
+d2 start 7.0.0-38-kdall43 14:33:44 pcpu obj_stock: acquired set on 0 of 64 CPUs: [] memcg_stock: acquired set on 0 of 64 CPUs: [] 
+d2 off parsec-dedup 60 1.0784 complaints 0 | plain 448869 numa_local 28538 no_spin 7713 abandon 200 head_sleep 48668 parked 61530 handoff 2698 rd_behind 2292 rd_queue 139 wr_steal 22031 wr_handoff 1 era_gate 3764 era_claim 175 era_start 98 
+d2 off parsec-dedup 80 1.1309 complaints 0 | plain 497261 numa_local 27698 no_spin 7938 abandon 182 head_sleep 45989 parked 58433 handoff 2663 rd_behind 3120 rd_queue 174 wr_steal 22389 wr_handoff 2 era_gate 4676 era_claim 214 era_start 115 
+d2 off parsec-dedup 96 1.1411 complaints 0 | plain 508856 numa_local 25712 no_spin 7868 abandon 184 head_sleep 44228 parked 56550 handoff 2547 rd_behind 3492 rd_queue 243 wr_steal 22770 wr_handoff 3 era_gate 6747 era_claim 338 era_start 167 
+d2 off parsec-dedup 128 1.1697 complaints 0 | plain 476229 numa_local 27682 no_spin 6653 abandon 153 head_sleep 43434 parked 53550 handoff 2423 rd_behind 4588 rd_queue 308 wr_steal 21114 wr_handoff 4 era_gate 4731 era_claim 247 era_start 129 
+d2-learn1 learn parsec-dedup 16 1.1371 complaints 0 | plain 96260 no_spin 70 head_sleep 32 parked 116 handoff 1 rd_behind 407 rd_queue 12 wr_steal 127 
+d2-learn1 learn parsec-dedup 60 1.0952 complaints 0 | sessions 1300 delegated 2065 handback 473 offered 5980 plain 291239 numa_deferred 3255 numa_local 17220 stop_plain 3358 no_spin 4969 abandon 121 head_sleep 28617 parked 36514 handoff 1567 mode_enter 223 hb_miss 473 rd_behind 1405 rd_queue 91 wr_steal 13106 site_retry 2 era_gate 2969 era_claim 135 era_start 74 
+d2-learn2 learn parsec-dedup 16 1.1438 complaints 0 | plain 93030 no_spin 121 head_sleep 28 parked 171 rd_behind 465 rd_queue 16 wr_steal 493 
+d2-learn2 learn parsec-dedup 60 1.1191 complaints 0 | sessions 1134 delegated 13943 offered 15751 plain 274065 numa_deferred 5184 numa_local 16813 stop_plain 428 no_spin 4949 abandon 134 head_sleep 27924 parked 35711 handoff 1496 mode_enter 146 rd_behind 1429 rd_queue 69 wr_steal 12932 era_gate 3205 era_claim 155 era_start 65 
+d2 on parsec-dedup 60 1.1151 complaints 0 | sessions 1842 delegated 26069 handback 10 offered 28869 plain 465232 numa_deferred 9656 numa_local 28799 stop_plain 663 no_spin 8163 abandon 286 head_sleep 47279 parked 60194 handoff 2681 mode_enter 161 xchg_offer 10 xchg_declined 10 hb_miss 10 rd_behind 2405 rd_queue 119 wr_steal 21409 wr_handoff 3 era_gate 5351 era_claim 251 era_start 121 
+d2 on parsec-dedup 80 1.1426 complaints 0 | sessions 2231 delegated 39743 handback 1 offered 43046 plain 436116 numa_deferred 12416 numa_local 26584 stop_plain 757 no_spin 7409 abandon 200 head_sleep 43409 parked 54992 handoff 2298 mode_enter 188 xchg_offer 1 xchg_declined 1 hb_miss 1 rd_behind 3043 rd_queue 160 wr_steal 21777 wr_handoff 3 era_gate 4825 era_claim 226 era_start 129 
+d2 on parsec-dedup 96 1.1244 complaints 0 | sessions 3528 delegated 66580 offered 71552 plain 469064 numa_deferred 21107 numa_local 26735 stop_plain 981 stop_resched 2 no_spin 7832 abandon 189 head_sleep 45166 parked 57607 handoff 2531 mode_enter 266 rd_behind 3621 rd_queue 284 wr_steal 23339 wr_handoff 4 era_gate 5239 era_claim 251 era_start 140 
+d2 on parsec-dedup 128 1.1789 complaints 0 | sessions 3441 delegated 78869 handback 51 offered 83715 plain 394572 numa_deferred 20004 numa_local 28448 stop_plain 1164 stop_resched 3 no_spin 6515 abandon 138 head_sleep 44171 parked 53701 handoff 2470 mode_enter 161 xchg_offer 33 xchg_taken 18 xchg_declined 15 hb_miss 51 rd_behind 4531 rd_queue 231 wr_steal 19920 wr_handoff 4 era_gate 4427 era_claim 220 era_start 120 
+M2ON_DONE d2 daemon left 0 delegation 0 pcpu obj_stock: acquired set on 0 of 64 CPUs: [] memcg_stock: acquired set on 0 of 64 CPUs: []  complaints 0
+fn1 native rsync-link 8 153600 complaints 0 | 
+fn1 native rsync-link 16 175864 complaints 0 | 
+fn1 native rsync-link 32 169718 complaints 0 | 
+fn1 native rsync-link 48 170334 complaints 0 | 
+fn1 native rsync-link 60 160686 complaints 0 | 
+fn1 native dbench-ext4 8 5590.54 complaints 0 | 
+fn1 native dbench-ext4 16 8671.42 complaints 0 | 
+fn1 native dbench-ext4 32 11713.4 complaints 0 | 
+fn1 native dbench-ext4 48 12138.5 complaints 0 | 
+fn1 native dbench-ext4 60 11645.3 complaints 0 | 
+fn1 native dbench-tmpfs 8 10075.7 complaints 0 | 
+fn1 native dbench-tmpfs 16 17995.7 complaints 0 | 
+fn1 native dbench-tmpfs 32 25261.7 complaints 0 | 
+fn1 native dbench-tmpfs 48 26799.6 complaints 0 | 
+fn1 native dbench-tmpfs 60 26391.2 complaints 0 | 
+fn1 native smb-brl 8 9190 complaints 0 | 
+fn1 native smb-brl 16 8778 complaints 0 | 
+fn1 native smb-brl 32 8156 complaints 0 | 
+fn1 native smb-brl 48 7559 complaints 0 | 
+fn1 native smb-brl 60 6644 complaints 0 | 
+fn1 native smb-lockbench 8 6527 complaints 0 | 
+fn1 native smb-lockbench 16 3196 complaints 0 | 
+fn1 native smb-lockbench 32 1591 complaints 0 | 
+fn1 native smb-lockbench 48 1211 complaints 0 | 
+fn1 native smb-lockbench 60 1141 complaints 0 | 
+M2_DONE fn1 native 14:42:16 complaints 0
+dn1 native parsec-dedup 60 1.0261 complaints 0 | 
+dn1 native parsec-dedup 80 1.0633 complaints 0 | 
+dn1 native parsec-dedup 96 1.0444 complaints 0 | 
+dn1 native parsec-dedup 128 1.0552 complaints 0 | 
+M2_DONE dn1 native 14:42:58 complaints 0

@@ -1,0 +1,48 @@
+    16.04%  [k] native_queued_spin_lock_slowpath
+            |          
+            |--4.90%--queued_read_lock_slowpath
+            |          _raw_read_lock
+            |          |          
+            |           --4.36%--start_this_handle
+            |                     |          
+            |                      --4.28%--jbd2__journal_start
+            |                                __ext4_journal_start_sb
+            |                                |          
+            |                                 --2.66%--ext4_dirty_inode
+            |                                           __mark_inode_dirty
+            |          
+            |--3.90%--_raw_spin_lock
+            |          
+            |--3.69%--_raw_spin_lock_irqsave
+            |          |          
+            |           --3.44%--prepare_to_wait_event
+            |                     jbd2_log_wait_commit
+            |                     jbd2_complete_transaction
+            |                     ext4_fc_commit
+            |                     ext4_sync_file
+            |                     do_fsync
+            |                     __x64_sys_fsync
+            |                     x64_sys_call
+            |                     do_syscall_64
+            |                     entry_SYSCALL_64_after_hwframe
+            |          
+             --2.44%--queued_write_lock_slowpath
+                       _raw_write_lock
+     5.29%  [k] osq_lock
+            |          
+             --5.28%--__mutex_lock.constprop.0
+                       __mutex_lock_slowpath
+                       mutex_lock_io
+                       |          
+                        --4.35%--__jbd2_log_wait_for_space
+                                  add_transaction_credits
+                                  start_this_handle
+                                  jbd2__journal_start
+                                  __ext4_journal_start_sb
+                                  |          
+                                   --2.84%--ext4_dirty_inode
+                                             __mark_inode_dirty
+     0.66%  [k] queued_read_lock_slowpath
+     0.51%  [k] queued_write_lock_slowpath
+     0.48%  [k] mutex_spin_on_owner
+     0.03%  [k] __mutex_lock.constprop.0
