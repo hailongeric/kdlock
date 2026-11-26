@@ -56,7 +56,16 @@ CASES=${TC_CASES:-"lock1 lock2 dup1 open1 open2 sqlite"}
 # run t3 every will-it-scale process starts with a table that is large
 # enough (run1), so TCLock runs at every point; TC_LIMIT=1 restores the
 # limit of 16 threads for dup1, open1 and open2.
-tc_ok() { [ "${TC_LIMIT:-0}" = 1 ] || return 0; case $1 in dup1|open1|open2) [ $2 -le 16 ];; *) true;; esac; }
+# A TCLock waiter whose CPU has another task to run calls schedule() from
+# its wait loop, on TCLock's per-CPU shadow stack; with 60 threads that
+# panicked the guest (stack-protector in __schedule, open2 at 60 threads,
+# run t3). TC_MAX_N (default 32, the largest count every case has run at)
+# bounds TCLock's points.
+tc_ok() {
+	[ $2 -le ${TC_MAX_N:-32} ] || return 1
+	[ "${TC_LIMIT:-0}" = 1 ] || return 0
+	case $1 in dup1|open1|open2) [ $2 -le 16 ];; *) true;; esac
+}
 point() {	# LABEL BACKEND CASE N SECONDS
 	backend $2
 	snap $O/s0; local c0=$(cx)
