@@ -1,0 +1,349 @@
+#!/bin/bash
+# SPDX-License-Identifier: GPL-2.0
+# macro2.sh MODE TAG: the application list of the user (2026-11-26) as macro
+# candidates, at MW workers (default 8 16 32 48 60), one run per point, the
+# full kdlock_stats difference per point, a perf call-graph profile at
+# MP workers (default 60) unless MODE is on (perf perturbs delegated mm
+# sections). Apps (M2_APPS):
+#   fb-webserver fb-varmail fb-webproxy  filebench, N threads, tmpfs, 10 s
+#   metis-wc metis-hist                  Metis (IntervalVM copy), -p N, seconds -> 1/s
+#   exim       Exim 4.99 receiving only (queue_only), spool on tmpfs; N SMTP
+#              clients with persistent connections send 1 KiB messages; msgs/s
+#   afl        AFL++: N fuzzer instances (one main) on one small target; execs/s
+#   phpfpm     PHP-FPM + OPcache, pm=static with N children behind nginx, one
+#              warmed dynamic endpoint, wrk; req/s
+#   mergerfs-attr0 mergerfs-default  N du processes over disjoint hot
+#              directories of one mergerfs mount (cache.attr=0, then the
+#              defaults); du runs/s
+#   ngxcache-flat ngxcache-l12  nginx reverse proxy cache fill, N workers, distinct
+#              cacheable GETs, use_temp_path=off, cache directory flat or
+#              levels=1:2; req/s
+#   gitco-flat gitco-tree  git checkout with checkout.workers=N into an empty
+#              directory: one directory of many small files, then a whole
+#              source tree; files/s
+# Lines in /root/m2/runs.txt.
+MODE=${1:?mode}; TAG=${2:?tag}
+O=/root/m2; mkdir -p $O/prof $O/tmp
+W=${MW:-"8 16 32 48 60"}; PN=${MP:-60}; D=${M2_S:-10}
+APPS=${M2_APPS:-"fb-webserver fb-varmail fb-webproxy metis-wc metis-hist exim afl phpfpm mergerfs-attr0 mergerfs-default ngxcache-flat ngxcache-l12 gitco-flat gitco-tree"}
+S=/root/host_fs/kdlock/bench; X=$S/results/kdclaude/analysis-20261125-60cpu; A=/root/appbench; B=/root/lkpbench
+ST=/sys/kernel/debug/kdlock_stats
+SYMS=native_queued_spin_lock_slowpath,osq_lock,rwsem_down_write_slowpath,rwsem_down_read_slowpath,__mutex_lock.constprop.0,rwsem_optimistic_spin,mutex_spin_on_owner,rwsem_spin_on_owner,queued_write_lock_slowpath,queued_read_lock_slowpath,kd_q_lock_slow,kd_q_lock_plain,kd_wait_sleepable,kd_wait_spin,kd_rwsem_spin_for,kd_mutex_sleep,kd_rw_era_wait
+ulimit -n 65536; ulimit -c 0
+snap() { [ -r $ST ] && grep -v "^#" $ST > $1 || : > $1; }
+diffst() { paste $1 $2 | awk '{d=$4-$2; if (d) printf "%s %d ", $1, d}'; }
+cx() { dmesg | grep -ciE 'BUG:|lockup|hung_task|blocked for more|rcu.*stall|WARNING: CPU|Out of memory|segfault'; }
+point() {	# NAME N CMD...: CMD prints the rate on its last line
+	local name=$1 n=$2 f=$O/prof/$TAG-$MODE-$1-$2 c0=$(cx); shift 2
+	snap $O/s0
+	( "$@" > $O/cur.out 2>&1 ) & local p=$!
+	if [ $n = $PN ] && [ $MODE != on ] && [ "${M2_PROF:-1}" = 1 ]; then
+		sleep ${M2_PROF_AT:-4}
+		perf record -a -g -F 499 -o $O/p.data -- sleep 4 > /dev/null 2>&1
+		perf report -i $O/p.data --no-children --sort sym --stdio -g none 2>/dev/null | grep -E "^ +[0-9]" | head -30 > $f.txt
+		perf report -i $O/p.data --no-children --sort sym --stdio -g caller,2,callee,function,percent \
+			--max-stack 12 -S $SYMS 2>/dev/null | grep -v "^#" | grep . | head -160 > $f.callers.txt
+		rm -f $O/p.data
+	fi
+	wait $p
+	snap $O/s1
+	echo "$TAG $MODE $name $n $(tail -1 $O/cur.out) complaints $(( $(cx) - c0 )) | $(diffst $O/s0 $O/s1)" >> $O/runs.txt
+}
+tmpmount() {	# DIR SIZE [INODES]
+	mkdir -p $1; while mountpoint -q $1; do umount $1 2>/dev/null || { sleep 1; umount -l $1; }; done
+	mount -t tmpfs -o size=$2${3:+,nr_inodes=$3} tmpfs $1
+}
+tmpclean() { while mountpoint -q $1; do umount $1 2>/dev/null || { sleep 1; umount -l $1; }; done; }
+
+# ---- filebench ------------------------------------------------------------------
+fb1() {	# WORKLOAD N
+	local d=$O/fbfs F=$B/filebench/inst
+	tmpmount $d 8G 4m
+	sed -e "s#^set \$dir=.*#set \$dir=$d#" -e "s#^set \$nthreads=.*#set \$nthreads=$2#" \
+	    -e "s#^set \$nfiles=1000\$#set \$nfiles=${FB_NFILES:-20000}#" \
+	    -e "s#^run .*#run $D#" $F/share/filebench/workloads/$1.f > $O/tmp/fb.f
+	echo 0 > /proc/sys/kernel/randomize_va_space
+	timeout $((D + 300)) $F/bin/filebench -f $O/tmp/fb.f 2>&1 | sed -n 's/.*IO Summary:.* \([0-9.]*\) ops\/s.*/\1/p' | tail -1
+	echo 2 > /proc/sys/kernel/randomize_va_space
+	cd /; tmpclean $d
+}
+
+# ---- Metis --------------------------------------------------------------------------
+metis1() {	# APP N: runs per second (1 / wall time)
+	local t0 t1
+	cd $A/ivm/metis
+	t0=$(date +%s.%N)
+	timeout 600 taskset -c 0-$(($2 - 1)) ./obj/app/$1 ${METIS_ARGS[$1]} -p $2 > $O/tmp/metis.out 2>&1 || { echo 0; cd /; return; }
+	t1=$(date +%s.%N)
+	cd /; awk -v a=$t0 -v b=$t1 'BEGIN {printf "%.4f\n", 1 / (b - a)}'
+}
+declare -A METIS_ARGS
+MI=/root/m2in
+METIS_ARGS[wc]=$MI/wc.txt
+METIS_ARGS[hist]=$MI/hist.bmp
+metis_prep() {	# inputs, kept on disk (page cache): 512 MB of the Psearchy text, a 512 MB 24-bit BMP
+	mkdir -p $MI
+	[ -s $MI/wc.txt ] || find $A/text -type f -size +1k 2>/dev/null | while read f; do cat "$f"; done | head -c 536870912 > $MI/wc.txt
+	[ -s $MI/hist.bmp ] || python3 - $MI/hist.bmp <<'PY'
+import os, struct, sys
+w, h = 8192, 21845
+img = w * 3 * h
+with open(sys.argv[1], "wb") as f:
+    f.write(b"BM" + struct.pack("<IHHI", 54 + img, 0, 0, 54))
+    f.write(struct.pack("<IiiHHIIiiII", 40, w, h, 1, 24, 0, img, 2835, 2835, 0, 0))
+    left = img
+    while left:
+        k = min(left, 1 << 24); f.write(os.urandom(k)); left -= k
+PY
+	cat $MI/wc.txt $MI/hist.bmp > /dev/null
+}
+
+# ---- Exim -------------------------------------------------------------------------
+EXS=$O/eximspool
+exim_up() {
+	tmpmount $EXS 4G 2m
+	mkdir -p $EXS/input $EXS/msglog $EXS/db; chown -R Debian-exim:Debian-exim $EXS
+	cat > /etc/exim4/bench.conf <<EXC
+primary_hostname = bench.local
+qualify_domain = bench.local
+spool_directory = $EXS
+log_file_path = $EXS/%slog
+log_selector = -all
+daemon_smtp_ports = 2525
+local_interfaces = 127.0.0.1
+queue_only = true
+smtp_accept_max = 0
+smtp_accept_max_per_host = 0
+smtp_accept_queue_per_connection = 0
+smtp_accept_reserve = 0
+smtp_connect_backlog = 1024
+host_lookup =
+rfc1413_hosts =
+acl_smtp_rcpt = acl_check_rcpt
+acl_smtp_data = acl_check_data
+begin acl
+acl_check_rcpt:
+  accept
+acl_check_data:
+  accept
+begin routers
+begin transports
+EXC
+	grep -qx /etc/exim4/bench.conf /etc/exim4/trusted_configs 2>/dev/null || echo /etc/exim4/bench.conf >> /etc/exim4/trusted_configs
+	exim4 -C /etc/exim4/bench.conf -bd > $O/tmp/exim.out 2>&1 &
+	for i in $(seq 30); do python3 -c "import socket; socket.create_connection(('127.0.0.1', 2525), 1).close()" 2>/dev/null && return 0; sleep 0.5; done
+	return 1
+}
+exim_down() { pkill -x exim4; for i in $(seq 30); do pgrep -x exim4 > /dev/null || break; sleep 1; done; pkill -9 -x exim4; tmpclean $EXS; }
+exim1() {	# N: messages per second over D s, N clients with persistent connections
+	python3 - $1 $D <<'PY'
+import multiprocessing as mp, os, smtplib, sys, time
+n, secs = int(sys.argv[1]), float(sys.argv[2])
+body = ("Subject: bench\r\n\r\n" + "x" * 1000 + "\r\n").encode()
+def work(i, q, start, stop):
+    os.sched_setaffinity(0, {i % os.cpu_count()})
+    s = smtplib.SMTP("127.0.0.1", 2525, timeout=30); s.ehlo("c%d" % i)
+    k = 0
+    while time.time() < start: time.sleep(0.001)
+    while time.time() < stop:
+        s.sendmail("a%d@bench.local" % i, ["b@bench.local"], body); k += 1
+    s.quit(); q.put(k)
+mp.set_start_method("fork")
+q = mp.Queue(); start = time.time() + 2; stop = start + secs
+ps = [mp.Process(target=work, args=(i, q, start, stop)) for i in range(n)]
+for p in ps: p.start()
+tot = sum(q.get() for _ in ps)
+for p in ps: p.join()
+print("%.0f" % (tot / secs))
+PY
+}
+
+# ---- AFL ---------------------------------------------------------------------------
+AF=$O/afl
+afl_prep() {
+	mkdir -p $AF/in; echo "hello" > $AF/in/seed
+	cat > $AF/target.c <<'TGT'
+#include <stdio.h>
+#include <string.h>
+#include <unistd.h>
+int main(void)
+{
+	char buf[256] = { 0 };
+	ssize_t n = read(0, buf, sizeof(buf) - 1);
+	int s = 0;
+	for (ssize_t i = 0; i < n; i++) {
+		if (buf[i] == 'k') s += 1;
+		else if (buf[i] == 'd' && s == 1) s += 2;
+		else if (buf[i] == 'l' && s == 3) s += 4;
+		else if (buf[i] == '!' && s == 7) return 2;
+		else s = 0;
+	}
+	return 0;
+}
+TGT
+	AFL_QUIET=1 afl-cc -O1 -o $AF/target $AF/target.c > $O/tmp/aflcc.out 2>&1
+}
+afl1() {	# N: executions per second of N instances over D s
+	local i
+	echo core > /proc/sys/kernel/core_pattern
+	rm -rf $AF/out; tmpmount $AF/tmpo 2G
+	export AFL_SKIP_CPUFREQ=1 AFL_I_DONT_CARE_ABOUT_MISSING_CRASHES=1 AFL_NO_UI=1 AFL_QUIET=1 AFL_FAST_CAL=1 AFL_NO_AFFINITY=1
+	for i in $(seq 0 $(($1 - 1))); do
+		if [ $i = 0 ]; then r="-M f0"; else r="-S f$i"; fi
+		taskset -c $i timeout $((D + 15)) afl-fuzz -i $AF/in -o $AF/tmpo/out $r -V $((D + 5)) -- $AF/target > /dev/null 2>&1 &
+	done
+	wait
+	cat $AF/tmpo/out/*/fuzzer_stats 2>/dev/null | awk -F: '/^execs_done/ {e+=$2} /^run_time/ {t+=$2; k++} END {if (k) printf "%.0f\n", e / (t / k); else print 0}'
+	tmpclean $AF/tmpo
+}
+
+# ---- PHP-FPM + OPcache behind nginx ----------------------------------------------
+PH=$O/php
+php1() {	# N children
+	local v=$(ls /etc/php | sort -V | tail -1)
+	mkdir -p $PH/www $PH/run
+	cat > $PH/www/api.php <<'PHP'
+<?php
+$items = [];
+for ($i = 0; $i < 200; $i++) { $items[] = ['id' => $i, 'name' => "item$i", 'v' => ($i * 7919) % 1000]; }
+usort($items, fn($a, $b) => $a['v'] <=> $b['v']);
+header('Content-Type: application/json');
+echo json_encode(array_slice($items, 0, 20));
+PHP
+	cat > $PH/fpm.conf <<FPM
+[global]
+pid = $PH/run/fpm.pid
+error_log = $PH/run/fpm.log
+daemonize = no
+[bench]
+user = www-data
+group = www-data
+listen = $PH/run/fpm.sock
+listen.owner = www-data
+listen.group = www-data
+listen.backlog = 4096
+pm = static
+pm.max_children = $1
+php_admin_value[opcache.enable] = 1
+php_admin_value[opcache.validate_timestamps] = 0
+FPM
+	cat > $PH/nginx.conf <<NGX
+worker_processes 8;
+pid $PH/run/nginx.pid;
+error_log $PH/run/nginx.err;
+events { worker_connections 4096; }
+http { access_log off;
+	server { listen 127.0.0.1:8083; root $PH/www;
+		location ~ \.php\$ { include /etc/nginx/fastcgi_params; fastcgi_param SCRIPT_FILENAME \$document_root\$fastcgi_script_name; fastcgi_pass unix:$PH/run/fpm.sock; } } }
+NGX
+	php-fpm$v -y $PH/fpm.conf -c /etc/php/$v/fpm/php.ini > $PH/run/fpm.out 2>&1 &
+	sleep 2; chmod 755 $PH $PH/www
+	nginx -c $PH/nginx.conf -p $PH/run || { echo 0; pkill -f "php-fpm: master"; return; }
+	sleep 1
+	/root/appbench/wrk/wrk -t8 -c256 -d3s http://127.0.0.1:8083/api.php > /dev/null 2>&1	# warm OPcache
+	/root/appbench/wrk/wrk -t8 -c256 -d${D}s http://127.0.0.1:8083/api.php 2>&1 | sed -n 's/^Requests\/sec: *//p'
+	nginx -c $PH/nginx.conf -p $PH/run -s quit; sleep 1; pkill -x nginx
+	kill $(cat $PH/run/fpm.pid) 2>/dev/null; sleep 2; pkill -9 -f "php-fpm: "
+}
+
+# ---- mergerfs ----------------------------------------------------------------------
+MF=$O/mfs
+mfs_prep() {
+	tmpmount $MF 6G 3m; mkdir -p $MF/b1 $MF/b2 $MF/m
+	# 60 disjoint directories of about 3000 entries each, half in each branch
+	for i in $(seq 0 59); do
+		b=$MF/b$(( i % 2 + 1 )); mkdir -p $b/d$i
+		(cd /usr/share && find . -maxdepth 4 -type d 2>/dev/null | head -400 | while read x; do mkdir -p "$b/d$i/$x"; done)
+		(cd $b/d$i && find . -maxdepth 4 -type d | head -400 | while read x; do touch "$x"/f1 "$x"/f2 "$x"/f3 "$x"/f4 "$x"/f5 "$x"/f6; done)
+	done
+}
+mfs1() {	# OPTS N: du runs per second over D s, N processes on disjoint directories
+	local i
+	mountpoint -q $MF/m && umount $MF/m
+	mergerfs -o "$1,allow_other" $MF/b1:$MF/b2 $MF/m || { echo 0; return; }
+	for i in $(seq 0 $(($2 - 1))); do du -s $MF/m/d$i > /dev/null; done	# hot
+	for i in $(seq 0 $(($2 - 1))); do
+		( k=0; e=$(( $(date +%s) + D )); while [ $(date +%s) -lt $e ]; do taskset -c $i du -s $MF/m/d$i > /dev/null; k=$((k + 1)); done; echo $k > $O/tmp/mf.$i ) &
+	done
+	wait
+	cat $O/tmp/mf.* | awk -v d=$D '{s+=$1} END {printf "%.2f\n", s / d}'; rm -f $O/tmp/mf.*
+	umount $MF/m
+}
+
+# ---- nginx reverse proxy cache fill ------------------------------------------------
+NC=$O/ngc
+ngc1() {	# LEVELS(flat|l12) N
+	local lv=""; [ $1 = l12 ] && lv="levels=1:2"
+	tmpmount $NC 6G 4m; mkdir -p $NC/cache $NC/up $NC/run
+	head -c 4096 /dev/urandom | base64 -w 0 | head -c 4096 > $NC/up/obj
+	cat > $NC/nginx.conf <<NGX
+worker_processes $2;
+pid $NC/run/nginx.pid;
+error_log $NC/run/err.log;
+events { worker_connections 4096; }
+http { access_log off;
+	proxy_cache_path $NC/cache $lv keys_zone=c:256m max_size=5g inactive=1h use_temp_path=off;
+	server { listen 127.0.0.1:8091; root $NC/up;
+		location / { try_files /obj =404; expires 1h; } }
+	upstream up { server 127.0.0.1:8091; keepalive 128; }
+	server { listen 127.0.0.1:8090 reuseport;
+		location / { proxy_pass http://up; proxy_http_version 1.1; proxy_set_header Connection "";
+			proxy_cache c; proxy_cache_valid 200 1h; proxy_cache_lock off; } } }
+NGX
+	cat > $NC/uniq.lua <<'LUA'
+local c = 0
+local tid = 0
+setup = function(thread) tid = tid + 1; thread:set("tid", tid) end
+request = function()
+	c = c + 1
+	return wrk.format("GET", "/o/" .. tid .. "/" .. c)
+end
+LUA
+	nginx -c $NC/nginx.conf -p $NC/run || { echo 0; tmpclean $NC; return; }
+	sleep 1
+	/root/appbench/wrk/wrk -t8 -c256 -d${D}s -s $NC/uniq.lua http://127.0.0.1:8090/ 2>&1 | sed -n 's/^Requests\/sec: *//p'
+	nginx -c $NC/nginx.conf -p $NC/run -s quit; sleep 2; pkill -x nginx
+	tmpclean $NC
+}
+
+# ---- git parallel checkout ---------------------------------------------------------
+GT=/root/m2git
+git_prep() {
+	[ -d $GT/flat.git ] && [ -d $GT/tree.git ] && return
+	mkdir -p $GT
+	local fb=$(ls -d /usr/lib/go-*/test/fixedbugs /usr/share/go-*/test/fixedbugs 2>/dev/null | head -1)
+	rm -rf $GT/flatsrc; mkdir -p $GT/flatsrc
+	if [ -n "$fb" ]; then cp -r $fb $GT/flatsrc/fixedbugs; else echo "no fixedbugs" > $O/tmp/git-flat-source; fi
+	(cd $GT/flatsrc && git init -q && git add -A && git -c user.email=b@b -c user.name=b commit -qm f && git clone -q --bare . $GT/flat.git)
+	rm -rf $GT/treesrc; cp -r /mnt/kdlock-builds/kda/src $GT/treesrc 2>/dev/null; rm -rf $GT/treesrc/.git
+	(cd $GT/treesrc && git init -q && git add -A && git -c user.email=b@b -c user.name=b commit -qm t && git clone -q --bare . $GT/tree.git)
+	rm -rf $GT/flatsrc $GT/treesrc
+}
+git1() {	# REPO N: files per second of a checkout with N workers into an empty directory
+	local d=$O/gitco t0 t1 nf
+	tmpmount $d 4G 2m
+	git clone -q --no-checkout $GT/$1.git $d/w
+	nf=$(git -C $d/w ls-tree -r --name-only HEAD | wc -l)
+	t0=$(date +%s.%N)
+	git -C $d/w -c checkout.workers=$2 -c checkout.thresholdForParallelism=1 checkout -q -f HEAD
+	t1=$(date +%s.%N)
+	tmpclean $d
+	awk -v a=$t0 -v b=$t1 -v n=$nf 'BEGIN {printf "%.0f\n", n / (b - a)}'
+}
+
+for a in $APPS; do
+	case $a in
+	fb-*) for n in $W; do point $a $n fb1 ${a#fb-} $n; done;;
+	metis-wc|metis-hist) metis_prep; for n in $W; do point $a $n metis1 ${a#metis-} $n; done;;
+	exim) exim_up || { echo "$TAG $MODE exim setup failed" >> $O/runs.txt; exim_down; continue; }
+	      for n in $W; do point exim $n exim1 $n; done; exim_down;;
+	afl) [ -x $AF/target ] || afl_prep; for n in $W; do point afl $n afl1 $n; done;;
+	phpfpm) for n in $W; do point phpfpm $n php1 $n; done;;
+	mergerfs-attr0) mfs_prep; for n in $W; do point $a $n mfs1 cache.attr=0 $n; done;;
+	mergerfs-default) [ -d $MF/b1 ] || mfs_prep; for n in $W; do point $a $n mfs1 defaults $n; done; tmpclean $MF;;
+	ngxcache-flat) for n in $W; do point $a $n ngc1 flat $n; done;;
+	ngxcache-l12) for n in $W; do point $a $n ngc1 l12 $n; done;;
+	gitco-flat|gitco-tree) git_prep; for n in $W; do point $a $n git1 ${a#gitco-} $n; done;;
+	esac
+done
+echo "M2_DONE $TAG $MODE $(date +%T) complaints $(cx)" >> $O/runs.txt
