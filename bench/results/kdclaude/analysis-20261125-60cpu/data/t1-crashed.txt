@@ -1,0 +1,72 @@
+t1 start 7.0.0-38-kdtc1 04:23:28 complaints 0
+t1 smoke tclock lock1 8 8712607 complaints 0 | 
+t1 smoke tclock lock2 8 3563589 complaints 0 | 
+t1 smoke tclock dup1 8 2026270 complaints 0 | 
+t1 smoke tclock open1 8 1757484 complaints 0 | 
+t1 smoke tclock open2 8 1705285 complaints 0 | 
+t1 smoke tclock sqlite 8 481482 complaints 0 | 
+t1 learn1 kd lock1 32 9537711 complaints 0 | sessions 20756 delegated 43848512 offered 43946834 plain 13091859 stop_plain 8792 stop_resched 2 stop_budget 9310 mode_enter 5590 mode_exit 7580 
+t1 learn1 kd lock1 60 9191824 complaints 0 | sessions 20721 delegated 55114562 offered 55135334 plain 681 numa_deferred 618887 stop_plain 66 stop_resched 23 stop_budget 11984 mode_enter 4 mode_exit 6 
+t1 learn1 kd lock2 32 3100890 complaints 0 | sessions 339 delegated 800 handback 337 offered 1141 plain 37452653 stop_plain 4 mode_enter 1 hb_frontier 337 site_retry 2 
+t1 learn1 kd lock2 60 2086926 complaints 0 | plain 24997952 mode_enter 2 
+t1 learn1 kd dup1 32 2243530 complaints 0 | sessions 1131354 delegated 29937877 offered 35801332 plain 11183342 numa_deferred 67 stop_plain 5820599 stop_resched 15 stop_budget 6219 mode_enter 3122 mode_exit 3938 
+t1 learn1 kd dup1 60 2201195 complaints 0 | sessions 19938 delegated 52867350 offered 52887357 plain 120202 numa_deferred 597671 stop_plain 13 stop_resched 12 stop_budget 11933 mode_enter 4 mode_exit 6 
+t1 learn1 kd open1 32 2157827 complaints 0 | sessions 21316 delegated 51591803 offered 51684635 plain 870418 numa_deferred 100 stop_plain 7588 stop_resched 8 stop_budget 11158 mode_enter 5876 mode_exit 7644 
+t1 learn1 kd open1 60 2187576 complaints 0 | sessions 21519 delegated 53205687 offered 53227289 plain 1744 numa_deferred 644811 stop_resched 16 stop_budget 11983 mode_enter 4 mode_exit 5 
+t1 learn1 kd open2 32 2025334 complaints 0 | sessions 16685 delegated 48255797 offered 48343872 plain 869025 stop_plain 7590 stop_resched 6 stop_budget 6444 mode_enter 5865 mode_exit 7566 
+t1 learn1 kd open2 60 2164298 complaints 0 | sessions 20534 delegated 52500951 offered 52521504 plain 1547 numa_deferred 615417 stop_plain 2 stop_resched 6 stop_budget 11971 mode_enter 2 mode_exit 3 
+t1 learn1 kd sqlite 32 245176 complaints 0 | sessions 286 delegated 278 handback 285 offered 565 plain 5883738 stop_plain 2 mode_enter 2 hb_frontier 285 site_retry 1 
+t1 learn1 kd sqlite 60 121199 complaints 0 | sessions 327 delegated 302 handback 323 offered 630 plain 2908373 numa_deferred 7645 stop_plain 4 stop_budget 1 mode_enter 1 hb_frontier 323 site_retry 1 
+t1 learn2 kd lock1 32 9355120 complaints 0 | sessions 25620 delegated 54995596 offered 55120904 plain 932109 numa_deferred 67 stop_plain 9757 stop_resched 1 stop_budget 11922 mode_enter 6458 mode_exit 9415 
+t1 learn2 kd lock1 60 9497200 complaints 0 | sessions 21274 delegated 56980564 offered 57002109 plain 4010 numa_deferred 635500 stop_plain 71 stop_resched 12 stop_budget 11989 mode_enter 10 mode_exit 15 
+t1 learn2 kd lock2 32 3019019 complaints 0 | plain 36589096 mode_enter 2 
+t1 learn2 kd lock2 60 2151928 complaints 0 | plain 25765738 mode_enter 2 
+t1 learn2 kd dup1 32 2226473 complaints 0 | sessions 145618 delegated 52111526 offered 52370004 plain 1191512 numa_deferred 100 stop_plain 174922 stop_resched 16 stop_budget 11303 mode_enter 6223 mode_exit 7935 
+t1 learn2 kd dup1 60 2194623 complaints 0 | sessions 19887 delegated 53077688 offered 53097656 plain 1615 numa_deferred 594981 stop_plain 79 stop_resched 12 stop_budget 11985 mode_enter 4 mode_exit 5 
+t1 learn2 kd open1 32 2159602 complaints 0 | sessions 21686 delegated 51393815 offered 51490113 plain 920957 numa_deferred 68 stop_plain 7778 stop_resched 5 stop_budget 10988 mode_enter 6207 mode_exit 8043 
+t1 learn2 kd open1 60 2099299 complaints 0 | sessions 19890 delegated 50967535 offered 50987625 plain 3666 numa_deferred 595860 stop_plain 3 stop_resched 14 stop_budget 11873 mode_enter 9 mode_exit 10 
+t1 learn2 kd open2 32 2185416 complaints 0 | sessions 21382 delegated 51339567 offered 51432908 plain 875375 numa_deferred 67 stop_plain 7393 stop_resched 3 stop_budget 11177 mode_enter 5913 mode_exit 7713 
+t1 learn2 kd open2 60 2161538 complaints 0 | sessions 20578 delegated 52595783 offered 52616529 plain 2650 numa_deferred 616673 stop_plain 1 stop_resched 10 stop_budget 11949 mode_enter 8 mode_exit 10 
+t1 learn2 kd sqlite 32 246666 complaints 0 | sessions 283 delegated 279 handback 282 offered 563 plain 5919489 stop_plain 2 mode_enter 1 hb_frontier 282 site_retry 1 
+t1 learn2 kd sqlite 60 121024 complaints 0 | sessions 302 delegated 323 handback 299 offered 628 plain 2904164 numa_deferred 7798 stop_plain 4 stop_budget 2 mode_enter 1 hb_frontier 299 site_retry 1 
+t1 run native lock1 8 9782310 complaints 0 | 
+t1 run kd lock1 8 9816090 complaints 0 | sessions 7 delegated 145 offered 167 plain 78352555 stop_plain 2 mode_enter 2 mode_exit 5 
+t1 run tclock lock1 8 11860269 complaints 0 | 
+t1 run kd lock2 8 3256019 complaints 0 | plain 52061295 mode_enter 4848 
+t1 run tclock lock2 8 3579374 complaints 0 | 
+t1 run native lock2 8 3519314 complaints 0 | 
+t1 run tclock dup1 8 2008008 complaints 0 | 
+t1 run native dup1 8 2205818 complaints 0 | 
+t1 run kd dup1 8 2014108 complaints 0 | sessions 63659 delegated 56083001 offered 56416428 plain 8035911 stop_plain 5642 stop_budget 390 mode_enter 58539 mode_exit 61364 
+t1 run native open1 8 2116682 complaints 0 | 
+t1 run kd open1 8 2191886 complaints 0 | sessions 727 delegated 44164 offered 47179 plain 69986882 stop_plain 91 mode_enter 597 mode_exit 686 
+t1 run tclock open1 8 1720333 complaints 0 | 
+t1 run kd open2 8 1986168 complaints 0 | sessions 353 delegated 16736 offered 18181 plain 63433219 stop_plain 48 mode_enter 284 mode_exit 333 
+t1 run tclock open2 8 1738683 complaints 0 | 
+t1 run native open2 8 1915040 complaints 0 | 
+t1 run tclock sqlite 8 469839 complaints 0 | 
+t1 run native sqlite 8 459540 complaints 0 | 
+t1 run kd sqlite 8 459172 complaints 0 | plain 17563331 
+t1 run native lock1 16 10931163 complaints 0 | 
+t1 run kd lock1 16 9879946 complaints 0 | sessions 36873 delegated 77229156 offered 77359463 plain 1548844 stop_plain 11786 stop_resched 4 stop_budget 15822 mode_enter 11337 mode_exit 16210 
+t1 run tclock lock1 16 9946911 complaints 0 | 
+t1 run kd lock2 16 3464951 complaints 0 | sessions 255 delegated 821 handback 252 offered 1077 plain 55396905 stop_plain 4 mode_enter 109 hb_frontier 252 site_retry 2 
+t1 run tclock lock2 16 4272058 complaints 0 | 
+t1 run native lock2 16 3130686 complaints 0 | 
+t1 run tclock dup1 16 2271336 complaints 0 | 
+t1 run native dup1 16 2293397 complaints 0 | 
+t1 run kd dup1 16 2227816 complaints 0 | sessions 30734 delegated 69946125 offered 70043372 plain 1484269 numa_deferred 35 stop_plain 5803 stop_resched 2 stop_budget 15399 mode_enter 10671 mode_exit 13394 
+t1 run native open1 16 2124899 complaints 0 | 
+t1 run kd open1 16 2065436 complaints 0 | sessions 23530 delegated 64860307 offered 64953260 plain 1470543 numa_deferred 19 stop_plain 6942 stop_resched 7 stop_budget 7752 mode_enter 10616 mode_exit 13437 
+t1 run tclock open1 16 2231438 complaints 0 | 
+t1 run kd open2 16 2239251 complaints 0 | sessions 32322 delegated 70651028 offered 70757587 plain 1598306 numa_deferred 35 stop_plain 7606 stop_resched 4 stop_budget 15389 mode_enter 11550 mode_exit 14688 
+t1 run tclock open2 16 2275351 complaints 0 | 
+t1 run native open2 16 2101184 complaints 0 | 
+t1 run tclock sqlite 16 586496 complaints 0 | 
+t1 run native sqlite 16 344309 complaints 0 | 
+t1 run kd sqlite 16 342460 complaints 0 | plain 13698260 mode_enter 10 
+t1 run native lock1 32 10017988 complaints 0 | 
+t1 run kd lock1 32 9609637 complaints 0 | sessions 33261 delegated 75427102 offered 75586897 plain 1195222 stop_plain 12823 stop_resched 6 stop_budget 15968 mode_enter 8264 mode_exit 12087 
+t1 run tclock lock1 32 10428686 complaints 0 | 
+t1 run kd lock2 32 3409040 complaints 0 | plain 54605195 mode_enter 1 
+t1 run tclock lock2 32 3849673 complaints 0 | 

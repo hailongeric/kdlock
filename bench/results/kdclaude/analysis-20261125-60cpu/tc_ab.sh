@@ -45,6 +45,12 @@ run1() {	# CASE N SECONDS -> rate
 	esac
 }
 CASES=${TC_CASES:-"lock1 lock2 dup1 open1 open2 sqlite"}
+# TCLock cannot run a section that sleeps: alloc_fd() grows the file table
+# inside the file_lock section (expand_files() drops the lock, allocates,
+# takes it again), which under TCLock panicked the guest (stack-protector
+# in expand_files, dup1 at 32 threads, run t1). The table grows past 64
+# descriptors, so dup1, open1 and open2 run TCLock only up to 16 threads.
+tc_ok() { case $1 in dup1|open1|open2) [ $2 -le 16 ];; *) true;; esac; }
 point() {	# LABEL BACKEND CASE N SECONDS
 	backend $2
 	snap $O/s0; local c0=$(cx)
@@ -54,7 +60,7 @@ point() {	# LABEL BACKEND CASE N SECONDS
 	echo "$T $1 $2 $3 $4 ${r:-0} complaints $(( $(cx) - c0 )) | $(diffst $O/s0 $O/s1)" >> $O/$T.txt
 }
 # smoke test of TCLock on each case first (8 workers, 3 s)
-for c in $CASES; do point smoke tclock $c 8 3; done
+[ "${TC_SMOKE:-1}" = 1 ] && for c in $CASES; do point smoke tclock $c 8 3; done
 for a in api grid; do cat $S/bench/allow/$a.txt; done > /root/allow_tc.txt
 rm -f /root/kds_tc.json
 (cd $S/jit || exit 1; setsid nohup /root/kdvenv/bin/python -u kd_daemon.py --state /root/kds_tc.json \
@@ -66,7 +72,10 @@ for n in ${TC_WORKERS:-8 16 32 48 60}; do
 	for c in $CASES; do
 		case $((k % 3)) in 0) o="native kd tclock";; 1) o="kd tclock native";; 2) o="tclock native kd";; esac
 		k=$((k + 1))
-		for b in $o; do point run $b $c $n 10; done
+		for b in $o; do
+			[ $b = tclock ] && ! tc_ok $c $n && continue
+			point run $b $c $n 10
+		done
 	done
 done
 backend native
