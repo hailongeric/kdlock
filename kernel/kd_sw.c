@@ -26,6 +26,31 @@ unsigned int kd_api __read_mostly;
 EXPORT_SYMBOL(kd_api);
 core_param(kd_api, kd_api, uint, 0644);
 
+/*
+ * kd_api_tc (core parameter, 0644): bit 1 (spinlock_t) makes new switchable
+ * spinlock objects that kd_api leaves native use the original TCLock
+ * spinlock instead, once a module has registered its functions
+ * (kd_tc_spin_register(); bench/tcglue). For comparisons only; the
+ * registration cannot be undone, and the registering module pins itself.
+ */
+unsigned int kd_api_tc __read_mostly;
+EXPORT_SYMBOL(kd_api_tc);
+core_param(kd_api_tc, kd_api_tc, uint, 0644);
+
+struct kd_tc_spin_ops *kd_tc_spin __read_mostly;
+EXPORT_SYMBOL(kd_tc_spin);
+
+int kd_tc_spin_register(struct kd_tc_spin_ops *ops)
+{
+	if (!ops || !ops->lock || !ops->unlock)
+		return -EINVAL;
+	if (cmpxchg(&kd_tc_spin, NULL, ops))
+		return -EBUSY;
+	pr_info("kdlock: TCLock spinlock registered for switchable objects\n");
+	return 0;
+}
+EXPORT_SYMBOL_GPL(kd_tc_spin_register);
+
 static bool kd_uts;
 core_param(kd_uts, kd_uts, bool, 0444);
 

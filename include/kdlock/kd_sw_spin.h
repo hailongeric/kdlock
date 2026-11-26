@@ -48,6 +48,31 @@ static __always_inline bool kd_sw_choose(unsigned int family)
 	return READ_ONCE(kd_api) & family;
 }
 
+/*
+ * The original TCLock spinlock as a third backend, for comparison only
+ * (kd_api_tc bit KD_SW_SPIN; spinlock_t objects only). TCLock's spinlock
+ * works on the native lock word (struct qspinlock), so a TCLock object is
+ * the native member, locked and released through the functions a module
+ * registers (bench/tcglue: komb_spin_lock/unlock of tclock_backend, which
+ * stays unchanged). Like the native lock, TCLock is entered with
+ * preemption off. Its port supports task context with interrupts and
+ * softirqs enabled only, so the _bh/_irq/_irqsave forms of a TCLock object
+ * stop the kernel; the objects converted here have no such user.
+ */
+struct qspinlock;
+struct kd_tc_spin_ops {
+	void (*lock)(struct qspinlock *lock);
+	void (*unlock)(struct qspinlock *lock);
+};
+extern unsigned int kd_api_tc;
+extern struct kd_tc_spin_ops *kd_tc_spin;
+int kd_tc_spin_register(struct kd_tc_spin_ops *ops);
+
+static __always_inline bool kd_sw_choose_tc(unsigned int family)
+{
+	return (READ_ONCE(kd_api_tc) & family) && READ_ONCE(kd_tc_spin);
+}
+
 /* ---- types ---------------------------------------------------------------- */
 
 struct kd_sw_spinlock {
@@ -56,10 +81,11 @@ struct kd_sw_spinlock {
 		struct kd_spinlock	kd;
 	};
 	bool				use_kd;
+	bool				use_tc;		/* TCLock on the native member */
 };
 
 #define __KD_SW_SPIN_UNLOCKED(name)					\
-	{ .native = __SPIN_LOCK_UNLOCKED((name).native), .use_kd = false }
+	{ .native = __SPIN_LOCK_UNLOCKED((name).native), .use_kd = false, .use_tc = false }
 
 struct kd_sw_rwlock {
 	union {
@@ -153,9 +179,20 @@ static __always_inline int __kd_nat_rwlock_is_contended(rwlock_t *l)
 
 /* ---- spinlock_t operations -------------------------------------------------- */
 
+static __always_inline struct qspinlock *kd_sw_tc_word(struct kd_sw_spinlock *l)
+{
+	return &l->native.rlock.raw_lock;
+}
+
+static __always_inline void kd_sw_tc_only_task(struct kd_sw_spinlock *l)
+{
+	BUG_ON(l->use_tc);
+}
+
 static __always_inline void kd_sw_spin_lock_init(struct kd_sw_spinlock *l)
 {
 	l->use_kd = kd_sw_choose(KD_SW_SPIN);
+	l->use_tc = !l->use_kd && kd_sw_choose_tc(KD_SW_SPIN);
 	if (l->use_kd)
 		kd_spin_lock_init(&l->kd);
 	else
@@ -164,14 +201,19 @@ static __always_inline void kd_sw_spin_lock_init(struct kd_sw_spinlock *l)
 
 static __always_inline void kd_sw_spin_lock(struct kd_sw_spinlock *l)
 {
-	if (l->use_kd)
+	if (l->use_kd) {
 		kd_spin_lock(&l->kd);
-	else
+	} else if (unlikely(l->use_tc)) {
+		preempt_disable();
+		kd_tc_spin->lock(kd_sw_tc_word(l));
+	} else {
 		spin_lock(&l->native);
+	}
 }
 
 static __always_inline void kd_sw_spin_lock_bh(struct kd_sw_spinlock *l)
 {
+	kd_sw_tc_only_task(l);
 	if (l->use_kd)
 		kd_spin_lock_bh(&l->kd);
 	else
@@ -180,6 +222,7 @@ static __always_inline void kd_sw_spin_lock_bh(struct kd_sw_spinlock *l)
 
 static __always_inline void kd_sw_spin_lock_irq(struct kd_sw_spinlock *l)
 {
+	kd_sw_tc_only_task(l);
 	if (l->use_kd)
 		kd_spin_lock_irq(&l->kd);
 	else
@@ -188,6 +231,7 @@ static __always_inline void kd_sw_spin_lock_irq(struct kd_sw_spinlock *l)
 
 static __always_inline unsigned long kd_sw_spin_lock_irqsave(struct kd_sw_spinlock *l)
 {
+	kd_sw_tc_only_task(l);
 	if (l->use_kd)
 		return kd_spin_lock_irqsave(&l->kd);
 	return __kd_nat_spin_lock_irqsave(&l->native);
@@ -195,36 +239,52 @@ static __always_inline unsigned long kd_sw_spin_lock_irqsave(struct kd_sw_spinlo
 
 static __always_inline int kd_sw_spin_trylock(struct kd_sw_spinlock *l)
 {
+	if (unlikely(l->use_tc)) {
+		/* TCLock's own trylock: one cmpxchg of the free word to locked. */
+		preempt_disable();
+		if (queued_spin_trylock(kd_sw_tc_word(l)))
+			return 1;
+		preempt_enable();
+		return 0;
+	}
 	return l->use_kd ? kd_spin_trylock(&l->kd) : spin_trylock(&l->native);
 }
 
 static __always_inline int kd_sw_spin_trylock_bh(struct kd_sw_spinlock *l)
 {
+	kd_sw_tc_only_task(l);
 	return l->use_kd ? kd_spin_trylock_bh(&l->kd) : spin_trylock_bh(&l->native);
 }
 
 static __always_inline int kd_sw_spin_trylock_irq(struct kd_sw_spinlock *l)
 {
+	kd_sw_tc_only_task(l);
 	return l->use_kd ? kd_spin_trylock_irq(&l->kd) : spin_trylock_irq(&l->native);
 }
 
 static __always_inline bool kd_sw_spin_trylock_irqsave(struct kd_sw_spinlock *l,
 						       unsigned long *flags)
 {
+	kd_sw_tc_only_task(l);
 	return l->use_kd ? kd_spin_trylock_irqsave(&l->kd, flags)
 			 : _spin_trylock_irqsave(&l->native, flags);
 }
 
 static __always_inline void kd_sw_spin_unlock(struct kd_sw_spinlock *l)
 {
-	if (l->use_kd)
+	if (l->use_kd) {
 		kd_spin_unlock(&l->kd);
-	else
+	} else if (unlikely(l->use_tc)) {
+		kd_tc_spin->unlock(kd_sw_tc_word(l));
+		preempt_enable();
+	} else {
 		spin_unlock(&l->native);
+	}
 }
 
 static __always_inline void kd_sw_spin_unlock_bh(struct kd_sw_spinlock *l)
 {
+	kd_sw_tc_only_task(l);
 	if (l->use_kd)
 		kd_spin_unlock_bh(&l->kd);
 	else
@@ -233,6 +293,7 @@ static __always_inline void kd_sw_spin_unlock_bh(struct kd_sw_spinlock *l)
 
 static __always_inline void kd_sw_spin_unlock_irq(struct kd_sw_spinlock *l)
 {
+	kd_sw_tc_only_task(l);
 	if (l->use_kd)
 		kd_spin_unlock_irq(&l->kd);
 	else
@@ -242,6 +303,7 @@ static __always_inline void kd_sw_spin_unlock_irq(struct kd_sw_spinlock *l)
 static __always_inline void kd_sw_spin_unlock_irqrestore(struct kd_sw_spinlock *l,
 							 unsigned long flags)
 {
+	kd_sw_tc_only_task(l);
 	if (l->use_kd)
 		kd_spin_unlock_irqrestore(&l->kd, flags);
 	else
