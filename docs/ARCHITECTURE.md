@@ -578,6 +578,11 @@ continuation, which is more than the native lock pays.
   holder's lock byte, so a queue that drains completely leaves the lock in
   plain mode. A lock that is still hot and had a deep sample within that
   time re-enters on its first deep sample instead of three.
+* **Hot locks stay hot** (`kd_deleg_cool`, `kd_deleg_sticky`, kdall43): a
+  hot lock turns cold only after 64 shallow samples in a row; while it is
+  hot, every contended queue head enters delegation mode when one waiter
+  is behind it (no sampling period), and sessions keep the mode when the
+  queue gets short.
 * `kd_adapt=0` keeps every lock in delegation mode.
 
 The thresholds were chosen by A/B in one boot. The break-even depth really

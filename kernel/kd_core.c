@@ -136,6 +136,26 @@ core_param(kd_deleg_exit, kd_deleg_exit, uint, 0644);
 unsigned int kd_deleg_rehot __read_mostly = 10;
 core_param(kd_deleg_rehot, kd_deleg_rehot, uint, 0644);
 /*
+ * Hot locks stay hot (the user's request of 2026-11-26). kd_deleg_cool:
+ * shallow samples in a row that turn a hot lock cold again (at least
+ * kd_deleg_streak, at most 255; kd_deleg_streak alone up to kdall42).
+ * kd_deleg_sticky: while a spinlock or mutex is hot, its queue heads look
+ * at every contended acquisition, not one in KD_PROBE_PERIOD, and enter
+ * delegation mode as soon as one waiter is queued behind them; a session
+ * of a hot lock keeps the mode when its queue gets short, counting a
+ * shallow sample instead. A lock becomes hot only after kd_deleg_streak
+ * deep samples in a row (kd_deleg_enter waiters), so a lock that is never
+ * deeply contended stays in plain mode as before. With every contended
+ * acquisition delegated (kd_adapt 0) SQLite readers gained 41-80 % at
+ * 16-32 processes on kdall42 (bench/results/kdclaude/analysis-20261125-60cpu
+ * section 9.4); the adaptive mode had left their lock plain most of the
+ * time.
+ */
+unsigned int kd_deleg_cool __read_mostly = 64;
+core_param(kd_deleg_cool, kd_deleg_cool, uint, 0644);
+bool kd_deleg_sticky __read_mostly = true;
+core_param(kd_deleg_sticky, kd_deleg_sticky, bool, 0644);
+/*
  * Spin class, kd_deleg_numa = 1: a deep queue switches the lock to
  * delegation mode only if a waiter of another NUMA node is among the
  * waiters the queue head sampled. Default 0 since 2026-11-24 (the user's
@@ -1201,13 +1221,38 @@ static bool kd_hot_note(const void *lock, bool high)
 	}
 	WRITE_ONCE(e->high, 0);
 	if (READ_ONCE(e->hot)) {
+		unsigned int cool = clamp(READ_ONCE(kd_deleg_cool), need, 255U);
 		u8 n = READ_ONCE(e->low) + 1;
 
 		WRITE_ONCE(e->low, n);
-		if (n >= need)
+		if (n >= cool)
 			WRITE_ONCE(e->hot, false);
 	}
 	return false;
+}
+
+/*
+ * kd_deleg_sticky: is @lock hot? If so, @deep (a waiter is queued behind
+ * the asking head) keeps it hot and returns true, otherwise one shallow
+ * sample is counted and the answer is whether it is still hot. Writes the
+ * slot only when something changes: every contended acquisition of a hot
+ * lock comes here.
+ */
+static bool kd_hot_stay(const void *lock, bool deep)
+{
+	struct kd_hot *e = &kd_hots[hash_ptr((void *)lock, KD_HOT_BITS)];
+
+	if (!READ_ONCE(kd_deleg_sticky) || READ_ONCE(e->lock) != lock || !READ_ONCE(e->hot))
+		return false;
+	if (!deep) {
+		kd_hot_note(lock, false);
+		return READ_ONCE(e->hot);
+	}
+	if (READ_ONCE(e->low))
+		WRITE_ONCE(e->low, 0);
+	if (READ_ONCE(e->last) != (u32)jiffies)
+		WRITE_ONCE(e->last, (u32)jiffies);
+	return true;
 }
 
 /* For the writers of the locks without a mode: may @lock's waiters offer? */
@@ -1235,6 +1280,9 @@ static __always_inline bool kd_probe_enter(struct kd_cpu *kc, struct kd_node *me
 
 	if (!static_branch_likely(&kd_delegation))
 		return false;
+	/* A hot lock delegates while anyone waits behind its head. */
+	if (kd_hot_stay(lock, kd_q_depth(me, 1) >= 1))
+		return true;
 	if (kc->probe++ & (KD_PROBE_PERIOD - 1))
 		return false;
 	enter = sleepable ? READ_ONCE(kd_deleg_enter_sleep) : READ_ONCE(kd_deleg_enter);
@@ -1466,7 +1514,8 @@ static bool kd_session(struct kd_qlock *q, struct kd_node *me, void *root,
 		if (handed)
 			break;
 		if (adapt && !(served % KD_VOTE_PERIOD) &&
-		    kd_q_depth(me, exit_below) + (int)passed < exit_below) {
+		    kd_q_depth(me, exit_below) + (int)passed < exit_below &&
+		    !kd_hot_stay(q, false)) {
 			leave = true;
 			break;
 		}
@@ -1480,7 +1529,7 @@ static bool kd_session(struct kd_qlock *q, struct kd_node *me, void *root,
 	 * the next session.
 	 */
 	if (adapt && !handed &&
-	    (leave || kd_q_depth(me, exit_below) < exit_below)) {
+	    (leave || (kd_q_depth(me, exit_below) < exit_below && !kd_hot_stay(q, false)))) {
 		kd_mode_set(q, sleepable, false);
 		*deleg = false;
 	}
