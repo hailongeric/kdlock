@@ -398,6 +398,14 @@ int tc_rwsem_worker_register(void);
 int tc_rwsem_workers_drain(void);
 
 static arch_spinlock_t t_spin KDB_BLOCK = __ARCH_SPIN_LOCK_UNLOCKED;
+/*
+ * ShflLock's spinlock (AQS, upstream rs3lab/TCLocks, the reader gate of
+ * TCLock's rwsem): a NUMA-aware queue lock whose waiters reorder the queue
+ * to hand the lock within a socket; no delegation. Its slow path is
+ * exported by the TCLock rwsem module; the fast path and the release are
+ * the header's inline functions. Spinlock family only (KDB_SHFL).
+ */
+static struct aqs_lock s_spin KDB_BLOCK = __AQS_LOCK_UNLOCKED;
 static struct komb_mutex t_mutex KDB_BLOCK = __KOMBMUTEX_INITIALIZER(t_mutex);
 static struct komb_rwlock t_rwl KDB_BLOCK = __KOMB_RWLOCK_UNLOCKED;
 static struct komb_rwsem t_rwsem KDB_BLOCK = __KOMB_RWSEM_INITIALIZER(t_rwsem);
@@ -410,6 +418,9 @@ static struct komb_rwsem t_rwsem KDB_BLOCK = __KOMB_RWSEM_INITIALIZER(t_rwsem);
 #define TC_RUNLOCK	do { komb_read_unlock(&t_rwl); local_irq_enable(); preempt_enable(); } while (0)
 
 DEFINE_OPS(tspin, TC_SPIN_LOCK, TC_SPIN_UNLOCK, TC_SPIN_LOCK, TC_SPIN_UNLOCK)
+#define SH_SPIN_LOCK	do { preempt_disable(); aqs_spin_lock(&s_spin); } while (0)
+#define SH_SPIN_UNLOCK	do { aqs_spin_unlock(&s_spin); preempt_enable(); } while (0)
+DEFINE_OPS(sspin, SH_SPIN_LOCK, SH_SPIN_UNLOCK, SH_SPIN_LOCK, SH_SPIN_UNLOCK)
 DEFINE_OPS(tmutex, komb_mutex_lock(&t_mutex), komb_mutex_unlock(&t_mutex),
 	   komb_mutex_lock(&t_mutex), komb_mutex_unlock(&t_mutex))
 DEFINE_OPS(trwl, TC_WLOCK, TC_WUNLOCK, TC_RLOCK, TC_RUNLOCK)
@@ -419,6 +430,7 @@ DEFINE_OPS(trwsem, komb_rwsem_down_write(&t_rwsem), komb_rwsem_up_write(&t_rwsem
 static void tc_reset(void)
 {
 	t_spin = (arch_spinlock_t)__ARCH_SPIN_LOCK_UNLOCKED;
+	s_spin = (struct aqs_lock)__AQS_LOCK_UNLOCKED;
 	komb_mutex_init(&t_mutex);
 	t_rwl = (struct komb_rwlock)__KOMB_RWLOCK_UNLOCKED;
 	t_rwsem = (struct komb_rwsem)__KOMB_RWSEM_INITIALIZER(t_rwsem);
@@ -607,7 +619,7 @@ struct ops {
 	int (*drain)(void);		/* after all workers exited */
 };
 
-static const struct ops op_table[3][KDB_NR_FAMILY] = {
+static const struct ops op_table[4][KDB_NR_FAMILY] = {
 	[KDB_NATIVE] = { { nspin_w, nspin_r, nspin_hw, nspin_hr },
 			 { nmutex_w, nmutex_r, nmutex_hw, nmutex_hr },
 			 { nrwl_w, nrwl_r, nrwl_hw, nrwl_hr },
@@ -639,6 +651,7 @@ static const struct ops op_table[3][KDB_NR_FAMILY] = {
 			 { trwsem_w, trwsem_r, trwsem_hw, trwsem_hr,
 			   .reg = tc_rwsem_worker_register,
 			   .drain = tc_rwsem_workers_drain } },
+	[KDB_SHFL]   = { { sspin_w, sspin_r, sspin_hw, sspin_hr } },
 #endif
 };
 
@@ -746,7 +759,7 @@ static int do_run(struct kdb_run *r)
 	unsigned int i, cpus = r->cpus ?: r->workers;
 	int ret = 0, started = 0;
 
-	if (r->family >= KDB_NR_FAMILY || r->backend > KDB_TCLOCK || r->lines < 1 ||
+	if (r->family >= KDB_NR_FAMILY || r->backend > KDB_SHFL || r->lines < 1 ||
 	    r->layout > KDB_LAYOUT_HT ||
 	    r->lines > (r->layout == KDB_LAYOUT_LIST ? MAX_LIST : MAX_LINES) ||
 	    (r->layout != KDB_LAYOUT_ARRAY && r->family > KDB_RWSEM) ||

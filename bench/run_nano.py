@@ -36,7 +36,7 @@ FAMILY = {"spin": 0, "mutex": 1, "rwlock": 2, "rwsem": 3,
           # raw (never delegated) spin acquire; handback bodies
           "spin_raw": 12, "spin_hb": 13, "rwlock_hb": 14, "rwsem_hb": 15,
           "spin_zp": 16}
-BACKEND = {"native": 0, "kd": 1, "tclock": 2}
+BACKEND = {"native": 0, "kd": 1, "tclock": 2, "shfllock": 3}
 # _IOWR('B', 1, struct kdb_run)
 IOC = (3 << 30) | (struct.calcsize(RUN_FMT) << 16) | (ord("B") << 8) | 1
 IOC_APITEST = (ord("B") << 8) | 2      # _IO('B', 2)

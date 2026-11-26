@@ -63,7 +63,11 @@ enum { KDB_SPIN, KDB_MUTEX, KDB_RWLOCK, KDB_RWSEM,
  * present only in a module built with KDB_TCLOCK=1, for the four base
  * families. Otherwise runs with it fail with EOPNOTSUPP.
  */
-enum { KDB_NATIVE, KDB_KD, KDB_TCLOCK };
+/*
+ * KDB_SHFL: ShflLock's spinlock (AQS) from the same tree, spinlock family
+ * only, in the same KDB_TCLOCK=1 build.
+ */
+enum { KDB_NATIVE, KDB_KD, KDB_TCLOCK, KDB_SHFL };
 
 /*
  * One timed run. Layout is mirrored in bench/run_nano.py (RUN_FMT).
