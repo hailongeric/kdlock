@@ -811,17 +811,28 @@ and `levels=1:2`, `use_temp_path=off`); git checkout with
 Packages added with apt in the guest at the user's permission, services
 disabled as before: `php-fpm` 8.5, `exim4-daemon-light` 4.99.1, `mergerfs`
 2.40.2, `afl++` 4.33c, `golang-1.26-src` (for `test/fixedbugs`),
-`libvips-tools` 8.18. **PARSEC dedup and vips were not run:** their
-inputs (and PARSEC's sources) need a download from GitHub, which the
-session's permission classifier refused; vips was run instead as Ubuntu's
-libvips 8.18 (`vips sharpen` + `vips resize` of a 12000x12000 RGB image,
-N threads), dedup not at all.
+`libvips-tools` 8.18. PARSEC 3.0 (core and simulation inputs, from the
+`cirosantilli/parsec-benchmark` release 3.0; downloaded on the cloud host
+after the user allowed it, since the guest and host A could not reach
+GitHub's release storage, then copied to the guest; sha256 `cbdc6a41...`
+core, `378b3653...` inputs) was built in the guest with `g++-11` from
+Ubuntu and `gettext`, with three portability changes to the bundled code:
+OpenSSL 0.9.8 uses termios on Linux (glibc has no `termio.h`), its
+`install` target skips the man pages (current `pod2man` rejects them),
+and dedup is compiled with `-fcommon` (GCC 10 and later default to
+`-fno-common`). Inputs `simlarge`: dedup `-c -p -v -t N` on `media.dat`
+(184 MiB; the output decompresses to the input), vips `im_benchmark` on
+`bigben_2662x5500.v` with `IM_CONCURRENCY=N`. One run takes 0.1-1.4 s, so a
+point repeats it for 10 s and reports runs per second. Before that, vips
+was run as Ubuntu's libvips 8.18 (`vips sharpen` + `vips resize` of a
+12000x12000 RGB image, N threads); both are in the table.
 
 Runs: kd off (perf call graphs at 60), two learning passes and kd on on
 kdall43 (m1); native on kdnat23 (mn1; Exim again as mn2 after its spool
 size was fixed: run m1 filled Exim's 4 GiB spool within every point, so
 all its m1 values were the same 34.9 k/s and are void); Exim kd off/on in
-two rounds after 15 learning passes (ex1). One run per point otherwise,
+two rounds after 15 learning passes (ex1); PARSEC as p1 (kdall43: off,
+two learning passes, on) and pn1 (kdnat23), `data/p1-runs.txt`. One run per point otherwise,
 10 s (Exim 4 s). Rates (Metis, vips: runs per second; mergerfs: du runs
 per second; git: files per second):
 
@@ -839,6 +850,8 @@ per second; git: files per second):
 | nginx proxy cache, flat / `levels=1:2` | 8 / 60 | 222 / 204 k (both) | | | 0.99-1.02 | nginx's own shared-memory mutex and the network stack; flat and `levels=1:2` equal |
 | git checkout, flat directory | 8 → 60 | 73 → 41 k | | | 0.91-0.98 | git's workers: scheduler and interrupts; no dominant lock |
 | git checkout, source tree | 8 → 60 | 35 → 49 k | | | 0.90-1.00 | scales |
+| PARSEC dedup | 8 / 16 / 32 / 48 / 60 | 0.77 / 1.11 / 1.32 / 1.18 / 1.02 | 0.78 / 1.13 / 1.33 / 1.19 / 1.11 | 0.79 / 1.13 / 1.31 / 1.19 / 1.14 | 1.03 / 1.02 / 0.99 / 1.01 / 1.11 | the mmap lock taken for writing by `mprotect` (38 % OSQ + 6 % vCPU checks; glibc growing its arenas from `deflateInit` and `FragmentRefine`) and its TLB shootdowns (14 %); kd on delegated 33 k sections at 60, 0 handbacks, on/off 0.99-1.02 |
+| PARSEC vips | 8 / 16 / 32 / 48 / 60 | 2.88 / 5.22 / 8.18 / 7.67 / 9.04 | 2.87 / 5.20 / 8.12 / 7.61 / 9.13 | 2.86 / 5.20 / 8.10 / 7.51 / 9.33 | 1.00 / 1.00 / 0.99 / 0.98 / 1.03 | user-space image operators (interpolation, convolution, colour space); kd on delegated 138 k sections at 60, 0 handbacks, on/off 0.99-1.02 |
 | vips (libvips 8.18) | 8 / 32 / 60 | 0.51 / 0.84 / 0.41 | | | 0.96-1.06 | falls after 32 threads: scheduler and timer work, TLB shootdowns; no delegable lock |
 
 * **Candidates for the macro set:** the three filebench personalities
@@ -855,6 +868,14 @@ per second; git: files per second):
   %, as MWRM and MWUM: long directory sections that work mostly on the
   caller's own new file. Open: either leave such sites plain (a cost
   measure per site) or make their sessions pay.
+* **PARSEC dedup** is the IntervalVM case: its threads serialize on the
+  mmap lock in `mprotect`. The sections are long (VMA split and merge,
+  page table changes, a TLB shootdown to every CPU of the process), so
+  moving them to a combiner cannot gain; what helps is running them in
+  parallel (IntervalVM's range lock). kd's plain rwsem path alone gives
+  1.09x native at 60 (sleeping instead of OSQ spinning), delegation adds
+  nothing. Not a candidate for delegation. **PARSEC vips** is user-space
+  bound and scales to 60 threads; not a candidate either.
 * Not candidates: Metis wc and hist, AFL, PHP-FPM, mergerfs, the nginx
   cache and git checkout are not limited by a kernel lock delegation can
   take (user-space work, fork/exit page work, FUSE round trips, nginx's

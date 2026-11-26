@@ -1,0 +1,43 @@
+    38.47%  [k] osq_lock
+            |          
+             --38.45%--rwsem_down_write_slowpath
+                       down_write_killable
+                       |          
+                        --38.44%--do_mprotect_pkey
+                                  __x64_sys_mprotect
+                                  x64_sys_call
+                                  do_syscall_64
+                                  entry_SYSCALL_64_after_hwframe
+                                  __mprotect
+                                  |          
+                                  |--9.84%--0x7f5fa54b3cad
+                                  |          |          
+                                  |          |--7.46%--deflateInit2_ (inlined)
+                                  |          |          deflateInit_
+                                  |          |          
+                                  |           --2.31%--FragmentRefine
+                                  |                     0x300000002
+                                  |          
+                                  |--9.64%--0x7af0a4eb3cad
+                                  |          |          
+                                  |           --7.68%--deflateInit2_ (inlined)
+                                  |                     deflateInit_
+                                  |          
+                                  |--9.63%--0x71dd200b3cad
+                                  |          |          
+                                  |          |--7.23%--deflateInit2_ (inlined)
+                                  |          |          deflateInit_
+                                  |          |          
+                                  |           --2.34%--FragmentRefine
+                                  |                     0x300000002
+                                  |          
+                                   --9.33%--0x7b70e78b3cad
+                                             |          
+                                             |--7.01%--deflateInit2_ (inlined)
+                                             |          deflateInit_
+                                             |          
+                                              --2.27%--FragmentRefine
+                                                        0x300000002
+     1.45%  [k] rwsem_spin_on_owner
+     0.73%  [k] native_queued_spin_lock_slowpath
+     0.03%  [k] rwsem_down_write_slowpath

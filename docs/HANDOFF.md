@@ -181,8 +181,11 @@ result READMEs it points to are the maintained record.
    nginx proxy cache, git checkout, vips: no delegable lock limit. Guest
    packages added with apt (services disabled): php-fpm 8.5,
    exim4-daemon-light 4.99.1, mergerfs 2.40.2, afl++ 4.33c,
-   golang-1.26-src, libvips-tools 8.18. PARSEC dedup/vips: the download of
-   PARSEC was refused by the session's permission classifier; not run.
+   golang-1.26-src, libvips-tools 8.18, g++-11, gettext. PARSEC 3.0
+   (allowed by the user) is in the guest at `/root/parsec-3.0`, dedup and
+   vips built with GCC 11 (portability changes in section 10 there): dedup
+   on the mmap lock in `mprotect`, 1.11x native at 60 from the plain path,
+   delegation neutral; vips user-space bound. Neither is a candidate.
 
 0000000000. **Baselines (2026-11-26).** TCLock on kernel lock objects: kernel
    `kdtc1` (native locks, `CONFIG_KDLOCK_API`; `kd_api_tc` makes

@@ -1,0 +1,41 @@
+p1 start 7.0.0-38-kdall43 12:10:02 pcpu obj_stock: acquired set on 0 of 64 CPUs: [] memcg_stock: acquired set on 0 of 64 CPUs: [] 
+p1 off parsec-dedup 8 0.7811 complaints 0 | plain 14286 no_spin 49 head_sleep 23 parked 85 rd_behind 230 rd_queue 16 wr_steal 15 
+p1 off parsec-dedup 16 1.1321 complaints 0 | plain 166153 no_spin 156 head_sleep 79 parked 285 rd_behind 632 rd_queue 40 wr_steal 947 
+p1 off parsec-dedup 32 1.3264 complaints 0 | plain 1008881 no_spin 955 abandon 51 head_sleep 527 parked 1619 handoff 17 rd_behind 1626 rd_queue 48 wr_steal 3554 era_start 161 
+p1 off parsec-dedup 48 1.1940 complaints 0 | plain 591479 numa_local 4819 no_spin 5941 abandon 413 head_sleep 14782 parked 23359 handoff 808 rd_behind 1955 rd_queue 54 wr_steal 16437 era_gate 21074 era_claim 1147 era_start 366 
+p1 off parsec-dedup 60 1.1136 complaints 0 | plain 487671 numa_local 27870 no_spin 6960 abandon 356 head_sleep 47864 parked 60108 handoff 3027 rd_behind 2468 rd_queue 99 wr_steal 22002 wr_handoff 1 era_gate 8728 era_claim 396 era_start 174 
+p1 off parsec-vips 8 2.8649 complaints 0 | plain 3658 rd_behind 78 
+p1 off parsec-vips 16 5.2034 complaints 0 | plain 20032 rd_behind 312 
+p1 off parsec-vips 32 8.1160 complaints 0 | plain 185668 no_spin 10 head_sleep 72 parked 82 handoff 1 rd_behind 1157 wr_steal 170 era_start 1 
+p1 off parsec-vips 48 7.6107 complaints 0 | plain 354218 no_spin 6 head_sleep 75 parked 82 rd_behind 1887 rd_queue 2 wr_steal 476 era_gate 4 era_claim 1 era_start 1 
+p1 off parsec-vips 60 9.1297 complaints 0 | plain 702207 numa_local 251 no_spin 215 head_sleep 1121 parked 1380 handoff 11 rd_behind 3691 rd_queue 8 wr_steal 2029 era_gate 1089 era_claim 83 era_start 69 
+p1-learn1 learn parsec-dedup 16 1.1163 complaints 0 | plain 102132 no_spin 167 head_sleep 53 parked 250 mode_enter 2 rd_behind 516 rd_queue 27 wr_steal 578 
+p1-learn1 learn parsec-dedup 60 1.1157 complaints 0 | sessions 959 delegated 503 handback 759 offered 3277 plain 302128 numa_deferred 3515 numa_local 11339 stop_plain 1941 no_spin 4192 abandon 289 head_sleep 22027 parked 28946 handoff 1180 mode_enter 152 hb_miss 759 rd_behind 1455 rd_queue 79 wr_steal 12782 wr_handoff 1 site_retry 2 era_gate 10037 era_claim 481 era_start 174 
+p1-learn1 learn parsec-vips 16 5.1912 complaints 0 | plain 12402 rd_behind 197 
+p1-learn1 learn parsec-vips 60 9.2243 complaints 0 | sessions 1506 delegated 75244 offered 76941 plain 347497 numa_deferred 9440 numa_local 36 stop_plain 663 no_spin 69 head_sleep 320 parked 393 mode_enter 1132 rd_behind 2139 rd_queue 2 wr_steal 814 era_gate 322 era_claim 21 era_start 24 
+p1-learn2 learn parsec-dedup 16 1.1527 complaints 0 | plain 94431 no_spin 150 head_sleep 53 parked 234 mode_enter 4 rd_behind 456 rd_queue 24 wr_steal 1234 
+p1-learn2 learn parsec-dedup 60 1.1473 complaints 0 | sessions 1327 delegated 15697 offered 17561 plain 262923 numa_deferred 6490 numa_local 13288 stop_plain 320 no_spin 4060 abandon 276 head_sleep 22813 parked 29309 handoff 1341 mode_enter 99 rd_behind 1339 rd_queue 60 wr_steal 12290 wr_handoff 1 era_gate 7230 era_claim 336 era_start 134 
+p1-learn2 learn parsec-vips 16 5.1946 complaints 0 | plain 12300 head_sleep 1 parked 1 rd_behind 209 wr_steal 3 
+p1-learn2 learn parsec-vips 60 9.2624 complaints 0 | sessions 1468 delegated 72269 offered 73951 plain 374554 numa_deferred 9548 numa_local 35 stop_plain 700 stop_resched 1 no_spin 68 head_sleep 330 parked 404 handoff 1 mode_enter 2125 rd_behind 2226 rd_queue 1 wr_steal 1157 era_gate 294 era_claim 25 era_start 24 
+p1 on parsec-dedup 8 0.7869 complaints 0 | plain 14506 no_spin 72 head_sleep 34 parked 132 rd_behind 201 rd_queue 31 wr_steal 204 
+p1 on parsec-dedup 16 1.1316 complaints 0 | plain 169661 no_spin 134 head_sleep 45 parked 196 rd_behind 559 rd_queue 14 wr_steal 711 
+p1 on parsec-dedup 32 1.3075 complaints 0 | offered 510 plain 1046175 stop_plain 347 no_spin 1123 abandon 52 head_sleep 610 parked 1887 handoff 14 mode_enter 1 rd_behind 1770 rd_queue 60 wr_steal 3067 era_start 129 
+p1 on parsec-dedup 48 1.1883 complaints 0 | sessions 18 delegated 162 offered 757 plain 589785 numa_deferred 77 numa_local 6738 stop_plain 322 no_spin 5611 abandon 496 head_sleep 16281 parked 24639 handoff 788 mode_enter 45365 rd_behind 1946 rd_queue 53 wr_steal 16759 era_gate 16450 era_claim 854 era_start 291 
+p1 on parsec-dedup 60 1.1393 complaints 0 | sessions 2041 delegated 33373 offered 36470 plain 472933 numa_deferred 11128 numa_local 22631 stop_plain 736 stop_resched 1 no_spin 7208 abandon 575 head_sleep 40794 parked 52659 handoff 2206 mode_enter 32188 rd_behind 2377 rd_queue 97 wr_steal 21688 wr_handoff 1 era_gate 14133 era_claim 665 era_start 242 
+p1 on parsec-vips 8 2.8635 complaints 0 | plain 3484 mode_enter 4 rd_behind 77 
+p1 on parsec-vips 16 5.2034 complaints 0 | plain 19507 mode_enter 117 rd_behind 307 
+p1 on parsec-vips 32 8.1000 complaints 0 | sessions 164 delegated 6051 offered 6309 plain 181809 stop_plain 60 no_spin 8 head_sleep 59 parked 68 mode_enter 940 rd_behind 1167 rd_queue 1 wr_steal 150 era_start 2 
+p1 on parsec-vips 48 7.5135 complaints 0 | sessions 1580 delegated 90138 offered 91969 plain 254287 numa_deferred 6886 stop_plain 699 no_spin 8 head_sleep 92 parked 100 mode_enter 757 rd_behind 1857 wr_steal 158 era_start 2 
+p1 on parsec-vips 60 9.3317 complaints 0 | sessions 2849 delegated 137560 offered 140805 plain 611009 numa_deferred 17581 numa_local 52 stop_plain 1269 no_spin 90 head_sleep 594 parked 736 handoff 4 mode_enter 2073 rd_behind 3662 rd_queue 42 wr_steal 900 era_gate 698 era_claim 48 era_start 41 
+M2ON_DONE p1 daemon left 0 delegation 0 pcpu obj_stock: acquired set on 0 of 64 CPUs: [] memcg_stock: acquired set on 0 of 64 CPUs: []  complaints 0
+pn1 native parsec-dedup 8 0.7670 complaints 0 | 
+pn1 native parsec-dedup 16 1.1087 complaints 0 | 
+pn1 native parsec-dedup 32 1.3156 complaints 0 | 
+pn1 native parsec-dedup 48 1.1777 complaints 0 | 
+pn1 native parsec-dedup 60 1.0233 complaints 0 | 
+pn1 native parsec-vips 8 2.8755 complaints 0 | 
+pn1 native parsec-vips 16 5.2168 complaints 0 | 
+pn1 native parsec-vips 32 8.1762 complaints 0 | 
+pn1 native parsec-vips 48 7.6710 complaints 0 | 
+pn1 native parsec-vips 60 9.0422 complaints 0 | 
+M2_DONE pn1 native 12:17:50 complaints 0

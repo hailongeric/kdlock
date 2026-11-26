@@ -1,0 +1,40 @@
+    19.37%  [k] kd_wait_sleepable
+            |
+            ---kd_down_write_slow_killable
+               kd_down_write_killable
+               |          
+                --19.33%--__x64_sys_mprotect
+                          x64_sys_call
+                          do_syscall_64
+                          entry_SYSCALL_64_after_hwframe
+                          __mprotect
+                          |          
+                          |--4.37%--0x7a9bf3cb3cad
+                          |          |          
+                          |           --2.87%--deflateInit2_ (inlined)
+                          |                     deflateInit_
+                          |          
+                          |--4.20%--0x7b3c3ecb3cad
+                          |          |          
+                          |           --2.79%--deflateInit2_ (inlined)
+                          |                     deflateInit_
+                          |          
+                          |--3.69%--0x7dd2822b3cad
+                          |          |          
+                          |           --2.47%--deflateInit2_ (inlined)
+                          |                     deflateInit_
+                          |          
+                          |--3.69%--0x74e08b6b3cad
+                          |          |          
+                          |           --2.44%--deflateInit2_ (inlined)
+                          |                     deflateInit_
+                          |          
+                           --3.38%--0x74de16eb3cad
+                                     |          
+                                      --2.14%--deflateInit2_ (inlined)
+                                                deflateInit_
+     1.68%  [k] kd_rwsem_spin_for
+     1.38%  [k] kd_q_lock_slow
+     0.57%  [k] kd_mutex_sleep
+     0.16%  [k] kd_rw_era_wait
+     0.03%  [k] kd_q_lock_plain
