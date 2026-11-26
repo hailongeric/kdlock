@@ -25,7 +25,21 @@
 #              RGB image with N threads; runs/s
 #   parsec-dedup parsec-vips  PARSEC 3.0 with its simlarge inputs (built with
 #              GCC 11): dedup -c -p -v -t N, vips im_benchmark with
-#              IM_CONCURRENCY=N; repeated for D seconds, runs/s
+#              IM_CONCURRENCY=N; repeated for D seconds, runs/s; above 60
+#              workers the threads stay on CPUs 0-59
+#   smb-brl    Samba 4.23 (smbd started by hand on a tmpfs share, oplocks and
+#              leases off): N CIFS mounts of it with their own connections
+#              (own smbd each); worker i takes and releases its own 32-byte
+#              range of one shared file (brl.c); lock/unlock pairs per second
+#   smb-lockbench  smbtorture raw.bench-lock: N SMB1 connections pass locks
+#              round a ring of N + 1 bytes of one file; locks/s
+#   dbench-tmpfs dbench-ext4  dbench 4.0 (client.load), N clients, on tmpfs or
+#              on ext4 on an 8 GiB RAM disk (fresh per point); MB/s
+#   rsync-link N independent `rsync -a --omit-dir-times --link-dest=PREV`
+#              jobs copy disjoint sets of small files into one fresh flat
+#              directory; every file is in PREV, so each becomes a link()
+#              into that directory; rounds until D seconds of rsync time;
+#              files/s
 # Lines in /root/m2/runs.txt.
 MODE=${1:?mode}; TAG=${2:?tag}
 O=/root/m2; mkdir -p $O/prof $O/tmp
@@ -353,17 +367,136 @@ parsec1() {	# dedup|vips N: runs per second, repeated for D seconds (PARSEC's si
 	t0=$(date +%s.%N); t1=$t0
 	while awk -v a=$t0 -v b=$t1 -v d=$D 'BEGIN {exit !(b - a < d)}'; do
 		if [ $1 = dedup ]; then
-			taskset -c 0-$(($2 - 1)) $PS3/pkgs/kernels/dedup/inst/amd64-linux.gcc/bin/dedup -c -p -v -t $2 \
+			taskset -c 0-$(( ($2 > 60 ? 60 : $2) - 1 )) $PS3/pkgs/kernels/dedup/inst/amd64-linux.gcc/bin/dedup -c -p -v -t $2 \
 				-i media.dat -o output.dat.ddp > $O/tmp/parsec.out 2>&1 || { echo 0; cd /; return; }
 			rm -f output.dat.ddp
 		else
-			IM_CONCURRENCY=$2 taskset -c 0-$(($2 - 1)) $PS3/pkgs/apps/vips/inst/amd64-linux.gcc/bin/vips \
+			IM_CONCURRENCY=$2 taskset -c 0-$(( ($2 > 60 ? 60 : $2) - 1 )) $PS3/pkgs/apps/vips/inst/amd64-linux.gcc/bin/vips \
 				im_benchmark bigben_2662x5500.v output.v > $O/tmp/parsec.out 2>&1 || { echo 0; cd /; return; }
 			rm -f output.v
 		fi
 		k=$((k + 1)); t1=$(date +%s.%N)
 	done
 	cd /; awk -v a=$t0 -v b=$t1 -v k=$k 'BEGIN {printf "%.4f\n", k / (b - a)}'
+}
+
+# ---- Samba: byte-range locks over SMB ------------------------------------------------
+SM=$O/smb; SH=/srv/m2smb; SMNT=/mnt/m2smb; SMAX=0
+smb_up() {	# smbd on 127.0.0.1:445, state and share on tmpfs, guest access, no oplocks or leases
+	smb_down
+	tmpmount $SM 1G; tmpmount $SH 2G; chmod 1777 $SH
+	mkdir -p $SM/lock $SM/state $SM/cache $SM/private $SM/pid $SM/log $SM/ncalrpc
+	cat > $SM/smb.conf <<SMBCONF
+[global]
+	server role = standalone server
+	interfaces = lo
+	bind interfaces only = yes
+	smb ports = 445
+	disable netbios = yes
+	server min protocol = NT1
+	map to guest = Bad User
+	guest account = nobody
+	lock directory = $SM/lock
+	state directory = $SM/state
+	cache directory = $SM/cache
+	private dir = $SM/private
+	pid directory = $SM/pid
+	ncalrpc dir = $SM/ncalrpc
+	log file = $SM/log/%m.log
+	log level = 0
+	load printers = no
+	printing = bsd
+	printcap name = /dev/null
+	disable spoolss = yes
+	smb2 leases = no
+	kernel oplocks = no
+[bench]
+	path = $SH
+	guest ok = yes
+	guest only = yes
+	read only = no
+	force user = root
+	oplocks = no
+	level2 oplocks = no
+SMBCONF
+	smbd -D -s $SM/smb.conf || return 1
+	local i; for i in $(seq 30); do ss -ltn | grep -q '127.0.0.1:445 ' && return 0; sleep 1; done
+	return 1
+}
+smb_mount() {	# N: mounts 0..N-1, each with its own connection (nosharesock)
+	local i
+	mkdir -p $SMNT
+	for i in $(seq $SMAX $(($1 - 1))); do
+		mkdir -p $SMNT/$i
+		mount -t cifs //127.0.0.1/bench $SMNT/$i -o guest,vers=3.1.1,nosharesock,cache=none,nolease,actimeo=0 || return 1
+	done
+	[ $1 -gt $SMAX ] && SMAX=$1; return 0
+}
+smb_down() {
+	local m p
+	for m in $SMNT/*; do mountpoint -q $m && { umount $m 2>/dev/null || umount -l $m; }; done
+	SMAX=0
+	for p in $SM/pid/*.pid; do [ -s $p ] && kill $(cat $p) 2>/dev/null; done
+	for p in $(seq 30); do pgrep -x smbd > /dev/null || break; sleep 1; done
+	pgrep -x smbd > /dev/null && pkill -9 -x smbd
+	tmpclean $SH; tmpclean $SM
+}
+smbbrl1() {	# N: worker i on mount i, its own range of one file
+	local i
+	rm -f $O/tmp/brl.*
+	for i in $(seq 0 $(($1 - 1))); do $O/brl $SMNT/$i/brl.dat $i $D > $O/tmp/brl.$i & done
+	wait
+	awk '{n += $1; if ($2 > t) t = $2} END {if (NR == '$1' && t > 0) printf "%.0f\n", n / t; else print 0}' $O/tmp/brl.*
+}
+smblb1() {	# N: smbtorture raw.bench-lock with N connections
+	timeout $((D + 60)) smbtorture //127.0.0.1/bench -U% --option=torture:nprocs=$1 --option=torture:timelimit=$D \
+		--option='client min protocol=NT1' --option='client max protocol=NT1' raw.bench-lock > $O/tmp/lb.out 2>&1
+	grep -q '^success: bench-lock' $O/tmp/lb.out || { echo 0; return; }
+	awk -v d=$D '/^\[[0-9]+\] [0-9]+ ops$/ {n += $2} END {printf "%.0f\n", n / d}' $O/tmp/lb.out
+}
+
+# ---- dbench -----------------------------------------------------------------------
+DB=$O/dbfs
+db_fs() {	# tmpfs|ext4: a fresh file system at $DB
+	cd /; tmpclean $DB; lsmod | grep -q "^brd" && rmmod brd
+	if [ $1 = tmpfs ]; then tmpmount $DB 12G 4194304
+	else modprobe brd rd_nr=1 rd_size=$((8 << 20)) && mkfs.ext4 -q -F /dev/ram0 && mkdir -p $DB && mount /dev/ram0 $DB
+	fi
+}
+db_down() { cd /; tmpclean $DB; lsmod | grep -q "^brd" && rmmod brd; true; }
+dbench1() {	# N
+	timeout $((D + 180)) $B/dbench/dbench -B fileio -c $B/dbench/loadfiles/client.load -D $DB -t $D $1 2>&1 | \
+		awk '/^Throughput/ {print $2}'
+}
+
+# ---- rsync incremental snapshots ---------------------------------------------------
+RS=$O/rs; RK=${RS_K:-4000}
+rs_prep() {	# 60 source directories of RK files (512 bytes), and PREV holding all of them (hard links)
+	tmpmount $RS 12G 8388608
+	python3 -I - $RS $RK <<'PY' || return 1
+import os, sys
+r, k = sys.argv[1], int(sys.argv[2]); b = b"x" * 512
+for j in range(60):
+    d = f"{r}/src/{j}"; os.makedirs(d)
+    for i in range(k):
+        with open(f"{d}/f{j:02d}_{i:05d}", "wb") as f:
+            f.write(b)
+PY
+	mkdir $RS/prev; local j; for j in $(seq 0 59); do cp -al $RS/src/$j/. $RS/prev/ || return 1; done
+}
+rsync1() {	# N: rounds of N jobs into one fresh flat directory, until D seconds of rsync time
+	local n=$1 r=0 t=0 t0 t1 j
+	while awk -v t=$t -v d=$D 'BEGIN {exit !(t < d)}'; do
+		r=$((r + 1)); mkdir $RS/d$r
+		t0=$(date +%s.%N)
+		for j in $(seq 0 $((n - 1))); do rsync -a --omit-dir-times --link-dest=$RS/prev $RS/src/$j/ $RS/d$r/ & done
+		wait
+		t1=$(date +%s.%N)
+		t=$(awk -v t=$t -v a=$t0 -v b=$t1 'BEGIN {print t + b - a}')
+		[ $r = 1 ] && echo "round 1: $(ls -f $RS/d1 | wc -l) entries, links of one: $(stat -c %h $RS/d1/f00_00000)"
+		rm -rf $RS/d$r
+	done
+	awk -v t=$t -v f=$((n * RK * r)) 'BEGIN {printf "%.0f\n", f / t}'
 }
 
 # ---- git parallel checkout ---------------------------------------------------------
@@ -410,6 +543,21 @@ for a in $APPS; do
 	vips) vips_prep || { echo "$TAG $MODE vips setup failed" >> $O/runs.txt; continue; }
 	      for n in $W; do point vips $n vips1 $n; done; tmpclean $VI;;
 	gitco-flat|gitco-tree) git_prep; for n in $W; do point $a $n git1 ${a#gitco-} $n; done;;
+	smb-brl|smb-lockbench)
+	      [ -x $O/brl ] || gcc -O2 -o $O/brl $X/brl.c || { echo "$TAG $MODE brl build failed" >> $O/runs.txt; continue; }
+	      smb_up || { echo "$TAG $MODE smb setup failed" >> $O/runs.txt; smb_down; continue; }
+	      for n in $W; do
+		if [ $a = smb-brl ]; then
+			smb_mount $n || { echo "$TAG $MODE smb mount failed" >> $O/runs.txt; break; }
+			point $a $n smbbrl1 $n
+		else
+			point $a $n smblb1 $n
+		fi
+	      done; smb_down;;
+	dbench-tmpfs|dbench-ext4) for n in $W; do db_fs ${a#dbench-} || { echo "$TAG $MODE dbench fs failed" >> $O/runs.txt; break; }
+		point $a $n dbench1 $n; done; db_down;;
+	rsync-link) [ -d $RS/prev ] || rs_prep || { echo "$TAG $MODE rsync setup failed" >> $O/runs.txt; continue; }
+	      for n in $W; do point $a $n rsync1 $n; done;;
 	esac
 done
 echo "M2_DONE $TAG $MODE $(date +%T) complaints $(cx)" >> $O/runs.txt

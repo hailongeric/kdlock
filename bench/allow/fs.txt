@@ -1,0 +1,11 @@
+# Lock users added for the file-system candidates of
+# bench/results/kdclaude/analysis-20261125-60cpu (section 11), to be measured
+# there; each stays only if its case gains and the checks stay clean.
+# dir->i_rwsem taken for writing by link(); filename_create() is inlined
+# into it (rsync --link-dest snapshots into one directory)
+filename_linkat
+# jbd2 (dbench on ext4): j_state_lock read in start_this_handle, the commit
+# wait in jbd2_log_wait_commit, j_checkpoint_mutex in add_transaction_credits
+start_this_handle
+jbd2_log_wait_commit
+add_transaction_credits
