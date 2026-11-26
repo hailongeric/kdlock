@@ -171,6 +171,24 @@ sections, as for any kdlock object. Readers run locally. Sections that copy
 to or from user memory hand back at the copy (the `f_pos_lock` section is a
 whole `read()`), so those objects stay in the plain path.
 
+**TCLock as a third choice (comparisons only, kdtc1).** With
+`kd_api_tc` bit 1 (core parameter), new switchable *spinlock* objects that
+`kd_api` leaves native use the original TCLock spinlock instead
+(`include/kdlock/kd_sw_spin.h`, `kernel/kd_sw.c`). TCLock works on the
+native lock word, so a TCLock object is the native member, entered with
+preemption off; its lock and unlock are the functions a module registers
+with `kd_tc_spin_register()`: `bench/tcglue/kd_tc_glue.ko`, which
+registers `komb_spin_lock`/`komb_spin_unlock` of the unchanged
+`tclock_backend` spin module and pins itself (and that module). The port
+supports task context with interrupts and softirqs enabled only: the
+`_bh`/`_irq`/`_irqsave` forms of a TCLock object stop the kernel
+(`BUG_ON`); `files_struct.file_lock` and `file_lock_context.flc_lock` have
+no such user. TCLock's mutex and rwsem ports need every task that takes
+the lock registered first (fixed-affinity benchmark workers), so they
+cannot serve kernel objects such as the mmap lock without changing them;
+only spinlock objects have the TCLock choice. Driver and results:
+`bench/results/kdclaude/analysis-20261125-60cpu/` (`tc_ab.sh`).
+
 ## 4. Replacing the lock API (not done)
 
 Rules (from `kd_linux_map.h`):
