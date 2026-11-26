@@ -575,3 +575,152 @@ So our LevelDB workloads are the papers' workloads; the gains in those
 papers come from replacing LevelDB's user-space mutex (TCLocks) or from
 splitting the address-space lock by range (IntervalVM), neither of which a
 kernel lock replacement does.
+
+## 9. More baselines: TCLock on kernel lock objects, ShflLock in nano (2026-11-26)
+
+The user asked (2026-11-26) for more baselines: TCLock wherever the
+critical sections measured before can run under it without changing code,
+taken from the micro benchmarks where kd gained; whether to add CNA or
+ShflLock to nano was left to us. Benchmark classes used from here on:
+
+| class | what | locks |
+|---|---|---|
+| **nano** | `kd_bench`, our own module: lists of 2-8 nodes, TCLock's rcuht table | the module's own lock objects |
+| **micro** | will-it-scale and lkp tests | kernel lock objects reached by system calls |
+| **macro** | the applications analysed in sections 2-8: SQLite, Apache, LevelDB, FxMark | kernel lock objects reached by the applications |
+
+### 9.1 How TCLock reaches kernel lock objects (kdtc1)
+
+kdtc1 is a native-lock kernel in which a few lock fields are switchable
+per object (`CONFIG_KDLOCK_API`, KERNEL_INTEGRATION 4b): with the new core
+parameter `kd_api_tc`, a `spinlock_t` object initialised while it is set
+uses the original TCLock spinlock (tclock_backend's `komb_spin_lock` /
+`komb_spin_unlock`, unchanged, NUMA order on), registered by
+`bench/tcglue`; `kd_api` gives kd, neither gives native. Each benchmark
+process takes its backend when its objects are created, so Native, kd and
+TCLock alternate at every point of one boot (`tc_ab.sh`). The objects:
+`files_struct.file_lock` (will-it-scale lock1, lock2, dup1, open1, open2,
+threads of one process) and `file_lock_context.flc_lock` (lock2: one file;
+SQLite: the database file). No critical section changes.
+
+**Where TCLock cannot be used without changing code**, found in this order:
+
+1. **A section that sleeps.** `alloc_fd()` grows the file table inside the
+   `file_lock` section (`expand_files()` drops the lock, allocates, takes it
+   again). Run by TCLock's combiner on the waiter's stack, the allocation
+   path checks a stack canary that is not the combiner's: kernel panic,
+   "stack-protector: Kernel stack is corrupted in: expand_files" (dup1 at
+   32 threads, run t1; lock1 at 48, run t2). Avoided for the comparison by
+   starting every will-it-scale process, for all three backends, with a
+   file table that is already large enough (one descriptor at 300 in the
+   launching shell), so no table grows under contention.
+2. **A waiter that must give up its CPU.** TCLock's spin wait (the rcuht
+   version this port keeps) calls `schedule()` when another task is
+   runnable on its CPU; that switch happens on TCLock's per-CPU shadow
+   stack: kernel panic, "stack-protector ... in __schedule" (open2 at 60
+   threads, run t3). TCLock is therefore measured up to 32 threads (`TC_MAX_N`),
+   where every case completed.
+3. **The rwsem and mutex ports need every task registered.** TCLock's
+   rwsem and mutex keep per-task state that the port replaced by explicit
+   registration of fixed-affinity benchmark workers; arbitrary kernel
+   tasks (page faults, mmap, rename) cannot use them. So no TCLock for the
+   mmap lock (will-it-scale mmap1, mmap2, brk1, page faults; LevelDB;
+   Apache), directory rwsems and the rename mutex (FxMark MRDM, MWRM,
+   MWUM), the futex hash bucket (its section reads `current`) or the UDP
+   reader queue (taken with softirqs off, which the port does not support).
+
+### 9.2 Micro and macro: Native / kd / TCLock in one boot (kdtc1, run t4, `data/t4.txt`)
+
+10 s per point, one run per point, order rotated per point; kd with one
+daemon (allow lists api grid) after two learning passes. Rates in
+operations (SQLite: queries) per second:
+
+| case | N | Native | kd | TCLock | kd/Native | TCLock/Native | kd: delegated per point |
+|---|---|---|---|---|---|---|---|
+| lock1 | 8 | 9.92 M | 9.88 M | 14.4 M | 1.00 | **1.45** | 0 |
+| lock1 | 16 | 8.81 M | 9.96 M | 10.3 M | 1.13 | 1.16 | 78 M |
+| lock1 | 32 | 10.2 M | 9.34 M | 10.4 M | 0.92 | 1.02 | 73 M |
+| lock1 | 48 | 6.51 M | 9.54 M | (crashes) | **1.46** | - | 76 M |
+| lock1 | 60 | 5.75 M | 9.17 M | (crashes) | **1.59** | - | 73 M |
+| lock2 | 8-60 | 2.28-3.69 M | 2.29-3.68 M | 3.52-4.00 M (8-32) | 0.97-1.03 | 0.99-1.11 | 0-761 |
+| dup1 | 8 | 1.79 M | 2.01 M | 2.04 M | 1.12 | 1.14 | 54 M |
+| dup1 | 16 | 1.86 M | 2.01 M | 2.31 M | 1.08 | 1.24 | 63 M |
+| dup1 | 32 | 1.84 M | 2.16 M | 2.23 M | 1.17 | 1.22 | 68 M |
+| dup1 | 48 | 1.00 M | 2.13 M | (crashes) | **2.13** | - | 68 M |
+| dup1 | 60 | 1.04 M | 2.18 M | (crashes) | **2.10** | - | 70 M |
+| open1 | 16 / 32 | 1.84 / 1.83 M | 2.18 / 2.19 M | 2.15 / 2.12 M | 1.18 / 1.19 | 1.17 / 1.16 | 68-69 M |
+| open1 | 48 / 60 | 1.08 / 1.05 M | 2.29 / 2.20 M | (crashes) | **2.11 / 2.10** | - | 71-73 M |
+| open2 | 16 / 32 | 1.80 / 1.78 M | 2.20 / 2.28 M | 2.19 / 2.19 M | 1.22 / 1.28 | 1.21 / 1.23 | 69-73 M |
+| open2 | 48 / 60 | 1.12 / 1.05 M | 2.30 / 2.20 M | (crashes) | **2.05 / 2.09** | - | 71-74 M |
+| SQLite | 8 | 446 k | 460 k | 473 k | 1.03 | 1.06 | 0 |
+| SQLite | 16 | 343 k | 341 k | 581 k | 0.99 | **1.69** | 0 |
+| SQLite | 32 | 251 k | 249 k | 624 k | 0.99 | **2.49** | 558 (561 handed back) |
+| SQLite | 48 / 60 | 141 / 122 k | 145 / 121 k | (crashes) | 1.03 / 1.00 | - | 0 |
+
+kd: 0 handbacks, `hb_region` 0 and `done_in_region` 0 in every
+file_lock point; no kernel complaint in t4.
+
+* **The file table lock (lock1, dup1, open1, open2).** At 16-32 threads,
+  on one socket, kd and TCLock are level (1.08-1.28 over native, TCLock
+  1.16-1.24); at 8 threads TCLock is ahead on lock1 (1.45; kd does not
+  delegate there, the entry rule waits for 6 waiters). At 48-60 threads,
+  across the sockets, kd is 1.46-2.13x native, where TCLock cannot run.
+* **SQLite: TCLock is ahead at 16-32** (1.69x and 2.49x native). kd on
+  kdtc1 does not delegate it: on this kernel the section's insertion into
+  the per-CPU global lock list (`locks_insert_global_locks()`, inside
+  `locks_insert_lock_ctx()`) takes a *native* per-CPU spinlock, which the
+  translator's per-CPU region analysis cannot bound ("region too long"),
+  so every delegated section is handed back there and the site is switched
+  off. On kdall42, where that lock is a kd lock, the same sections delegate
+  with 0 handbacks: 408 k / 345 k / 353 k / 423 k queries/s at 16 / 32 /
+  48 / 60 (h1, another kernel and boot), i.e. about 1.2x / 1.4x / 2.5x /
+  3.5x the native rates above. TCLock's 581 k / 624 k at 16 / 32 is
+  higher than kd's there; section 9.4 looks at why.
+* lock2 (threads of one process locking one file) is limited by neither
+  lock: about 1.0 for all three.
+
+### 9.3 Nano with four backends: Native, kd, TCLock, ShflLock (kdtc1, `nano4.sh` n4, `data/n4.jsonl`)
+
+ShflLock was added, CNA was not: ShflLock's spinlock (AQS) is in the
+TCLock tree this repository already carries (`tclock_backend/aqs.c`, the
+reader gate of TCLock's rwsem), so it runs as a fourth backend of the
+spinlock profiles without new third-party code (`bench/kd_bench.c`
+`KDB_SHFL`); CNA is an unmerged series of Linux patches against the native
+queued spinlock and would have to be ported. Both are NUMA-aware queue
+locks without delegation; one of them shows the class. One round, every
+data oracle passed. Mops/s, and the least over the most operations of one
+worker (fairness):
+
+| profile | N | Native | kd | TCLock | ShflLock | kd/TCLock | kd/ShflLock | fairness: kd / TCLock / ShflLock |
+|---|---|---|---|---|---|---|---|---|
+| spin, list of 8 | 4 | 1.47 | 1.61 | 2.17 | 4.79 | 0.74 | 0.34 | 1.00 / 0.96 / **0.31** |
+| | 8 | 1.59 | 4.88 | 3.45 | 1.56 | 1.42 | 3.13 | 0.96 / 0.99 / 1.00 |
+| | 16 | 1.63 | 9.56 | 3.33 | 1.52 | 2.87 | 6.29 | 0.99 / 0.99 / 1.00 |
+| | 32 | 1.54 | 8.25 | 3.41 | 1.50 | 2.42 | 5.50 | 0.98 / 0.99 / 1.00 |
+| | 48 | 1.03 | 10.18 | 3.39 | 5.78 | 3.00 | 1.76 | 0.49 / 0.50 / **0.01** |
+| | 60 | 1.04 | 10.00 | 3.36 | 7.80 | 2.98 | 1.28 | 0.86 / 0.85 / **0.00** |
+| spin, list of 2 | 8 | 5.00 | 6.30 | 3.66 | 4.38 | 1.72 | 1.44 | 0.95 / 0.98 / 1.00 |
+| | 32 | 5.09 | 6.64 | 3.71 | 4.11 | 1.79 | 1.62 | 0.99 / 0.99 / 1.00 |
+| | 60 | 3.20 | 9.97 | 3.59 | 6.58 | 2.78 | 1.51 | 0.86 / 0.84 / **0.23** |
+| spin, rcuht | 8 | 3.10 | 6.03 | 4.19 | 3.21 | 1.44 | 1.88 | |
+| | 32 | 2.76 | 7.14 | 3.83 | 2.57 | 1.87 | 2.78 | |
+| | 60 | 1.68 | 5.91 | 2.82 | 3.43 | 2.10 | 1.72 | |
+
+(lists of 4 and the other counts in `data/n4.jsonl`.)
+
+* On one socket (up to 32 workers) ShflLock moves the data like the
+  native lock and runs at its rate (0.81-1.09 of native); kd is 1.4-6.3x
+  ShflLock there.
+* Across the sockets ShflLock reaches 2-7.5x native, but by starving
+  workers: at 48-60 workers the least served worker gets 0-27 % of the
+  most served one's operations (0.00 on the 8-node list at 60: some
+  workers made no progress at all in 2 s). Its queue keeps the lock on one
+  socket (and lets the releasing CPU take it again), which keeps the data
+  in that socket's caches. kd stays 1.3-1.9x ahead of it while serving
+  every worker (0.86 at 60; 0.49 at 48, where 16 workers of the second
+  socket wait behind NUMA-ordered sessions of the first, as TCLock's 0.50
+  does).
+* At 4 workers ShflLock is fast on the 8-node list (4.79) for the same
+  reason (fairness 0.31); kd does not delegate below 8 workers and runs the
+  native algorithm, where TCLock also leads (section 5).
+* TCLock against kd as before (sections 1, 5): kd 1.3-3.0x from 8 workers.

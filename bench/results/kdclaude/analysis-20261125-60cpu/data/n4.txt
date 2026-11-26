@@ -1,0 +1,3 @@
+n4 start 7.0.0-38-kdtc1 06:41:18
+grid exit 0
+N4_DONE 06:47:34 complaints 0 daemon left 0
