@@ -22,8 +22,10 @@
 #              directory: one directory of many small files, then a whole
 #              source tree; files/s
 #   vips       libvips 8.18 (Ubuntu package): sharpen and resize of a 12000x12000
-#              RGB image with N threads; runs/s (PARSEC's vips and dedup need a
-#              download that the session's permission classifier refused)
+#              RGB image with N threads; runs/s
+#   parsec-dedup parsec-vips  PARSEC 3.0 with its simlarge inputs (built with
+#              GCC 11): dedup -c -p -v -t N, vips im_benchmark with
+#              IM_CONCURRENCY=N; repeated for D seconds, runs/s
 # Lines in /root/m2/runs.txt.
 MODE=${1:?mode}; TAG=${2:?tag}
 O=/root/m2; mkdir -p $O/prof $O/tmp
@@ -338,6 +340,32 @@ vips1() {	# N threads: runs per second of sharpen + resize of a 12000x12000 RGB 
 	awk -v a=$t0 -v b=$t1 'BEGIN {printf "%.4f\n", 1 / (b - a)}'
 }
 
+# ---- PARSEC 3.0 dedup and vips, simlarge inputs (downloaded with the user's permission) ----
+PS3=/root/parsec-3.0; PW=$O/parsec
+parsec_prep() {
+	tmpmount $PW 3G
+	tar xf $PS3/pkgs/kernels/dedup/inputs/input_simlarge.tar -C $PW &&	# media.dat
+	tar xf $PS3/pkgs/apps/vips/inputs/input_simlarge.tar -C $PW		# bigben_2662x5500.v
+}
+parsec1() {	# dedup|vips N: runs per second, repeated for D seconds (PARSEC's simlarge.runconf arguments)
+	local t0 t1 k=0
+	cd $PW
+	t0=$(date +%s.%N); t1=$t0
+	while awk -v a=$t0 -v b=$t1 -v d=$D 'BEGIN {exit !(b - a < d)}'; do
+		if [ $1 = dedup ]; then
+			taskset -c 0-$(($2 - 1)) $PS3/pkgs/kernels/dedup/inst/amd64-linux.gcc/bin/dedup -c -p -v -t $2 \
+				-i media.dat -o output.dat.ddp > $O/tmp/parsec.out 2>&1 || { echo 0; cd /; return; }
+			rm -f output.dat.ddp
+		else
+			IM_CONCURRENCY=$2 taskset -c 0-$(($2 - 1)) $PS3/pkgs/apps/vips/inst/amd64-linux.gcc/bin/vips \
+				im_benchmark bigben_2662x5500.v output.v > $O/tmp/parsec.out 2>&1 || { echo 0; cd /; return; }
+			rm -f output.v
+		fi
+		k=$((k + 1)); t1=$(date +%s.%N)
+	done
+	cd /; awk -v a=$t0 -v b=$t1 -v k=$k 'BEGIN {printf "%.4f\n", k / (b - a)}'
+}
+
 # ---- git parallel checkout ---------------------------------------------------------
 GT=/root/m2git
 git_prep() {
@@ -377,6 +405,8 @@ for a in $APPS; do
 	mergerfs-default) [ -d $MF/b1 ] || mfs_prep; for n in $W; do point $a $n mfs1 defaults $n; done; tmpclean $MF;;
 	ngxcache-flat) for n in $W; do point $a $n ngc1 flat $n; done;;
 	ngxcache-l12) for n in $W; do point $a $n ngc1 l12 $n; done;;
+	parsec-dedup|parsec-vips) [ -s $PW/media.dat ] || parsec_prep || { echo "$TAG $MODE parsec setup failed" >> $O/runs.txt; continue; }
+	      for n in $W; do point $a $n parsec1 ${a#parsec-} $n; done;;
 	vips) vips_prep || { echo "$TAG $MODE vips setup failed" >> $O/runs.txt; continue; }
 	      for n in $W; do point vips $n vips1 $n; done; tmpclean $VI;;
 	gitco-flat|gitco-tree) git_prep; for n in $W; do point $a $n git1 ${a#gitco-} $n; done;;
