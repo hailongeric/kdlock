@@ -41,7 +41,10 @@ backend() {	# native | kd | tclock: for the objects created from now on
 run1() {	# CASE N SECONDS -> rate
 	case $1 in
 	sqlite) sq_prep; sq_run $2 $3;;
-	*) (cd $A/tclocks/will-it-scale && timeout 120 setarch linux64 -R ./build/${1}_threads -t $2 -s $3 -n 32 2>&1 | grep "^average:" | cut -d: -f2);;
+	# The benchmark process starts with a file table for 320 descriptors
+	# (descriptor 300 open in the shell that forks it), for every backend:
+	# its threads never grow the table under contention (see tc_ok).
+	*) (exec 300< /dev/null; cd $A/tclocks/will-it-scale && timeout 120 setarch linux64 -R ./build/${1}_threads -t $2 -s $3 -n 32 2>&1 | grep "^average:" | cut -d: -f2);;
 	esac
 }
 CASES=${TC_CASES:-"lock1 lock2 dup1 open1 open2 sqlite"}
@@ -49,8 +52,11 @@ CASES=${TC_CASES:-"lock1 lock2 dup1 open1 open2 sqlite"}
 # inside the file_lock section (expand_files() drops the lock, allocates,
 # takes it again), which under TCLock panicked the guest (stack-protector
 # in expand_files, dup1 at 32 threads, run t1). The table grows past 64
-# descriptors, so dup1, open1 and open2 run TCLock only up to 16 threads.
-tc_ok() { case $1 in dup1|open1|open2) [ $2 -le 16 ];; *) true;; esac; }
+# descriptors (lock1 at 48 threads panicked the same way in run t2). Since
+# run t3 every will-it-scale process starts with a table that is large
+# enough (run1), so TCLock runs at every point; TC_LIMIT=1 restores the
+# limit of 16 threads for dup1, open1 and open2.
+tc_ok() { [ "${TC_LIMIT:-0}" = 1 ] || return 0; case $1 in dup1|open1|open2) [ $2 -le 16 ];; *) true;; esac; }
 point() {	# LABEL BACKEND CASE N SECONDS
 	backend $2
 	snap $O/s0; local c0=$(cx)
@@ -60,7 +66,7 @@ point() {	# LABEL BACKEND CASE N SECONDS
 	echo "$T $1 $2 $3 $4 ${r:-0} complaints $(( $(cx) - c0 )) | $(diffst $O/s0 $O/s1)" >> $O/$T.txt
 }
 # smoke test of TCLock on each case first (8 workers, 3 s)
-[ "${TC_SMOKE:-1}" = 1 ] && for c in $CASES; do point smoke tclock $c 8 3; done
+[ "${TC_SMOKE:-1}" = 1 ] && for c in $CASES; do point smoke tclock $c ${TC_SMOKE_N:-8} 3; done
 for a in api grid; do cat $S/bench/allow/$a.txt; done > /root/allow_tc.txt
 rm -f /root/kds_tc.json
 (cd $S/jit || exit 1; setsid nohup /root/kdvenv/bin/python -u kd_daemon.py --state /root/kds_tc.json \
