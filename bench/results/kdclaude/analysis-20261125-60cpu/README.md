@@ -859,4 +859,5 @@ per second; git: files per second):
   cache and git checkout are not limited by a kernel lock delegation can
   take (user-space work, fork/exit page work, FUSE round trips, nginx's
   own locks, the scheduler); vips falls with threads for scheduler and TLB
-  work. kd on is 0.86-1.09 of kd off on all of them.
+  work. kd on is 0.85-1.19 of kd off on them (single runs; the
+  extremes are mergerfs and git, which delegate next to nothing).
