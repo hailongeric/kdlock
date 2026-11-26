@@ -1,0 +1,27 @@
+    55.53%  [k] osq_lock
+            |          
+             --55.48%--rwsem_down_write_slowpath
+                       down_write
+                       |          
+                       |--36.90%--path_openat
+                       |          do_file_open
+                       |          do_sys_openat2
+                       |          __x64_sys_openat
+                       |          x64_sys_call
+                       |          do_syscall_64
+                       |          entry_SYSCALL_64_after_hwframe
+                       |          0x76838f4a03a6
+                       |          open64
+                       |          
+                        --18.57%--__start_renaming
+                                  filename_renameat2
+                                  __x64_sys_rename
+                                  x64_sys_call
+                                  do_syscall_64
+                                  entry_SYSCALL_64_after_hwframe
+                                  rename
+                                  0x59e10104292d
+                                  0x59e100fee5b2
+     1.62%  [k] rwsem_spin_on_owner
+     0.75%  [k] native_queued_spin_lock_slowpath
+     0.07%  [k] rwsem_down_write_slowpath

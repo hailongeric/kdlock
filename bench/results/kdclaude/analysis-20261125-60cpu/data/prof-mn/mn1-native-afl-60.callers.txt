@@ -1,0 +1,10 @@
+     5.91%  [k] native_queued_spin_lock_slowpath
+            |          
+             --2.78%--_raw_spin_lock_irqsave
+     0.95%  [k] osq_lock
+     0.28%  [k] queued_write_lock_slowpath
+     0.18%  [k] queued_read_lock_slowpath
+     0.17%  [k] mutex_spin_on_owner
+     0.13%  [k] rwsem_down_write_slowpath
+     0.05%  [k] __mutex_lock.constprop.0
+     0.05%  [k] rwsem_spin_on_owner

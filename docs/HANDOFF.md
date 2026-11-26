@@ -174,7 +174,15 @@ result READMEs it points to are the maintained record.
    `kd_deleg_sticky` 1, commit 05e03769): SQLite readers 1.39 / 1.73 / 1.33
    at 16 / 32 / 48 processes over kdall42's rule, lock1 1.07-1.14, nano
    short sections unchanged or better; `analysis-20261125-60cpu` 9.5.
-   Macro candidates from the user's list: `macro2.sh` there.
+   Macro candidates from the user's list (section 10 there): filebench
+   webserver/varmail/webproxy 1.17-1.57x native at 32-60 threads, Exim
+   1.12-1.30x (from kd's plain rwsem path; delegation of its spool
+   directory sections costs 9-11 %); Metis wc/hist, AFL, PHP-FPM, mergerfs,
+   nginx proxy cache, git checkout, vips: no delegable lock limit. Guest
+   packages added with apt (services disabled): php-fpm 8.5,
+   exim4-daemon-light 4.99.1, mergerfs 2.40.2, afl++ 4.33c,
+   golang-1.26-src, libvips-tools 8.18. PARSEC dedup/vips: the download of
+   PARSEC was refused by the session's permission classifier; not run.
 
 0000000000. **Baselines (2026-11-26).** TCLock on kernel lock objects: kernel
    `kdtc1` (native locks, `CONFIG_KDLOCK_API`; `kd_api_tc` makes

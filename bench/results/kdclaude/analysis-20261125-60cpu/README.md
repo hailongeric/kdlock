@@ -793,3 +793,70 @@ spin 1.04-1.28, mutex 1.00-1.02). Handbacks 0-1 except mmap1 and MWRM (as
 before), `done_in_region` 0, per-CPU lock bytes 0 of 64 after the run, no
 kernel complaint. The futex wait point at 60 (0.96) is within the spread
 of single runs (its two rounds: 3.36 / 3.50 M against 3.56 / 3.60 M).
+
+## 10. Macro candidates from the user's list (2026-11-26, `macro2.sh`, `macro2_on.sh`, `exim_ab.sh`)
+
+The user's list: the filebench personalities webserver, varmail and
+webproxy; Exim, AFL and Metis wc (ShflLock paper); Metis histogram (CST,
+ATC '17); PARSEC dedup and vips (IntervalVM); PHP-FPM with OPcache and
+`pm=static`; Exim enqueueing 1 KiB messages from SMTP clients on
+persistent connections; mergerfs metadata scans (several `du` over
+disjoint hot directories, `cache.attr=0` and the defaults); an nginx
+reverse-proxy cache fill (distinct cacheable GETs, flat cache directory
+and `levels=1:2`, `use_temp_path=off`); git checkout with
+`checkout.workers=N` of a directory of many small files (Go's
+`test/fixedbugs`, 2049 files in one directory) and of a whole source tree
+(Linux 7.0, about 90 k files).
+
+Packages added with apt in the guest at the user's permission, services
+disabled as before: `php-fpm` 8.5, `exim4-daemon-light` 4.99.1, `mergerfs`
+2.40.2, `afl++` 4.33c, `golang-1.26-src` (for `test/fixedbugs`),
+`libvips-tools` 8.18. **PARSEC dedup and vips were not run:** their
+inputs (and PARSEC's sources) need a download from GitHub, which the
+session's permission classifier refused; vips was run instead as Ubuntu's
+libvips 8.18 (`vips sharpen` + `vips resize` of a 12000x12000 RGB image,
+N threads), dedup not at all.
+
+Runs: kd off (perf call graphs at 60), two learning passes and kd on on
+kdall43 (m1); native on kdnat23 (mn1; Exim again as mn2 after its spool
+size was fixed: run m1 filled Exim's 4 GiB spool within every point, so
+all its m1 values were the same 34.9 k/s and are void); Exim kd off/on in
+two rounds after 15 learning passes (ex1). One run per point otherwise,
+10 s (Exim 4 s). Rates (Metis, vips: runs per second; mergerfs: du runs
+per second; git: files per second):
+
+| application | N | native | kd off | kd on | on/native | what limits it natively at 60 (`data/prof-mn/`) |
+|---|---|---|---|---|---|---|
+| filebench webserver | 32 / 48 / 60 | 661 / 670 / 613 k | 669 / 666 / 611 k | 890 / 938 / 955 k | **1.35 / 1.40 / 1.56** | futex hash bucket (87 % spinning); delegated 21-24 M sections, 0 handbacks |
+| filebench varmail | 32 / 48 / 60 | 657 / 635 / 597 k | 647 / 643 / 590 k | 772 / 848 / 752 k | **1.17 / 1.34 / 1.26** | the same |
+| filebench webproxy | 32 / 48 / 60 | 577 / 567 / 509 k | 580 / 571 / 518 k | 701 / 814 / 802 k | **1.22 / 1.44 / 1.57** | the same |
+| **Exim enqueue** | 8 / 16 / 32 / 48 / 60 | 42 / 77 / 98 / 74 / 67 k | 42 / 77 / 102 / 90 / 98 k | 42 / 78 / 92 / 83 / 87 k | 1.00 / 1.01 / 0.94 / **1.12 / 1.30** | the spool directory's rwsem: 55 % OSQ + 9 % vCPU checks, from `open(O_CREAT)` (37 %) and `rename` (19 %) |
+| Metis wc | 8-60 | 1.5-2.9 | | | 0.95-0.98 | user-space map/reduce; no kernel lock |
+| Metis hist (2 GB) | 8-60 | 5.4-10.9 | | | 0.73-1.03 | the same; at 48 kd off and on 0.73-0.76 of native (one run) |
+| AFL | 8 / 32 / 60 | 56 / 158 / 115 k | | | 1.00 / 1.01 / 0.97 | fork and exit of the target: page cache and unmap work (48 %), spinlocks 6 % |
+| PHP-FPM + OPcache | 8 / 60 | 55 / 238 k | | | 1.00 / 1.00 | scales; no lock |
+| mergerfs, `cache.attr=0` / defaults | 8 → 60 | 27 → 23 / 118 → 48 | | | 0.86-1.07 | FUSE request queue (`fiq->lock`): 82 % spinning natively, but kd off is as fast while idle, so the FUSE daemon's round trips set the rate |
+| nginx proxy cache, flat / `levels=1:2` | 8 / 60 | 222 / 204 k (both) | | | 0.99-1.02 | nginx's own shared-memory mutex and the network stack; flat and `levels=1:2` equal |
+| git checkout, flat directory | 8 → 60 | 73 → 41 k | | | 0.91-0.98 | git's workers: scheduler and interrupts; no dominant lock |
+| git checkout, source tree | 8 → 60 | 35 → 49 k | | | 0.90-1.00 | scales |
+| vips (libvips 8.18) | 8 / 32 / 60 | 0.51 / 0.84 / 0.41 | | | 0.96-1.06 | falls after 32 threads: scheduler and timer work, TLB shootdowns; no delegable lock |
+
+* **Candidates for the macro set:** the three filebench personalities
+  (delegation of the futex hash bucket: 1.17-1.57x native at 32-60
+  threads, 0 handbacks) and **Exim** (1.12-1.30x native at 48-60, but from
+  kd's plain rwsem path: kd off is 1.22-1.46x native there, delegation
+  costs 9-11 %). Together with SQLite (3.2-3.5x) and Apache (1.24x) that
+  gives six applications with a gain.
+* **Exim's delegation**: its open and rename sections in the spool
+  directory first missed for two learning passes (images of 71-77 k
+  instructions, misses in uid/gid mapping, security hooks, timestamps,
+  the directory's maple tree) and were switched off; after 15 passes they
+  delegate (100-117 k sections per point, 24-29 handbacks) but lose 9-11
+  %, as MWRM and MWUM: long directory sections that work mostly on the
+  caller's own new file. Open: either leave such sites plain (a cost
+  measure per site) or make their sessions pay.
+* Not candidates: Metis wc and hist, AFL, PHP-FPM, mergerfs, the nginx
+  cache and git checkout are not limited by a kernel lock delegation can
+  take (user-space work, fork/exit page work, FUSE round trips, nginx's
+  own locks, the scheduler); vips falls with threads for scheduler and TLB
+  work. kd on is 0.86-1.09 of kd off on all of them.

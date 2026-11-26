@@ -1,0 +1,62 @@
+    84.22%  [k] native_queued_spin_lock_slowpath
+            |          
+             --82.27%--_raw_spin_lock
+                       |          
+                       |--36.79%--fuse_dev_do_read
+                       |          fuse_dev_read
+                       |          vfs_read
+                       |          ksys_read
+                       |          __x64_sys_read
+                       |          x64_sys_call
+                       |          do_syscall_64
+                       |          entry_SYSCALL_64_after_hwframe
+                       |          0x7402f1eac7c2
+                       |          read
+                       |          
+                       |--15.68%--fuse_dev_queue_req
+                       |          |          
+                       |           --14.32%--__fuse_simple_request
+                       |                     |          
+                       |                     |--9.68%--fuse_dentry_revalidate
+                       |                     |          lookup_fast
+                       |                     |          |          
+                       |                     |           --9.68%--path_lookupat
+                       |                     |                     filename_lookup
+                       |                     |                     vfs_statx
+                       |                     |                     |          
+                       |                     |                      --9.68%--vfs_fstatat
+                       |                     |                                __do_sys_newfstatat
+                       |                     |                                __x64_sys_newfstatat
+                       |                     |          
+                       |                      --2.95%--fuse_readdir_uncached
+                       |                                fuse_readdir
+                       |                                iterate_dir
+                       |                                __x64_sys_getdents64
+                       |                                x64_sys_call
+                       |                                do_syscall_64
+                       |                                entry_SYSCALL_64_after_hwframe
+                       |                                getdents64
+                       |          
+                       |--14.82%--fuse_simple_background
+                       |          fuse_file_put
+                       |          fuse_file_release
+                       |          fuse_release_common
+                       |          fuse_dir_release
+                       |          __fput
+                       |          fput_close_sync
+                       |          __x64_sys_close
+                       |          x64_sys_call
+                       |          do_syscall_64
+                       |          
+                        --14.47%--fuse_request_end
+                                  fuse_dev_do_write
+                                  fuse_dev_write
+                                  do_iter_readv_writev
+                                  vfs_writev
+                                  do_writev
+                                  __x64_sys_writev
+                                  x64_sys_call
+                                  do_syscall_64
+                                  entry_SYSCALL_64_after_hwframe
+     0.02%  [k] rwsem_spin_on_owner
+     0.01%  [k] osq_lock

@@ -1,0 +1,28 @@
+    86.88%  [k] native_queued_spin_lock_slowpath
+            |          
+             --86.78%--_raw_spin_lock
+                       |          
+                       |--47.10%--futex_q_lock
+                       |          futex_wait_setup
+                       |          __futex_wait
+                       |          futex_wait
+                       |          do_futex
+                       |          __x64_sys_futex
+                       |          x64_sys_call
+                       |          do_syscall_64
+                       |          entry_SYSCALL_64_after_hwframe
+                       |          0x7ffff7ca08e0
+                       |          
+                        --39.64%--futex_wake
+                                  do_futex
+                                  __x64_sys_futex
+                                  x64_sys_call
+                                  do_syscall_64
+                                  entry_SYSCALL_64_after_hwframe
+                                  0x7ffff7ca0947
+                                  ipc_mutex_unlock
+                                  |          
+                                   --12.60%--fileset_entry_compare
+                                             0x7fffef60c1f8
+     0.05%  [k] rwsem_spin_on_owner
+     0.01%  [k] osq_lock
