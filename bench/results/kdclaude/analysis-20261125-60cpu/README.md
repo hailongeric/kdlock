@@ -373,6 +373,9 @@ complaint (`data/nr1.jsonl`). Mops/s, kd as the mean of its two runs:
 | `clattr.sh` | sampling the miss events by function: not usable in the VM (section 6.1) |
 | `post_sweep.sh`, `data/post_sweep.txt` | one worker, 0/64/256 rounds between operations (section 7) |
 | `ldb_wait.sh`, `data/ldb-w1.txt`, `data/ldb-w2.txt` | LevelDB: thread states and system calls per lookup (section 8) |
+| `tc_ab.sh`, `tc_table.py`, `data/t1-crashed.txt`, `data/t4.txt` | kdtc1: Native / kd / TCLock on file_lock and flc_lock (section 9) |
+| `nano4.sh`, `data/n4.jsonl`, `data/n4.txt` | kdtc1: nano spinlock profiles with Native, kd, TCLock, ShflLock (9.3) |
+| `enter_ab.sh`, `data/en1.txt`, `adapt_ab.sh`, `data/ad1.txt` | kdall42: entry depth and mode policy A/Bs (9.4) |
 
 ## 6. Cache lines per handover: kd, TCLock, Native (kdnat23, `pmuall.sh`, `pmutest.sh`, `data/pmu2.txt`)
 
@@ -724,3 +727,38 @@ worker (fairness):
   reason (fairness 0.31); kd does not delegate below 8 workers and runs the
   native algorithm, where TCLock also leads (section 5).
 * TCLock against kd as before (sections 1, 5): kd 1.3-3.0x from 8 workers.
+
+### 9.4 Why TCLock was ahead on SQLite at 16-32: kd's mode policy (kdall42, `enter_ab.sh` en1, `adapt_ab.sh` ad1)
+
+At 16-32 processes kd delegated only 0.9-1.6 of the 4 file-lock
+acquisitions per query; the lock left delegation mode 50-88 k times per
+11-s point, and in plain mode every handover moves the file's lock list
+(one line per reader process) to the next CPU. TCLock combines whenever a
+waiter has a successor. Two in-boot A/Bs on kdall42, two rounds each
+(ratios of the means to kdall42's defaults):
+
+| setting | SQLite 8 | 16 | 32 | 48 | 60 | lock1 8 | 16 | 32 |
+|---|---|---|---|---|---|---|---|---|
+| default (adaptive: enter at depth 6, 3 samples; quick re-entry) | 481 k | 402 k | 343 k | 366 k | 426 k | 10.2 M | 14.4 M | 18.5 M |
+| entry depth 3 or 2, 1 or 3 samples (en1) | 0.95-0.98 | 0.99-1.00 | 0.97-1.01 | 0.94-1.03 | 0.99-1.04 | 0.96-0.97 | 1.00-1.01 | 1.01-1.03 |
+| leave delegation only on an empty queue (`kd_deleg_exit` 1) | 0.98 | 0.99 | 0.98 | 1.07 | 1.03 | 0.97 | 1.11 | 1.02 |
+| **always delegation mode (`kd_adapt` 0)** | 0.97 | **1.41** | **1.80** | **1.28** | 1.05 | **1.59** | **1.13** | 1.06 |
+
+With `kd_adapt` 0, SQLite: 565 k / 616 k queries/s at 16 / 32 (TCLock on
+kdtc1: 581 k / 624 k, another kernel and boot), 469 k / 448 k at 48 / 60
+where TCLock cannot run; sections delegated per point 19-24 M against
+3.7-6.1 M; 0-3 handbacks, `hb_region` 0, `done_in_region` 0, per-CPU lock
+bytes 0. lock1: 16.2 / 16.3 / 19.7 M at 8 / 16 / 32 (TCLock 14.4 / 10.3 /
+10.4 M on kdtc1).
+
+So the gap was not the delegation mechanism but when kd delegates: the
+entry depth does not matter, because a spinlock loses its mode whenever
+its queue drains and gets it back only through the queue heads' samples,
+one per 128 contended acquisitions of a CPU. `kd_adapt` 0 is not a
+general answer: it keeps every lock with an image in delegation mode, and
+the adaptive mode exists because a short section at low contention loses
+by delegating (spin with one line at 4 workers: 0.67 of native, LOCKS.md).
+The direction this points to is a lock that stays in delegation mode while
+it is hot (sampled every acquisition instead of every 128th once it has
+delegated), so that SQLite-like locks behave as with `kd_adapt` 0 and
+locks that never got hot stay plain. Not implemented yet.

@@ -170,6 +170,21 @@ result READMEs it points to are the maintained record.
 
 ## 4. What is next, in order
 
+0000000000. **Baselines (2026-11-26).** TCLock on kernel lock objects: kernel
+   `kdtc1` (native locks, `CONFIG_KDLOCK_API`; `kd_api_tc` makes
+   `files_struct.file_lock` and `file_lock_context.flc_lock` use the
+   original TCLock spinlock through `bench/tcglue`). TCLock panics the
+   guest when a section sleeps (`expand_files`) and when a waiter's CPU has
+   another task (`__schedule` on its shared per-CPU stack), so it is
+   measured only up to 32 threads; its rwsem/mutex ports cannot serve
+   kernel objects. ShflLock's spinlock is a fourth nano backend
+   (`shfllock`). Results and the classes nano/micro/macro:
+   `bench/results/kdclaude/analysis-20261125-60cpu/` section 9. **Open,
+   next:** kd's adaptive mode leaves SQLite-like locks in plain mode too
+   often; `kd_adapt=0` gives SQLite +41-80 % at 16-32 processes (level with
+   TCLock) and lock1 +59 % at 8, but is not a general setting (section
+   9.4): keep a hot lock in delegation mode instead.
+
 000000000. **kdall42 (2026-11-25): quick re-entry into delegation**
    (`kd_deleg_rehot`, commit 22282c80): a spinlock loses its mode whenever
    its queue drains; a lock that delegated within 10 ms now re-enters on its
