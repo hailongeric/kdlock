@@ -21,11 +21,14 @@
 #   gitco-flat gitco-tree  git checkout with checkout.workers=N into an empty
 #              directory: one directory of many small files, then a whole
 #              source tree; files/s
+#   vips       libvips 8.18 (Ubuntu package): sharpen and resize of a 12000x12000
+#              RGB image with N threads; runs/s (PARSEC's vips and dedup need a
+#              download that the session's permission classifier refused)
 # Lines in /root/m2/runs.txt.
 MODE=${1:?mode}; TAG=${2:?tag}
 O=/root/m2; mkdir -p $O/prof $O/tmp
 W=${MW:-"8 16 32 48 60"}; PN=${MP:-60}; D=${M2_S:-10}
-APPS=${M2_APPS:-"fb-webserver fb-varmail fb-webproxy metis-wc metis-hist exim afl phpfpm mergerfs-attr0 mergerfs-default ngxcache-flat ngxcache-l12 gitco-flat gitco-tree"}
+APPS=${M2_APPS:-"fb-webserver fb-varmail fb-webproxy metis-wc metis-hist exim afl phpfpm mergerfs-attr0 mergerfs-default ngxcache-flat ngxcache-l12 gitco-flat gitco-tree vips"}
 S=/root/host_fs/kdlock/bench; X=$S/results/kdclaude/analysis-20261125-60cpu; A=/root/appbench; B=/root/lkpbench
 ST=/sys/kernel/debug/kdlock_stats
 SYMS=native_queued_spin_lock_slowpath,osq_lock,rwsem_down_write_slowpath,rwsem_down_read_slowpath,__mutex_lock.constprop.0,rwsem_optimistic_spin,mutex_spin_on_owner,rwsem_spin_on_owner,queued_write_lock_slowpath,queued_read_lock_slowpath,kd_q_lock_slow,kd_q_lock_plain,kd_wait_sleepable,kd_wait_spin,kd_rwsem_spin_for,kd_mutex_sleep,kd_rw_era_wait
@@ -99,7 +102,8 @@ PY
 }
 
 # ---- Exim -------------------------------------------------------------------------
-EXS=$O/eximspool
+# Exim's AppArmor profile allows its spool and log only under these paths.
+EXS=/var/spool/exim4/bench
 exim_up() {
 	tmpmount $EXS 4G 2m
 	mkdir -p $EXS/input $EXS/msglog $EXS/db; chown -R Debian-exim:Debian-exim $EXS
@@ -107,12 +111,13 @@ exim_up() {
 primary_hostname = bench.local
 qualify_domain = bench.local
 spool_directory = $EXS
-log_file_path = $EXS/%slog
+log_file_path = /var/log/exim4/bench_%slog
 log_selector = -all
 daemon_smtp_ports = 2525
 local_interfaces = 127.0.0.1
 queue_only = true
 smtp_accept_max = 4096
+smtp_accept_max_per_connection = 0
 smtp_accept_queue_per_connection = 0
 smtp_connect_backlog = 1024
 host_lookup =
@@ -140,12 +145,20 @@ n, secs = int(sys.argv[1]), float(sys.argv[2])
 body = ("Subject: bench\r\n\r\n" + "x" * 1000 + "\r\n").encode()
 def work(i, q, start, stop):
     os.sched_setaffinity(0, {i % os.cpu_count()})
-    s = smtplib.SMTP("127.0.0.1", 2525, timeout=30); s.ehlo("c%d" % i)
-    k = 0
+    def conn():
+        c = smtplib.SMTP("127.0.0.1", 2525, timeout=30); c.ehlo("c%d" % i); return c
+    s = conn(); k = 0
     while time.time() < start: time.sleep(0.001)
     while time.time() < stop:
-        s.sendmail("a%d@bench.local" % i, ["b@bench.local"], body); k += 1
-    s.quit(); q.put(k)
+        try:
+            s.sendmail("a%d@bench.local" % i, ["b@bench.local"], body); k += 1
+        except (smtplib.SMTPException, OSError):
+            try: s.close()
+            except Exception: pass
+            s = conn()
+    try: s.quit()
+    except Exception: pass
+    q.put(k)
 mp.set_start_method("fork")
 q = mp.Queue(); start = time.time() + 2; stop = start + secs
 ps = [mp.Process(target=work, args=(i, q, start, stop)) for i in range(n)]
@@ -196,7 +209,7 @@ afl1() {	# N: executions per second of N instances over D s
 }
 
 # ---- PHP-FPM + OPcache behind nginx ----------------------------------------------
-PH=$O/php
+PH=/srv/m2php	# readable by www-data (php-fpm workers, nginx workers)
 php1() {	# N children
 	local v=$(ls /etc/php | sort -V | tail -1)
 	mkdir -p $PH/www $PH/run
@@ -226,6 +239,7 @@ php_admin_value[opcache.enable] = 1
 php_admin_value[opcache.validate_timestamps] = 0
 FPM
 	cat > $PH/nginx.conf <<NGX
+user www-data;
 worker_processes 8;
 pid $PH/run/nginx.pid;
 error_log $PH/run/nginx.err;
@@ -235,9 +249,10 @@ http { access_log off;
 		location ~ \.php\$ { include /etc/nginx/fastcgi_params; fastcgi_param SCRIPT_FILENAME \$document_root\$fastcgi_script_name; fastcgi_pass unix:$PH/run/fpm.sock; } } }
 NGX
 	php-fpm$v -y $PH/fpm.conf -c /etc/php/$v/fpm/php.ini > $PH/run/fpm.out 2>&1 &
-	sleep 2; chmod 755 $PH $PH/www
+	sleep 2; chmod 755 $PH $PH/www; chmod 644 $PH/www/api.php
 	nginx -c $PH/nginx.conf -p $PH/run || { echo 0; pkill -f "php-fpm: master"; return; }
 	sleep 1
+	[ "$(curl -s -o $O/tmp/php.body -w "%{http_code}" http://127.0.0.1:8083/api.php)" = 200 ] || { echo 0; nginx -c $PH/nginx.conf -p $PH/run -s quit > /dev/null 2>&1; kill $(cat $PH/run/fpm.pid) 2>/dev/null; sleep 2; return; }
 	/root/appbench/wrk/wrk -t8 -c256 -d3s http://127.0.0.1:8083/api.php > /dev/null 2>&1	# warm OPcache
 	/root/appbench/wrk/wrk -t8 -c256 -d${D}s http://127.0.0.1:8083/api.php 2>&1 | sed -n 's/^Requests\/sec: *//p'
 	nginx -c $PH/nginx.conf -p $PH/run -s quit > /dev/null 2>&1; sleep 1; pkill -x nginx
@@ -304,6 +319,23 @@ LUA
 	tmpclean $NC
 }
 
+# ---- vips (Ubuntu's libvips-tools; PARSEC's vips needs a download that was not allowed) ----
+VI=$O/vips
+vips_prep() {
+	tmpmount $VI 4G
+	vips gaussnoise $VI/g.v 12000 12000 --mean 128 --sigma 40 && vips cast $VI/g.v $VI/u.v uchar &&
+		vips bandjoin "$VI/u.v $VI/u.v $VI/u.v" $VI/j.v && vips copy $VI/j.v $VI/in.v --interpretation srgb &&
+		rm -f $VI/g.v $VI/u.v $VI/j.v
+}
+vips1() {	# N threads: runs per second of sharpen + resize of a 12000x12000 RGB image
+	local t0 t1
+	t0=$(date +%s.%N)
+	VIPS_CONCURRENCY=$1 taskset -c 0-$(($1 - 1)) vips sharpen $VI/in.v $VI/s.v && rm -f $VI/s.v &&
+	VIPS_CONCURRENCY=$1 taskset -c 0-$(($1 - 1)) vips resize $VI/in.v $VI/r.v 0.9 && rm -f $VI/r.v || { echo 0; return; }
+	t1=$(date +%s.%N)
+	awk -v a=$t0 -v b=$t1 'BEGIN {printf "%.4f\n", 1 / (b - a)}'
+}
+
 # ---- git parallel checkout ---------------------------------------------------------
 GT=/root/m2git
 git_prep() {
@@ -333,14 +365,18 @@ for a in $APPS; do
 	case $a in
 	fb-*) for n in $W; do point $a $n fb1 ${a#fb-} $n; done;;
 	metis-wc|metis-hist) metis_prep; for n in $W; do point $a $n metis1 ${a#metis-} $n; done;;
-	exim) exim_up || { echo "$TAG $MODE exim setup failed" >> $O/runs.txt; exim_down; continue; }
-	      for n in $W; do point exim $n exim1 $n; done; exim_down;;
+	exim) for n in $W; do	# a fresh spool for every point
+		exim_up || { echo "$TAG $MODE exim setup failed" >> $O/runs.txt; exim_down; break; }
+		point exim $n exim1 $n; exim_down
+	      done;;
 	afl) [ -x $AF/target ] || afl_prep; for n in $W; do point afl $n afl1 $n; done;;
 	phpfpm) for n in $W; do point phpfpm $n php1 $n; done;;
 	mergerfs-attr0) mfs_prep; for n in $W; do point $a $n mfs1 cache.attr=0 $n; done;;
 	mergerfs-default) [ -d $MF/b1 ] || mfs_prep; for n in $W; do point $a $n mfs1 defaults $n; done; tmpclean $MF;;
 	ngxcache-flat) for n in $W; do point $a $n ngc1 flat $n; done;;
 	ngxcache-l12) for n in $W; do point $a $n ngc1 l12 $n; done;;
+	vips) vips_prep || { echo "$TAG $MODE vips setup failed" >> $O/runs.txt; continue; }
+	      for n in $W; do point vips $n vips1 $n; done; tmpclean $VI;;
 	gitco-flat|gitco-tree) git_prep; for n in $W; do point $a $n git1 ${a#gitco-} $n; done;;
 	esac
 done
