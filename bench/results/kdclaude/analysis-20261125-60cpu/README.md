@@ -762,3 +762,34 @@ The direction this points to is a lock that stays in delegation mode while
 it is hot (sampled every acquisition instead of every 128th once it has
 delegated), so that SQLite-like locks behave as with `kd_adapt` 0 and
 locks that never got hot stay plain. Not implemented yet.
+
+### 9.5 kdall43: hot locks stay hot (`sticky_ab.sh` sb1)
+
+The user's direction (2026-11-26): make it harder for a hot lock to turn
+cold. kdall43 = kdall42 + `kd_deleg_cool` (64 shallow samples in a row
+before a hot lock is cold again; 3 before) + `kd_deleg_sticky` (while a
+spinlock or mutex is hot, every contended queue head enters delegation
+mode when one waiter is behind it, without the 1-in-128 sampling, and a
+session keeps the mode when the queue gets short). A lock still needs 3
+deep samples (6 waiters) in a row to become hot. In-boot A/B, "new"
+against kdall42's rule ("old": sticky 0, cool 3), two rounds in
+alternating order (`data/sb1.txt`), ratio of the means:
+
+| case | 4 | 8 | 16 | 32 | 48 | 60 |
+|---|---|---|---|---|---|---|
+| SQLite readers | | 1.05 | **1.39** (555 k) | **1.73** (594 k) | **1.33** (466 k) | 1.04 (450 k) |
+| lock1 | | 1.13 | 1.14 | 1.07 | | 1.02 |
+| dup1 / mmap1 | | | 1.03 / 0.99 | | | 0.99 / 1.01 |
+| UDP shared / futex wait | | | 1.02 / 1.01 | | | 1.00 / 0.96 |
+| FxMark MWRM | | | | 1.08 | | 1.04 |
+| nano spin, 1 line, post 64 | 1.05 | 1.04 | 1.28 | | | |
+| nano mutex, 1 line, post 256 | 1.00 | 1.02 | 1.00 | | | |
+
+SQLite now delegates 17-22 M sections per point at 16-32 (old: 3.4-6.4 M)
+and reaches TCLock's rates on kdtc1 (581 k / 624 k at 16 / 32, another
+kernel: 0.95-0.96 of them); at 48-60, where TCLock cannot run, it stays
+ahead of the old rule. Short sections at 4-16 workers do not lose (nano
+spin 1.04-1.28, mutex 1.00-1.02). Handbacks 0-1 except mmap1 and MWRM (as
+before), `done_in_region` 0, per-CPU lock bytes 0 of 64 after the run, no
+kernel complaint. The futex wait point at 60 (0.96) is within the spread
+of single runs (its two rounds: 3.36 / 3.50 M against 3.56 / 3.60 M).

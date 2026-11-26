@@ -170,6 +170,12 @@ result READMEs it points to are the maintained record.
 
 ## 4. What is next, in order
 
+00000000000. **kdall43 (2026-11-26): hot locks stay hot** (`kd_deleg_cool` 64,
+   `kd_deleg_sticky` 1, commit 05e03769): SQLite readers 1.39 / 1.73 / 1.33
+   at 16 / 32 / 48 processes over kdall42's rule, lock1 1.07-1.14, nano
+   short sections unchanged or better; `analysis-20261125-60cpu` 9.5.
+   Macro candidates from the user's list: `macro2.sh` there.
+
 0000000000. **Baselines (2026-11-26).** TCLock on kernel lock objects: kernel
    `kdtc1` (native locks, `CONFIG_KDLOCK_API`; `kd_api_tc` makes
    `files_struct.file_lock` and `file_lock_context.flc_lock` use the
