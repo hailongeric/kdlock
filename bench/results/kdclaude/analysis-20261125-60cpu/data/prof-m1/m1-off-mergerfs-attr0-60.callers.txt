@@ -1,0 +1,2 @@
+     1.01%  [k] kd_q_lock_slow
+     0.45%  [k] kd_q_lock_plain

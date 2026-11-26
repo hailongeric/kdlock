@@ -105,7 +105,9 @@ PY
 # Exim's AppArmor profile allows its spool and log only under these paths.
 EXS=/var/spool/exim4/bench
 exim_up() {
-	tmpmount $EXS 4G 2m
+	# 8 GiB and 4 s per point (EXIM_S): a message takes about 12 KiB of spool
+	# and 75 k messages/s fill 4 GiB within 5 s (run m1 measured only that).
+	tmpmount $EXS 8G 4m; rm -f /var/log/exim4/bench_*log
 	mkdir -p $EXS/input $EXS/msglog $EXS/db; chown -R Debian-exim:Debian-exim $EXS
 	cat > /etc/exim4/bench.conf <<EXC
 primary_hostname = bench.local
@@ -138,8 +140,8 @@ EXC
 	return 1
 }
 exim_down() { pkill -x exim4; for i in $(seq 30); do pgrep -x exim4 > /dev/null || break; sleep 1; done; pkill -9 -x exim4; tmpclean $EXS; }
-exim1() {	# N: messages per second over D s, N clients with persistent connections
-	python3 - $1 $D <<'PY'
+exim1() {	# N: messages per second over EXIM_S s, N clients with persistent connections
+	python3 - $1 ${EXIM_S:-4} <<'PY'
 import multiprocessing as mp, os, smtplib, sys, time
 n, secs = int(sys.argv[1]), float(sys.argv[2])
 body = ("Subject: bench\r\n\r\n" + "x" * 1000 + "\r\n").encode()

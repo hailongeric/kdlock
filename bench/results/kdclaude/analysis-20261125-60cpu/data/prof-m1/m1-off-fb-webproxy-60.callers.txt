@@ -1,0 +1,31 @@
+    87.67%  [k] kd_q_lock_slow
+            |          
+             --87.66%--kd_spin_lock
+                       |          
+                       |--48.87%--futex_wait_setup
+                       |          __futex_wait
+                       |          futex_wait
+                       |          do_futex
+                       |          __x64_sys_futex
+                       |          x64_sys_call
+                       |          do_syscall_64
+                       |          entry_SYSCALL_64_after_hwframe
+                       |          0x7ffff7ca08e0
+                       |          |          
+                       |           --48.86%--ipc_mutex_lock
+                       |          
+                        --38.77%--do_futex
+                                  __x64_sys_futex
+                                  x64_sys_call
+                                  do_syscall_64
+                                  entry_SYSCALL_64_after_hwframe
+                                  0x7ffff7ca0947
+                                  |          
+                                   --38.77%--ipc_mutex_unlock
+                                             |          
+                                              --12.88%--fileset_entry_compare
+                                                        |          
+                                                         --2.27%--0x7fffef550398
+     0.05%  [k] kd_q_lock_plain
+     0.02%  [k] kd_rwsem_spin_for
+     0.01%  [k] kd_wait_sleepable

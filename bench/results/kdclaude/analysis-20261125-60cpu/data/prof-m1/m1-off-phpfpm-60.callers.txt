@@ -1,0 +1,16 @@
+     4.08%  [k] kd_q_lock_slow
+            |          
+             --3.99%--kd_spin_lock
+                       |          
+                        --3.93%--fcntl_setlk
+                                  do_fcntl
+                                  __x64_sys_fcntl
+                                  x64_sys_call
+                                  do_syscall_64
+                                  entry_SYSCALL_64_after_hwframe
+                                  0x7f6eef528d37
+                                  fcntl64
+                                  |          
+                                   --2.13%--0x5c9266e83a5a
+                                             zend_post_deactivate_modules
+     0.07%  [k] kd_q_lock_plain

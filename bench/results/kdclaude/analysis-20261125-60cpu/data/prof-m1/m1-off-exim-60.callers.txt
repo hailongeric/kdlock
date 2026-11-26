@@ -1,0 +1,58 @@
+    39.07%  [k] kd_rw_era_wait
+            |
+            ---kd_down_write_slow
+               kd_down_write
+               |          
+               |--31.77%--do_file_open
+               |          do_sys_openat2
+               |          __x64_sys_openat
+               |          x64_sys_call
+               |          do_syscall_64
+               |          entry_SYSCALL_64_after_hwframe
+               |          0x7f4939aa03a6
+               |          open64
+               |          |          
+               |          |--21.74%--0x5b9e1bf73483
+               |          |          
+               |           --10.03%--0x5b9e1bf9308a
+               |          
+                --7.31%--filename_renameat2
+                          __x64_sys_rename
+                          x64_sys_call
+                          do_syscall_64
+                          entry_SYSCALL_64_after_hwframe
+                          rename
+                          0x5b9e1bf7392d
+                          0x5b9e1bf1f5b2
+                          0x5b9e1bf07067
+    25.92%  [k] kd_wait_sleepable
+            |
+            ---kd_down_write_slow
+               kd_down_write
+               |          
+               |--17.19%--do_file_open
+               |          do_sys_openat2
+               |          __x64_sys_openat
+               |          x64_sys_call
+               |          do_syscall_64
+               |          entry_SYSCALL_64_after_hwframe
+               |          0x7f4939aa03a6
+               |          open64
+               |          |          
+               |          |--8.64%--0x5b9e1bf9308a
+               |          |          
+               |           --8.52%--0x5b9e1bf73483
+               |          
+                --8.71%--filename_renameat2
+                          __x64_sys_rename
+                          x64_sys_call
+                          do_syscall_64
+                          entry_SYSCALL_64_after_hwframe
+                          rename
+                          0x5b9e1bf7392d
+                          0x5b9e1bf1f5b2
+                          0x5b9e1bf07067
+     1.61%  [k] kd_rwsem_spin_for
+     0.12%  [k] kd_q_lock_slow
+     0.04%  [k] kd_q_lock_plain
+     0.00%  [k] kd_mutex_sleep

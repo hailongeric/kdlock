@@ -1,0 +1,212 @@
+m1 start 7.0.0-38-kdall43 09:46:41 pcpu obj_stock: acquired set on 0 of 64 CPUs: [] memcg_stock: acquired set on 0 of 64 CPUs: [] 
+m1 off fb-webserver 8 679353.187 complaints 0 | plain 2449184 numa_local 23 no_spin 732 head_sleep 411 parked 1151 rd_behind 4 wr_steal 289 wr_handoff 2 
+m1 off fb-webserver 16 661284.784 complaints 0 | plain 14861210 numa_local 1 no_spin 62 head_sleep 40 parked 102 rd_behind 9 rd_queue 1 wr_steal 40 
+m1 off fb-webserver 32 668907.791 complaints 0 | plain 15668603 numa_local 4 no_spin 481 head_sleep 101 parked 589 handoff 1 rd_behind 35 wr_steal 98 
+m1 off fb-webserver 48 665972.912 complaints 0 | plain 15761141 numa_local 9 no_spin 42 head_sleep 73 parked 115 rd_behind 38 wr_steal 60 
+m1 off fb-webserver 60 611323.040 complaints 0 | plain 14038490 numa_local 20 no_spin 292 head_sleep 436 parked 728 rd_behind 43 wr_steal 492 
+m1 off fb-varmail 8 662157.322 complaints 0 | plain 1631154 numa_local 5 head_sleep 40 parked 40 rd_behind 2 wr_steal 19 
+m1 off fb-varmail 16 675164.419 complaints 0 | plain 13768429 numa_local 11 no_spin 5 head_sleep 40 parked 45 rd_behind 10 rd_queue 2 wr_steal 34 
+m1 off fb-varmail 32 647287.702 complaints 0 | plain 14933199 head_sleep 1 parked 1 rd_behind 20 
+m1 off fb-varmail 48 643197.188 complaints 0 | plain 15299759 numa_local 11 head_sleep 15 parked 15 rd_behind 38 wr_steal 16 
+m1 off fb-varmail 60 589822.842 complaints 0 | plain 13116450 numa_local 25 no_spin 24 head_sleep 253 parked 282 handoff 2 rd_behind 53 wr_steal 151 era_start 2 
+m1 off fb-webproxy 8 593772.785 complaints 0 | plain 2942473 rd_behind 3 
+m1 off fb-webproxy 16 579837.458 complaints 0 | plain 15154857 rd_behind 12 
+m1 off fb-webproxy 32 580017.396 complaints 0 | plain 15366237 no_spin 2 head_sleep 3 parked 5 rd_behind 22 wr_steal 1 
+m1 off fb-webproxy 48 570828.457 complaints 0 | plain 15661713 numa_local 1 head_sleep 4 parked 4 rd_behind 39 wr_steal 1 
+m1 off fb-webproxy 60 518026.470 complaints 0 | plain 13332055 numa_local 4 head_sleep 23 parked 24 rd_behind 52 wr_steal 10 
+m1 off metis-wc 8 1.4878 complaints 0 | plain 316 parked 2 rd_behind 588 rd_queue 4 
+m1 off metis-wc 16 2.5004 complaints 0 | plain 745 no_spin 1 head_sleep 12 parked 64 rd_behind 1888 rd_queue 54 wr_steal 2 era_start 3 
+m1 off metis-wc 32 2.8596 complaints 0 | plain 1584 no_spin 3 head_sleep 4 parked 87 rd_behind 7757 rd_queue 87 wr_steal 7 era_start 2 
+m1 off metis-wc 48 2.0964 complaints 0 | plain 3397 numa_local 11 no_spin 2 head_sleep 46 parked 498 rd_behind 18452 rd_queue 487 wr_steal 9 
+m1 off metis-wc 60 1.4892 complaints 0 | plain 4417 numa_local 9 no_spin 9 head_sleep 53 parked 484 handoff 1 rd_behind 25656 rd_queue 451 wr_steal 19 
+m1 off metis-hist 8 6.1043 complaints 0 | plain 75 rd_behind 26 
+m1 off metis-hist 16 10.8060 complaints 0 | plain 677 rd_behind 227 
+m1 off metis-hist 32 10.4198 complaints 0 | plain 1135 rd_behind 1287 
+m1 off metis-hist 48 5.0507 complaints 0 | plain 1460 no_spin 1 head_sleep 8 parked 10 rd_behind 1593 wr_steal 2 
+m1 off metis-hist 60 5.0737 complaints 0 | plain 2339 no_spin 2 head_sleep 18 parked 30 rd_behind 2146 rd_queue 9 wr_steal 8 
+m1 off exim 8 34868 complaints 0 | plain 346732 no_spin 508 head_sleep 750 parked 1266 handoff 1 wr_steal 184 
+m1 off exim 16 34868 complaints 0 | plain 747729 no_spin 631 abandon 3 head_sleep 1383 parked 2020 handoff 13 wr_steal 252 wr_handoff 1 era_start 17 
+m1 off exim 32 34869 complaints 0 | plain 1199892 no_spin 1267 abandon 108 head_sleep 11263 parked 12848 handoff 360 wr_steal 3798 era_gate 57 era_claim 4 era_start 106 
+m1 off exim 48 34870 complaints 0 | plain 1167328 numa_local 1897 no_spin 2180 abandon 137 head_sleep 7927 parked 10389 handoff 380 wr_steal 2369 era_gate 95151 era_claim 4081 era_start 138 
+m1 off exim 60 34871 complaints 0 | plain 1223133 numa_local 174 no_spin 819 abandon 66 head_sleep 3168 parked 4038 handoff 205 wr_steal 1075 era_gate 118242 era_claim 4073 era_start 48 
+m1 off afl 8 56701 complaints 0 | plain 667363 no_spin 1 head_sleep 465 parked 466 rd_behind 1 wr_steal 287 
+m1 off afl 16 103128 complaints 0 | plain 2897999 no_spin 9 abandon 1 head_sleep 3224 parked 3224 rd_behind 2 wr_steal 1863 
+m1 off afl 32 157423 complaints 0 | plain 10643728 no_spin 2516 abandon 1 head_sleep 9222 parked 11735 handoff 2 rd_behind 7 wr_steal 6862 
+m1 off afl 48 108792 complaints 0 | plain 10384171 numa_local 31858 no_spin 723 abandon 1 head_sleep 5407 parked 6113 handoff 15 rd_behind 8 wr_steal 13005 era_gate 81 era_claim 3 era_start 2 
+m1 off afl 60 112394 complaints 0 | plain 12014962 numa_local 91021 no_spin 424 abandon 1 head_sleep 4829 parked 5222 handoff 35 rd_behind 20 wr_steal 13441 era_gate 212 era_claim 9 era_start 3 
+m1 off phpfpm 8 54817.54 complaints 0 | plain 2664 numa_local 3 rd_behind 61 
+m1 off phpfpm 16 104656.74 complaints 0 | plain 24066 numa_local 9 rd_behind 54 
+m1 off phpfpm 32 154009.04 complaints 0 | plain 248509 numa_local 11 head_sleep 2 parked 4 rd_behind 71 rd_queue 2 
+m1 off phpfpm 48 217994.58 complaints 0 | plain 1421522 numa_local 2 head_sleep 1 parked 1 rd_behind 46 
+m1 off phpfpm 60 235333.40 complaints 0 | plain 2745409 numa_local 3 no_spin 1 head_sleep 2 parked 3 rd_behind 59 wr_steal 1 
+m1 off mergerfs-attr0 8 30.00 complaints 0 | plain 10453443 numa_local 1 rd_behind 59 era_gate 2 era_claim 1 era_start 1 
+m1 off mergerfs-attr0 16 25.50 complaints 0 | plain 13503918 rd_behind 67 era_gate 1 era_claim 1 era_start 1 
+m1 off mergerfs-attr0 32 19.30 complaints 0 | plain 12211598 rd_behind 72 era_gate 32 era_claim 1 era_start 1 
+m1 off mergerfs-attr0 48 19.40 complaints 0 | plain 13450343 numa_local 1 no_spin 1 parked 1 rd_behind 70 era_start 1 
+m1 off mergerfs-attr0 60 18.10 complaints 0 | plain 12478921 rd_behind 64 era_gate 1 era_claim 1 era_start 1 
+m1 off mergerfs-default 8 128.90 complaints 0 | plain 8566174 rd_behind 70 era_gate 2 era_claim 1 era_start 1 
+m1 off mergerfs-default 16 109.40 complaints 0 | plain 13818977 rd_behind 72 era_gate 1 era_claim 1 era_start 1 
+m1 off mergerfs-default 32 77.60 complaints 0 | plain 12362382 rd_behind 67 era_gate 1 era_claim 1 era_start 1 
+m1 off mergerfs-default 48 54.60 complaints 0 | plain 11999641 rd_behind 67 wr_steal 2 era_gate 1 era_claim 1 era_start 1 
+m1 off mergerfs-default 60 48.60 complaints 0 | plain 12719280 no_spin 3 parked 3 rd_behind 73 wr_steal 7 era_gate 41 era_claim 4 era_start 2 
+m1 off ngxcache-flat 8 216529.30 complaints 0 | plain 1360126 numa_local 431 no_spin 1 head_sleep 3 parked 3 rd_behind 1 
+m1 off ngxcache-flat 16 218839.84 complaints 0 | plain 1377837 numa_local 1253 no_spin 1 head_sleep 1 parked 2 rd_behind 4 
+m1 off ngxcache-flat 32 213984.61 complaints 0 | plain 1245819 numa_local 1505 no_spin 1 head_sleep 2 parked 3 rd_behind 8 
+m1 off ngxcache-flat 48 206640.67 complaints 0 | plain 1181408 numa_local 1701 no_spin 2 head_sleep 2 parked 4 rd_behind 108 
+m1 off ngxcache-flat 60 200078.12 complaints 0 | plain 1186263 numa_local 7708 no_spin 2 head_sleep 5 parked 5 rd_behind 72 
+m1 off ngxcache-l12 8 217690.45 complaints 0 | plain 1412577 numa_local 531 rd_behind 1 
+m1 off ngxcache-l12 16 219996.50 complaints 0 | plain 1405766 numa_local 1380 head_sleep 2 parked 2 
+m1 off ngxcache-l12 32 213463.98 complaints 0 | plain 1311965 numa_local 1879 head_sleep 3 parked 2 rd_behind 4 
+m1 off ngxcache-l12 48 209548.60 complaints 0 | plain 1219238 numa_local 1870 rd_behind 28 
+m1 off ngxcache-l12 60 200809.93 complaints 0 | plain 1180706 numa_local 7681 no_spin 21 head_sleep 4 parked 24 rd_behind 80 era_gate 6 era_claim 1 era_start 1 
+m1 off gitco-flat 8 70198 complaints 0 | plain 2677 
+m1 off gitco-flat 16 68733 complaints 0 | plain 2506 era_start 1 
+m1 off gitco-flat 32 50931 complaints 0 | plain 2412 era_gate 53 era_claim 5 era_start 1 
+m1 off gitco-flat 48 43731 complaints 0 | plain 2016 era_gate 61 era_claim 4 era_start 1 
+m1 off gitco-flat 60 37941 complaints 0 | plain 2013 era_gate 77 era_claim 6 era_start 1 
+m1 off gitco-tree 8 32321 complaints 0 | plain 59321 
+m1 off gitco-tree 16 41831 complaints 0 | plain 58102 
+m1 off gitco-tree 32 38726 complaints 0 | plain 52024 head_sleep 1 parked 1 
+m1 off gitco-tree 48 46609 complaints 0 | plain 57048 
+m1 off gitco-tree 60 48805 complaints 0 | plain 51043 
+m1 off vips 8 0.5036 complaints 0 | plain 716 head_sleep 3 parked 3 rd_behind 200 wr_steal 12 
+m1 off vips 16 0.7871 complaints 0 | plain 2900 head_sleep 1 parked 20 rd_behind 753 rd_queue 23 wr_steal 12 
+m1 off vips 32 0.8215 complaints 0 | plain 10120 no_spin 9 head_sleep 63 parked 90 rd_behind 2296 rd_queue 15 wr_steal 33 era_start 3 
+m1 off vips 48 0.6304 complaints 0 | plain 30013 numa_local 7 no_spin 17 head_sleep 62 parked 112 rd_behind 3511 rd_queue 31 wr_steal 98 era_start 3 
+m1 off vips 60 0.4011 complaints 0 | plain 37225 numa_local 66 no_spin 17 head_sleep 168 parked 205 handoff 3 rd_behind 3171 rd_queue 8 wr_steal 145 era_gate 56 era_claim 5 era_start 3 
+m1-learn1 learn fb-webserver 16 648937.844 complaints 0 | sessions 613337 delegated 2367186 handback 746 offered 3712696 plain 4880389 numa_deferred 1421416 numa_local 4 stop_plain 1153579 stop_resched 1 no_spin 2 head_sleep 58 parked 60 mode_enter 35529 hb_miss 746 rd_behind 9 wr_steal 28 site_retry 2 
+m1-learn1 learn fb-webserver 60 966255.340 complaints 0 | sessions 84857 delegated 14378972 offered 14464361 plain 185112 numa_deferred 1152018 numa_local 1 stop_plain 83862 stop_resched 4 no_spin 172 head_sleep 269 parked 442 mode_enter 21 rd_behind 51 wr_steal 218 
+m1-learn1 learn fb-varmail 16 645516.264 complaints 0 | sessions 924819 delegated 6885836 offered 7853286 plain 299671 numa_deferred 4070173 numa_local 1 stop_plain 52722 stop_resched 3 head_sleep 13 parked 13 mode_enter 13257 rd_behind 8 rd_queue 1 wr_steal 14 
+m1-learn1 learn fb-varmail 60 748983.496 complaints 0 | sessions 92479 delegated 11611355 offered 11704058 plain 248963 numa_deferred 2280191 numa_local 4 stop_plain 5554 stop_resched 4 stop_budget 2 no_spin 53 head_sleep 17 parked 70 mode_enter 102 rd_behind 67 wr_steal 5 
+m1-learn1 learn fb-webproxy 16 548770.908 complaints 0 | sessions 854724 delegated 7436557 offered 8307335 plain 146731 numa_deferred 4529741 stop_plain 49660 stop_resched 5 mode_enter 5811 rd_behind 8 
+m1-learn1 learn fb-webproxy 60 804582.568 complaints 0 | sessions 55011 delegated 14480551 offered 14535941 plain 155833 numa_deferred 786911 numa_local 4 stop_plain 51684 stop_resched 3 stop_budget 5 no_spin 2 head_sleep 18 parked 20 mode_enter 71 rd_behind 42 wr_steal 9 
+m1-learn1 learn metis-wc 16 2.4750 complaints 0 | plain 716 head_sleep 1 parked 40 rd_behind 1871 rd_queue 44 wr_steal 3 
+m1-learn1 learn metis-wc 60 1.4990 complaints 0 | plain 4515 numa_local 12 no_spin 7 head_sleep 73 parked 703 handoff 2 mode_enter 1 rd_behind 25386 rd_queue 689 wr_steal 15 
+m1-learn1 learn metis-hist 16 5.1548 complaints 0 | plain 496 rd_behind 285 
+m1-learn1 learn metis-hist 60 4.4885 complaints 0 | plain 1491 numa_local 16 no_spin 13 head_sleep 37 parked 53 rd_behind 1006 rd_queue 1 wr_steal 9 
+m1-learn1 learn exim 16 58114 complaints 0 | plain 732715 no_spin 24 abandon 3 head_sleep 208 parked 232 handoff 3 mode_enter 20 wr_steal 108 era_start 1 
+m1-learn1 learn exim 60 58119 complaints 0 | sessions 1829 handback 1829 offered 2654 plain 1220683 numa_local 16 stop_plain 776 no_spin 360 abandon 56 head_sleep 1144 parked 1550 handoff 54 mode_enter 2134 xchg_offer 915 xchg_taken 914 xchg_retract 1 hb_miss 1829 wr_steal 386 site_retry 4 era_gate 110657 era_claim 3853 era_start 29 
+m1-learn1 learn afl 16 103534 complaints 0 | plain 2162588 no_spin 10 head_sleep 2409 parked 2418 mode_enter 104728 wr_steal 1473 
+m1-learn1 learn afl 60 111858 complaints 0 | sessions 24151 delegated 32487 offered 272883 plain 8428398 numa_deferred 18668 numa_local 48901 stop_plain 99769 no_spin 308 abandon 13 head_sleep 3288 parked 3578 handoff 17 mode_enter 371884 rd_behind 13 wr_steal 9060 era_gate 130 era_claim 8 era_start 3 
+m1-learn1 learn phpfpm 16 104751.69 complaints 0 | plain 13167 numa_local 1 mode_enter 18 rd_behind 65 
+m1-learn1 learn phpfpm 60 239156.84 complaints 0 | plain 1649483 numa_local 2 head_sleep 1 parked 1 mode_enter 34966 rd_behind 58 
+m1-learn1 learn mergerfs-attr0 16 26.50 complaints 0 | plain 8112056 mode_enter 216539 rd_behind 66 era_gate 3 era_claim 1 era_start 1 
+m1-learn1 learn mergerfs-attr0 60 20.17 complaints 0 | sessions 58324 delegated 256689 handback 3 offered 352609 plain 7929195 numa_deferred 149080 stop_plain 20879 stop_resched 3 mode_enter 297003 xchg_offer 3 xchg_taken 3 hb_miss 3 rd_behind 64 era_gate 49 era_claim 5 era_start 2 
+m1-learn1 learn mergerfs-default 16 90.50 complaints 0 | sessions 8 handback 8 offered 16 plain 6809629 numa_local 1 stop_plain 7 head_sleep 5 parked 6 mode_enter 97476 xchg_offer 4 xchg_taken 4 hb_miss 8 rd_behind 65 rd_queue 1 wr_steal 23 era_gate 2 era_claim 1 era_start 1 
+m1-learn1 learn mergerfs-default 60 49.00 complaints 0 | sessions 16703 delegated 71758 offered 101900 plain 7572987 numa_deferred 42332 stop_plain 5824 stop_resched 1 no_spin 7 head_sleep 3 parked 10 mode_enter 273786 rd_behind 77 wr_steal 55 era_gate 7 era_start 3 
+m1-learn1 learn ngxcache-flat 16 216995.76 complaints 0 | plain 820342 numa_local 794 mode_enter 103 rd_behind 1 
+m1-learn1 learn ngxcache-flat 60 204796.01 complaints 0 | plain 702746 numa_local 1125 head_sleep 1 parked 1 mode_enter 50 rd_behind 1 era_gate 8 era_claim 1 era_start 1 
+m1-learn1 learn ngxcache-l12 16 218023.16 complaints 0 | plain 835646 numa_local 909 mode_enter 99016 rd_behind 2 
+m1-learn1 learn ngxcache-l12 60 202845.00 complaints 0 | sessions 14 delegated 15 handback 8 offered 49 plain 698137 numa_local 1229 stop_plain 17 head_sleep 9 parked 9 mode_enter 79497 xchg_offer 5 xchg_taken 5 hb_miss 8 wr_steal 3 era_gate 8 era_claim 1 era_start 1 
+m1-learn1 learn gitco-flat 16 64853 complaints 0 | sessions 266 handback 266 offered 266 plain 2229 xchg_offer 133 xchg_taken 133 hb_miss 266 era_start 1 
+m1-learn1 learn gitco-flat 60 40183 complaints 0 | plain 1971 mode_enter 3 era_gate 89 era_claim 7 era_start 1 
+m1-learn1 learn gitco-tree 16 42436 complaints 0 | plain 63043 mode_enter 420 
+m1-learn1 learn gitco-tree 60 48490 complaints 0 | plain 70865 mode_enter 2200 
+m1-learn1 learn vips 16 0.7750 complaints 0 | plain 3636 mode_enter 7 rd_behind 784 
+m1-learn1 learn vips 60 0.3731 complaints 0 | sessions 6 handback 6 offered 56 plain 46831 numa_local 41 stop_plain 39 no_spin 21 abandon 2 head_sleep 115 parked 175 handoff 2 mode_enter 82 xchg_offer 3 xchg_taken 3 hb_miss 6 rd_behind 3313 rd_queue 34 wr_steal 62 era_gate 40 era_claim 3 era_start 1 
+m1-learn2 learn fb-webserver 16 652473.447 complaints 0 | sessions 858845 delegated 7424339 offered 8299651 plain 134914 numa_deferred 4485385 numa_local 2 stop_plain 62065 stop_resched 6 no_spin 2 head_sleep 46 parked 48 mode_enter 6064 rd_behind 12 wr_steal 31 
+m1-learn2 learn fb-webserver 60 969034.875 complaints 0 | sessions 77938 delegated 14659572 offered 14738069 plain 171782 numa_deferred 1076795 numa_local 4 stop_plain 76669 stop_resched 3 no_spin 37 head_sleep 184 parked 221 mode_enter 158 rd_behind 52 wr_steal 109 
+m1-learn2 learn fb-varmail 16 621731.808 complaints 0 | sessions 930695 delegated 6733446 nested_local 2 offered 7694014 plain 262425 numa_deferred 4206852 stop_plain 44961 stop_resched 5 head_sleep 3 parked 3 mode_enter 10525 rd_behind 12 wr_steal 23 
+m1-learn2 learn fb-varmail 60 744144.284 complaints 0 | sessions 90610 delegated 11591562 handback 238 offered 11682613 plain 239663 numa_deferred 2303174 numa_local 10 stop_plain 5761 stop_resched 1 stop_budget 1 no_spin 9 head_sleep 43 parked 52 mode_enter 210 xchg_offer 119 xchg_taken 119 hb_miss 238 rd_behind 64 wr_steal 40 era_start 1 
+m1-learn2 learn fb-webproxy 16 556582.413 complaints 0 | sessions 856745 delegated 7474314 nested_local 2 offered 8346154 plain 151185 numa_deferred 4553983 stop_plain 50935 stop_resched 3 mode_enter 5424 rd_behind 9 
+m1-learn2 learn fb-webproxy 60 796301.758 complaints 0 | sessions 50370 delegated 14594099 offered 14644685 plain 151106 numa_deferred 759942 numa_local 11 stop_plain 44962 stop_resched 5 stop_budget 12 head_sleep 1 parked 1 mode_enter 42 rd_behind 49 
+m1-learn2 learn metis-wc 16 2.4658 complaints 0 | sessions 1 delegated 4 offered 5 plain 692 stop_plain 1 head_sleep 2 parked 49 mode_enter 1 rd_behind 1954 rd_queue 55 
+m1-learn2 learn metis-wc 60 1.4960 complaints 0 | sessions 264 delegated 15 handback 258 nested_local 5 offered 412 plain 3776 numa_deferred 7 numa_local 1 stop_plain 10 stop_handoff 15 no_spin 13 abandon 2 head_sleep 49 parked 969 handoff 4 mode_enter 5 xchg_offer 135 xchg_taken 123 xchg_retract 12 hb_miss 258 rd_behind 22931 rd_queue 960 wr_steal 28 
+m1-learn2 learn metis-hist 16 6.0475 complaints 0 | sessions 2 delegated 8 offered 13 plain 627 stop_plain 4 rd_behind 267 
+m1-learn2 learn metis-hist 60 4.5325 complaints 0 | sessions 2 delegated 41 offered 50 plain 1862 numa_deferred 23 numa_local 5 stop_plain 7 no_spin 15 head_sleep 9 parked 25 handoff 1 mode_enter 6 rd_behind 2239 rd_queue 1 wr_steal 11 
+m1-learn2 learn exim 16 58114 complaints 0 | offered 8 plain 727789 no_spin 42 abandon 3 head_sleep 210 parked 254 mode_enter 1220 wr_steal 111 
+m1-learn2 learn exim 60 58120 complaints 0 | sessions 1846 handback 1846 nested_local 267 offered 2880 plain 1210463 numa_local 7 stop_plain 978 no_spin 291 abandon 51 head_sleep 781 parked 1108 handoff 29 mode_enter 2381 xchg_offer 923 xchg_taken 923 hb_miss 1846 wr_steal 486 site_retry 4 era_gate 112119 era_claim 3883 era_start 11 
+m1-learn2 learn afl 16 103507 complaints 0 | sessions 2 delegated 3 offered 120 plain 2137149 stop_plain 3 no_spin 2 head_sleep 2495 parked 2497 mode_enter 115108 rd_behind 5 wr_steal 1447 
+m1-learn2 learn afl 60 111342 complaints 0 | sessions 56325 delegated 80185 handback 53 offered 498576 plain 8549927 numa_deferred 49542 numa_local 49683 stop_plain 177875 no_spin 311 abandon 3 head_sleep 3854 parked 4153 handoff 20 mode_enter 378675 xchg_offer 41 xchg_taken 41 hb_miss 53 rd_behind 17 wr_steal 10874 era_gate 535 era_claim 36 era_start 11 
+m1-learn2 learn phpfpm 16 104665.56 complaints 0 | sessions 4 delegated 14 nested_local 1 offered 19 plain 13047 numa_deferred 8 numa_local 7 stop_plain 4 head_sleep 2 parked 3 mode_enter 30 rd_behind 54 rd_queue 1 
+m1-learn2 learn phpfpm 60 238746.40 complaints 0 | sessions 90557 delegated 227505 offered 400198 plain 1390426 numa_deferred 151173 numa_local 2 stop_plain 19183 stop_resched 3 abandon 1 mode_enter 76961 rd_behind 58 
+m1-learn2 learn mergerfs-attr0 16 25.00 complaints 0 | plain 7769455 numa_local 2 mode_enter 196396 rd_behind 63 
+m1-learn2 learn mergerfs-attr0 60 20.00 complaints 0 | sessions 57862 delegated 232458 handback 27 offered 328233 plain 7984399 numa_deferred 142799 stop_plain 20509 stop_resched 2 mode_enter 291412 xchg_offer 18 xchg_taken 9 xchg_declined 9 hb_miss 27 rd_behind 64 era_gate 15 era_claim 2 era_start 1 
+m1-learn2 learn mergerfs-default 16 97.00 complaints 0 | plain 7171701 parked 18 mode_enter 141312 rd_behind 62 rd_queue 18 era_gate 2 era_claim 1 era_start 1 
+m1-learn2 learn mergerfs-default 60 50.67 complaints 0 | sessions 17897 delegated 76623 offered 109252 plain 7932996 numa_deferred 45345 stop_plain 6257 no_spin 1 head_sleep 1 parked 2 mode_enter 288480 rd_behind 70 wr_steal 9 era_gate 11 era_start 1 
+m1-learn2 learn ngxcache-flat 16 219807.80 complaints 0 | plain 873129 numa_local 1090 no_spin 2 head_sleep 2 parked 4 mode_enter 1132 rd_behind 4 
+m1-learn2 learn ngxcache-flat 60 203911.43 complaints 0 | plain 692517 numa_local 1135 no_spin 3 head_sleep 5 parked 8 mode_enter 160 wr_steal 6 era_gate 7 era_claim 1 era_start 1 
+m1-learn2 learn ngxcache-l12 16 217500.71 complaints 0 | plain 844423 numa_local 917 mode_enter 890 
+m1-learn2 learn ngxcache-l12 60 202341.77 complaints 0 | sessions 14 delegated 26 handback 3 offered 76 plain 689785 numa_local 1195 stop_plain 33 abandon 1 head_sleep 1 mode_enter 349 xchg_offer 3 xchg_taken 3 hb_miss 3 era_gate 20 era_claim 1 era_start 1 
+m1-learn2 learn gitco-flat 16 68803 complaints 0 | sessions 264 handback 264 offered 264 plain 2651 xchg_offer 132 xchg_taken 132 hb_miss 264 era_start 1 
+m1-learn2 learn gitco-flat 60 42891 complaints 0 | plain 2050 mode_enter 4 
+m1-learn2 learn gitco-tree 16 42505 complaints 0 | plain 57575 mode_enter 216 
+m1-learn2 learn gitco-tree 60 48875 complaints 0 | plain 75732 mode_enter 2344 
+m1-learn2 learn vips 16 0.7835 complaints 0 | plain 3414 mode_enter 6 rd_behind 785 
+m1-learn2 learn vips 60 0.3660 complaints 0 | plain 39553 numa_local 91 no_spin 15 head_sleep 163 parked 214 handoff 3 mode_enter 79 rd_behind 3037 rd_queue 24 wr_steal 68 era_gate 91 era_claim 7 era_start 4 
+m1 on fb-webserver 8 684079.568 complaints 0 | plain 2707835 numa_local 6 no_spin 5 head_sleep 111 parked 116 mode_enter 1 rd_behind 4 wr_steal 81 
+m1 on fb-webserver 16 653028.000 complaints 0 | sessions 1419560 delegated 12386556 offered 13831570 plain 219029 numa_deferred 7553593 numa_local 7 stop_plain 91775 stop_resched 5 no_spin 49 head_sleep 113 parked 162 mode_enter 9665 rd_behind 10 wr_steal 87 
+m1 on fb-webserver 32 890089.885 complaints 0 | sessions 359180 delegated 21435459 offered 21795591 plain 248605 numa_deferred 4226295 numa_local 11 stop_plain 136098 stop_resched 6 no_spin 33 head_sleep 198 parked 232 mode_enter 47 rd_behind 21 rd_queue 3 wr_steal 133 
+m1 on fb-webserver 48 937977.781 complaints 0 | sessions 161118 delegated 23478259 offered 23641047 plain 276276 numa_deferred 1590918 numa_local 1 stop_plain 147491 stop_resched 12 no_spin 1209 head_sleep 371 parked 1586 mode_enter 539 rd_behind 41 wr_steal 377 wr_handoff 1 
+m1 on fb-webserver 60 955432.883 complaints 0 | sessions 134855 delegated 23928393 offered 24064910 plain 275877 numa_deferred 1835240 stop_plain 132153 stop_resched 16 no_spin 165 head_sleep 294 parked 459 mode_enter 976 rd_behind 58 wr_steal 224 
+m1 on fb-varmail 8 658688.023 complaints 0 | plain 1662574 numa_local 1 head_sleep 25 parked 25 mode_enter 73 rd_behind 2 wr_steal 65 
+m1 on fb-varmail 16 624841.307 complaints 0 | sessions 1527976 delegated 11181944 offered 12756305 plain 447521 numa_deferred 6941302 numa_local 2 stop_plain 86563 stop_resched 3 head_sleep 12 parked 12 mode_enter 16488 mode_exit 1 rd_behind 13 wr_steal 6 
+m1 on fb-varmail 32 771673.651 complaints 0 | sessions 395256 delegated 18680931 offered 19077438 plain 464853 numa_deferred 5045694 numa_local 4 stop_plain 53815 stop_resched 5 head_sleep 17 parked 17 mode_enter 599 rd_behind 25 wr_steal 6 
+m1 on fb-varmail 48 847588.499 complaints 0 | sessions 128738 delegated 21514352 offered 21643651 plain 509381 numa_deferred 2195681 numa_local 9 stop_plain 47879 stop_resched 9 stop_budget 5 no_spin 57 head_sleep 66 parked 122 handoff 2 mode_enter 438 rd_behind 41 wr_steal 66 
+m1 on fb-varmail 60 752137.064 complaints 0 | sessions 151646 delegated 19496824 handback 518 nested_local 269 offered 19648853 plain 400805 numa_deferred 3873794 numa_local 12 stop_plain 9423 stop_resched 7 no_spin 27 head_sleep 48 parked 75 mode_enter 351 xchg_offer 259 xchg_taken 259 hb_miss 518 rd_behind 52 wr_steal 39 era_gate 64 era_claim 5 era_start 2 
+m1 on fb-webproxy 8 601556.908 complaints 0 | plain 2772275 head_sleep 1 parked 1 mode_enter 4 rd_behind 2 wr_steal 8 
+m1 on fb-webproxy 16 548079.297 complaints 0 | sessions 1394382 delegated 12366851 offered 13784849 plain 236143 numa_deferred 7506932 stop_plain 83838 stop_resched 5 mode_enter 8401 rd_behind 7 
+m1 on fb-webproxy 32 700589.088 complaints 0 | sessions 380022 delegated 20075673 offered 20456317 plain 219029 numa_deferred 5041510 numa_local 1 stop_plain 88301 stop_resched 4 head_sleep 11 parked 11 mode_enter 61 rd_behind 31 wr_steal 1 
+m1 on fb-webproxy 48 813986.094 complaints 0 | sessions 97121 delegated 24619318 offered 24716818 plain 246793 numa_deferred 1123417 numa_local 7 stop_plain 81534 stop_resched 12 stop_budget 20 no_spin 3 head_sleep 6 parked 9 mode_enter 82 rd_behind 40 wr_steal 4 
+m1 on fb-webproxy 60 801509.779 complaints 0 | sessions 90433 delegated 24093914 offered 24184821 plain 253828 numa_deferred 1324499 numa_local 8 stop_plain 84270 stop_resched 14 stop_budget 15 no_spin 12 head_sleep 13 parked 25 mode_enter 115 rd_behind 45 wr_steal 31 
+m1 on metis-wc 8 1.4878 complaints 0 | sessions 1 delegated 4 offered 5 plain 314 head_sleep 2 parked 19 rd_behind 498 rd_queue 20 
+m1 on metis-wc 16 2.4963 complaints 0 | sessions 2 delegated 5 offered 7 plain 711 stop_plain 1 head_sleep 1 parked 40 mode_enter 1 rd_behind 1773 rd_queue 44 
+m1 on metis-wc 32 2.8269 complaints 0 | offered 5 plain 1576 head_sleep 2 parked 52 rd_behind 7757 rd_queue 57 wr_steal 1 era_start 1 
+m1 on metis-wc 48 2.0634 complaints 0 | offered 1 plain 3534 numa_local 5 no_spin 1 abandon 1 head_sleep 37 parked 614 mode_enter 1 rd_behind 17881 rd_queue 594 wr_steal 11 
+m1 on metis-wc 60 1.4826 complaints 0 | offered 8 plain 4870 numa_local 9 no_spin 5 head_sleep 47 parked 764 handoff 1 mode_enter 4 rd_behind 24958 rd_queue 753 wr_steal 20 
+m1 on metis-hist 8 5.9857 complaints 0 | sessions 1 delegated 5 offered 6 plain 80 rd_behind 16 
+m1 on metis-hist 16 10.8353 complaints 0 | sessions 1 delegated 10 offered 14 plain 505 stop_plain 3 mode_enter 1 rd_behind 332 
+m1 on metis-hist 32 10.4453 complaints 0 | sessions 1 delegated 20 offered 29 plain 1224 stop_plain 8 mode_enter 2 rd_behind 1139 era_start 1 
+m1 on metis-hist 48 4.8330 complaints 0 | sessions 81 delegated 34 handback 78 nested_local 1 offered 122 plain 1162 numa_deferred 20 stop_plain 3 mode_enter 2 xchg_offer 39 xchg_taken 39 hb_miss 78 rd_behind 1100 
+m1 on metis-hist 60 5.2660 complaints 0 | sessions 2 delegated 50 offered 55 plain 1562 numa_deferred 27 numa_local 1 stop_plain 3 no_spin 7 head_sleep 22 parked 29 mode_enter 2 rd_behind 2435 wr_steal 2 
+m1 on exim 8 34868 complaints 0 | offered 2 plain 325357 no_spin 11 head_sleep 70 parked 81 mode_enter 932 wr_steal 37 
+m1 on exim 16 34868 complaints 0 | offered 7 plain 720680 no_spin 101 head_sleep 256 parked 357 handoff 1 mode_enter 1243 wr_steal 188 era_start 1 
+m1 on exim 32 34869 complaints 0 | sessions 1825 handback 1825 handback_pinned 1025 nested_local 1029 offered 2922 plain 1187491 stop_plain 1035 no_spin 158 abandon 38 head_sleep 1482 parked 1675 handoff 39 mode_enter 1698 xchg_offer 913 xchg_taken 912 xchg_retract 1 hb_miss 1825 wr_steal 547 site_retry 4 era_gate 83 era_claim 6 era_start 14 
+m1 on exim 48 34870 complaints 0 | sessions 1827 handback 1827 handback_pinned 124 nested_local 1042 offered 2886 plain 1174858 numa_local 14 stop_plain 931 stop_handoff 1 no_spin 180 abandon 40 head_sleep 1073 parked 1281 handoff 26 mode_enter 1775 xchg_offer 914 xchg_taken 913 xchg_retract 1 hb_miss 1827 wr_steal 313 site_retry 4 era_gate 96276 era_claim 4163 era_start 45 
+m1 on exim 60 34872 complaints 0 | sessions 1578 handback 1578 handback_pinned 386 nested_local 785 offered 2234 plain 1224829 numa_local 27 stop_plain 637 stop_handoff 1 no_spin 553 abandon 68 head_sleep 2269 parked 2887 handoff 62 mode_enter 2278 xchg_offer 789 xchg_taken 789 hb_miss 1578 wr_steal 1005 site_retry 4 era_gate 113779 era_claim 3959 era_start 22 
+m1 on afl 8 56059 complaints 0 | plain 639151 head_sleep 375 parked 375 mode_enter 20623 wr_steal 265 
+m1 on afl 16 102733 complaints 0 | plain 3041183 no_spin 18 head_sleep 3093 parked 3103 handoff 2 mode_enter 146312 rd_behind 9 wr_steal 1814 
+m1 on afl 32 158287 complaints 0 | sessions 18 delegated 18 offered 248 plain 10912822 stop_plain 41 no_spin 2090 head_sleep 8299 parked 10382 handoff 4 mode_enter 452907 rd_behind 13 wr_steal 5964 
+m1 on afl 48 109396 complaints 0 | sessions 18984 delegated 28592 offered 186138 plain 10409604 numa_deferred 13441 numa_local 76467 stop_plain 56941 no_spin 939 abandon 1 head_sleep 5207 parked 6123 handoff 10 mode_enter 408687 rd_behind 7 wr_steal 12280 era_gate 109 era_claim 3 era_start 3 
+m1 on afl 60 112190 complaints 0 | sessions 78194 delegated 111014 offered 699154 plain 11701769 numa_deferred 67979 numa_local 98762 stop_plain 247902 no_spin 492 abandon 3 head_sleep 5458 parked 5922 handoff 37 mode_enter 547940 rd_behind 15 wr_steal 14647 era_gate 623 era_claim 28 era_start 14 
+m1 on phpfpm 8 54712.81 complaints 0 | plain 2473 numa_local 1 mode_enter 37 rd_behind 43 
+m1 on phpfpm 16 104690.47 complaints 0 | sessions 1 delegated 1 offered 4 plain 21484 numa_local 5 stop_plain 1 mode_enter 59 rd_behind 55 
+m1 on phpfpm 32 154551.21 complaints 0 | sessions 17 delegated 31 nested_local 3 offered 59 plain 235957 numa_deferred 9 numa_local 6 stop_plain 22 mode_enter 212 rd_behind 62 
+m1 on phpfpm 48 230906.82 complaints 0 | sessions 9 delegated 33 nested_local 4 offered 61 plain 1755915 numa_deferred 3 numa_local 1 stop_plain 21 head_sleep 1 parked 1 mode_enter 449 rd_behind 50 
+m1 on phpfpm 60 238055.21 complaints 0 | sessions 334447 delegated 838573 nested_local 10 offered 1476784 plain 1302556 numa_deferred 562822 numa_local 2 stop_plain 75090 stop_resched 9 head_sleep 1 parked 3 mode_enter 288014 rd_behind 49 rd_queue 2 
+m1 on mergerfs-attr0 8 27.70 complaints 0 | sessions 3 delegated 3 offered 13 plain 9839101 numa_local 1 stop_plain 3 mode_enter 109165 rd_behind 68 era_gate 2 era_claim 1 era_start 1 
+m1 on mergerfs-attr0 16 25.90 complaints 0 | sessions 1 delegated 1 offered 21 plain 13611818 numa_deferred 1 stop_plain 1 mode_enter 420068 rd_behind 71 era_gate 1 era_claim 1 era_start 1 
+m1 on mergerfs-attr0 32 19.20 complaints 0 | sessions 22884 delegated 72658 offered 117458 plain 12489192 numa_deferred 49106 stop_plain 8747 mode_enter 505415 rd_behind 70 
+m1 on mergerfs-attr0 48 19.50 complaints 0 | sessions 58700 delegated 210943 offered 314058 plain 13264118 numa_deferred 134722 stop_plain 21047 mode_enter 478236 rd_behind 69 era_gate 4 era_claim 1 era_start 2 
+m1 on mergerfs-attr0 60 21.40 complaints 0 | sessions 92960 delegated 400161 offered 553236 plain 14077556 numa_deferred 235619 numa_local 1 stop_plain 33182 stop_resched 5 head_sleep 1 parked 1 mode_enter 533602 rd_behind 70 
+m1 on mergerfs-default 8 117.30 complaints 0 | plain 8576590 mode_enter 183880 rd_behind 66 era_gate 5 era_claim 1 era_start 1 
+m1 on mergerfs-default 16 107.10 complaints 0 | plain 13728984 mode_enter 433544 rd_behind 67 era_gate 1 era_claim 1 era_start 1 
+m1 on mergerfs-default 32 73.80 complaints 0 | sessions 694 delegated 2455 offered 3959 plain 11935831 numa_deferred 1577 stop_plain 244 mode_enter 338288 rd_behind 68 era_gate 1 era_claim 1 era_start 1 
+m1 on mergerfs-default 48 46.50 complaints 0 | sessions 12504 delegated 44483 offered 68973 plain 11502815 numa_deferred 28475 numa_local 2 stop_plain 4306 mode_enter 402243 rd_behind 68 era_start 1 
+m1 on mergerfs-default 60 47.80 complaints 0 | sessions 28637 delegated 129169 offered 179620 plain 12541629 numa_deferred 75037 stop_plain 9502 stop_resched 2 no_spin 4 head_sleep 1 parked 5 mode_enter 448686 rd_behind 68 era_gate 6 era_claim 1 era_start 2 
+m1 on ngxcache-flat 8 219048.19 complaints 0 | plain 1403420 numa_local 475 no_spin 4 head_sleep 2 parked 6 mode_enter 1864 rd_behind 2 
+m1 on ngxcache-flat 16 219189.48 complaints 0 | plain 1429191 numa_local 1506 mode_enter 2153 rd_behind 1 
+m1 on ngxcache-flat 32 214543.18 complaints 0 | plain 1376377 numa_local 2250 mode_enter 1032 rd_behind 9 
+m1 on ngxcache-flat 48 207700.23 complaints 0 | sessions 386 delegated 538 handback 132 offered 1527 plain 1217945 numa_deferred 486 numa_local 1884 stop_plain 311 no_spin 5 head_sleep 1 parked 6 mode_enter 1211 hb_frontier 132 hb_user 132 rd_behind 42 site_retry 1 era_gate 9 era_claim 1 era_start 1 
+m1 on ngxcache-flat 60 207305.10 complaints 0 | sessions 144 delegated 243 handback 117 offered 410 plain 1278131 numa_deferred 529 numa_local 2265 stop_plain 7 mode_enter 989 hb_frontier 117 hb_user 117 rd_behind 83 era_gate 20 era_claim 2 era_start 1 
+m1 on ngxcache-l12 8 216808.26 complaints 0 | plain 1400947 numa_local 525 mode_enter 2243 rd_behind 1 
+m1 on ngxcache-l12 16 221215.95 complaints 0 | plain 1482938 numa_local 1722 head_sleep 1 parked 1 mode_enter 2533 
+m1 on ngxcache-l12 32 213773.29 complaints 0 | plain 1311025 numa_local 1711 no_spin 1 head_sleep 1 parked 2 mode_enter 678 rd_behind 6 
+m1 on ngxcache-l12 48 207822.65 complaints 0 | plain 1259834 numa_local 1802 no_spin 1 parked 1 mode_enter 1166 rd_behind 37 
+m1 on ngxcache-l12 60 207965.70 complaints 0 | plain 1211832 numa_local 1979 abandon 1 mode_enter 1021 rd_behind 68 era_start 1 
+m1 on gitco-flat 8 71283 complaints 0 | plain 2428 
+m1 on gitco-flat 16 66456 complaints 0 | sessions 266 handback 266 nested_local 2 offered 267 plain 2304 stop_plain 1 xchg_offer 133 xchg_taken 133 hb_miss 266 era_start 1 
+m1 on gitco-flat 32 52328 complaints 0 | plain 2303 
+m1 on gitco-flat 48 43617 complaints 0 | plain 1884 mode_enter 3 era_gate 77 era_claim 5 era_start 1 
+m1 on gitco-flat 60 37765 complaints 0 | plain 1839 mode_enter 3 era_gate 67 era_claim 5 era_start 2 
+m1 on gitco-tree 8 31423 complaints 0 | plain 59773 mode_enter 90 
+m1 on gitco-tree 16 39301 complaints 0 | plain 57521 mode_enter 140 
+m1 on gitco-tree 32 45947 complaints 0 | plain 57114 mode_enter 223 
+m1 on gitco-tree 48 48388 complaints 0 | plain 55846 mode_enter 286 
+m1 on gitco-tree 60 48870 complaints 0 | plain 48901 mode_enter 313 
+m1 on vips 8 0.5071 complaints 0 | plain 559 parked 2 rd_behind 206 rd_queue 3 wr_steal 5 
+m1 on vips 16 0.8079 complaints 0 | plain 2514 no_spin 4 head_sleep 7 parked 12 mode_enter 4 rd_behind 744 wr_steal 15 
+m1 on vips 32 0.8099 complaints 0 | plain 13989 no_spin 6 abandon 1 head_sleep 69 parked 101 handoff 1 mode_enter 31 rd_behind 2227 rd_queue 25 wr_steal 23 
+m1 on vips 48 0.6470 complaints 0 | offered 31 plain 25784 numa_local 40 stop_plain 11 no_spin 21 head_sleep 146 parked 187 handoff 1 mode_enter 67 rd_behind 3378 rd_queue 14 wr_steal 58 era_gate 111 era_claim 16 era_start 3 
+m1 on vips 60 0.4365 complaints 0 | sessions 40 delegated 9 handback 36 nested_local 3 offered 193 plain 42378 numa_deferred 8 numa_local 7 stop_plain 61 no_spin 12 head_sleep 26 parked 73 mode_enter 77 xchg_offer 21 xchg_taken 15 xchg_declined 5 xchg_retract 1 hb_miss 36 rd_behind 3867 rd_queue 50 wr_steal 51 era_gate 89 era_claim 5 era_start 3 
+M2ON_DONE m1 daemon left 0 delegation 0 pcpu obj_stock: acquired set on 0 of 64 CPUs: [] memcg_stock: acquired set on 0 of 64 CPUs: []  complaints 0
