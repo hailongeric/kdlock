@@ -102,3 +102,103 @@ Delegated shares of the other profiles: 0 up to 6 workers, 0-96 % at 8,
   and 60 (9.33 and 8.58) but not at 16 (0 %) and only 17 % at 48 (1.13):
   the sticky hot-lock rule of kdall43 covers spinlocks and mutexes, not the
   rwlock writers' entry.
+
+## Follow-up (2026-11-27): kd's plateau, two cache lines, the rwlock points
+
+### Why kd's flat level lies above Native's peak
+
+Once kd delegates, every waiter queues and one combiner runs the sections
+back to back, so the rate no longer depends on the workers: it is the
+combiner's service rate, 1 / (kd's cost per section). Native's ceiling is
+1 / (its serial cost per section): the lock word and the data move to the
+next holder, one dependent miss after the other. From the cache-line
+measurement of `../analysis-20261125-60cpu` section 6 (spin, list of 8):
+Native 662 ns per section at 16 workers and 1010 ns at 60 (8 dependent
+node misses of 75 ns on one socket, 110 ns across, plus the lock word),
+kd 107-114 ns (the data stays in the combiner's cache; the next waiter's
+node and packet are prefetched one section ahead; no dependent miss on
+the holder's path). Hence kd's spin plateau of 8.9-9.4 Mops against
+Native's 1.5. The spin plateau barely depends on the list length (9.5 /
+7.3-7.7 / 8.9-9.3 Mops for 2 / 4 / 8 nodes), Native's falls with it.
+The sleepable families (mutex, rwsem) level at 4.4-4.7 Mops (about 220
+ns per section) for lists of 2 and 8 and for two lines alike: their
+per-section protocol adds a claim and a full barrier per waiter
+(ARCHITECTURE 4.3, LOCKS 4); not broken down further.
+
+### Two cache lines per section (`*_c02_ncs`, run g2, `g2.jsonl`)
+
+Array layout with 2 counters in blocks of their own: two independent
+loads and stores, so a moving lock pays about one miss latency for both
+(the list pays one per node in a row). Calibration (`ncs2.sh` n2,
+`n2-c2.jsonl`): Native peaks at 4 workers with 512 rounds (0.72 us) in
+every family. Grid as g1 (Native, kd, TCLock, ShflLock for spin; 130 runs,
+every oracle passed, no handback, no kernel complaint, per-CPU lock bytes
+0 of 64). Mops/s:
+
+| profile | backend | 1 | 2 | 3 | 4 | 6 | 8 | 16 | 32 | 48 | 60 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| spin, 2 lines | Native | 1.36 | 2.71 | 4.07 | **5.41** | 4.56 | 4.85 | 4.85 | 4.77 | 3.00 | 2.69 |
+| | kd | 1.35 | 2.71 | 4.07 | 5.38 | 4.29 | 3.81 | 6.95 | 8.43 | 8.68 | **8.90** |
+| | TCLock | 1.36 | 2.71 | 4.06 | 5.41 | 3.11 | 3.43 | 4.59 | 4.81 | 4.57 | 4.62 |
+| | ShflLock | 1.35 | 2.71 | 4.06 | 5.41 | 3.97 | 3.99 | 4.05 | 4.04 | 2.63 | 2.58 |
+| | kd deleg | 0 | 0 | 0 | 0 | 0 | 78 % | 98 % | 99 % | 100 % | 100 % |
+| mutex, 2 lines | Native | 1.35 | 2.71 | 4.06 | **5.42** | 3.35 | 3.35 | 3.36 | 3.25 | 2.03 | 1.92 |
+| | kd | 1.35 | 2.71 | 4.06 | **5.40** | 3.72 | 3.74 | 4.61 | 4.65 | 4.44 | 4.40 |
+| | TCLock | 1.35 | 2.71 | 4.06 | 5.36 | 2.35 | 3.00 | 3.13 | 3.01 | 2.94 | 2.94 |
+| rwlock, 2 lines | Native | 1.36 | 2.71 | 4.07 | **5.41** | 3.45 | 3.52 | 3.51 | 3.60 | 2.11 | 1.99 |
+| | kd | 1.36 | 2.71 | 4.07 | 5.39 | 3.28 | 3.41 | 7.75 | **8.80** | 7.96 | 8.33 |
+| | TCLock | 1.36 | 2.71 | 4.07 | 5.42 | 3.15 | 3.35 | 3.27 | 3.34 | 3.36 | 3.41 |
+| rwsem, 2 lines | Native | 1.35 | 2.71 | 4.06 | **5.41** | 3.44 | 3.47 | 3.49 | 3.43 | 1.95 | 1.85 |
+| | kd | 1.35 | 2.71 | 4.06 | **5.39** | 2.68 | 3.69 | 4.62 | 4.66 | 4.60 | 4.57 |
+| | TCLock | 1.35 | 2.71 | 4.07 | 5.39 | 2.59 | 3.11 | 3.22 | 3.07 | 3.01 | 2.95 |
+
+kd's delegated shares from 16 workers: 98-100 % in every family (rwsem
+94 % already at 6).
+
+* Native peaks at 4 workers (5.41-5.42: the non-critical section bounds
+  it, 4 / 0.74 us) and falls to 3.3-4.9 on one node, 1.9-2.7 across.
+* kd: at Native up to 4 workers (plain), below it in the switch-over at
+  6-8 (spin 3.81 against 4.85 at 8 with 78 % delegated; rwsem 2.68
+  against 3.44 at 6), then 2.3-4.2x Native at 60. With two lines the
+  spin and rwlock plateaus (8.3-8.9) lie above Native's peak; the mutex
+  and rwsem plateaus (4.4-4.7) lie below Native's peak at 4 but above
+  everything Native does from 6 workers on.
+* TCLock drops below Native from 6 workers in every family; ShflLock
+  follows Native.
+
+### Why the rwlock list of 8 delegated at 32 and 60 but not at 16 and 48
+
+In-boot A/B (`ncs2.sh` n2, `n2-rw.jsonl`; kd only, 2 rounds alternating),
+rwlock list of 8 with 1536 rounds, Mops/s (share delegated):
+
+| setting | 16 | 32 | 48 | 60 |
+|---|---|---|---|---|
+| defaults (`kd_deleg_cool` 64) | 1.39 / 1.33 (0.1 %) | 9.37 / 9.36 | 1.14 / 1.45 (25-43 %) | 8.60 / 8.56 |
+| `kd_deleg_cool` 255 | 1.33 / 1.33 (0.3 %) | 9.36 / 9.37 | **8.74 / 8.82** (99.7 %) | 8.66 / 8.59 |
+| `kd_adapt` 0 (always offer) | **3.51 / 3.54** (83.5 %) | 9.35 / 9.36 | 8.73 / 8.75 | 6.56 / 8.66 |
+
+rwlock (and rwsem) writers have no mode; they offer while the lock is hot
+(`kd_hot()`), and the hot state follows queue samples: deep ones (6
+waiters behind a new queue head, 3 in a row, sampled once in 128 head
+promotions per CPU) make it hot, shallow ones (`kd_hot_stay()` at every
+contended acquisition of a hot lock: nobody behind the head) cool it after
+`kd_deleg_cool` in a row. Once the writers delegate, the combiner serves
+a section in about 0.11 us. At 16 workers the writers arrive slower than
+that (16 / 2.2 us = 7.3 M sections a second against a service rate of
+about 9 M): every session empties the queue, the next head finds nobody
+behind it, and each session counts one shallow sample. The lock turns
+cold within 64 (or 255) sessions, the writers stop offering, and in plain
+mode the queue needs 3 deep samples in a row again; the run spends 99.6 %
+of its sections in plain mode at Native's rate. At 32 and 60 workers the
+writers arrive faster than the combiner serves, the queue never empties,
+and the lock stays hot. 48 is in between: occasional short queues (NUMA
+deferral, era gates) reach 64 shallow samples in a row now and then;
+with 255 they do not. With two lines (above) the rwlock delegates fully
+from 16 workers: there the arrival rate (16 / 0.74 us = 21.6 M) exceeds
+the service rate. The sticky rule of kdall43 covers spinlocks and
+mutexes, not the writers of rwlock and rwsem.
+
+Not changed yet. A direction: for writer queues, judge a hot lock by the
+sessions instead of by the next head (a session that served several
+waiters counts as deep, as a spinlock session keeps its mode), so that a
+queue emptied by delegation does not count against it.

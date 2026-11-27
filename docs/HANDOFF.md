@@ -205,7 +205,12 @@ result READMEs it points to are the maintained record.
    `run_grid.py --profiles ncs`): Native peaks at 3-4 workers and falls to
    0.38-0.67 of its peak at 60; kd equals Native while plain (up to 6-8
    workers) and delegates from 16: 2.4-9.6x Native and 1.5-4.2x TCLock at
-   60. Open: rwlock writers flap in and out of delegation (16, 48).
+   60. Two cache lines per section (`*_c02_ncs`): Native peaks at 4
+   (5.4 Mops), kd 2.3-4.2x Native at 60. Open: rwlock writers stop
+   delegating at 16 workers (and at 48 with `kd_deleg_cool` 64) when the
+   combiner empties the queue every session and each empty queue counts
+   as a shallow sample; `kd_adapt` 0 gives 3.5 instead of 1.35 Mops at 16
+   (README "Follow-up" there).
    **Container start storm** (2026-11-27, `analysis-20261125-60cpu` 13;
    runc 1.4 and crun 1.21 added with apt, no units): kd at 0.98-1.03 of
    native. The contention (36 % at 60 crun launchers) is `namespace_sem`,

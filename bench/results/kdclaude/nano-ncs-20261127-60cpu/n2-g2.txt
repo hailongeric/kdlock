@@ -1,0 +1,7 @@
+n2 start 7.0.0-38-kdnat24 11:54:55 pcpu obj_stock: acquired set on 0 of 64 CPUs: [] memcg_stock: acquired set on 0 of 64 CPUs: [] 
+rw done 11:56:20 cool 64 adapt Y
+NCS2_DONE n2 11:59:31 pcpu obj_stock: acquired set on 0 of 64 CPUs: [] memcg_stock: acquired set on 0 of 64 CPUs: []  complaints 0 daemon left 0
+g2 start 7.0.0-38-kdnat24 12:01:09 pcpu obj_stock: acquired set on 0 of 64 CPUs: [] memcg_stock: acquired set on 0 of 64 CPUs: [] 
+grid spin exit 0
+grid others exit 0
+NCS_DONE g2 12:07:42 pcpu obj_stock: acquired set on 0 of 64 CPUs: [] memcg_stock: acquired set on 0 of 64 CPUs: []  complaints 0 daemon left 0
