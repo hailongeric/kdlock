@@ -206,6 +206,12 @@ result READMEs it points to are the maintained record.
    0.38-0.67 of its peak at 60; kd equals Native while plain (up to 6-8
    workers) and delegates from 16: 2.4-9.6x Native and 1.5-4.2x TCLock at
    60. Open: rwlock writers flap in and out of delegation (16, 48).
+   **Container start storm** (2026-11-27, `analysis-20261125-60cpu` 13;
+   runc 1.4 and crun 1.21 added with apt, no units): kd at 0.98-1.03 of
+   native. The contention (36 % at 60 crun launchers) is `namespace_sem`,
+   `pcpu_lock` from the RCU softirq freeing mounts' per-CPU counters, and
+   kworker mutexes of cgroup/netns teardown: softirq context or long
+   sleeping sections.
 
 0000000000. **Baselines (2026-11-26).** TCLock on kernel lock objects: kernel
    `kdtc1` (native locks, `CONFIG_KDLOCK_API`; `kd_api_tc` makes

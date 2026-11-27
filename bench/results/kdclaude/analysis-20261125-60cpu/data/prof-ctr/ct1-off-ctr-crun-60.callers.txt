@@ -1,0 +1,48 @@
+    12.31%  [k] kd_q_lock_slow
+            |          
+            |--8.82%--kd_spin_lock_irqsave
+            |          |          
+            |           --5.69%--delayed_free_vfsmnt
+            |                     rcu_do_batch
+            |                     rcu_core
+            |                     rcu_core_si
+            |                     handle_softirqs
+            |                     |          
+            |                     |--2.95%--__irq_exit_rcu
+            |                     |          irq_exit_rcu
+            |                     |          |          
+            |                     |           --2.91%--sysvec_apic_timer_interrupt
+            |                     |                     asm_sysvec_apic_timer_interrupt
+            |                     |                     |          
+            |                     |                      --2.31%--pv_native_safe_halt
+            |                     |          
+            |                      --2.67%--run_ksoftirqd
+            |                                smpboot_thread_fn
+            |                                kthread
+            |                                ret_from_fork
+            |                                ret_from_fork_asm
+            |          
+             --3.22%--kd_spin_lock
+    10.88%  [k] kd_wait_sleepable
+            |          
+            |--6.64%--kd_mutex_lock_slow
+            |          kd_mutex_lock
+            |          |          
+            |           --4.43%--process_one_work
+            |                     worker_thread
+            |                     kthread
+            |                     ret_from_fork
+            |                     ret_from_fork_asm
+            |          
+             --3.41%--kd_down_write_slow
+                       kd_down_write
+                       |          
+                        --2.02%--path_mount
+                                  __x64_sys_mount
+                                  x64_sys_call
+                                  do_syscall_64
+                                  entry_SYSCALL_64_after_hwframe
+                                  mount
+     2.59%  [k] kd_rwsem_spin_for
+     1.89%  [k] kd_mutex_sleep
+     0.09%  [k] kd_q_lock_plain

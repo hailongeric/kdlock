@@ -995,3 +995,50 @@ Per-CPU lock bytes 0 of 64 after the kd-on pass; no kernel complaint.
   every create), a `raw_spinlock_t`, which kdlock never delegates
   (ARCHITECTURE 8); kd is at native. The 1.5 M delegated sections are
   other locks of the create path.
+
+## 13. Container start storm (2026-11-27, runc and crun)
+
+The user's request: container starts, where many containers start at once
+(a node starting its pods). Guest packages added with apt (no service or
+unit): `runc` 1.4.0 and `crun` 1.21 (with `criu` and its libraries as
+dependencies). No image is downloaded: the root is a busybox-static tree.
+
+`ctr-runc` / `ctr-crun` (`macro2.sh`, `ctr_loop.py`): N launchers, each
+starting and stopping containers one after the other for 10 s, the way a
+container manager drives an OCI runtime: an overlay root per container
+(shared busybox lower layer, own upper and work, mounted with mount(2) as
+containerd's overlay snapshotter does), an OCI bundle with `runc spec`'s
+defaults (new pid, network, ipc, uts, mount and cgroup namespaces, a cgroup
+of its own, /proc /dev /sys mounted; the process runs /bin/true), `runc run`
+or `crun run`, then umount(2) and removal. All on tmpfs; no failed start.
+A first launcher in bash (8 processes per container besides the runtime)
+spent its time in fork/exec; the Python launcher execs only the runtime.
+
+Runs: ct1 (kdall43 fresh boot: kd off with profiles at 60, 4 learning
+passes, kd on; allow lists of `macro2_on.sh` plus `fs` and the new
+`bench/allow/ctr.txt`: the namespace_sem, rtnl_mutex, cgroup_mutex and
+mount_lock users of the profile), ctn1 (kdnat24, the native twin).
+`data/ct1-runs.txt`, profiles in `data/prof-ctr/`. Containers per second:
+
+| runtime | N | native | kd off | kd on | off/native | on/native | delegated / handback / hb_region / done_in_region (on) |
+|---|---|---|---|---|---|---|---|
+| runc | 8 / 16 / 32 / 48 / 60 | 438 / 656 / 696 / 656 / 601 | 442 / 665 / 711 / 657 / 590 | 435 / 658 / 697 / 649 / 604 | 0.98-1.02 | 0.99-1.00 | 12-80 k / 7-323 / 0-3 / 0 |
+| crun | 8 / 16 / 32 / 48 / 60 | 788 / 958 / 990 / 930 / 824 | 806 / 984 / 1003 / 921 / 809 | 796 / 972 / 991 / 910 / 846 | 0.98-1.03 | 0.98-1.03 | 6-47 k / 107-426 / 0-229 / 0 |
+
+Per-CPU lock bytes 0 of 64 after the kd-on pass (handbacks with a region
+open, `hb_region`, up to 229 a point); no kernel complaint.
+
+**Not a kdlock case, although it contends on kernel locks.** Natively the
+rate peaks at 32 launchers and falls 14-17 % to 60; at 60 crun spends
+about 36 % of its cycles waiting for locks (OSQ 14 %, queued spinlock 13 %,
+owner spinning 7 %): `namespace_sem` taken for writing by every mount and
+new mount namespace (`do_lock_mount`, `path_mount`, `copy_mnt_ns`), the
+per-CPU allocator's `pcpu_lock` (`free_percpu` from `delayed_free_vfsmnt`,
+the mounts' per-CPU counters freed by RCU after the containers exit),
+`rtnl_mutex` and `cgroup_mutex`. kd's plain paths leave the same share
+(kd off at 60: `pcpu_lock` 8.8 %, of it 5.7 % from the RCU softirq; kworker
+mutexes of cgroup and network namespace teardown 6.6 %; `namespace_sem`
+3.4 %), and delegation reaches little of it: `pcpu_lock` is taken in
+softirq context, the kworker and `namespace_sem` sections are long and
+sleep, so only 6-80 k sections a point delegate, and the rate stays at
+0.98-1.03 of native.

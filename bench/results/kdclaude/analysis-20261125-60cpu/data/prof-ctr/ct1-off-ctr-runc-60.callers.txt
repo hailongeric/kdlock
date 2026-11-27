@@ -1,0 +1,12 @@
+     5.48%  [k] kd_q_lock_slow
+            |          
+            |--2.83%--kd_spin_lock
+            |          
+             --2.45%--kd_spin_lock_irqsave
+     3.12%  [k] kd_wait_sleepable
+            |          
+             --2.21%--kd_mutex_lock_slow
+                       kd_mutex_lock
+     0.91%  [k] kd_rwsem_spin_for
+     0.62%  [k] kd_mutex_sleep
+     0.33%  [k] kd_q_lock_plain
