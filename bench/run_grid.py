@@ -88,6 +88,17 @@ for _f in ("rwlock", "rwsem"):
     for _w in (20, 1):
         PROFILES["%s_ht_w%d" % (_f, _w)] = (_f, 1, _w, 0, "ht")
 HT = [p for p in PROFILES if len(PROFILES[p]) > 4 and PROFILES[p][4] == "ht"]
+# With a non-critical section (the user, 2026-11-27): the work between
+# operations is long enough that the native lock scales up to about 4
+# workers and then loses to contention (calibrated on kdnat24,
+# bench/results/kdclaude/nano-ncs-20261127-60cpu/ncs_cal.sh). One post value
+# per profile: about 1.4 ns per round on the 2.8 GHz host (512 rounds: 0.72 us).
+NCS_POST = {("spin", 2, "list"): 640, ("spin", 4, "list"): 768, ("spin", 8, "list"): 1536,
+            ("spin", 1, "ht"): 768, ("mutex", 2, "list"): 512, ("mutex", 8, "list"): 1536,
+            ("mutex", 1, "ht"): 768, ("rwlock", 8, "list"): 1536, ("rwsem", 8, "list"): 1024}
+for (_f, _n, _l), _post in NCS_POST.items():
+    PROFILES["%s_%s_ncs" % (_f, "ht" if _l == "ht" else "l%02d" % _n)] = (_f, _n, 100, _post, _l)
+NCS = [p for p in PROFILES if p.endswith("_ncs")]
 # The default grid; the other profiles are run on request.
 C08 = ["mutex_c08", "rwsem_c08_w1", "rwsem_c08_w20", "rwlock_c08_w1", "rwlock_c08_w20"]
 GRID = [p for p in PROFILES
@@ -121,7 +132,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--out", required=True, help="JSON lines file (appended)")
     ap.add_argument("--profiles", nargs="+", default=GRID,
-                    choices=list(PROFILES) + ["appgrid", "list", "ht"])
+                    choices=list(PROFILES) + ["appgrid", "list", "ht", "ncs"])
     ap.add_argument("--workers", type=int, nargs="+", default=WORKERS)
     ap.add_argument("--rounds", type=int, default=1)
     ap.add_argument("--ms", type=int, default=2000)
@@ -137,6 +148,8 @@ def main():
         args.profiles = [p for p in args.profiles if p != "list"] + LIST
     if "ht" in args.profiles:
         args.profiles = [p for p in args.profiles if p != "ht"] + HT
+    if "ncs" in args.profiles:
+        args.profiles = [p for p in args.profiles if p != "ncs"] + NCS
 
     ident = identity()
     if args.commit:
