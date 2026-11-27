@@ -7,6 +7,7 @@
 # 60 workers, 2 s per run after 0.5 s warm-up, one round. The daemon
 # delegates the bench module only (fresh state, warm-up runs first).
 # Needs the modules loaded by ncs_cal.sh (or loads them).
+# NCS_SPIN, NCS_OTHER: other profile lists (g2: the two-cache-line profiles).
 T=${1:?tag}
 S=/root/host_fs/kdlock; O=/root/ncs; mkdir -p $O
 K=/mnt/kdlock-builds/kda/outnat3
@@ -29,10 +30,10 @@ done
 for f in spin mutex; do
 	python3 run_nano.py --family $f --backend kd --layout ht --post 768 --workers 32 --ms 2000 --warmup-ms 6000 >> $O/$T-warm.jsonl 2>&1
 done
-python3 run_grid.py --backends native kd tclock shfllock --profiles spin_l02_ncs spin_l04_ncs spin_l08_ncs spin_ht_ncs \
+python3 run_grid.py --backends native kd tclock shfllock --profiles ${NCS_SPIN:-spin_l02_ncs spin_l04_ncs spin_l08_ncs spin_ht_ncs} \
 	--workers $W --rounds 1 --ms 2000 --warmup-ms 500 --out $O/$T.jsonl > $O/$T.out 2>&1
 echo "grid spin exit $?" >> $O/$T.txt
-python3 run_grid.py --backends native kd tclock --profiles mutex_l02_ncs mutex_l08_ncs mutex_ht_ncs rwlock_l08_ncs rwsem_l08_ncs \
+python3 run_grid.py --backends native kd tclock --profiles ${NCS_OTHER:-mutex_l02_ncs mutex_l08_ncs mutex_ht_ncs rwlock_l08_ncs rwsem_l08_ncs} \
 	--workers $W --rounds 1 --ms 2000 --warmup-ms 500 --out $O/$T.jsonl >> $O/$T.out 2>&1
 echo "grid others exit $?" >> $O/$T.txt
 kill -INT $(cat $O/kdd.pid)

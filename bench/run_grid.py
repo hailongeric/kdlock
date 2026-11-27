@@ -95,9 +95,14 @@ HT = [p for p in PROFILES if len(PROFILES[p]) > 4 and PROFILES[p][4] == "ht"]
 # per profile: about 1.4 ns per round on the 2.8 GHz host (512 rounds: 0.72 us).
 NCS_POST = {("spin", 2, "list"): 640, ("spin", 4, "list"): 768, ("spin", 8, "list"): 1536,
             ("spin", 1, "ht"): 768, ("mutex", 2, "list"): 512, ("mutex", 8, "list"): 1536,
-            ("mutex", 1, "ht"): 768, ("rwlock", 8, "list"): 1536, ("rwsem", 8, "list"): 1024}
+            ("mutex", 1, "ht"): 768, ("rwlock", 8, "list"): 1536, ("rwsem", 8, "list"): 1024,
+            # two counters in blocks of their own (independent loads): Native
+            # peaks at 4 workers with 512 rounds for every family (ncs2.sh)
+            ("spin", 2, "array"): 512, ("mutex", 2, "array"): 512,
+            ("rwlock", 2, "array"): 512, ("rwsem", 2, "array"): 512}
+_LNAME = {"ht": lambda n: "ht", "list": lambda n: "l%02d" % n, "array": lambda n: "c%02d" % n}
 for (_f, _n, _l), _post in NCS_POST.items():
-    PROFILES["%s_%s_ncs" % (_f, "ht" if _l == "ht" else "l%02d" % _n)] = (_f, _n, 100, _post, _l)
+    PROFILES["%s_%s_ncs" % (_f, _LNAME[_l](_n))] = (_f, _n, 100, _post, _l)
 NCS = [p for p in PROFILES if p.endswith("_ncs")]
 # The default grid; the other profiles are run on request.
 C08 = ["mutex_c08", "rwsem_c08_w1", "rwsem_c08_w20", "rwlock_c08_w1", "rwlock_c08_w20"]
