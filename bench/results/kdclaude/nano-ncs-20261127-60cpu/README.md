@@ -88,12 +88,12 @@ Delegated shares of the other profiles: 0 up to 6 workers, 0-96 % at 8,
 * **Native** now scales up to 3-4 workers and then stays flat on one node
   (the queued spinlock hands over at a constant cost) or falls (mutex,
   rwlock: 4.66 -> 3.30 at 6 for the mutex list of 2); across the two nodes
-  (48-60) every profile falls to 0.55-0.70 of its peak.
+  (48-60) every profile falls to 0.38-0.67 of its peak.
 * **kd** runs plain while the queues are short (up to 6-8 workers: the
   entry needs 6 waiters behind the head), within a few percent of Native,
   and delegates from 16: then it keeps rising after Native's peak and stays
-  there across the nodes, 2.5-8.4x Native at 60 workers (spin list of 8:
-  8.92 against 1.06), 1.5-2.5x TCLock.
+  there across the nodes, 2.4-9.6x Native at 60 workers (spin list of 8:
+  8.92 against 1.06), 1.5-2.5x TCLock (4.2x on the rwlock list).
 * **TCLock** also holds up across nodes (2.0-3.8 Mops/s at 60) but stays
   below kd from 16 workers, and drops below Native at 4-8 workers on the
   mutex profiles (mutex list of 2: 2.44 at 4 against Native's 4.66).

@@ -200,6 +200,12 @@ result READMEs it points to are the maintained record.
    handbacks; 0.81 at 8); **overlayfs copy-up (`chown` through a fresh
    overlay) 2.0-2.15x native** from kd's plain paths; parallel `tar -x`
    into tmpfs stays at native (tmpfs `stat_lock`, a raw spinlock).
+   **Nano with a non-critical section** (2026-11-27, kernel `kdnat24` =
+   native twin of kdall43, `bench/results/kdclaude/nano-ncs-20261127-60cpu/`,
+   `run_grid.py --profiles ncs`): Native peaks at 3-4 workers and falls to
+   0.38-0.67 of its peak at 60; kd equals Native while plain (up to 6-8
+   workers) and delegates from 16: 2.4-9.6x Native and 1.5-4.2x TCLock at
+   60. Open: rwlock writers flap in and out of delegation (16, 48).
 
 0000000000. **Baselines (2026-11-26).** TCLock on kernel lock objects: kernel
    `kdtc1` (native locks, `CONFIG_KDLOCK_API`; `kd_api_tc` makes
