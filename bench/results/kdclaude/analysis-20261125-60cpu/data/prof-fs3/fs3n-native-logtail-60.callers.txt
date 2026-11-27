@@ -1,0 +1,14 @@
+    95.12%  [k] native_queued_spin_lock_slowpath
+            |          
+             --95.11%--_raw_spin_lock
+                       |          
+                        --93.55%--fsnotify_insert_event
+                                  inotify_handle_inode_event
+                                  fsnotify_handle_inode_event.isra.0
+                                  fsnotify
+                                  __fsnotify_parent
+                                  vfs_write
+                                  ksys_write
+                                  __x64_sys_write
+                                  x64_sys_call
+                                  do_syscall_64

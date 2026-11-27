@@ -194,6 +194,12 @@ result READMEs it points to are the maintained record.
    or era sessions (`rsync_ab.sh`), cause open. dbench (ext4: jbd2;
    tmpfs: none), Samba byte-range locks (Samba's own g_lock) and dedup at
    80-128 workers (1.07-1.12x from the plain path): no delegation gain.
+   More (section 12 there, 2026-11-27): **a log follower (`tail -F`
+   over N appending services) 1.9-2.1x native with delegation** from 32
+   services (inotify `notification_lock`, `fsnotify_insert_event`, 0
+   handbacks; 0.81 at 8); **overlayfs copy-up (`chown` through a fresh
+   overlay) 2.0-2.15x native** from kd's plain paths; parallel `tar -x`
+   into tmpfs stays at native (tmpfs `stat_lock`, a raw spinlock).
 
 0000000000. **Baselines (2026-11-26).** TCLock on kernel lock objects: kernel
    `kdtc1` (native locks, `CONFIG_KDLOCK_API`; `kd_api_tc` makes

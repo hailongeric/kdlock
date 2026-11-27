@@ -1,0 +1,27 @@
+    74.48%  [k] native_queued_spin_lock_slowpath
+            |          
+             --74.28%--_raw_spin_lock
+                       |          
+                        --73.35%--shmem_get_inode
+                                  shmem_mknod
+                                  |          
+                                  |--67.11%--shmem_create
+                                  |          path_openat
+                                  |          do_file_open
+                                  |          do_sys_openat2
+                                  |          __x64_sys_openat
+                                  |          x64_sys_call
+                                  |          do_syscall_64
+                                  |          entry_SYSCALL_64_after_hwframe
+                                  |          
+                                   --6.24%--shmem_mkdir
+                                             vfs_mkdir
+                                             filename_mkdirat
+                                             __x64_sys_mkdirat
+                                             x64_sys_call
+                                             do_syscall_64
+                                             entry_SYSCALL_64_after_hwframe
+                                             mkdirat
+     0.01%  [k] rwsem_down_write_slowpath
+     0.00%  [k] rwsem_spin_on_owner
+     0.00%  [k] osq_lock

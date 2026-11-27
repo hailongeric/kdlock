@@ -1,0 +1,72 @@
+fs3 start 7.0.0-38-kdall43 04:53:58 pcpu obj_stock: acquired set on 0 of 64 CPUs: [] memcg_stock: acquired set on 0 of 64 CPUs: [] 
+fs3 off tar-x 8 676504 complaints 0 | plain 204797 
+fs3 off tar-x 16 925455 complaints 0 | plain 684945 
+fs3 off tar-x 32 1013978 complaints 0 | plain 942074 
+fs3 off tar-x 48 1047328 complaints 0 | plain 1085354 
+fs3 off tar-x 60 1042506 complaints 0 | plain 1127611 wr_steal 2 
+fs3 off ovl-chown 8 181873 complaints 0 | plain 2316704 numa_local 3 abandon 3 head_sleep 12 parked 16 rd_behind 749688 rd_queue 3 era_gate 30222 era_claim 3930 era_start 3805 
+fs3 off ovl-chown 16 273303 complaints 0 | plain 5288471 numa_local 1 no_spin 6 abandon 8 head_sleep 45 parked 66 handoff 1 rd_behind 2153819 rd_queue 13 wr_steal 4 era_gate 66376 era_claim 8363 era_start 726 
+fs3 off ovl-chown 32 299181 complaints 0 | plain 6433282 no_spin 84 abandon 450 head_sleep 925 parked 1422 handoff 94 rd_behind 2833723 rd_queue 110 wr_steal 83 era_gate 141108 era_claim 9756 era_start 97 
+fs3 off ovl-chown 48 303389 complaints 0 | plain 6764520 no_spin 101 abandon 522 head_sleep 1667 parked 2250 handoff 155 rd_behind 2903366 rd_queue 128 wr_steal 94 era_gate 218147 era_claim 10153 era_start 71 
+fs3 off ovl-chown 60 296334 complaints 0 | plain 6751823 numa_local 18 no_spin 125 abandon 427 head_sleep 2989 parked 3788 handoff 225 rd_behind 2803869 rd_queue 247 wr_steal 606 era_gate 274718 era_claim 10264 era_start 59 
+fs3 off logtail 8 1607981 complaints 0 | plain 17949050 
+fs3 off logtail 16 1883552 complaints 0 | plain 20038829 
+fs3 off logtail 32 1972820 complaints 0 | plain 20360876 
+fs3 off logtail 48 2134622 complaints 0 | plain 21804332 
+fs3 off logtail 60 1977153 complaints 0 | plain 20117572 
+fs3-learn1 learn tar-x 16 947681 complaints 0 | sessions 75796 delegated 255216 offered 395660 plain 320871 numa_deferred 159645 stop_plain 22337 mode_enter 33428 
+fs3-learn1 learn tar-x 60 1128073 complaints 0 | sessions 180880 delegated 1179211 offered 1481153 plain 428619 numa_deferred 598518 stop_plain 43828 stop_resched 5 head_sleep 1 parked 1 mode_enter 67661 
+fs3-learn1 learn ovl-chown 16 270140 complaints 0 | sessions 24506 delegated 37860 handback 1222 offered 107340 plain 3038044 stop_plain 45994 no_spin 2 abandon 4 head_sleep 9 parked 23 mode_enter 21 xchg_offer 674 xchg_taken 674 hb_miss 1222 rd_behind 1255180 rd_queue 9 wr_steal 6 site_retry 4 era_gate 39837 era_claim 5075 era_start 373 
+fs3-learn1 learn ovl-chown 60 292693 complaints 0 | sessions 441920 delegated 769495 offered 1774226 plain 2534840 numa_local 6 stop_plain 1001732 stop_resched 3 stop_handoff 9 no_spin 29 abandon 439 head_sleep 396 parked 769 handoff 34 mode_enter 26656 rd_behind 1674232 rd_queue 19 wr_steal 82 era_gate 167650 era_claim 6321 era_start 30 
+fs3-learn1 learn logtail 16 2313675 complaints 0 | sessions 850633 delegated 13465211 handback 1665 offered 14324623 plain 433989 numa_deferred 7151607 stop_plain 11782 stop_resched 7 mode_enter 448 hb_miss 1665 
+fs3-learn1 learn logtail 60 4064650 complaints 0 | sessions 8495 delegated 24811582 offered 24820685 plain 21957 numa_deferred 207030 stop_plain 1314 stop_resched 21 stop_budget 5788 mode_enter 87 
+fs3-learn2 learn tar-x 16 925184 complaints 0 | sessions 42628 delegated 138947 offered 220105 plain 331067 numa_deferred 87708 stop_plain 13128 mode_enter 21370 wr_steal 1 
+fs3-learn2 learn tar-x 60 1112379 complaints 0 | sessions 173422 delegated 1009199 offered 1301546 plain 426934 numa_deferred 526564 stop_plain 41556 stop_resched 7 mode_enter 66998 
+fs3-learn2 learn ovl-chown 16 267209 complaints 0 | sessions 193833 delegated 314167 offered 874259 plain 2300901 stop_plain 378167 no_spin 3 abandon 7 head_sleep 8 parked 16 mode_enter 886 rd_behind 1258549 wr_steal 3 era_gate 40444 era_claim 5143 era_start 403 
+fs3-learn2 learn ovl-chown 60 293142 complaints 0 | sessions 440995 delegated 767567 offered 1768744 plain 2530618 stop_plain 998159 stop_resched 2 stop_handoff 11 no_spin 18 abandon 401 head_sleep 241 parked 561 handoff 42 mode_enter 22606 rd_behind 1677163 rd_queue 13 wr_steal 19 era_gate 167395 era_claim 6250 era_start 30 
+fs3-learn2 learn logtail 16 2240875 complaints 0 | sessions 849046 delegated 13439591 offered 14288811 plain 41082 numa_deferred 7167759 stop_plain 189 stop_resched 9 mode_enter 87 
+fs3-learn2 learn logtail 60 4047078 complaints 0 | sessions 10071 delegated 24791770 offered 24802454 plain 18389 numa_deferred 248084 stop_plain 1212 stop_resched 7 stop_budget 5490 mode_enter 177 
+fs3-learn3 learn tar-x 16 933452 complaints 0 | plain 435919 mode_enter 2958 
+fs3-learn3 learn tar-x 60 1099978 complaints 0 | sessions 154720 delegated 941623 offered 1207115 plain 460358 numa_deferred 482773 stop_plain 40854 stop_resched 2 head_sleep 1 parked 1 mode_enter 65301 
+fs3-learn3 learn ovl-chown 16 266987 complaints 0 | sessions 229928 delegated 372849 offered 1034626 plain 2146381 numa_local 5 stop_plain 447246 no_spin 2 abandon 8 head_sleep 38 parked 48 handoff 3 mode_enter 910 rd_behind 1260444 rd_queue 5 wr_steal 7 era_gate 40474 era_claim 5120 era_start 430 
+fs3-learn3 learn ovl-chown 60 292852 complaints 0 | sessions 441787 delegated 769339 offered 1773674 plain 2530925 stop_plain 1001284 stop_resched 4 stop_handoff 13 no_spin 53 abandon 326 head_sleep 236 parked 559 handoff 28 mode_enter 27732 rd_behind 1675376 rd_queue 27 wr_steal 27 era_gate 167603 era_claim 6300 era_start 32 
+fs3-learn3 learn logtail 16 2297749 complaints 0 | sessions 862518 delegated 13799990 offered 14662678 plain 40792 numa_deferred 7281602 stop_plain 156 stop_resched 3 mode_enter 80 
+fs3-learn3 learn logtail 60 4283234 complaints 0 | sessions 7623 delegated 26136764 offered 26144455 plain 32117 numa_deferred 215404 stop_plain 165 stop_resched 10 stop_budget 6075 mode_enter 16 
+fs3-learn4 learn tar-x 16 944718 complaints 0 | plain 444809 mode_enter 2897 
+fs3-learn4 learn tar-x 60 1104236 complaints 0 | sessions 162491 delegated 912109 offered 1188836 plain 433798 numa_deferred 476168 stop_plain 40738 stop_resched 3 mode_enter 64463 wr_steal 1 
+fs3-learn4 learn ovl-chown 16 267196 complaints 0 | sessions 212654 delegated 345277 offered 958913 plain 2223376 numa_local 28 stop_plain 415133 stop_resched 1 no_spin 10 abandon 9 head_sleep 44 parked 64 handoff 1 mode_enter 989 rd_behind 1259484 rd_queue 5 wr_steal 9 era_gate 40422 era_claim 5104 era_start 438 
+fs3-learn4 learn ovl-chown 60 294492 complaints 0 | sessions 441857 delegated 769806 offered 1775065 plain 2527659 numa_local 1 stop_plain 1001984 stop_resched 2 stop_handoff 10 no_spin 44 abandon 340 head_sleep 341 parked 670 handoff 28 mode_enter 25059 rd_behind 1674626 rd_queue 27 wr_steal 78 era_gate 166587 era_claim 6240 era_start 35 
+fs3-learn4 learn logtail 16 2334709 complaints 0 | sessions 885501 delegated 13986445 offered 14872092 plain 41278 numa_deferred 7474826 stop_plain 197 stop_resched 5 mode_enter 77 
+fs3-learn4 learn logtail 60 4257967 complaints 0 | sessions 7319 delegated 25976400 offered 25983736 plain 35213 numa_deferred 213582 stop_plain 4 stop_resched 16 stop_budget 6059 mode_enter 10 
+fs3 on tar-x 8 673817 complaints 0 | plain 173258 mode_enter 2355 
+fs3 on tar-x 16 937491 complaints 0 | plain 683915 mode_enter 5042 
+fs3 on tar-x 32 1033249 complaints 0 | sessions 181707 delegated 921727 offered 1237455 plain 604534 numa_deferred 513609 stop_plain 46893 mode_enter 76787 
+fs3 on tar-x 48 1082911 complaints 0 | sessions 252825 delegated 1441668 offered 1875478 plain 650818 numa_deferred 764985 stop_plain 63755 stop_resched 1 mode_enter 102685 
+fs3 on tar-x 60 1095622 complaints 0 | sessions 262469 delegated 1491121 offered 1938830 plain 674276 numa_deferred 782248 stop_plain 65302 stop_resched 6 mode_enter 104833 
+fs3 on ovl-chown 8 180994 complaints 0 | sessions 3769 delegated 6045 offered 23763 plain 2282170 stop_plain 5594 head_sleep 1 parked 3 mode_enter 1049 rd_behind 744788 rd_queue 2 wr_steal 1 era_gate 30130 era_claim 3919 era_start 3801 
+fs3 on ovl-chown 16 265636 complaints 0 | sessions 397981 delegated 645450 offered 1789051 plain 3444103 stop_plain 770664 no_spin 4 abandon 6 head_sleep 46 parked 74 mode_enter 1540 rd_behind 2069090 rd_queue 21 wr_steal 18 era_gate 66685 era_claim 8374 era_start 762 
+fs3 on ovl-chown 32 290158 complaints 0 | sessions 732654 delegated 1160693 offered 2862318 plain 3668072 stop_plain 1688072 stop_resched 7 stop_handoff 12 no_spin 73 abandon 414 head_sleep 297 parked 827 handoff 36 mode_enter 1612 rd_behind 2758141 rd_queue 24 wr_steal 141 era_gate 142855 era_claim 9946 era_start 102 
+fs3 on ovl-chown 48 295775 complaints 0 | sessions 741354 delegated 1216343 offered 2920126 plain 3918659 stop_plain 1697002 stop_resched 8 stop_handoff 10 no_spin 48 abandon 459 head_sleep 386 parked 791 handoff 40 mode_enter 10687 rd_behind 2795957 rd_queue 28 wr_steal 55 era_gate 217319 era_claim 10182 era_start 61 
+fs3 on ovl-chown 60 293628 complaints 0 | sessions 734566 delegated 1279564 offered 2948333 plain 4241185 stop_plain 1664215 stop_resched 8 stop_handoff 10 no_spin 18 abandon 564 head_sleep 337 parked 830 handoff 31 mode_enter 43700 rd_behind 2789763 rd_queue 57 wr_steal 59 era_gate 278253 era_claim 10439 era_start 52 
+fs3 on logtail 8 1353606 complaints 0 | sessions 2713702 delegated 12480480 offered 15196136 plain 145258 numa_deferred 10935378 stop_plain 1342 stop_resched 8 mode_enter 873 mode_exit 5 
+fs3 on logtail 16 2274074 complaints 0 | sessions 1444751 delegated 22725507 offered 24170882 plain 17777 numa_deferred 12191913 stop_plain 1674 stop_resched 10 mode_enter 518 
+fs3 on logtail 32 3991121 complaints 0 | sessions 43936 delegated 41791519 offered 41835982 plain 21027 numa_deferred 692625 stop_plain 1303 stop_resched 10 stop_budget 4590 mode_enter 69 
+fs3 on logtail 48 4237289 complaints 0 | sessions 12874 delegated 43333983 offered 43346886 plain 36130 numa_deferred 304624 stop_plain 9 stop_resched 12 stop_budget 9707 mode_enter 11 rd_queue 1 wr_steal 2 
+fs3 on logtail 60 4135817 complaints 0 | sessions 12565 delegated 42061624 offered 42074538 plain 26065 numa_deferred 346535 stop_plain 773 stop_resched 11 stop_budget 9817 mode_enter 56 
+M2ON_DONE fs3 daemon left 0 delegation 0 pcpu obj_stock: acquired set on 0 of 64 CPUs: [] memcg_stock: acquired set on 0 of 64 CPUs: []  complaints 0
+fs3n native tar-x 8 675269 complaints 0 | 
+fs3n native tar-x 16 943637 complaints 0 | 
+fs3n native tar-x 32 1042531 complaints 0 | 
+fs3n native tar-x 48 1072756 complaints 0 | 
+fs3n native tar-x 60 1064333 complaints 0 | 
+fs3n native ovl-chown 8 147163 complaints 0 | 
+fs3n native ovl-chown 16 160075 complaints 0 | 
+fs3n native ovl-chown 32 146767 complaints 0 | 
+fs3n native ovl-chown 48 143942 complaints 0 | 
+fs3n native ovl-chown 60 137657 complaints 0 | 
+fs3n native logtail 8 1676269 complaints 0 | 
+fs3n native logtail 16 1948221 complaints 0 | 
+fs3n native logtail 32 2078448 complaints 0 | 
+fs3n native logtail 48 2154517 complaints 0 | 
+fs3n native logtail 60 2005547 complaints 0 | 
+M2_DONE fs3n native 05:26:15 complaints 0

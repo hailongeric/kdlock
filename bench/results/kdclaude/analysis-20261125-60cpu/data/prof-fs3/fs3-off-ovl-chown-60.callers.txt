@@ -1,0 +1,64 @@
+    42.16%  [k] kd_rw_era_wait
+            |          
+            |--24.32%--kd_down_write_slow
+            |          kd_down_write
+            |          |          
+            |          |--17.03%--ovl_copy_up_flags
+            |          |          ovl_copy_up
+            |          |          ovl_setattr
+            |          |          notify_change
+            |          |          chown_common
+            |          |          do_fchownat
+            |          |          __x64_sys_chown
+            |          |          x64_sys_call
+            |          |          do_syscall_64
+            |          |          
+            |           --7.30%--ovl_copy_up_one
+            |                     ovl_copy_up_flags
+            |                     ovl_copy_up
+            |                     ovl_setattr
+            |                     notify_change
+            |                     chown_common
+            |                     do_fchownat
+            |                     __x64_sys_chown
+            |                     x64_sys_call
+            |          
+             --17.84%--kd_down_read_slow
+                       kd_down_read
+                       lookup_slow
+                       lookup_one_unlocked
+                       ovl_lookup_single
+                       ovl_lookup_layer
+                       ovl_lookup_layers
+                       ovl_lookup
+                       __lookup_slow
+                       lookup_slow
+                       path_lookupat
+    39.29%  [k] kd_wait_sleepable
+            |
+            ---kd_down_write_slow
+               kd_down_write
+               |          
+               |--19.80%--ovl_copy_up_flags
+               |          ovl_copy_up
+               |          ovl_setattr
+               |          notify_change
+               |          chown_common
+               |          do_fchownat
+               |          __x64_sys_chown
+               |          x64_sys_call
+               |          do_syscall_64
+               |          
+                --19.48%--ovl_copy_up_one
+                          ovl_copy_up_flags
+                          ovl_copy_up
+                          ovl_setattr
+                          notify_change
+                          chown_common
+                          do_fchownat
+                          __x64_sys_chown
+                          x64_sys_call
+     1.12%  [k] kd_rwsem_spin_for
+     0.35%  [k] kd_q_lock_slow
+     0.03%  [k] kd_q_lock_plain
+     0.00%  [k] kd_mutex_sleep

@@ -1,0 +1,14 @@
+    95.11%  [k] kd_q_lock_slow
+            |          
+             --95.10%--kd_spin_lock
+                       |          
+                        --93.56%--inotify_handle_inode_event
+                                  fsnotify_handle_inode_event.isra.0
+                                  fsnotify
+                                  __fsnotify_parent
+                                  vfs_write
+                                  ksys_write
+                                  __x64_sys_write
+                                  x64_sys_call
+                                  do_syscall_64
+                                  entry_SYSCALL_64_after_hwframe

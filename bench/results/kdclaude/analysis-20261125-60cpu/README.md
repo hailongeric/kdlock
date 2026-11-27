@@ -948,3 +948,50 @@ Per-CPU lock bytes 0 of 64 after every kd-on pass; no kernel complaint.
 * **PARSEC dedup at 80-128 workers** (threads kept on CPUs 0-59): 1.07-1.12
   of native with kd, from the plain rwsem path (kd off 1.06-1.11);
   delegation of the `mprotect` sections changes nothing (0.99-1.01).
+
+## 12. Three more file-system applications: log following, overlayfs copy-up, parallel unpacking (2026-11-27)
+
+The user's request: one more file-system macro case, for diversity. Chosen
+by a kd-off screening with profiles (fs2s) for a kernel lock that the
+earlier cases do not have, then measured as before: fs3 (kdall43 fresh
+boot: kd off with profiles at 60, 4 learning passes, kd on; allow lists of
+`macro2_on.sh` plus `bench/allow/fs.txt`, which now also names
+`fsnotify_insert_event`, `inotify_handle_inode_event`, `inotify_read`,
+`ovl_copy_up_flags`, `ovl_copy_up_one`) and fs3n (kdnat23).
+`data/fs3-runs.txt`, profiles in `data/prof-fs3/`. One run per point, 10 s.
+
+* `logtail`: N services append 100-byte lines to their own log files in
+  one directory (`append.c`) while one `tail -F` follows all of them
+  through inotify, as a log shipper does.
+* `ovl-chown`: a container build's `chown -R` over a lower layer: N
+  `chown` processes (through `xargs`) over disjoint names of one flat
+  lower directory (60 x 2000 files), a fresh overlay mount per round, all
+  layers on tmpfs.
+* `tar-x`: N `tar -x` of Go's test tree (3454 files, 319 directories) into
+  N fresh directories of one tmpfs (CI cache restore, layer unpacking).
+
+| application | N | native | kd off | kd on | off/native | on/native | on/off | delegated / handback / hb_region / done_in_region (on) |
+|---|---|---|---|---|---|---|---|---|
+| **log follower** (lines/s) | 8 / 16 / 32 / 48 / 60 | 1.68 / 1.95 / 2.08 / 2.16 / 2.01 M | 1.61 / 1.88 / 1.97 / 2.14 / 1.98 M | 1.35 / 2.27 / 3.99 / 4.24 / 4.14 M | 0.96 / 0.97 / 0.95 / 0.99 / 0.99 | 0.81 / **1.17 / 1.92 / 1.97 / 2.06** | 0.84 / 1.21 / 2.02 / 1.99 / 2.09 | 12-43 M / 0 / 0 / 0 |
+| **overlayfs copy-up** (files/s) | 8 / 16 / 32 / 48 / 60 | 147 / 160 / 147 / 144 / 138 k | 182 / 273 / 299 / 303 / 296 k | 181 / 266 / 290 / 296 / 294 k | 1.24 / 1.71 / **2.04 / 2.11 / 2.15** | 1.23 / 1.66 / 1.98 / 2.05 / 2.13 | 0.97-1.00 | 6 k-1.3 M / 0 / 0 / 0 |
+| parallel tar -x (files/s) | 8 / 16 / 32 / 48 / 60 | 675 / 944 / 1043 / 1073 / 1064 k | 0.97-1.00 of native | | 0.97-1.00 | 0.99-1.03 | 1.00-1.05 | 0-1.5 M / 0 |
+
+Per-CPU lock bytes 0 of 64 after the kd-on pass; no kernel complaint.
+
+* **Log follower: a delegation case with a new lock.** Natively 95 % of
+  the time at 60 services spins in `fsnotify_insert_event`: every write()
+  of every service queues an IN_MODIFY event on the follower's inotify
+  group under its `notification_lock` (a spinlock; short sections on the
+  group's event list, shared by all writers). kd off is at native (0.95-
+  0.99); delegation runs 22-43 M sections a point without a handback and
+  doubles the rate from 32 services (1.92-2.06x native). At 8 services
+  delegation loses 16 % (12 M sections delegated; not looked at further).
+* **overlayfs copy-up: like rsync, from the plain paths.** Natively 29 %
+  OSQ on the upper directory's `i_rwsem` (`ovl_copy_up_one`) and 19 %
+  spinning; kd off 2.0-2.15x native from 32 workers. Delegating the
+  copy-up sections (up to 1.3 M, no handback) costs 1-3 %.
+* **Parallel unpacking: not a candidate.** 73 % natively on tmpfs's
+  per-superblock `stat_lock` in `shmem_get_inode` (inode accounting at
+  every create), a `raw_spinlock_t`, which kdlock never delegates
+  (ARCHITECTURE 8); kd is at native. The 1.5 M delegated sections are
+  other locks of the create path.

@@ -1,0 +1,77 @@
+    29.06%  [k] osq_lock
+            |          
+             --28.89%--rwsem_down_write_slowpath
+                       down_write
+                       |          
+                       |--16.47%--ovl_copy_up_one
+                       |          ovl_copy_up_flags
+                       |          ovl_copy_up
+                       |          ovl_setattr
+                       |          notify_change
+                       |          chown_common
+                       |          do_fchownat
+                       |          __x64_sys_chown
+                       |          x64_sys_call
+                       |          
+                        --12.42%--start_creating
+                                  ovl_copy_up_one
+                                  ovl_copy_up_flags
+                                  ovl_copy_up
+                                  ovl_setattr
+                                  notify_change
+                                  chown_common
+                                  do_fchownat
+                                  __x64_sys_chown
+    19.19%  [k] native_queued_spin_lock_slowpath
+            |          
+             --16.90%--_raw_spin_lock
+                       |          
+                       |--4.73%--shmem_xattr_handler_set
+                       |          __vfs_setxattr
+                       |          __vfs_setxattr_noperm
+                       |          __vfs_setxattr_locked
+                       |          vfs_setxattr
+                       |          ovl_check_setxattr
+                       |          ovl_copy_up_metadata
+                       |          ovl_copy_up_one
+                       |          ovl_copy_up_flags
+                       |          ovl_copy_up
+                       |          
+                       |--4.10%--__dentry_kill
+                       |          finish_dput
+                       |          dput.part.0
+                       |          dput
+                       |          |          
+                       |           --3.96%--ovl_lookup_single
+                       |                     ovl_lookup_layer
+                       |                     ovl_lookup_layers
+                       |                     ovl_lookup
+                       |                     __lookup_slow
+                       |                     lookup_slow
+                       |          
+                       |--3.62%--shmem_get_inode
+                       |          shmem_tmpfile
+                       |          vfs_tmpfile
+                       |          kernel_tmpfile_open
+                       |          ovl_copy_up_one
+                       |          ovl_copy_up_flags
+                       |          ovl_copy_up
+                       |          ovl_setattr
+                       |          notify_change
+                       |          chown_common
+                       |          
+                        --2.81%--d_alloc_parallel
+                                  __lookup_slow
+                                  lookup_slow
+                                  |          
+                                   --2.70%--lookup_one_unlocked
+                                             ovl_lookup_single
+                                             ovl_lookup_layer
+                                             ovl_lookup_layers
+                                             ovl_lookup
+                                             __lookup_slow
+                                             lookup_slow
+     1.44%  [k] rwsem_spin_on_owner
+     0.47%  [k] rwsem_down_write_slowpath
+     0.22%  [k] rwsem_down_read_slowpath
+     0.00%  [k] queued_write_lock_slowpath

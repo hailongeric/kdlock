@@ -1,0 +1,26 @@
+    73.08%  [k] kd_q_lock_plain
+            |          
+             --73.08%--_raw_spin_lock
+                       shmem_get_inode
+                       shmem_mknod
+                       |          
+                       |--66.67%--shmem_create
+                       |          path_openat
+                       |          do_file_open
+                       |          do_sys_openat2
+                       |          __x64_sys_openat
+                       |          x64_sys_call
+                       |          do_syscall_64
+                       |          entry_SYSCALL_64_after_hwframe
+                       |          
+                        --6.41%--shmem_mkdir
+                                  vfs_mkdir
+                                  filename_mkdirat
+                                  __x64_sys_mkdirat
+                                  x64_sys_call
+                                  do_syscall_64
+                                  entry_SYSCALL_64_after_hwframe
+                                  mkdirat
+     0.97%  [k] kd_q_lock_slow
+     0.00%  [k] kd_rwsem_spin_for
+     0.00%  [k] kd_wait_sleepable
