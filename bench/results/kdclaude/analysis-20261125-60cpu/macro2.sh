@@ -40,6 +40,17 @@
 #              directory; every file is in PREV, so each becomes a link()
 #              into that directory; rounds until D seconds of rsync time;
 #              files/s
+#   tar-x      N `tar -x` of one small-file archive (Go's test tree, 3454
+#              files in 319 directories) into N fresh directories of one
+#              tmpfs (CI cache restore, container layer unpacking); rounds
+#              until D seconds of tar time; files/s
+#   ovl-chown  overlayfs copy-up: N `chown` (through xargs) of disjoint name
+#              sets of one flat lower directory (60 x OK files of 512 bytes)
+#              through a fresh overlay mount per round (a container build's
+#              `chown -R`); upper, work and lower on tmpfs; files/s
+#   logtail    N services append 100-byte lines to their own log files in one
+#              directory (append.c) while one `tail -F` follows all of them
+#              through inotify (log shipping); lines/s
 # Lines in /root/m2/runs.txt.
 MODE=${1:?mode}; TAG=${2:?tag}
 O=/root/m2; mkdir -p $O/prof $O/tmp
@@ -499,6 +510,77 @@ rsync1() {	# N: rounds of N jobs into one fresh flat directory, until D seconds 
 	awk -v t=$t -v f=$((n * RK * r)) 'BEGIN {printf "%.0f\n", f / t}'
 }
 
+# ---- parallel tar extraction ------------------------------------------------------------
+TX=$O/tx; TXA=$O/txa/gotest.tar
+tx_prep() {
+	mkdir -p $O/txa; [ -s $TXA ] || tar -cf $TXA -C /usr/share/go-1.26 test || return 1
+	tmpmount $TX 8G 4194304
+}
+tarx1() {	# N: rounds of N extractions into fresh directories, until D seconds of tar time
+	local n=$1 r=0 t=0 t0 t1 j nf
+	nf=$(tar -tf $TXA | grep -vc '/$')
+	while awk -v t=$t -v d=$D 'BEGIN {exit !(t < d)}'; do
+		r=$((r + 1)); for j in $(seq 0 $((n - 1))); do mkdir -p $TX/r$r/$j; done
+		t0=$(date +%s.%N)
+		for j in $(seq 0 $((n - 1))); do tar -xf $TXA -C $TX/r$r/$j & done
+		wait
+		t1=$(date +%s.%N)
+		t=$(awk -v t=$t -v a=$t0 -v b=$t1 'BEGIN {print t + b - a}')
+		[ $r = 1 ] && echo "round 1: $(find $TX/r1 -type f | wc -l) files"
+		rm -rf $TX/r$r
+	done
+	awk -v t=$t -v f=$((n * nf * r)) 'BEGIN {printf "%.0f\n", f / t}'
+}
+
+# ---- overlayfs copy-up ---------------------------------------------------------------
+OV=$O/ovl; OK=${OVL_K:-2000}
+ovl_prep() {	# lower/flat: 60 x OK files of 512 bytes
+	tmpmount $OV 8G 8388608
+	python3 -I - $OV/lower/flat $OK <<'PY' || return 1
+import os, sys
+d, k = sys.argv[1], int(sys.argv[2]); b = b"x" * 512
+os.makedirs(d)
+for j in range(60):
+    for i in range(k):
+        with open(f"{d}/f{j:02d}_{i:05d}", "wb") as f:
+            f.write(b)
+PY
+}
+ovl1() {	# N: rounds with a fresh upper layer: N chown processes over disjoint names
+	local n=$1 r=0 t=0 t0 t1 j
+	while awk -v t=$t -v d=$D 'BEGIN {exit !(t < d)}'; do
+		r=$((r + 1)); rm -rf $OV/upper $OV/work; mkdir -p $OV/upper $OV/work $OV/mnt
+		mount -t overlay overlay -o lowerdir=$OV/lower,upperdir=$OV/upper,workdir=$OV/work $OV/mnt || { echo 0; return; }
+		t0=$(date +%s.%N)
+		for j in $(seq 0 $((n - 1))); do
+			seq -f "$OV/mnt/flat/f$(printf %02d $j)_%05g" 0 $((OK - 1)) | xargs chown nobody:nogroup &
+		done
+		wait
+		t1=$(date +%s.%N)
+		t=$(awk -v t=$t -v a=$t0 -v b=$t1 'BEGIN {print t + b - a}')
+		[ $r = 1 ] && echo "round 1: $(ls -f $OV/upper/flat | wc -l) entries in the upper layer"
+		umount $OV/mnt
+	done
+	rm -rf $OV/upper $OV/work
+	awk -v t=$t -v f=$((n * OK * r)) 'BEGIN {printf "%.0f\n", f / t}'
+}
+
+# ---- log follower over many appending services -----------------------------------
+LT=$O/logs
+logtail1() {	# N
+	local n=$1 j tp
+	tmpclean $LT; tmpmount $LT 4G
+	for j in $(seq 0 $((n - 1))); do : > $LT/svc$j.log; done
+	tail -F -q -n0 $LT/svc*.log > /dev/null 2>&1 & tp=$!
+	sleep 1
+	rm -f $O/tmp/app.*
+	for j in $(seq 0 $((n - 1))); do $O/append $LT/svc$j.log $D > $O/tmp/app.$j & done
+	wait $(jobs -p | grep -vx $tp)
+	kill $tp; wait $tp 2>/dev/null
+	tmpclean $LT
+	awk '{n += $1; if ($2 > t) t = $2} END {if (NR == '$n' && t > 0) printf "%.0f\n", n / t; else print 0}' $O/tmp/app.*
+}
+
 # ---- git parallel checkout ---------------------------------------------------------
 GT=/root/m2git
 git_prep() {
@@ -558,6 +640,12 @@ for a in $APPS; do
 		point $a $n dbench1 $n; done; db_down;;
 	rsync-link) [ -d $RS/prev ] || rs_prep || { echo "$TAG $MODE rsync setup failed" >> $O/runs.txt; continue; }
 	      for n in $W; do point $a $n rsync1 $n; done;;
+	tar-x) tx_prep || { echo "$TAG $MODE tar setup failed" >> $O/runs.txt; continue; }
+	      for n in $W; do point $a $n tarx1 $n; done; tmpclean $TX;;
+	ovl-chown) [ -d $OV/lower/flat ] || ovl_prep || { echo "$TAG $MODE overlay setup failed" >> $O/runs.txt; continue; }
+	      for n in $W; do point $a $n ovl1 $n; done;;
+	logtail) [ -x $O/append ] || gcc -O2 -o $O/append $X/append.c || { echo "$TAG $MODE append build failed" >> $O/runs.txt; continue; }
+	      for n in $W; do point $a $n logtail1 $n; done;;
 	esac
 done
 echo "M2_DONE $TAG $MODE $(date +%T) complaints $(cx)" >> $O/runs.txt

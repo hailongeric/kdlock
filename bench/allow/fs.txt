@@ -9,3 +9,12 @@ filename_linkat
 start_this_handle
 jbd2_log_wait_commit
 add_transaction_credits
+# the inotify group's notification_lock: services' writes queue events
+# (fsnotify_insert_event; inotify_handle_inode_event takes it too), the log
+# follower reads them (inotify_read)
+fsnotify_insert_event
+inotify_handle_inode_event
+inotify_read
+# overlayfs copy-up into the upper directory (container build chown -R)
+ovl_copy_up_flags
+ovl_copy_up_one
