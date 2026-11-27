@@ -1,0 +1,15 @@
+# Lock users of a container start storm (runc/crun; bench/results/kdclaude/
+# analysis-20261125-60cpu section 13), to be measured there; each stays only
+# if its case gains and the checks stay clean.
+# namespace_sem, taken for writing by mounts and by new mount namespaces
+do_lock_mount
+path_mount
+copy_mnt_ns
+# rtnl_mutex (a new network namespace registers its loopback device)
+rtnl_lock
+# cgroup_mutex (cgroup creation and removal, the runtimes' BPF device queries)
+cgroup_kn_lock_live
+cgroup_lock_and_drain_offline
+cgroup_bpf_prog_query
+# mount_lock (mount reference drop)
+mntput_no_expire_slowpath

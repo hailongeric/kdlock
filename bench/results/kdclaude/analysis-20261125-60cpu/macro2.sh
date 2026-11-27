@@ -51,6 +51,12 @@
 #   logtail    N services append 100-byte lines to their own log files in one
 #              directory (append.c) while one `tail -F` follows all of them
 #              through inotify (log shipping); lines/s
+#   ctr-runc ctr-crun  container start storm: N launchers (ctr_loop.py) each
+#              start and stop containers one after the other with runc 1.4
+#              or crun 1.21 (`runc spec` defaults: new pid, network, ipc,
+#              uts, mount and cgroup namespaces, own cgroup, /proc /dev /sys
+#              mounts), each on an overlay root over a shared busybox rootfs
+#              (all on tmpfs); /bin/true as the process; containers/s
 # Lines in /root/m2/runs.txt.
 MODE=${1:?mode}; TAG=${2:?tag}
 O=/root/m2; mkdir -p $O/prof $O/tmp
@@ -581,6 +587,31 @@ logtail1() {	# N
 	awk '{n += $1; if ($2 > t) t = $2} END {if (NR == '$n' && t > 0) printf "%.0f\n", n / t; else print 0}' $O/tmp/app.*
 }
 
+# ---- container start storm -----------------------------------------------------------
+CT=$O/ctr
+ctr_prep() {	# the shared lower layer (busybox) and an OCI config from `runc spec`
+	tmpmount $CT 6G 2097152
+	mkdir -p $CT/rootfs/bin $CT/rootfs/proc $CT/rootfs/dev $CT/rootfs/sys $CT/rootfs/tmp $CT/rootfs/etc $CT/b $CT/u
+	cp /bin/busybox $CT/rootfs/bin/busybox || return 1
+	ln -s busybox $CT/rootfs/bin/sh; ln -s busybox $CT/rootfs/bin/true
+	(cd $CT && rm -f config.json && runc spec) || return 1
+	python3 -I - $CT/config.json <<'PY' || return 1
+import json, sys
+p = sys.argv[1]; c = json.load(open(p))
+c["process"]["args"] = ["/bin/true"]
+c["process"]["terminal"] = False
+c["root"] = {"path": "rootfs", "readonly": False}
+json.dump(c, open(p, "w"), indent=1)
+PY
+}
+ctr1() {	# RUNTIME N: N launchers for D seconds
+	local j
+	rm -f $O/tmp/ctr.*
+	for j in $(seq 0 $(($2 - 1))); do python3 -I $X/ctr_loop.py $1 $CT $j $D > $O/tmp/ctr.$j 2>&1 & done
+	wait
+	awk '{ok += $1; bad += $2; if ($3 > t) t = $3} END {if (NR == '$2' && t > 0) printf "failed %d\n%.1f\n", bad, ok / t; else print 0}' $O/tmp/ctr.*
+}
+
 # ---- git parallel checkout ---------------------------------------------------------
 GT=/root/m2git
 git_prep() {
@@ -646,6 +677,8 @@ for a in $APPS; do
 	      for n in $W; do point $a $n ovl1 $n; done;;
 	logtail) [ -x $O/append ] || gcc -O2 -o $O/append $X/append.c || { echo "$TAG $MODE append build failed" >> $O/runs.txt; continue; }
 	      for n in $W; do point $a $n logtail1 $n; done;;
+	ctr-runc|ctr-crun) [ -s $CT/config.json ] || ctr_prep || { echo "$TAG $MODE container setup failed" >> $O/runs.txt; continue; }
+	      for n in $W; do point $a $n ctr1 ${a#ctr-} $n; done;;
 	esac
 done
 echo "M2_DONE $TAG $MODE $(date +%T) complaints $(cx)" >> $O/runs.txt
