@@ -411,7 +411,8 @@ kernel complaint, per-CPU lock bytes 0 of 64). Mops/s:
 kd's delegated share: 0 up to 6 workers, 13-84 % at 8, 71-100 % at
 10-12, 98-100 % from 16.
 
-Native peaks at 6 workers in every family, falls 18-25 % at 8, slides
+Native peaks at 6 workers in every family, falls 18-25 % at 8 (rwlock
+10 % at 8, 24 % at 10), slides
 on the node and falls across NUMA to 0.32-0.41 of the peak. kd at 60
 workers: spin 4.3x Native (1.8x TCLock), rwlock 4.5x (2.8x), rwsem 2.1x
 (1.5x), mutex 1.8x (1.5x); spin and rwlock peak at 9.4-9.5 Mops, above
