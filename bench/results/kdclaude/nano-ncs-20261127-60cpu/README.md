@@ -202,3 +202,106 @@ Not changed yet. A direction: for writer queues, judge a hot lock by the
 sessions instead of by the next head (a session that served several
 waiters counts as deep, as a spinlock session keeps its mode), so that a
 queue emptied by delegation does not count against it.
+
+## The classic shape (2026-11-30): rise, peak, fall, lower across NUMA
+
+The user: Native should rise, peak, fall quickly and settle lower across
+NUMA, as lock papers show, with workloads like theirs, and kd should keep
+its advantage.
+
+### What the papers use
+
+| paper | nano / micro benchmark |
+|---|---|
+| TCLocks (OSDI '23) | rcuht: one lock over a hash table (1024 buckets, 4096 entries), spinlock 100 % writes, rwsem 1 % / 20 %; no work outside the lock |
+| CNA (EuroSys '19) | a key-value map on an AVL tree under one lock (key range 1024, 80 % lookups); non-critical work as a pseudo-random-number loop, varied |
+| CST (ATC '17) | a hash table lookup (rwsem); one cache line updated by many threads (mutex) |
+| ShflLock (SOSP '19) | will-it-scale and FxMark micro-benchmarks on one lock, plus a nano benchmark |
+
+CNA observes for MCS: "the performance of the MCS lock drops abruptly
+between one and two threads, as the lock becomes contended with threads
+running on different sockets ... Beyond two threads, the performance of
+the MCS stays mostly flat" (their threads alternate between sockets). A
+queue spinlock (Linux's qspinlock is MCS-based) hands over at a constant
+cost once it is saturated, so on one node it stays flat after its peak
+and falls across nodes; the blocking and reader-writer locks also fall
+right after the peak (spinning turns into sleeping and waking).
+
+### Changes
+
+* Longer non-critical sections, so Native peaks later (6-12 workers) and
+  the fall after the peak and the fall across NUMA both show. Fixed lengths:
+  `run_nano.py --post-rand` (new, `struct kdb_run.post_rand`: rounds
+  uniform in [0, 2 x post]) rounds the peak off (sweep `ncs3.sh` s3,
+  `s3.jsonl`: mutex with two lines peaks at 4.90 fixed, 3.67 random).
+* Profiles `*_cls` (`run_grid.py --profiles classic`) after the papers:
+  two shared cache lines updated per section (CST / MutexBench style:
+  spin 1150, mutex 1700, rwlock 1150, rwsem 1150 rounds), the rcuht hash
+  table (spin and mutex, 1900), a dependent path of 8 nodes as in an AVL
+  lookup (spin, 1536).
+
+### Grid g3 (`g3.jsonl`, kdnat24)
+
+Native, kd, TCLock (and ShflLock for spin) alternating at every point, 15
+worker counts, 2 s after 0.5 s warm-up; 360 runs, every oracle passed, no
+handback, no kernel complaint, per-CPU lock bytes 0 of 64. Mops/s:
+
+| profile | backend | 1 | 4 | 8 | 10 | 12 | 16 | 24 | 32 | 40 | 48 | 60 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| spin, 2 lines | Native | 0.60 | 2.42 | 4.82 | 4.63 | 4.90 | 4.88 | 4.96 | 4.84 | 3.62 | 3.18 | 2.98 |
+| | kd | 0.60 | 2.42 | 4.81 | 4.21 | 4.19 | 5.62 | 7.76 | 8.29 | 8.46 | 8.76 | **8.80** |
+| | TCLock | 0.60 | 2.42 | 4.81 | 3.69 | 3.67 | 4.57 | 4.83 | 4.79 | 4.56 | 4.53 | 4.61 |
+| | ShflLock | 0.60 | 2.42 | 4.82 | 4.11 | 4.13 | 4.16 | 4.17 | 4.13 | 2.64 | 2.39 | 2.32 |
+| spin, hash table | Native | 0.36 | 1.39 | 2.73 | 2.85 | **2.86** | 2.78 | 2.70 | 2.58 | 1.75 | 1.56 | 1.52 |
+| | kd | 0.36 | 1.39 | 2.73 | 2.82 | 2.91 | 3.58 | 5.33 | **6.97** | 6.03 | 5.31 | 5.56 |
+| | TCLock | 0.36 | 1.39 | 2.60 | 2.32 | 2.49 | 3.12 | 3.90 | 3.87 | 3.43 | 2.82 | 2.93 |
+| | ShflLock | 0.36 | 1.39 | 2.72 | 2.74 | 2.93 | 2.70 | 2.50 | 2.46 | 1.64 | 1.49 | 1.44 |
+| spin, path of 8 | Native | 0.45 | **1.54** | 1.49 | 1.49 | 1.59 | 1.56 | 1.54 | 1.53 | 1.10 | 1.05 | 1.08 |
+| | kd | 0.45 | 1.53 | 1.44 | 1.54 | 1.99 | 2.21 | 6.75 | **9.30** | 9.10 | 9.05 | 8.94 |
+| | TCLock | 0.45 | 1.53 | 1.92 | 2.29 | 2.66 | 3.77 | 3.97 | 3.87 | 3.78 | 3.67 | 3.86 |
+| | ShflLock | 0.45 | 1.53 | 1.47 | 1.41 | 1.42 | 1.41 | 1.44 | 1.46 | 1.26 | 1.32 | 1.26 |
+| mutex, 2 lines | Native | 0.41 | 1.63 | 3.27 | 4.08 | **4.89** | 3.30 | 3.29 | 3.20 | 2.17 | 1.97 | 1.89 |
+| | kd | 0.41 | 1.63 | 3.27 | 4.08 | 4.63 | 4.16 | **4.70** | 4.68 | 4.55 | 4.46 | 4.38 |
+| | TCLock | 0.41 | 1.63 | 3.27 | 4.07 | 2.68 | 3.07 | 3.11 | 3.07 | 3.01 | 3.06 | 2.98 |
+| mutex, hash table | Native | 0.36 | 1.39 | **2.71** | 2.68 | 2.64 | 2.51 | 2.42 | 2.35 | 1.60 | 1.45 | 1.38 |
+| | kd | 0.36 | 1.39 | 2.70 | 2.62 | 2.65 | 3.70 | **3.93** | 3.82 | 3.37 | 3.17 | 3.32 |
+| | TCLock | 0.36 | 1.39 | 2.42 | 1.94 | 2.32 | 2.79 | 2.88 | 2.83 | 2.48 | 2.31 | 2.27 |
+| rwlock, 2 lines | Native | 0.60 | 2.42 | **4.82** | 3.55 | 3.52 | 3.50 | 3.63 | 3.61 | 2.39 | 2.14 | 2.05 |
+| | kd | 0.60 | 2.42 | 4.81 | 3.39 | 3.42 | 5.47 | 7.70 | **8.38** | 5.54 | 6.35 | 7.69 |
+| | TCLock | 0.60 | 2.42 | 4.82 | 3.53 | 3.47 | 3.40 | 3.51 | 3.51 | 3.44 | 3.43 | 3.46 |
+| rwsem, 2 lines | Native | 0.60 | 2.41 | **4.81** | 3.19 | 3.20 | 3.13 | 3.30 | 3.28 | 2.15 | 1.96 | 1.88 |
+| | kd | 0.60 | 2.41 | 4.72 | 3.20 | 3.93 | 4.65 | 4.72 | 4.68 | 4.59 | 4.61 | 4.59 |
+| | TCLock | 0.60 | 2.42 | 4.75 | 2.79 | 3.05 | 3.09 | 3.12 | 3.06 | 2.95 | 3.00 | 2.94 |
+
+kd's delegated share: 0 while plain (up to 8-10 workers), 37-70 % at 10-12
+in the spin profiles, 94-100 % from 16 (rwlock 89 % at 40).
+
+* **Native**: the blocking and reader-writer locks rise to their peak at
+  8-12 workers, lose 26-34 % right after it (mutex 4.89 -> 3.30, rwlock
+  4.82 -> 3.55, rwsem 4.81 -> 3.19), stay there on the node and fall again
+  across NUMA to 0.38-0.43 of the peak; the hash-table spinlock peaks at 12
+  and falls slowly, then across NUMA to 0.53; the spin profiles with lines
+  or a path stay flat on the node after the peak (MCS) and fall across NUMA
+  to 0.61-0.70.
+* **kd** follows Native while plain, dips 5-14 % below it in the
+  switch-over (spin 2 lines at 10-12, rwlock at 10), then rises past
+  Native's peak and keeps its level across NUMA: at 60 workers 3.0x
+  (spin 2 lines), 3.7x (hash table), 8.3x (path of 8), 2.3x (mutex 2
+  lines), 2.4x (mutex hash table), 3.8x (rwlock), 2.4x (rwsem) Native, and
+  1.3-2.2x TCLock.
+* **TCLock** holds across NUMA but stays below kd from 16 workers and drops
+  below Native at 10-12 in most profiles; **ShflLock** follows Native.
+
+### kd weaknesses that longer non-critical sections show (sweep s3)
+
+* **The queue drains**: with 3.8 k rounds (5.4 us) on the path of 8, the
+  combiner (0.11 us a section) serves faster than the waiters arrive, every
+  session empties the queue (4-15 sections a session at 12-32 workers),
+  the lock goes idle, the next owner pulls the data again, and 30-50 % of
+  the sections run plain (kd 1.7-2.6 Mops against a possible 5.9 at 32).
+  The rwlock writers' hot state (Follow-up above) is the same effect.
+* **NUMA order churns**: with 2.3 k rounds on two lines at 40-60 workers,
+  98 % delegated but 3.8-3.9 Mops (6.8 at 32): 1.7-2.0 M deferrals of
+  remote waiters, sessions of about 50 sections, so the combiner role
+  changes node often and the data crosses with it; with 1150 rounds the
+  sessions are 1 500-3 000 sections long and the rate 8.8.
