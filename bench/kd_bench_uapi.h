@@ -92,7 +92,8 @@ struct kdb_run {
 	 * in a random order over eight times as many blocks, and increments
 	 * every node: one dependent load after the other, so on a lock whose
 	 * holders change CPU every node is a cache miss of its own.
-	 * KDB_LAYOUT_HT (2): rcuht, see below.
+	 * KDB_LAYOUT_HT (2): rcuht, see below. KDB_LAYOUT_RANGES (3): a
+	 * list of byte ranges as a file's lock list, see below.
 	 */
 	__u32 layout;
 	/*
@@ -125,6 +126,22 @@ struct kdb_run {
  * checked instead: 4096 distinct values in range, each in its bucket).
  */
 #define KDB_LAYOUT_HT		2
+/*
+ * A file's lock list, as OFD and POSIX locks keep it under the file's
+ * flc_lock: 16 disjoint fixed ranges ordered by offset, each in a block of
+ * its own; every worker also has a range of its own, disjoint from all
+ * others. All operations take the lock for writing (spin, mutex, rwlock,
+ * rwsem). Per iteration i a worker asks whether probe i mod 3 overlaps
+ * any range (the first fixed range: found at the first entry; the last
+ * one: found after 16 entries; a gap between fixed ranges: no overlap, the
+ * whole list is scanned); every eighth iteration it then appends its own
+ * range, asks for it (present), removes it and asks again (absent): 10
+ * queries, one insertion and one removal per eight iterations, each its
+ * own lock acquisition. `post` work follows each iteration. `lines` and
+ * `write_pct` are ignored; a query with the wrong answer is a mismatch,
+ * and after the run the list must hold exactly the 16 fixed ranges.
+ */
+#define KDB_LAYOUT_RANGES	3
 /*
  * Single-task check of every kd lock API variant: each call must leave the
  * lock state, the interrupt flag and the preempt count as the native

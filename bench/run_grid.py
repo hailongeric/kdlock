@@ -117,6 +117,14 @@ CLASSIC_POST = {("spin", 2, "array"): 1150, ("spin", 1, "ht"): 1900, ("spin", 8,
 for (_f, _n, _l), _post in CLASSIC_POST.items():
     PROFILES["%s_%s_cls" % (_f, _LNAME[_l](_n))] = (_f, _n, 100, _post, _l)
 CLASSIC = [p for p in PROFILES if p.endswith("_cls")]
+# A file's lock list (KDB_LAYOUT_RANGES, the user's OFD-like workload of
+# 2026-11-30): 16 fixed ranges, queries, an insertion and a removal per
+# eight iterations, all under one exclusive lock; post 0 = back-to-back.
+for _f, _posts in (("spin", (0, 512, 1536)), ("mutex", (0, 512, 1536)),
+                   ("rwlock", (0, 1536)), ("rwsem", (0, 1536))):
+    for _p in _posts:
+        PROFILES["%s_rg_p%d" % (_f, _p)] = (_f, 1, 100, _p, "ranges")
+RANGES = [p for p in PROFILES if "_rg_p" in p]
 # The default grid; the other profiles are run on request.
 C08 = ["mutex_c08", "rwsem_c08_w1", "rwsem_c08_w20", "rwlock_c08_w1", "rwlock_c08_w20"]
 GRID = [p for p in PROFILES
@@ -150,7 +158,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--out", required=True, help="JSON lines file (appended)")
     ap.add_argument("--profiles", nargs="+", default=GRID,
-                    choices=list(PROFILES) + ["appgrid", "list", "ht", "ncs", "classic"])
+                    choices=list(PROFILES) + ["appgrid", "list", "ht", "ncs", "classic", "ranges"])
     ap.add_argument("--workers", type=int, nargs="+", default=WORKERS)
     ap.add_argument("--rounds", type=int, default=1)
     ap.add_argument("--ms", type=int, default=2000)
@@ -170,6 +178,8 @@ def main():
         args.profiles = [p for p in args.profiles if p != "ncs"] + NCS
     if "classic" in args.profiles:
         args.profiles = [p for p in args.profiles if p != "classic"] + CLASSIC
+    if "ranges" in args.profiles:
+        args.profiles = [p for p in args.profiles if p != "ranges"] + RANGES
 
     ident = identity()
     if args.commit:

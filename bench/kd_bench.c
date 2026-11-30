@@ -177,6 +177,101 @@ static __always_inline bool kdb_ht_lookup(u32 value)
 	return false;
 }
 
+/* KDB_LAYOUT_RANGES (kd_bench_uapi.h). */
+#define RG_FIXED	16
+#define RG_STRIDE	1024
+#define RG_LEN		512
+enum { KDB_RG_FIRST, KDB_RG_LAST, KDB_RG_GAP, KDB_RG_MINE, KDB_RG_INSERT, KDB_RG_REMOVE };
+
+struct kdb_range {
+	struct list_head list;
+	u64 start, end;			/* inclusive */
+} KDB_BLOCK;
+
+static struct list_head rg_list KDB_BLOCK;
+static struct kdb_range rg_fixed[RG_FIXED];
+static struct kdb_range rg_mine[KDB_MAX_WORKERS];
+
+static __always_inline bool kdb_rg_overlaps(const struct kdb_range *e, u64 s, u64 t)
+{
+	return e->start <= t && s <= e->end;
+}
+
+/*
+ * One operation of the range workload, under the lock: a query (1 if the
+ * probe overlaps a listed range), or the insertion or removal of worker
+ * @idx's own range (0). Everything a section needs comes in its arguments:
+ * a delegated section must not learn its worker from per-CPU data.
+ */
+static __always_inline int kdb_rg_op(u32 code, u32 idx)
+{
+	struct kdb_range *e, *m = &rg_mine[idx];
+	u64 s, t;
+
+	switch (code) {
+	case KDB_RG_INSERT:
+		list_add_tail(&m->list, &rg_list);
+		return 0;
+	case KDB_RG_REMOVE:
+		list_del(&m->list);
+		return 0;
+	case KDB_RG_FIRST:		/* found at the first entry */
+		s = 0;
+		t = RG_LEN - 1;
+		break;
+	case KDB_RG_LAST:		/* found at the sixteenth */
+		s = (RG_FIXED - 1) * RG_STRIDE;
+		t = s + RG_LEN - 1;
+		break;
+	case KDB_RG_GAP:		/* between two fixed ranges: the whole list */
+		s = (RG_FIXED / 2 - 1) * RG_STRIDE + RG_LEN;
+		t = (RG_FIXED / 2) * RG_STRIDE - 1;
+		break;
+	default:			/* KDB_RG_MINE */
+		s = m->start;
+		t = m->end;
+		break;
+	}
+	list_for_each_entry(e, &rg_list, list)
+		if (kdb_rg_overlaps(e, s, t))
+			return 1;
+	return 0;
+}
+
+static void kdb_rg_build(void)
+{
+	unsigned int i;
+
+	INIT_LIST_HEAD(&rg_list);
+	for (i = 0; i < RG_FIXED; i++) {
+		rg_fixed[i].start = (u64)i * RG_STRIDE;
+		rg_fixed[i].end = rg_fixed[i].start + RG_LEN - 1;
+		list_add_tail(&rg_fixed[i].list, &rg_list);
+	}
+	for (i = 0; i < KDB_MAX_WORKERS; i++) {
+		rg_mine[i].start = (u64)RG_FIXED * RG_STRIDE + (u64)i * 64;
+		rg_mine[i].end = rg_mine[i].start + 31;
+		INIT_LIST_HEAD(&rg_mine[i].list);
+	}
+}
+
+/* After a run: exactly the fixed ranges, in order. Returns violations. */
+static u64 kdb_rg_check(void)
+{
+	struct kdb_range *e;
+	unsigned int n = 0;
+	u64 bad = 0;
+
+	list_for_each_entry(e, &rg_list, list) {
+		if (n >= RG_FIXED + KDB_MAX_WORKERS)
+			return bad + 1;			/* a cycle */
+		if (n >= RG_FIXED || e != &rg_fixed[n])
+			bad++;
+		n++;
+	}
+	return bad + (n != RG_FIXED);
+}
+
 static void kdb_ht_build(void)
 {
 	unsigned int i;
@@ -278,6 +373,14 @@ static noinline __maybe_unused bool name##_hr(u32 v)			\
 	RLOCK;								\
 	ret = kdb_ht_lookup(v);						\
 	RUNLOCK;							\
+	return ret;							\
+}									\
+static noinline __maybe_unused int name##_rg(u32 code, u32 idx)	\
+{									\
+	int ret;							\
+	WLOCK;								\
+	ret = kdb_rg_op(code, idx);					\
+	WUNLOCK;							\
 	return ret;							\
 }
 
@@ -617,13 +720,14 @@ struct ops {
 	u32 (*t)(u32 r, u32 pct);	/* test bodies; w/r unused when set */
 	int (*reg)(void);		/* per-worker registration before the first lock */
 	int (*drain)(void);		/* after all workers exited */
+	int (*rg)(u32 code, u32 idx);	/* KDB_LAYOUT_RANGES */
 };
 
 static const struct ops op_table[4][KDB_NR_FAMILY] = {
-	[KDB_NATIVE] = { { nspin_w, nspin_r, nspin_hw, nspin_hr },
-			 { nmutex_w, nmutex_r, nmutex_hw, nmutex_hr },
-			 { nrwl_w, nrwl_r, nrwl_hw, nrwl_hr },
-			 { nrwsem_w, nrwsem_r, nrwsem_hw, nrwsem_hr },
+	[KDB_NATIVE] = { { nspin_w, nspin_r, nspin_hw, nspin_hr, .rg = nspin_rg },
+			 { nmutex_w, nmutex_r, nmutex_hw, nmutex_hr, .rg = nmutex_rg },
+			 { nrwl_w, nrwl_r, nrwl_hw, nrwl_hr, .rg = nrwl_rg },
+			 { nrwsem_w, nrwsem_r, nrwsem_hw, nrwsem_hr, .rg = nrwsem_rg },
 			 { .t = nnest_spin_t }, { .t = nnest_mutex_t },
 			 { .t = nmix_t },
 			 { nspin_curr_w, nspin_r }, { nspin_curw_w, nspin_r },
@@ -631,10 +735,10 @@ static const struct ops op_table[4][KDB_NR_FAMILY] = {
 			 { }, { nkspin_w, nkspin_r },
 			 { nspin_hb_w, nspin_r }, { nrwl_hb_w, nrwl_r },
 			 { nrwsem_hb_w, nrwsem_r }, { nspin_zp_w, nspin_r } },
-	[KDB_KD]     = { { kspin_w, kspin_r, kspin_hw, kspin_hr },
-			 { kmutex_w, kmutex_r, kmutex_hw, kmutex_hr },
-			 { krwl_w, krwl_r, krwl_hw, krwl_hr },
-			 { krwsem_w, krwsem_r, krwsem_hw, krwsem_hr },
+	[KDB_KD]     = { { kspin_w, kspin_r, kspin_hw, kspin_hr, .rg = kspin_rg },
+			 { kmutex_w, kmutex_r, kmutex_hw, kmutex_hr, .rg = kmutex_rg },
+			 { krwl_w, krwl_r, krwl_hw, krwl_hr, .rg = krwl_rg },
+			 { krwsem_w, krwsem_r, krwsem_hw, krwsem_hr, .rg = krwsem_rg },
 			 { .t = knest_spin_t }, { .t = knest_mutex_t },
 			 { .t = kmix_t },
 			 { kspin_curr_w, kspin_r }, { kspin_curw_w, kspin_r },
@@ -643,15 +747,15 @@ static const struct ops op_table[4][KDB_NR_FAMILY] = {
 			 { kspin_hb_w, kspin_r }, { krwl_hb_w, krwl_r },
 			 { krwsem_hb_w, krwsem_r }, { kspin_zp_w, kspin_r } },
 #ifdef KDB_WITH_TCLOCK
-	[KDB_TCLOCK] = { { tspin_w, tspin_r, tspin_hw, tspin_hr },
-			 { tmutex_w, tmutex_r, tmutex_hw, tmutex_hr,
+	[KDB_TCLOCK] = { { tspin_w, tspin_r, tspin_hw, tspin_hr, .rg = tspin_rg },
+			 { tmutex_w, tmutex_r, tmutex_hw, tmutex_hr, .rg = tmutex_rg,
 			   .reg = tc_mutex_worker_register,
 			   .drain = tc_mutex_workers_drain },
-			 { trwl_w, trwl_r, trwl_hw, trwl_hr },
-			 { trwsem_w, trwsem_r, trwsem_hw, trwsem_hr,
+			 { trwl_w, trwl_r, trwl_hw, trwl_hr, .rg = trwl_rg },
+			 { trwsem_w, trwsem_r, trwsem_hw, trwsem_hr, .rg = trwsem_rg,
 			   .reg = tc_rwsem_worker_register,
 			   .drain = tc_rwsem_workers_drain } },
-	[KDB_SHFL]   = { { sspin_w, sspin_r, sspin_hw, sspin_hr } },
+	[KDB_SHFL]   = { { sspin_w, sspin_r, sspin_hw, sspin_hr, .rg = sspin_rg } },
 #endif
 };
 
@@ -669,6 +773,7 @@ struct worker {
 	struct task_struct *task;
 	const struct ops *ops;
 	unsigned int cpu, idx, pct, post, post_rand;
+	unsigned int rg_i, rg_phase;	/* KDB_LAYOUT_RANGES: iteration, step in it */
 	u64 ops_done, writes, bad, outer;
 	int reg_err;
 	struct completion done;
@@ -677,6 +782,56 @@ struct worker {
 /* Read by every worker on every iteration: kept apart from the locks. */
 static atomic_t ready KDB_BLOCK;
 static bool go KDB_BLOCK, stop KDB_BLOCK;
+
+/*
+ * One lock operation of the range workload (kd_bench_uapi.h): the probe of
+ * iteration rg_i, and every eighth iteration after it the worker's own
+ * range appended, asked for, removed and asked for again. Returns true when
+ * the operation ends an iteration, which the non-critical work follows.
+ */
+static bool kdb_rg_step(struct worker *w)
+{
+	u32 code;
+	int want;
+
+	switch (w->rg_phase) {
+	case 0:
+		code = w->rg_i % 3;		/* KDB_RG_FIRST, _LAST, _GAP */
+		want = code != KDB_RG_GAP;
+		break;
+	case 1:
+		code = KDB_RG_INSERT;
+		want = 0;
+		break;
+	case 2:
+		code = KDB_RG_MINE;
+		want = 1;
+		break;
+	case 3:
+		code = KDB_RG_REMOVE;
+		want = 0;
+		break;
+	default:
+		code = KDB_RG_MINE;
+		want = 0;
+		break;
+	}
+	if (w->ops->rg(code, w->idx) != want)
+		w->bad++;
+	if (code == KDB_RG_INSERT || code == KDB_RG_REMOVE)
+		w->writes++;
+	if (w->rg_phase == 0 && (w->rg_i + 1) % 8 == 0) {
+		w->rg_phase = 1;
+		return false;
+	}
+	if (w->rg_phase && w->rg_phase < 4) {
+		w->rg_phase++;
+		return false;
+	}
+	w->rg_phase = 0;
+	w->rg_i++;
+	return true;
+}
 
 static int worker_fn(void *arg)
 {
@@ -689,9 +844,14 @@ static int worker_fn(void *arg)
 	atomic_inc(&ready);
 	while (!smp_load_acquire(&go))
 		cpu_relax();
-	while (!w->reg_err && !READ_ONCE(stop)) {
+	/* A range worker finishes its iteration: its own range must not stay listed. */
+	while (!w->reg_err && (!READ_ONCE(stop) || w->rg_phase)) {
+		bool ncs = true;
+
 		rng ^= rng << 13; rng ^= rng >> 7; rng ^= rng << 17;
-		if (w->ops->t) {
+		if (g_list.layout == KDB_LAYOUT_RANGES) {
+			ncs = kdb_rg_step(w);
+		} else if (w->ops->t) {
 			u32 f = w->ops->t((u32)(rng >> 32), w->pct);
 
 			w->writes++;
@@ -713,8 +873,9 @@ static int worker_fn(void *arg)
 		} else {
 			w->bad += w->ops->r();
 		}
-		sink = post_work(sink + rng, w->post_rand ?
-				 (u32)(rng >> 40) % (2 * w->post + 1) : w->post);
+		if (ncs)
+			sink = post_work(sink + rng, w->post_rand ?
+					 (u32)(rng >> 40) % (2 * w->post + 1) : w->post);
 		if (!(++n & 0x3ff))
 			cond_resched();
 	}
@@ -735,8 +896,8 @@ static u64 counter_sum(void)
 	u64 s = 0;
 	unsigned int i;
 
-	if (g_list.layout == KDB_LAYOUT_HT)
-		return 0;			/* checked by kdb_ht_check() */
+	if (g_list.layout == KDB_LAYOUT_HT || g_list.layout == KDB_LAYOUT_RANGES)
+		return 0;			/* checked by kdb_ht_check(), kdb_rg_check() */
 	if (g_list.layout) {
 		struct kdb_lnode *p;
 
@@ -761,7 +922,7 @@ static int do_run(struct kdb_run *r)
 	int ret = 0, started = 0;
 
 	if (r->family >= KDB_NR_FAMILY || r->backend > KDB_SHFL || r->lines < 1 ||
-	    r->layout > KDB_LAYOUT_HT ||
+	    r->layout > KDB_LAYOUT_RANGES ||
 	    r->lines > (r->layout == KDB_LAYOUT_LIST ? MAX_LIST : MAX_LINES) ||
 	    (r->layout != KDB_LAYOUT_ARRAY && r->family > KDB_RWSEM) ||
 	    !r->workers || r->workers > KDB_MAX_WORKERS ||
@@ -771,7 +932,7 @@ static int do_run(struct kdb_run *r)
 		if (!cpu_online(r->first_cpu + i))
 			return -EINVAL;
 	ops = &op_table[r->backend][r->family];
-	if (!ops->w && !ops->t)
+	if ((!ops->w && !ops->t) || (r->layout == KDB_LAYOUT_RANGES && !ops->rg))
 		return -EOPNOTSUPP;
 	/* These adapters allow one registered task per CPU. */
 	if (ops->reg && cpus < r->workers)
@@ -795,6 +956,8 @@ static int do_run(struct kdb_run *r)
 	}
 	if (r->layout == KDB_LAYOUT_HT)
 		kdb_ht_build();
+	if (r->layout == KDB_LAYOUT_RANGES)
+		kdb_rg_build();
 	ocnt.v = 0;
 	hb_bad.v = 0;
 	if (r->family == KDB_SPIN_ZP) {
@@ -897,6 +1060,8 @@ static int do_run(struct kdb_run *r)
 	r->mismatches += hb_bad.v;
 	if (r->layout == KDB_LAYOUT_HT)
 		r->mismatches += kdb_ht_check();
+	if (r->layout == KDB_LAYOUT_RANGES)
+		r->mismatches += kdb_rg_check();
 	/* Lost or extra outer-counter updates. */
 	if (ocnt.v != outer)
 		r->mismatches += ocnt.v > outer ? ocnt.v - outer : outer - ocnt.v;
