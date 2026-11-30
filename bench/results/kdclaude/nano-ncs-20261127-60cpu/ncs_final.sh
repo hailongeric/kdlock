@@ -6,7 +6,8 @@
 #     bench module; a smoke run of ShflLock's mutex, rwlock and rwsem.
 #  2. Throughput: Native, kd, TCLock, ShflLock alternating at every point,
 #     1-64 workers on a CPU each, then 80, 96 and 128 workers on the 64 CPUs
-#     (TCLock and ShflLock's mutex left out there: they need a CPU per task).
+#     (TCLock and ShflLock's mutex and rwsem left out there: they need a CPU
+#     per task; RWAQM oversubscribed gave soft lockups).
 #  3. Latency (run_grid --latency) at 8, 16, 32, 64, 80, 96, 128 workers.
 #  4. Cache lines per operation (ncs_pmu.sh) at 16 and 64 workers.
 #  5. Ablation of kd at 8, 16, 32, 64 workers: without the session

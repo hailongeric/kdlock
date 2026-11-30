@@ -551,7 +551,12 @@ DEFINE_OPS(srwl, SH_WLOCK, SH_WUNLOCK, SH_RLOCK, SH_RUNLOCK)
 DEFINE_OPS(srwsem, rwaqm_down_write(&s_rwsem), rwaqm_up_write(&s_rwsem),
 	   rwaqm_down_read(&s_rwsem), rwaqm_up_read(&s_rwsem))
 
-/* AQM's per-CPU queue nodes: nothing to register, but one task per CPU. */
+/*
+ * One task per CPU for AQM (its per-CPU queue nodes) and RWAQM (its waiters
+ * spin with preemption off before they park: with two workers on a CPU the
+ * spinning one starves a preempted holder; 80 workers on 64 CPUs gave soft
+ * lockups, 2026-11-30). Nothing to register.
+ */
 static int shfl_cpu_node(void)
 {
 	return 0;
@@ -794,7 +799,8 @@ static const struct ops op_table[4][KDB_NR_FAMILY] = {
 			 { smutex_w, smutex_r, smutex_hw, smutex_hr, .rg = smutex_rg,
 			   .reg = shfl_cpu_node },
 			 { srwl_w, srwl_r, srwl_hw, srwl_hr, .rg = srwl_rg },
-			 { srwsem_w, srwsem_r, srwsem_hw, srwsem_hr, .rg = srwsem_rg } },
+			 { srwsem_w, srwsem_r, srwsem_hw, srwsem_hr, .rg = srwsem_rg,
+			   .reg = shfl_cpu_node } },
 #endif
 };
 

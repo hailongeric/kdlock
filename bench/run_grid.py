@@ -169,7 +169,8 @@ def main():
                     help="more workers than this share these CPUs (worker i on CPU i %% max); "
                          "backends that need a CPU per task are skipped there: TCLock (its "
                          "spinlock takes the guest down, its blocking adapters refuse) and "
-                         "ShflLock's mutex (per-CPU queue nodes)")
+                         "ShflLock's mutex and rwsem (per-CPU queue nodes; RWAQM's waiters spin "
+                         "with preemption off and starve a holder that shares their CPU)")
     ap.add_argument("--latency", action="store_true",
                     help="time every operation (run_nano.py --latency)")
     ap.add_argument("--backends", nargs="+", default=["native", "kd"],
@@ -204,7 +205,8 @@ def main():
                     order = args.backends[k:] + args.backends[:k]
                     cpus = n if not args.max_cpus or n <= args.max_cpus else args.max_cpus
                     for backend in order:
-                        if cpus < n and (backend == "tclock" or (backend == "shfllock" and family == "mutex")):
+                        if cpus < n and (backend == "tclock" or
+                                         (backend == "shfllock" and family in ("mutex", "rwsem"))):
                             continue
                         a = argparse.Namespace(family=family, backend=backend, lines=lines, cpus=cpus,
                                                write_pct=wpct, post=post, first_cpu=0,

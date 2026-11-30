@@ -5,7 +5,7 @@
 #include <linux/types.h>
 #include <linux/ioctl.h>
 
-#define KDB_MAX_WORKERS	64
+#define KDB_MAX_WORKERS	128
 
 enum { KDB_SPIN, KDB_MUTEX, KDB_RWLOCK, KDB_RWSEM,
 	/*

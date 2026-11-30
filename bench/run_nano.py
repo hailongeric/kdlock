@@ -22,7 +22,7 @@ import os
 import struct
 import sys
 
-MAXW = 64
+MAXW = 128
 IN_FMT = "<12I"
 OUT_FMT = "<5Q" + "Q" * MAXW + "Q" * MAXW
 RUN_FMT = IN_FMT + OUT_FMT[1:]
