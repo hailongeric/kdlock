@@ -385,3 +385,36 @@ from 16 workers: 92-100 %.
   waiter (about 220 ns an operation, as in the other profiles). With work
   between the operations the releasing task is not back in time and the
   advantage is gone (K = 512, 1536).
+
+### K = 1024 (run rg2, `rg2.jsonl`)
+
+1024 rounds (about 1.4 us) after each iteration, the same grid (195 runs,
+every check passed, no handback, `hb_region` and `done_in_region` 0, no
+kernel complaint, per-CPU lock bytes 0 of 64). Mops/s:
+
+| profile | backend | 1 | 2 | 4 | 6 | 8 | 12 | 16 | 24 | 32 | 40 | 48 | 60 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| spin | Native | 1.01 | 2.02 | 4.03 | **5.97** | 4.89 | 4.94 | 4.76 | 4.35 | 3.77 | 2.46 | 2.23 | 2.01 |
+| | kd | 1.01 | 2.02 | 4.02 | 5.86 | 4.49 | 5.50 | 7.43 | **9.48** | 9.06 | 8.67 | 8.49 | 8.69 |
+| | TCLock | 1.01 | 2.02 | 4.01 | 5.36 | 4.06 | 4.59 | 5.02 | 5.07 | 4.92 | 4.69 | 4.82 | 4.71 |
+| | ShflLock | 1.01 | 2.02 | 4.02 | 5.95 | 5.13 | 4.08 | 3.78 | 3.30 | 2.97 | 3.45 | 3.18 | 3.01 |
+| mutex | Native | 1.01 | 2.01 | 4.01 | **5.68** | 4.27 | 4.20 | 4.15 | 4.15 | 4.00 | 2.75 | 2.45 | 2.31 |
+| | kd | 1.01 | 2.01 | 4.01 | **5.65** | 4.34 | 4.27 | 4.44 | 4.43 | 4.32 | 4.12 | 4.17 | 4.05 |
+| | TCLock | 1.01 | 2.02 | 4.01 | 5.22 | 3.00 | 3.18 | 3.11 | 3.10 | 2.94 | 2.85 | 2.89 | 2.78 |
+| rwlock | Native | 1.01 | 2.02 | 4.03 | **5.94** | 5.35 | 4.41 | 4.29 | 4.08 | 3.78 | 2.37 | 2.12 | 1.92 |
+| | kd | 1.01 | 2.02 | 4.02 | 5.82 | 4.66 | 5.47 | 7.44 | **9.38** | 9.03 | 8.59 | 8.35 | 8.66 |
+| | TCLock | 1.01 | 2.02 | 4.01 | 5.56 | 4.13 | 3.78 | 3.58 | 3.41 | 3.25 | 3.18 | 3.31 | 3.12 |
+| rwsem | Native | 1.01 | 2.01 | 4.00 | **5.39** | 4.17 | 4.02 | 3.93 | 3.84 | 3.57 | 2.39 | 2.13 | 1.95 |
+| | kd | 1.01 | 2.01 | 4.01 | **5.48** | 3.33 | 4.28 | 4.46 | 4.43 | 4.30 | 4.04 | 4.24 | 4.15 |
+| | TCLock | 1.01 | 2.00 | 3.93 | 3.46 | 2.67 | 2.99 | 2.97 | 2.96 | 2.87 | 2.77 | 2.79 | 2.75 |
+
+kd's delegated share: 0 up to 6 workers, 13-84 % at 8, 71-100 % at
+10-12, 98-100 % from 16.
+
+Native peaks at 6 workers in every family, falls 18-25 % at 8, slides
+on the node and falls across NUMA to 0.32-0.41 of the peak. kd at 60
+workers: spin 4.3x Native (1.8x TCLock), rwlock 4.5x (2.8x), rwsem 2.1x
+(1.5x), mutex 1.8x (1.5x); spin and rwlock peak at 9.4-9.5 Mops, above
+Native's peak (6.0), mutex and rwsem level at 4.0-4.5 below it. kd dips
+below Native in the switch-over at 8-10 workers (spin 4.49 against 4.89,
+rwsem 3.33 against 4.17 at 8).
