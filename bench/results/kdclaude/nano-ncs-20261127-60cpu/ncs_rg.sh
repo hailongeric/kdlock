@@ -5,6 +5,7 @@
 # per backend, then run_grid.py --profiles ranges with Native, kd, TCLock
 # (and ShflLock for spin), alternating at every point, 15 worker counts,
 # 2 s after 0.5 s warm-up. The daemon delegates the bench module only.
+# RG_SPIN, RG_OTHER: other profile lists (rg2: K = 1024).
 T=${1:?tag}
 S=/root/host_fs/kdlock; O=/root/ncs; mkdir -p $O
 K=/mnt/kdlock-builds/kda/outnat3
@@ -28,10 +29,10 @@ for f in spin mutex rwlock rwsem; do
 	python3 run_nano.py --family $f --backend kd --layout ranges --post 0 --workers 32 --ms 2000 --warmup-ms 6000 >> $O/$T-warm.jsonl 2>&1
 done
 echo "smoke+warm $(date +%T) $(grep -c '"ok": true' $O/$T-smoke.jsonl $O/$T-warm.jsonl | tr '\n' ' ') bad $(grep -c '"ok": false' $O/$T-smoke.jsonl $O/$T-warm.jsonl | tr '\n' ' ')" >> $O/$T.txt
-python3 run_grid.py --backends native kd tclock shfllock --profiles spin_rg_p0 spin_rg_p512 spin_rg_p1536 \
+python3 run_grid.py --backends native kd tclock shfllock --profiles ${RG_SPIN:-spin_rg_p0 spin_rg_p512 spin_rg_p1536} \
 	--workers $W --rounds 1 --ms 2000 --warmup-ms 500 --out $O/$T.jsonl > $O/$T.out 2>&1
 echo "grid spin exit $?" >> $O/$T.txt
-python3 run_grid.py --backends native kd tclock --profiles mutex_rg_p0 mutex_rg_p512 mutex_rg_p1536 rwlock_rg_p0 rwlock_rg_p1536 rwsem_rg_p0 rwsem_rg_p1536 \
+python3 run_grid.py --backends native kd tclock --profiles ${RG_OTHER:-mutex_rg_p0 mutex_rg_p512 mutex_rg_p1536 rwlock_rg_p0 rwlock_rg_p1536 rwsem_rg_p0 rwsem_rg_p1536} \
 	--workers $W --rounds 1 --ms 2000 --warmup-ms 500 --out $O/$T.jsonl >> $O/$T.out 2>&1
 echo "grid others exit $?" >> $O/$T.txt
 kill -INT $(cat $O/kdd.pid)

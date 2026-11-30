@@ -120,8 +120,8 @@ CLASSIC = [p for p in PROFILES if p.endswith("_cls")]
 # A file's lock list (KDB_LAYOUT_RANGES, the user's OFD-like workload of
 # 2026-11-30): 16 fixed ranges, queries, an insertion and a removal per
 # eight iterations, all under one exclusive lock; post 0 = back-to-back.
-for _f, _posts in (("spin", (0, 512, 1536)), ("mutex", (0, 512, 1536)),
-                   ("rwlock", (0, 1536)), ("rwsem", (0, 1536))):
+for _f, _posts in (("spin", (0, 512, 1024, 1536)), ("mutex", (0, 512, 1024, 1536)),
+                   ("rwlock", (0, 1024, 1536)), ("rwsem", (0, 1024, 1536))):
     for _p in _posts:
         PROFILES["%s_rg_p%d" % (_f, _p)] = (_f, 1, 100, _p, "ranges")
 RANGES = [p for p in PROFILES if "_rg_p" in p]
