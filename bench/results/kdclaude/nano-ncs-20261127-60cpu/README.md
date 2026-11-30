@@ -365,10 +365,10 @@ from 16 workers: 92-100 %.
 
 * **Usable as a nano benchmark, with K > 0.** With 512 or 1536 rounds
   Native has the classic shape in every family: it rises to a peak at 4-8
-  workers, falls 15-25 % right after it, slides on the node and falls
-  across NUMA to 0.37-0.45 of the peak. Back-to-back (K = 0) every lock is
+  workers, falls 11-29 % right after it, slides on the node and falls
+  across NUMA to 0.36-0.45 of the peak. Back-to-back (K = 0) every lock is
   fastest with one worker (34-51 Mops: the list stays in one cache) and
-  loses 85-90 % at two.
+  loses 80-87 % at two.
 * **kd** with K > 0: at Native's level while plain, then rising past
   Native's peak; at 60 workers spin 4.4x Native (1.9x TCLock), rwlock
   4.8x (2.8x), mutex 1.8x (1.5x), rwsem 2.2x (1.5x). The spin and rwlock
