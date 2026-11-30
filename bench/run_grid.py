@@ -165,6 +165,11 @@ def main():
     ap.add_argument("--warmup-ms", type=int, default=500)
     ap.add_argument("--dev", default="/dev/kdbench")
     ap.add_argument("--commit", help="source commit, when git cannot run here")
+    ap.add_argument("--max-cpus", type=int, default=0,
+                    help="more workers than this share these CPUs (worker i on CPU i %% max); "
+                         "backends that need a CPU per task are skipped there: TCLock (its "
+                         "spinlock takes the guest down, its blocking adapters refuse) and "
+                         "ShflLock's mutex (per-CPU queue nodes)")
     ap.add_argument("--latency", action="store_true",
                     help="time every operation (run_nano.py --latency)")
     ap.add_argument("--backends", nargs="+", default=["native", "kd"],
@@ -197,8 +202,11 @@ def main():
                 for n in args.workers:
                     k = (rnd + n) % len(args.backends)
                     order = args.backends[k:] + args.backends[:k]
+                    cpus = n if not args.max_cpus or n <= args.max_cpus else args.max_cpus
                     for backend in order:
-                        a = argparse.Namespace(family=family, backend=backend, lines=lines,
+                        if cpus < n and (backend == "tclock" or (backend == "shfllock" and family == "mutex")):
+                            continue
+                        a = argparse.Namespace(family=family, backend=backend, lines=lines, cpus=cpus,
                                                write_pct=wpct, post=post, first_cpu=0,
                                                layout=layout, post_rand=prand,
                                                latency=args.latency)
@@ -207,7 +215,8 @@ def main():
                         res = run_nano.run_once(fd, a, n, args.ms)
                         after = run_nano.kd_stats() if backend == "kd" else {}
                         res.update(ident, profile=name, family=family, lines=lines, layout=layout,
-                                   write_pct=wpct, post=post, post_rand=prand, workers=n, round=rnd,
+                                   write_pct=wpct, post=post, post_rand=prand, workers=n, cpus=cpus,
+                                   round=rnd,
                                    backend=backend, ms=args.ms, time=time.time(),
                                    kd_delta={k: after[k] - before.get(k, 0)
                                              for k in after if k != "delegation"},

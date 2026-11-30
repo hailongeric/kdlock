@@ -57,6 +57,15 @@ core_param(kd_batch, kd_batch, uint, 0644);
  */
 bool kd_prefetch __read_mostly = true;
 core_param(kd_prefetch, kd_prefetch, bool, 0644);
+/*
+ * kd_deleg_sticky: waiters a contended head of a hot lock must find behind
+ * it to enter (or keep) delegation mode (1-8). With 1, a hot lock at the
+ * edge of contention runs many short sessions (file-lock-list nano at 8
+ * workers: 7 sections a session, 8 % below Native); a deeper queue waits
+ * for sessions that pay for themselves.
+ */
+unsigned int kd_deleg_sticky_depth __read_mostly = 1;
+core_param(kd_deleg_sticky_depth, kd_deleg_sticky_depth, uint, 0644);
 
 
 /* Serve waiters of the combiner's NUMA node first (see kd_session()). */
@@ -1288,9 +1297,11 @@ static __always_inline bool kd_probe_enter(struct kd_cpu *kc, struct kd_node *me
 
 	if (!static_branch_likely(&kd_delegation))
 		return false;
-	/* A hot lock delegates while anyone waits behind its head. */
-	if (kd_hot_stay(lock, kd_q_depth(me, 1) >= 1))
+	/* A hot lock delegates while kd_deleg_sticky_depth wait behind its head. */
+	d = clamp(READ_ONCE(kd_deleg_sticky_depth), 1U, 8U);
+	if (kd_hot_stay(lock, kd_q_depth(me, d) >= d))
 		return true;
+	d = 0;
 	if (kc->probe++ & (KD_PROBE_PERIOD - 1))
 		return false;
 	enter = sleepable ? READ_ONCE(kd_deleg_enter_sleep) : READ_ONCE(kd_deleg_enter);
