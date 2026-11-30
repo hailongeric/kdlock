@@ -95,6 +95,14 @@ struct kdb_run {
 	 * KDB_LAYOUT_HT (2): rcuht, see below.
 	 */
 	__u32 layout;
+	/*
+	 * The work between operations: 0 runs `post` rounds after every
+	 * operation; 1 draws the number of rounds for each operation uniformly
+	 * from [0, 2 * post] (mean `post`), as lock benchmarks with random
+	 * non-critical work do, so that the workers do not fall into step.
+	 */
+	__u32 post_rand;
+	__u32 pad;		/* 0 */
 	/* out */
 	__u64 elapsed_ns;
 	__u64 ops;

@@ -23,7 +23,7 @@ import struct
 import sys
 
 MAXW = 64
-IN_FMT = "<10I"
+IN_FMT = "<12I"
 OUT_FMT = "<5Q" + "Q" * MAXW + "Q" * MAXW
 RUN_FMT = IN_FMT + OUT_FMT[1:]
 # struct kdb_run.layout (kd_bench_uapi.h)
@@ -54,12 +54,13 @@ def kd_stats():
 def run_once(fd, args, workers, ms):
     req = struct.pack(IN_FMT, FAMILY[args.family], BACKEND[args.backend], args.lines,
                       args.write_pct, args.post, workers, args.first_cpu, ms,
-                      getattr(args, "cpus", 0) or 0, LAYOUT[getattr(args, "layout", "array")])
+                      getattr(args, "cpus", 0) or 0, LAYOUT[getattr(args, "layout", "array")],
+                      1 if getattr(args, "post_rand", False) else 0, 0)
     buf = bytearray(req + bytes(struct.calcsize(RUN_FMT) - len(req)))
     fcntl.ioctl(fd, IOC, buf, True)
     f = struct.unpack(RUN_FMT, bytes(buf))
-    elapsed, ops, writes, bad, delta = f[10:15]
-    wops, wwr = f[15:15 + MAXW][:workers], f[15 + MAXW:15 + 2 * MAXW][:workers]
+    elapsed, ops, writes, bad, delta = f[12:17]
+    wops, wwr = f[17:17 + MAXW][:workers], f[17 + MAXW:17 + 2 * MAXW][:workers]
     lines = args.lines
     # The ht layout has no counter sum; the kernel checks the table instead
     # and counts its violations as mismatches.
@@ -90,6 +91,8 @@ def main():
                     help="rwlock/rwsem: writer share; nest_*: outer share; "
                          "spin, mutex and mix are always 100")
     ap.add_argument("--post", type=int, default=256)
+    ap.add_argument("--post-rand", action="store_true",
+                    help="draw the rounds of each operation uniformly from [0, 2 * post]")
     ap.add_argument("--workers", type=int, nargs="+")
     ap.add_argument("--first-cpu", type=int, default=0)
     ap.add_argument("--cpus", type=int, default=0,
@@ -121,7 +124,8 @@ def main():
                        write_pct=args.write_pct
                        if args.family in ("rwlock", "rwsem", "nest_spin", "nest_mutex",
                                           "rwlock_hb", "rwsem_hb") else 100,
-                       post=args.post, workers=n, cpus=args.cpus or n, rep=rep,
+                       post=args.post, post_rand=bool(args.post_rand), workers=n,
+                       cpus=args.cpus or n, rep=rep,
                        kd_delta={k: after[k] - before.get(k, 0) for k in after if k != "delegation"})
             print(json.dumps(res), flush=True)
             bad |= not res["ok"]

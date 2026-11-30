@@ -166,19 +166,20 @@ def main():
             for name in args.profiles:
                 family, lines, wpct, post = PROFILES[name][:4]
                 layout = PROFILES[name][4] if len(PROFILES[name]) > 4 else "array"
+                prand = bool(PROFILES[name][5].get("post_rand")) if len(PROFILES[name]) > 5 else False
                 for n in args.workers:
                     k = (rnd + n) % len(args.backends)
                     order = args.backends[k:] + args.backends[:k]
                     for backend in order:
                         a = argparse.Namespace(family=family, backend=backend, lines=lines,
                                                write_pct=wpct, post=post, first_cpu=0,
-                                               layout=layout)
+                                               layout=layout, post_rand=prand)
                         run_nano.run_once(fd, a, n, args.warmup_ms)
                         before = run_nano.kd_stats() if backend == "kd" else {}
                         res = run_nano.run_once(fd, a, n, args.ms)
                         after = run_nano.kd_stats() if backend == "kd" else {}
                         res.update(ident, profile=name, family=family, lines=lines, layout=layout,
-                                   write_pct=wpct, post=post, workers=n, round=rnd,
+                                   write_pct=wpct, post=post, post_rand=prand, workers=n, round=rnd,
                                    backend=backend, ms=args.ms, time=time.time(),
                                    kd_delta={k: after[k] - before.get(k, 0)
                                              for k in after if k != "delegation"},

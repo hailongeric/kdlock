@@ -668,7 +668,7 @@ static __always_inline u64 post_work(u64 x, unsigned int rounds)
 struct worker {
 	struct task_struct *task;
 	const struct ops *ops;
-	unsigned int cpu, idx, pct, post;
+	unsigned int cpu, idx, pct, post, post_rand;
 	u64 ops_done, writes, bad, outer;
 	int reg_err;
 	struct completion done;
@@ -713,7 +713,8 @@ static int worker_fn(void *arg)
 		} else {
 			w->bad += w->ops->r();
 		}
-		sink = post_work(sink + rng, w->post);
+		sink = post_work(sink + rng, w->post_rand ?
+				 (u32)(rng >> 40) % (2 * w->post + 1) : w->post);
 		if (!(++n & 0x3ff))
 			cond_resched();
 	}
@@ -836,6 +837,7 @@ static int do_run(struct kdb_run *r)
 			  r->family == KDB_RWLOCK_HB || r->family == KDB_RWSEM_HB) ?
 			 r->write_pct : 100;
 		w->post = r->post;
+		w->post_rand = r->post_rand;
 		init_completion(&w->done);
 		w->task = kthread_create(worker_fn, w, "kdb/%u.%u", w->cpu, i / cpus);
 		if (IS_ERR(w->task)) {
