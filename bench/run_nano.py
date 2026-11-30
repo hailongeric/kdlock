@@ -55,7 +55,8 @@ def run_once(fd, args, workers, ms):
     req = struct.pack(IN_FMT, FAMILY[args.family], BACKEND[args.backend], args.lines,
                       args.write_pct, args.post, workers, args.first_cpu, ms,
                       getattr(args, "cpus", 0) or 0, LAYOUT[getattr(args, "layout", "array")],
-                      1 if getattr(args, "post_rand", False) else 0, 0)
+                      1 if getattr(args, "post_rand", False) else 0,
+                      1 if getattr(args, "latency", False) else 0)
     buf = bytearray(req + bytes(struct.calcsize(RUN_FMT) - len(req)))
     fcntl.ioctl(fd, IOC, buf, True)
     f = struct.unpack(RUN_FMT, bytes(buf))
@@ -71,7 +72,45 @@ def run_once(fd, args, workers, ms):
            "min_worker_ops": min(wops), "max_worker_ops": max(wops)}
     if getattr(args, "per_worker", False):
         res["worker_ops"] = list(wops)
+    if getattr(args, "latency", False):
+        res["lat_ns"] = latency(fd)
     return res
+
+
+HIST_N = 640
+HIST_FMT = "<Q%dQ" % HIST_N
+IOC_HIST = (2 << 30) | (struct.calcsize(HIST_FMT) << 16) | (ord("B") << 8) | 3   # _IOR('B', 3, ...)
+
+
+def bucket_low(b):
+    """Lower bound in cycles of histogram bucket b (kd_bench_uapi.h)."""
+    if b < 16:
+        return b
+    p, s = 4 + (b - 16) // 16, (b - 16) % 16
+    return (16 + s) << (p - 4)
+
+
+def latency(fd):
+    """Percentiles (ns, bucket lower bounds) of the last run's operation latencies."""
+    buf = bytearray(struct.calcsize(HIST_FMT))
+    fcntl.ioctl(fd, IOC_HIST, buf, True)
+    f = struct.unpack(HIST_FMT, bytes(buf))
+    khz, cnt = f[0], f[1:]
+    total = sum(cnt)
+    out = {"count": total}
+    if not total or not khz:
+        return out
+    for name, q in (("p50", 0.5), ("p90", 0.9), ("p99", 0.99), ("p999", 0.999), ("p9999", 0.9999)):
+        need, acc = q * total, 0
+        for b, c in enumerate(cnt):
+            acc += c
+            if acc >= need:
+                out[name] = round(bucket_low(b) * 1e6 / khz, 1)
+                break
+    out["max"] = round(bucket_low(max(b for b, c in enumerate(cnt) if c)) * 1e6 / khz, 1)
+    out["mean"] = round(sum((bucket_low(b) + (bucket_low(b + 1) if b + 1 < HIST_N else bucket_low(b))) / 2 * c
+                            for b, c in enumerate(cnt)) / total * 1e6 / khz, 1)
+    return out
 
 
 def main():
@@ -92,6 +131,8 @@ def main():
                     help="rwlock/rwsem: writer share; nest_*: outer share; "
                          "spin, mutex and mix are always 100")
     ap.add_argument("--post", type=int, default=256)
+    ap.add_argument("--latency", action="store_true",
+                    help="time every operation; adds lat_ns percentiles (KDB_IOC_HIST)")
     ap.add_argument("--post-rand", action="store_true",
                     help="draw the rounds of each operation uniformly from [0, 2 * post]")
     ap.add_argument("--workers", type=int, nargs="+")

@@ -64,8 +64,9 @@ enum { KDB_SPIN, KDB_MUTEX, KDB_RWLOCK, KDB_RWSEM,
  * families. Otherwise runs with it fail with EOPNOTSUPP.
  */
 /*
- * KDB_SHFL: ShflLock's spinlock (AQS) from the same tree, spinlock family
- * only, in the same KDB_TCLOCK=1 build.
+ * KDB_SHFL: ShflLock's locks from the same tree, in the same KDB_TCLOCK=1
+ * build: the spinlock (AQS), the blocking mutex (AQM), the readers-writer
+ * spinlock (RW-AQS) and the blocking readers-writer semaphore (RWAQM).
  */
 enum { KDB_NATIVE, KDB_KD, KDB_TCLOCK, KDB_SHFL };
 
@@ -103,7 +104,12 @@ struct kdb_run {
 	 * non-critical work do, so that the workers do not fall into step.
 	 */
 	__u32 post_rand;
-	__u32 pad;		/* 0 */
+	/*
+	 * 1: time every operation (from the lock call to the return of the
+	 * unlock, as its caller sees it) into a histogram that KDB_IOC_HIST
+	 * returns after the run. Costs two serialized TSC reads per operation.
+	 */
+	__u32 lat;
 	/* out */
 	__u64 elapsed_ns;
 	__u64 ops;
@@ -115,6 +121,19 @@ struct kdb_run {
 };
 
 #define KDB_IOC_RUN	_IOWR('B', 1, struct kdb_run)
+
+/*
+ * Operation latencies of the last run with kdb_run.lat set, all workers
+ * together, in TSC cycles. Bucket b < 16 holds b cycles; above, bucket
+ * 16 + 16 * (p - 4) + s holds [(16 + s) << (p - 4), (17 + s) << (p - 4))
+ * cycles, p = 4 ... (16 buckets per power of two). tsc_khz converts.
+ */
+#define KDB_HIST_BUCKETS	640
+struct kdb_hist {
+	__u64 tsc_khz;
+	__u64 count[KDB_HIST_BUCKETS];
+};
+#define KDB_IOC_HIST	_IOR('B', 3, struct kdb_hist)
 #define KDB_LAYOUT_ARRAY	0
 #define KDB_LAYOUT_LIST		1
 /*

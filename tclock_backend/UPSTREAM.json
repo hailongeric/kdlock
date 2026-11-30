@@ -14,6 +14,13 @@
     "locks/komb_rwsem.c": "0a2e5ae38e47942c8eed6f772ebb7d1671531cd31d6b0cf77b18b45b448b84ef",
     "include/rwsem/komb_rwsem.h": "088dd53bb8a457d612276899c027bb28671b5873d415217e88ba7168ea68502b",
     "locks/aqs.c": "c505919f371204aeb9d21735e222077465ea90355e8b80e9ec312ad6c3e15582",
-    "include/spinlock/aqs.h": "bf62af9eedc6b369cbbf86d6cf2eb6dc3f46d356d278b64e6cebaa5652cdb9ab"
+    "include/spinlock/aqs.h": "bf62af9eedc6b369cbbf86d6cf2eb6dc3f46d356d278b64e6cebaa5652cdb9ab",
+    "locks/aqm.c": "98ffda770d08b2f05963150800285d7427f6a4b4b2a92fb20dc475de8bf5ee3b",
+    "locks/rwaqm.c": "cda095547fec18d7904b909733d026684ab4c5c84fd1e20fea4fcd3b23cead90",
+    "locks/rwaqs_ntrl.c": "f5d7f5de63f49dd4a9a8c146591bf70f3806d833c5b726fc5d023276d7a1ab12",
+    "include/mutex/aqm.h": "9fea9174412694850cfb2c0e0e1f15686305edad91b813d2699cf7b96de9d310",
+    "include/rwsem/rwaqm.h": "d95b72935b9ac20960b936eddd4ea5529a01d9b4f4a526011420039fad503f34",
+    "include/rwsem/aqm_i.h": "3a230b42ab887475e9df3e7c7f209d6323c20dda2e8b334f1025c8987c235049",
+    "include/rwlock/rwaqs_ntrl.h": "c456282f0385ddc25205583205d53812a48dc89d651ba3e12b6250ad9793f149"
   }
 }

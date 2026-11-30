@@ -49,6 +49,14 @@ DEFINE_STATIC_KEY_FALSE(kd_delegation);
  */
 unsigned int kd_batch __read_mostly = 4096;
 core_param(kd_batch, kd_batch, uint, 0644);
+/*
+ * kd_session(): request the next waiter's node and packet while the current
+ * section runs (spin class), and its packet after it (both classes). 0
+ * turns both off, for measurements of what they are worth; the sleepable
+ * class still announces its next waiter (that is protocol, LOCKS 4).
+ */
+bool kd_prefetch __read_mostly = true;
+core_param(kd_prefetch, kd_prefetch, bool, 0644);
 
 
 /* Serve waiters of the combiner's NUMA node first (see kd_session()). */
@@ -1458,7 +1466,7 @@ static bool kd_session(struct kd_qlock *q, struct kd_node *me, void *root,
 			 */
 			WRITE_ONCE(nn->claim, true);
 			claimed = nn;
-		} else if (nn) {
+		} else if (nn && READ_ONCE(kd_prefetch)) {
 			prefetch(nn);
 			/*
 			 * Spin class only. Measured A/B in one boot: spin
@@ -1481,7 +1489,7 @@ static bool kd_session(struct kd_qlock *q, struct kd_node *me, void *root,
 
 		hold.no_offer = false;
 		handed = !kd_exec_one(root, n, f, &hold, !sleepable);
-		if (nn) {
+		if (nn && READ_ONCE(kd_prefetch)) {
 			struct kd_regs *nr = READ_ONCE(nn->regs);
 
 			if (nr && nr != guess)

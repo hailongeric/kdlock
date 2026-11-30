@@ -165,6 +165,8 @@ def main():
     ap.add_argument("--warmup-ms", type=int, default=500)
     ap.add_argument("--dev", default="/dev/kdbench")
     ap.add_argument("--commit", help="source commit, when git cannot run here")
+    ap.add_argument("--latency", action="store_true",
+                    help="time every operation (run_nano.py --latency)")
     ap.add_argument("--backends", nargs="+", default=["native", "kd"],
                     choices=list(run_nano.BACKEND))
     args = ap.parse_args()
@@ -198,7 +200,8 @@ def main():
                     for backend in order:
                         a = argparse.Namespace(family=family, backend=backend, lines=lines,
                                                write_pct=wpct, post=post, first_cpu=0,
-                                               layout=layout, post_rand=prand)
+                                               layout=layout, post_rand=prand,
+                                               latency=args.latency)
                         run_nano.run_once(fd, a, n, args.warmup_ms)
                         before = run_nano.kd_stats() if backend == "kd" else {}
                         res = run_nano.run_once(fd, a, n, args.ms)

@@ -29,6 +29,8 @@
 #include <linux/vmalloc.h>
 #include <linux/random.h>
 #include <asm/special_insns.h>
+#include <asm/msr.h>
+#include <asm/tsc.h>
 #include <asm/processor-flags.h>
 #include <kdlock/kd_api.h>
 #include "kd_bench_uapi.h"
@@ -506,7 +508,7 @@ static arch_spinlock_t t_spin KDB_BLOCK = __ARCH_SPIN_LOCK_UNLOCKED;
  * TCLock's rwsem): a NUMA-aware queue lock whose waiters reorder the queue
  * to hand the lock within a socket; no delegation. Its slow path is
  * exported by the TCLock rwsem module; the fast path and the release are
- * the header's inline functions. Spinlock family only (KDB_SHFL).
+ * the header's inline functions (KDB_SHFL spin).
  */
 static struct aqs_lock s_spin KDB_BLOCK = __AQS_LOCK_UNLOCKED;
 static struct komb_mutex t_mutex KDB_BLOCK = __KOMBMUTEX_INITIALIZER(t_mutex);
@@ -524,6 +526,36 @@ DEFINE_OPS(tspin, TC_SPIN_LOCK, TC_SPIN_UNLOCK, TC_SPIN_LOCK, TC_SPIN_UNLOCK)
 #define SH_SPIN_LOCK	do { preempt_disable(); aqs_spin_lock(&s_spin); } while (0)
 #define SH_SPIN_UNLOCK	do { aqs_spin_unlock(&s_spin); preempt_enable(); } while (0)
 DEFINE_OPS(sspin, SH_SPIN_LOCK, SH_SPIN_UNLOCK, SH_SPIN_LOCK, SH_SPIN_UNLOCK)
+
+/*
+ * ShflLock's other locks, from tclock_backend's TCLOCK_SHFL module (RCUHT's
+ * KERNEL_SYNCSTRESS build of the pinned tree): the blocking mutex (AQM),
+ * the blocking readers-writer semaphore (RWAQM, what TCLocks compares its
+ * rwsem with) and the non-blocking readers-writer lock (RW-AQS, neutral
+ * policy). AQM keeps one queue node per CPU, so its workers need a CPU of
+ * their own (.reg); spin and rwlock callers disable preemption as above.
+ */
+#include "mutex/aqm.h"
+#include "rwsem/rwaqm.h"
+#include "rwlock/rwaqs_ntrl.h"
+static struct aqm_mutex s_mutex KDB_BLOCK = __AQM_MUTEX_INITIALIZER(s_mutex);
+static struct rwaqm s_rwsem KDB_BLOCK = __RWAQM_INITIALIZER(s_rwsem);
+static struct aqs_rwlock_ntrl s_rwl KDB_BLOCK = __RW_AQS_NTRL_LOCK_UNLOCKED;
+#define SH_WLOCK	do { preempt_disable(); aqs_write_lock_ntrl(&s_rwl); } while (0)
+#define SH_WUNLOCK	do { aqs_write_unlock_ntrl(&s_rwl); preempt_enable(); } while (0)
+#define SH_RLOCK	do { preempt_disable(); aqs_read_lock_ntrl(&s_rwl); } while (0)
+#define SH_RUNLOCK	do { aqs_read_unlock_ntrl(&s_rwl); preempt_enable(); } while (0)
+DEFINE_OPS(smutex, aqm_lock(&s_mutex), aqm_unlock(&s_mutex),
+	   aqm_lock(&s_mutex), aqm_unlock(&s_mutex))
+DEFINE_OPS(srwl, SH_WLOCK, SH_WUNLOCK, SH_RLOCK, SH_RUNLOCK)
+DEFINE_OPS(srwsem, rwaqm_down_write(&s_rwsem), rwaqm_up_write(&s_rwsem),
+	   rwaqm_down_read(&s_rwsem), rwaqm_up_read(&s_rwsem))
+
+/* AQM's per-CPU queue nodes: nothing to register, but one task per CPU. */
+static int shfl_cpu_node(void)
+{
+	return 0;
+}
 DEFINE_OPS(tmutex, komb_mutex_lock(&t_mutex), komb_mutex_unlock(&t_mutex),
 	   komb_mutex_lock(&t_mutex), komb_mutex_unlock(&t_mutex))
 DEFINE_OPS(trwl, TC_WLOCK, TC_WUNLOCK, TC_RLOCK, TC_RUNLOCK)
@@ -534,6 +566,9 @@ static void tc_reset(void)
 {
 	t_spin = (arch_spinlock_t)__ARCH_SPIN_LOCK_UNLOCKED;
 	s_spin = (struct aqs_lock)__AQS_LOCK_UNLOCKED;
+	s_mutex = (struct aqm_mutex)__AQM_MUTEX_INITIALIZER(s_mutex);
+	s_rwsem = (struct rwaqm)__RWAQM_INITIALIZER(s_rwsem);
+	s_rwl = (struct aqs_rwlock_ntrl)__RW_AQS_NTRL_LOCK_UNLOCKED;
 	komb_mutex_init(&t_mutex);
 	t_rwl = (struct komb_rwlock)__KOMB_RWLOCK_UNLOCKED;
 	t_rwsem = (struct komb_rwsem)__KOMB_RWSEM_INITIALIZER(t_rwsem);
@@ -755,7 +790,11 @@ static const struct ops op_table[4][KDB_NR_FAMILY] = {
 			 { trwsem_w, trwsem_r, trwsem_hw, trwsem_hr, .rg = trwsem_rg,
 			   .reg = tc_rwsem_worker_register,
 			   .drain = tc_rwsem_workers_drain } },
-	[KDB_SHFL]   = { { sspin_w, sspin_r, sspin_hw, sspin_hr, .rg = sspin_rg } },
+	[KDB_SHFL]   = { { sspin_w, sspin_r, sspin_hw, sspin_hr, .rg = sspin_rg },
+			 { smutex_w, smutex_r, smutex_hw, smutex_hr, .rg = smutex_rg,
+			   .reg = shfl_cpu_node },
+			 { srwl_w, srwl_r, srwl_hw, srwl_hr, .rg = srwl_rg },
+			 { srwsem_w, srwsem_r, srwsem_hw, srwsem_hr, .rg = srwsem_rg } },
 #endif
 };
 
@@ -774,6 +813,7 @@ struct worker {
 	const struct ops *ops;
 	unsigned int cpu, idx, pct, post, post_rand;
 	unsigned int rg_i, rg_phase;	/* KDB_LAYOUT_RANGES: iteration, step in it */
+	u64 *hist;			/* kdb_run.lat: this worker's latency buckets */
 	u64 ops_done, writes, bad, outer;
 	int reg_err;
 	struct completion done;
@@ -833,6 +873,24 @@ static bool kdb_rg_step(struct worker *w)
 	return true;
 }
 
+/* KDB_IOC_HIST: the last run's latencies (all workers), under run_lock. */
+static u64 g_hist[KDB_HIST_BUCKETS];
+
+static __always_inline void kdb_hist_add(u64 *h, u64 c)
+{
+	unsigned int p, b;
+
+	if (c < 16) {
+		b = c;
+	} else {
+		p = fls64(c) - 1;
+		b = 16 + 16 * (p - 4) + ((c >> (p - 4)) & 15);
+		if (b >= KDB_HIST_BUCKETS)
+			b = KDB_HIST_BUCKETS - 1;
+	}
+	h[b]++;
+}
+
 static int worker_fn(void *arg)
 {
 	struct worker *w = arg;
@@ -847,8 +905,11 @@ static int worker_fn(void *arg)
 	/* A range worker finishes its iteration: its own range must not stay listed. */
 	while (!w->reg_err && (!READ_ONCE(stop) || w->rg_phase)) {
 		bool ncs = true;
+		u64 t0 = 0;
 
 		rng ^= rng << 13; rng ^= rng >> 7; rng ^= rng << 17;
+		if (w->hist)
+			t0 = rdtsc_ordered();
 		if (g_list.layout == KDB_LAYOUT_RANGES) {
 			ncs = kdb_rg_step(w);
 		} else if (w->ops->t) {
@@ -873,6 +934,8 @@ static int worker_fn(void *arg)
 		} else {
 			w->bad += w->ops->r();
 		}
+		if (w->hist)
+			kdb_hist_add(w->hist, rdtsc_ordered() - t0);
 		if (ncs)
 			sink = post_work(sink + rng, w->post_rand ?
 					 (u32)(rng >> 40) % (2 * w->post + 1) : w->post);
@@ -1001,6 +1064,13 @@ static int do_run(struct kdb_run *r)
 			 r->write_pct : 100;
 		w->post = r->post;
 		w->post_rand = r->post_rand;
+		if (r->lat) {
+			w->hist = kvcalloc(KDB_HIST_BUCKETS, sizeof(u64), GFP_KERNEL);
+			if (!w->hist) {
+				ret = -ENOMEM;
+				break;
+			}
+		}
 		init_completion(&w->done);
 		w->task = kthread_create(worker_fn, w, "kdb/%u.%u", w->cpu, i / cpus);
 		if (IS_ERR(w->task)) {
@@ -1066,10 +1136,21 @@ static int do_run(struct kdb_run *r)
 	if (ocnt.v != outer)
 		r->mismatches += ocnt.v > outer ? ocnt.v - outer : outer - ocnt.v;
 	r->sum_delta = counter_sum() - before;
+	if (r->lat) {
+		memset(g_hist, 0, sizeof(g_hist));
+		for (i = 0; i < r->workers; i++) {
+			unsigned int b;
+
+			for (b = 0; ws[i].hist && b < KDB_HIST_BUCKETS; b++)
+				g_hist[b] += ws[i].hist[b];
+		}
+	}
 out:
 	/* Workers have exited (or never started). */
 	vfree(zp_page);
 	zp_page = NULL;
+	for (i = 0; ws && i < r->workers; i++)
+		kvfree(ws[i].hist);
 	kfree(ws);
 	return ret;
 }
@@ -1272,6 +1353,19 @@ static long kdb_ioctl(struct file *f, unsigned int cmd, unsigned long arg)
 
 	if (cmd == KDB_IOC_APITEST)
 		return kdb_api_test();
+	if (cmd == KDB_IOC_HIST) {
+		struct kdb_hist *h = kzalloc(sizeof(*h), GFP_KERNEL);
+
+		if (!h)
+			return -ENOMEM;
+		mutex_lock(&run_lock);
+		h->tsc_khz = tsc_khz;
+		memcpy(h->count, g_hist, sizeof(g_hist));
+		mutex_unlock(&run_lock);
+		ret = copy_to_user((void __user *)arg, h, sizeof(*h)) ? -EFAULT : 0;
+		kfree(h);
+		return ret;
+	}
 	if (cmd != KDB_IOC_RUN)
 		return -ENOTTY;
 	r = kzalloc(sizeof(*r), GFP_KERNEL);

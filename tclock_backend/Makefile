@@ -1,5 +1,9 @@
 # Guest-only module. Preserve the experiment kernel's frame pointer/mitigations.
-ifeq ($(TCLOCK_RWSEM),1)
+ifeq ($(TCLOCK_SHFL),1)
+obj-m := tclock_shfl_backend_km.o
+tclock_shfl_backend_km-objs := shfl_provider.o aqm.o rwaqm.o rwaqs_ntrl.o
+ccflags-y += -DKERNEL_SYNCSTRESS
+else ifeq ($(TCLOCK_RWSEM),1)
 obj-m := tclock_rwsem_backend_km.o
 tclock_rwsem_backend_km-objs := rwsem_provider.o komb_rwsem.o aqs.o combiner.o
 else ifeq ($(TCLOCK_RWLOCK),1)

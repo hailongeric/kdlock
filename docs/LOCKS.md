@@ -512,6 +512,7 @@ sees neither effect.
 | Name | Default | Meaning |
 | --- | --- | --- |
 | `kd_batch` (core param, 0644) | 4096 | executions (served + passed over) per wait; 1024 until build #68 (ARCHITECTURE 7) |
+| `kd_prefetch` (core param, 0644) | 1 | a combining session requests the next waiter's node and packet while the current section runs (spin class) and its packet after it (both classes); 0: neither, for ablation measurements (the sleepable class still announces its next waiter). Since kdall44 / kdnat25 |
 | `kd_vdown` (core param, 0644) | 1 | a downgrade in a delegated rwsem section keeps the write side and the session goes on (section 5); 0: handed back |
 | `kd_cldemote` (core param, 0644) | 3 | bits: a queued spin-class waiter demotes 1 its packet, 2 its stack top (CLDEMOTE); 16 and 32 the same for the sleepable class (ARCHITECTURE 4.2) |
 | `kd_numa` (core param, 0644) | 1 | NUMA-ordered sessions |
