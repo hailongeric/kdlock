@@ -213,7 +213,7 @@ result READMEs it points to are the maintained record.
    (README "Follow-up" there).
    **Classic shape** (2026-11-30, `*_cls`, `run_grid.py --profiles
    classic`; `run_nano.py --post-rand` new): Native peaks at 8-12 and
-   falls; kd 2.3-8.3x Native and 1.3-2.2x TCLock at 60 workers. Open: with
+   falls; kd 2.3-8.3x Native and 1.5-2.3x TCLock at 60 workers. Open: with
    non-critical sections of 3-5 us kd's sessions drain the queue (30-50 %
    plain) and NUMA order churns (sessions of 50 sections across nodes).
    **Container start storm** (2026-11-27, `analysis-20261125-60cpu` 13;

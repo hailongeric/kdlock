@@ -276,19 +276,19 @@ handback, no kernel complaint, per-CPU lock bytes 0 of 64. Mops/s:
 kd's delegated share: 0 while plain (up to 8-10 workers), 37-70 % at 10-12
 in the spin profiles, 94-100 % from 16 (rwlock 89 % at 40).
 
-* **Native**: the blocking and reader-writer locks rise to their peak at
-  8-12 workers, lose 26-34 % right after it (mutex 4.89 -> 3.30, rwlock
-  4.82 -> 3.55, rwsem 4.81 -> 3.19), stay there on the node and fall again
-  across NUMA to 0.38-0.43 of the peak; the hash-table spinlock peaks at 12
-  and falls slowly, then across NUMA to 0.53; the spin profiles with lines
-  or a path stay flat on the node after the peak (MCS) and fall across NUMA
-  to 0.61-0.70.
+* **Native**: the blocking and reader-writer locks with two lines rise to
+  their peak at 8-12 workers, lose 26-34 % right after it (mutex 4.89 ->
+  3.30, rwlock 4.82 -> 3.55, rwsem 4.81 -> 3.19), stay there on the node
+  and fall again across NUMA to 0.39-0.43 of the peak; the hash tables
+  (spin and mutex) peak at 8-12, fall slowly on the node and across NUMA
+  to 0.51-0.53; the spin profiles with lines or a path stay flat on the
+  node after the peak (MCS) and fall across NUMA to 0.60-0.68.
 * **kd** follows Native while plain, dips 5-14 % below it in the
   switch-over (spin 2 lines at 10-12, rwlock at 10), then rises past
   Native's peak and keeps its level across NUMA: at 60 workers 3.0x
   (spin 2 lines), 3.7x (hash table), 8.3x (path of 8), 2.3x (mutex 2
   lines), 2.4x (mutex hash table), 3.8x (rwlock), 2.4x (rwsem) Native, and
-  1.3-2.2x TCLock.
+  1.5-2.3x TCLock.
 * **TCLock** holds across NUMA but stays below kd from 16 workers and drops
   below Native at 10-12 in most profiles; **ShflLock** follows Native.
 
