@@ -305,3 +305,83 @@ in the spin profiles, 94-100 % from 16 (rwlock 89 % at 40).
   remote waiters, sessions of about 50 sections, so the combiner role
   changes node often and the data crosses with it; with 1150 rounds the
   sessions are 1 500-3 000 sections long and the rate 8.8.
+
+## A file's lock list as a nano benchmark (2026-11-30, `ncs_rg.sh` rg1)
+
+The user's workload, like the lock list OFD and POSIX locks keep under a
+file's `flc_lock`: one exclusive lock over a list of 16 disjoint fixed
+ranges ordered by offset (each entry in a block of its own, as `file_lock`
+objects are); per iteration a worker asks whether a probe overlaps any
+range (the first fixed range: found at the first entry; the last: after
+16 entries; a gap: the whole list); every eighth iteration it appends its
+own range, asks for it, removes it and asks again: 10 queries, one
+insertion, one removal per eight iterations, each its own lock
+acquisition, then `private_work(K)`. Implemented as `KDB_LAYOUT_RANGES`
+(`kd_bench_uapi.h`, `kd_bench.c` `kdb_rg_op()` / `kdb_rg_step()`;
+`run_nano.py --layout ranges`; profiles `*_rg_p<K>`). Every query answer is
+checked (a wrong one is a mismatch), and after the run the list must hold
+exactly the 16 fixed ranges in order (a worker finishes its iteration
+before it stops). The section's inputs come in its arguments, not from
+per-CPU data.
+
+Grid rg1 (`rg1.jsonl`): Native, kd, TCLock (and ShflLock for spin)
+alternating at every point, K = 0 (back-to-back), 512 and 1536 rounds
+(0.7 / 2.2 us), 15 worker counts, 2 s after 0.5 s warm-up; 495 runs,
+every check passed, no handback, no kernel complaint, per-CPU lock bytes
+0 of 64. Mops/s (lock operations per second):
+
+| profile | backend | 1 | 2 | 4 | 8 | 12 | 16 | 32 | 40 | 60 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| spin, K=0 | Native | 46.3 | 6.79 | 4.91 | 4.97 | 4.84 | 4.65 | 4.35 | 2.87 | 2.61 |
+| | kd | 44.3 | 6.75 | 5.12 | 7.35 | 9.16 | 9.32 | 8.92 | 7.87 | 8.43 |
+| | TCLock | 50.5 | 6.59 | 3.59 | 4.91 | 4.99 | 5.03 | 4.98 | 4.78 | 4.74 |
+| | ShflLock | 51.4 | 7.82 | 3.99 | 4.07 | 3.97 | 3.58 | 3.14 | 8.47 | 7.51 |
+| spin, K=1536 | Native | 0.68 | 1.35 | 2.69 | **5.25** | 4.47 | 4.35 | 3.95 | 2.35 | 1.97 |
+| | kd | 0.68 | 1.35 | 2.69 | 4.84 | 4.61 | 5.87 | **9.08** | 8.76 | 8.75 |
+| | TCLock | 0.68 | 1.34 | 2.69 | 4.06 | 4.19 | 4.78 | 4.92 | 4.68 | 4.69 |
+| | ShflLock | 0.68 | 1.35 | 2.69 | 5.26 | 4.08 | 3.94 | 3.08 | 3.33 | 2.95 |
+| mutex, K=0 | Native | 37.4 | 7.45 | 7.82 | 7.85 | 7.75 | 7.73 | 7.39 | 5.42 | 3.97 |
+| | kd | 44.8 | 4.28 | 4.44 | 4.23 | 4.38 | 4.44 | 4.32 | 4.15 | 4.07 |
+| | TCLock | 49.3 | 9.96 | 9.37 | 3.39 | 3.08 | 3.08 | 2.95 | 3.04 | 2.82 |
+| mutex, K=1536 | Native | 0.67 | 1.34 | 2.68 | **4.95** | 3.91 | 3.87 | 3.88 | 2.68 | 2.22 |
+| | kd | 0.67 | 1.34 | 2.68 | 4.87 | 3.89 | 4.42 | 4.34 | 4.18 | 4.09 |
+| | TCLock | 0.68 | 1.34 | 2.68 | 3.89 | 2.97 | 2.98 | 2.90 | 2.79 | 2.78 |
+| rwlock, K=0 | Native | 50.3 | 6.83 | 6.78 | 6.68 | 6.47 | 6.31 | 5.18 | 2.93 | 2.28 |
+| | kd | 46.4 | 6.86 | 7.33 | 7.51 | 9.23 | 9.35 | 8.99 | 7.95 | 8.41 |
+| | TCLock | 46.5 | 6.09 | 6.58 | 3.61 | 3.60 | 3.57 | 3.34 | 3.75 | 3.61 |
+| rwlock, K=1536 | Native | 0.68 | 1.35 | 2.69 | **4.98** | 3.94 | 3.91 | 3.73 | 2.26 | 1.81 |
+| | kd | 0.68 | 1.35 | 2.69 | 5.13 | 4.28 | 5.61 | **9.10** | 8.67 | 8.69 |
+| | TCLock | 0.67 | 1.34 | 2.68 | 4.66 | 3.49 | 3.34 | 3.16 | 3.13 | 3.09 |
+| rwsem, K=0 | Native | 34.3 | 4.56 | 6.72 | 6.63 | 6.20 | 5.95 | 4.63 | 3.74 | 3.18 |
+| | kd | 45.7 | 3.48 | 5.46 | 4.25 | 4.45 | 4.48 | 4.34 | 4.23 | 4.20 |
+| | TCLock | 30.3 | 4.14 | 2.55 | 3.14 | 3.08 | 3.03 | 2.85 | 2.90 | 2.75 |
+| rwsem, K=1536 | Native | 0.67 | 1.34 | 2.68 | **4.75** | 3.94 | 3.85 | 3.55 | 2.28 | 1.92 |
+| | kd | 0.67 | 1.34 | 2.68 | 4.62 | 3.86 | 4.42 | 4.34 | 4.09 | 4.21 |
+| | TCLock | 0.67 | 1.34 | 2.66 | 3.10 | 3.00 | 3.03 | 2.87 | 2.77 | 2.77 |
+
+K = 512 (`rg1.jsonl`) lies between: Native peaks at 4 workers (spin 5.23,
+mutex 5.85), kd at 60 8.51 (spin) and 4.07 (mutex). kd's delegated share
+from 16 workers: 92-100 %.
+
+* **Usable as a nano benchmark, with K > 0.** With 512 or 1536 rounds
+  Native has the classic shape in every family: it rises to a peak at 4-8
+  workers, falls 15-25 % right after it, slides on the node and falls
+  across NUMA to 0.37-0.45 of the peak. Back-to-back (K = 0) every lock is
+  fastest with one worker (34-51 Mops: the list stays in one cache) and
+  loses 85-90 % at two.
+* **kd** with K > 0: at Native's level while plain, then rising past
+  Native's peak; at 60 workers spin 4.4x Native (1.9x TCLock), rwlock
+  4.8x (2.8x), mutex 1.8x (1.5x), rwsem 2.2x (1.5x). The spin and rwlock
+  plateaus (9.1-9.4 Mops, about 107 ns an operation) do not depend on how
+  far a query walks: the combiner keeps the 16-20 entries in its cache,
+  whereas a moving lock pulls each entry it walks.
+* **K = 0, blocking locks: Native's mutex and rwsem are ahead of kd on one
+  node** (mutex 7.4-7.9 against 4.2-4.4 Mops at 4-32 workers; rwsem
+  4.6-6.8 against 4.3-4.5) and about level across nodes (mutex 3.97 / 4.07
+  at 60; rwsem 3.18 / 4.20). Back-to-back, the task that releases the
+  lock takes it again at once through the fast path before the waiter it
+  woke runs, so the list stays in its cache for many operations in a row
+  (unfair, but fast); kd serves the waiters in order, each a sleeping
+  waiter (about 220 ns an operation, as in the other profiles). With work
+  between the operations the releasing task is not back in time and the
+  advantage is gone (K = 512, 1536).

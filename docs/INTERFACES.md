@@ -113,7 +113,9 @@ the bodies listed below), backend (`native, kd, tclock`),
 counters per body (1 to 16), write (or for `nest_*` outer) percentage, post-work
 rounds (the non-critical section; with `post_rand` 1 drawn uniformly from
 [0, 2 x post] per operation, `run_nano.py --post-rand`), workers, first CPU,
-duration in ms, CPUs shared, layout. Returns elapsed ns, total ops,
+duration in ms, CPUs shared, layout (array of counters, linked list,
+TCLock's rcuht hash table, or a file's lock list of byte ranges:
+`kd_bench_uapi.h`). Returns elapsed ns, total ops,
 writes, torn reads, counter delta and per-worker ops/writes. One call is one
 timed point; the kernel threads are pinned to CPUs `first_cpu ..
 first_cpu+workers-1`.

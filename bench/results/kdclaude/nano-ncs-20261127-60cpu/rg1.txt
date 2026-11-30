@@ -1,0 +1,5 @@
+rg1 start 7.0.0-38-kdnat24 07:18:27 pcpu obj_stock: acquired set on 0 of 64 CPUs: [] memcg_stock: acquired set on 0 of 64 CPUs: [] 
+smoke+warm 07:19:26 /root/ncs/rg1-smoke.jsonl:6 /root/ncs/rg1-warm.jsonl:4  bad /root/ncs/rg1-smoke.jsonl:0 /root/ncs/rg1-warm.jsonl:0 
+grid spin exit 0
+grid others exit 0
+RG_DONE rg1 07:40:49 pcpu obj_stock: acquired set on 0 of 64 CPUs: [] memcg_stock: acquired set on 0 of 64 CPUs: []  complaints 0 daemon left 0

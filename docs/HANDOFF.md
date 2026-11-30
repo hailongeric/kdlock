@@ -216,6 +216,12 @@ result READMEs it points to are the maintained record.
    falls; kd 2.3-8.3x Native and 1.5-2.3x TCLock at 60 workers. Open: with
    non-critical sections of 3-5 us kd's sessions drain the queue (30-50 %
    plain) and NUMA order churns (sessions of 50 sections across nodes).
+   **A file's lock list as a nano layout** (2026-11-30, `--layout
+   ranges`, OFD-like: 16 fixed ranges, queries, own insert/remove under
+   one exclusive lock; `*_rg_p<K>`): with K > 0 Native has the classic
+   shape and kd is 1.8-4.8x Native at 60; back-to-back (K = 0) Native's
+   mutex and rwsem stay ahead of kd on one node (the releasing task
+   re-takes the lock at once).
    **Container start storm** (2026-11-27, `analysis-20261125-60cpu` 13;
    runc 1.4 and crun 1.21 added with apt, no units): kd at 0.98-1.03 of
    native. The contention (36 % at 60 crun launchers) is `namespace_sem`,
