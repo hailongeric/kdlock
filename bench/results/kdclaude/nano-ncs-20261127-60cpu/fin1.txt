@@ -1,0 +1,7 @@
+fin1 start 7.0.0-38-kdnat25 12:00:01 pcpu obj_stock: acquired set on 0 of 64 CPUs: [] memcg_stock: acquired set on 0 of 64 CPUs: []  complaints 0
+smoke 12:00:29 ok 12 not ok 0 complaints 0
+grid exit 0 12:12:12 complaints 0
+oversub exit 0 12:13:35 complaints 0
+latency exit 0 12:17:45 complaints 0
+pmu done 12:24:54 complaints 0
+FINAL_DONE fin1 12:29:49 params Y Y Y Y pcpu obj_stock: acquired set on 0 of 64 CPUs: [] memcg_stock: acquired set on 0 of 64 CPUs: []  complaints 0 daemon left 0

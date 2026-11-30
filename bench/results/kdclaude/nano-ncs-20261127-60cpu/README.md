@@ -40,8 +40,9 @@ Chosen (`run_grid.py`, `NCS_POST`, profiles `*_ncs`): spin lists of 2 / 4 /
 ## Grid (`ncs_grid.sh` g1, `g1.jsonl`)
 
 Native, kd, TCLock (and ShflLock for the spin profiles) alternating at every
-point, 1 2 3 4 6 8 16 32 48 60 workers (worker i on CPU i; CPUs 0-29 one
-node, 30-59 the other), 2 s per run after 0.5 s warm-up, one round; the
+point, 1 2 3 4 6 8 16 32 48 60 workers (worker i on CPU i; CPUs 0-31 are
+node 0, 32-63 node 1, so 48 and 60 workers span both: corrected
+2026-11-30, this line said 0-29 / 30-59), 2 s per run after 0.5 s warm-up, one round; the
 daemon delegates the bench module only. Every data oracle passed (310 runs),
 no handback, no kernel complaint, per-CPU lock bytes 0 of 64 before and
 after. Mops/s; "deleg" is kd's share of operations that ran delegated.
@@ -419,3 +420,218 @@ workers: spin 4.3x Native (1.8x TCLock), rwlock 4.5x (2.8x), rwsem 2.1x
 Native's peak (6.0), mutex and rwsem level at 4.0-4.5 below it. kd dips
 below Native in the switch-over at 8-10 workers (spin 4.49 against 4.89,
 rwsem 3.33 against 4.17 at 8).
+
+## The settled nano benchmark (2026-11-30, `ncs_final.sh` fin1, kdnat25)
+
+The user settled on the file-lock-list workload with K = 1024 rounds as
+the nano benchmark. Run fin1 on `kdnat25` (native twin of the current kd
+source: kdall43's plus `kd_prefetch` and `kd_deleg_sticky_depth`, both at
+their defaults): Native, kd, TCLock and ShflLock, all four families now
+for ShflLock too (`tclock_backend` TCLOCK_SHFL module: AQM mutex, RW-AQS
+rwlock, RWAQM rwsem, from the pinned TCLocks tree; CNA exists there as a
+spinlock only, so ShflLock stays the second baseline), alternating at
+every point; 1-64 workers on a CPU each (CPUs 0-31 node 0, 32-63 node 1),
+then 80, 96 and 128 workers on the 64 CPUs (TCLock and ShflLock's mutex
+and rwsem cannot share a CPU: TCLock's spinlock takes the guest down and
+its blocking adapters refuse, AQM keeps per-CPU queue nodes, and RWAQM
+oversubscribed soft-locked the guest in a test: its waiters spin with
+preemption off). 2 s per run after 0.5 s warm-up, one round. 286
+throughput runs, 94 latency runs, 32 PMU points, 112 ablation runs: every
+check passed, no handback (`hb_region`, `done_in_region` 0), no kernel
+complaint, per-CPU lock bytes 0 of 64. All tables: `fin1-tables.md`
+(`fin_tables.py`); data `fin1*.jsonl`, `fin1-pmu.txt`.
+
+### Throughput, Mops/s
+
+| lock | backend | 1 | 4 | 6 | 8 | 12 | 16 | 24 | 32 | 40 | 64 | 80 | 128 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| spin | Native | 1.01 | 4.00 | **5.85** | 4.54 | 4.55 | 4.44 | 4.29 | 3.88 | 2.45 | 1.96 | 1.92 | 1.81 |
+| | kd | 1.01 | 3.99 | 5.58 | 4.27 | 5.38 | 7.29 | **9.46** | 9.08 | 8.73 | 8.66 | 8.61 | 8.09 |
+| | TCLock | 1.01 | 3.98 | 5.22 | 4.02 | 4.58 | 4.91 | 4.98 | 4.82 | 4.59 | 4.56 | - | - |
+| | ShflLock | 1.01 | 4.00 | 5.86 | 4.98 | 4.07 | 3.74 | 3.29 | 3.06 | 3.44 | 3.01 | 2.98 | 2.96 |
+| mutex | Native | 1.01 | 3.93 | **5.10** | 4.26 | 4.14 | 4.09 | 4.04 | 3.88 | 2.73 | 2.04 | 1.27 | 1.30 |
+| | kd | 1.01 | 3.95 | **5.34** | 3.84 | 4.31 | 4.46 | 4.47 | 4.36 | 4.21 | 3.98 | 3.98 | 3.43 |
+| | TCLock | 1.01 | 3.97 | 4.70 | 2.91 | 3.33 | 3.11 | 3.03 | 2.92 | 2.82 | 2.78 | - | - |
+| | ShflLock | 1.01 | 3.99 | 5.82 | 5.69 | 4.37 | 4.37 | 4.34 | 4.16 | 4.72 | 4.66 | - | - |
+| rwlock | Native | 1.01 | 4.00 | **5.79** | 5.28 | 4.39 | 4.32 | 4.12 | 3.82 | 2.35 | 1.89 | 1.85 | 1.75 |
+| | kd | 1.01 | 3.99 | 5.72 | 4.84 | 5.52 | 7.48 | **9.52** | 9.00 | 8.52 | 8.51 | 8.42 | 7.84 |
+| | TCLock | 1.01 | 3.98 | 5.45 | 4.18 | 4.01 | 3.84 | 3.73 | 3.58 | 3.48 | 3.31 | - | - |
+| | ShflLock | 1.01 | 4.00 | 5.79 | 5.71 | 4.53 | 4.36 | 4.02 | 3.60 | 2.52 | 2.02 | 1.97 | 1.87 |
+| rwsem | Native | 1.01 | 3.95 | **5.30** | 4.39 | 4.26 | 4.17 | 3.91 | 3.57 | 2.42 | 1.75 | 1.32 | 1.30 |
+| | kd | 1.01 | 3.97 | 4.84 | 3.26 | 4.31 | 4.47 | 4.46 | 4.35 | 4.05 | 4.12 | 3.98 | 3.77 |
+| | TCLock | 1.01 | **3.92** | 3.73 | 2.85 | 3.21 | 3.13 | 3.04 | 2.91 | 2.81 | 2.77 | - | - |
+| | ShflLock | 1.01 | 4.00 | 5.73 | 4.81 | 4.23 | 4.11 | 3.86 | 3.49 | 2.65 | 2.25 | - | - |
+
+kd's delegated share: 0 up to 6 workers, 0-89 % at 8, 16-100 % at 10-12,
+98-100 % from 16; at 80-128 workers 85-100 %.
+
+Ratios at 64 workers: kd / Native spin 4.4, mutex 2.0, rwlock 4.5, rwsem
+2.4; kd / TCLock 1.9, 1.4, 2.6, 1.5; kd / ShflLock 2.9, 0.85, 4.2, 1.8.
+At 128 workers kd / Native 4.5, 2.7, 4.5, 2.9.
+
+### How the curves change
+
+1. **1-6 workers: the non-critical section bounds every lock** (rate = N
+   / (1.4 us + the operation)); all four backends are equal.
+2. **6 -> 8: Native's peak and fall** (13-22 %): at 6 workers the lock
+   saturates; from then on every operation waits in the queue and each
+   handover moves the lock word and the lines the operations wrote (the
+   list head, the last fixed entry, the worker's own entry): per
+   operation 4.7 loads from another core and 4.6 RFO misses at 16 workers,
+   233 ns (PMU table). The 16 fixed entries the queries read stay shared
+   in every cache.
+3. **8-32 workers, one node: Native slides** to 0.66-0.76 of its peak
+   (the handover cost grows with the queue and the mesh distance); **kd
+   turns to delegation** (partially at 8-12, fully from 16) and climbs to
+   its service rate: 9.5 Mops for spin and rwlock (about 105 ns an
+   operation), 4.5 for mutex and rwsem (about 220 ns).
+4. **33+ workers, both nodes: Native falls again** (spin 3.88 -> 2.45 at
+   40, 1.96 at 64): 2.5 loads a operation now come from the other socket
+   (524 ns an operation at 64). kd's NUMA order keeps a session on one
+   node (0.02 loads from the other socket) and its level holds (8.5-8.9).
+5. **80-128 workers, two per CPU**: Native's mutex and rwsem fall to 1.3
+   (sleeping and waking waiters compete with runnable ones for the CPUs),
+   its spin and rwlock lose another 5-8 %; kd loses 3-14 % (85-97 % still
+   delegated: a waiter whose CPU runs its sibling cannot publish).
+
+### The dip at 8 workers
+
+kd is 6-26 % below Native at 8 workers (spin 4.27 / 4.54, mutex 3.84 /
+4.26, rwlock 4.84 / 5.28, rwsem 3.26 / 4.39), in the switch to delegation
+at the edge of contention. A/B in one boot (`ab8.sh` e1 on kdnat24,
+`ab_sd.sh` sd1 on kdnat25, 2 rounds each): spin enters delegation on hot
+locks with one waiter behind the head and runs short sessions (7 sections
+a session at 8 workers); `kd_deleg_sticky` 0 removes the dip (4.83 against
+Native's 4.89) but costs 10-20 % at 12-16 workers; `kd_deleg_sticky_depth`
+2 changes nothing and 3 makes 8 workers worse (3.78: every hot
+acquisition then walks three successor nodes in other caches). For mutex
+and rwsem `kd_deleg_enter_sleep` 6 removes it (mutex 4.59 > Native 4.27,
+rwsem 3.96 against 4.17) at no cost from 10 workers on, but the same depth
+lost mmap1's gain at 8-32 workers on kdall30 (the reason for 3): not
+changed. The rwlock dip is not delegation (0 % delegated at 8): kd's
+plain writer path is 12 % slower than the native queued rwlock there; not
+yet explained. The defaults stay as they are.
+
+### Why kd is ahead of TCLock
+
+Both delegate and both keep the data on one socket (0.02 loads from the
+other socket per operation for each at 64 workers). The difference is the
+cost per handed-over section (PMU, 16 workers; spin / mutex):
+
+| | kd | TCLock |
+|---|---|---|
+| ns per operation | 141 / 229 | 208 / 331 |
+| loads from another core | 5.9 / 7.8 | 4.6 / 9.1 |
+| RFO misses | 9.6 / 11.0 | 15.5 / 17.7 |
+
+* **The combiner's critical path.** TCLock's combiner finds the next
+  waiter through two dependent loads (`get_next_node()`: the node's next,
+  then the next one's flags) before each section, and switches to the
+  waiter's stack, whose six lines it prefetches only then (section 6.2 of
+  `../analysis-20261125-60cpu`: about 2.5 misses in a row per section).
+  kd requests the next waiter's node and packet while the current section
+  runs (`kd_prefetch`), so nothing on the holder's path waits for a
+  transfer; its transfers (more RFOs than Native's, but off the critical
+  path) overlap the sections. The ablation shows it: without the prefetch
+  kd's spin falls from 9.0 to 5.4 Mops at 32 workers, which is TCLock's
+  level (4.8-5.0).
+* **Fewer lines per section.** TCLock moves 15-19 lines for ownership per
+  operation (its stack switch writes the waiter's node and stack), kd
+  10-11 (the packet's four lines, the node, the waiter's own lines).
+* **Blocking locks.** TCLock's blocking combiner moves 18-19 RFO lines
+  per operation (331-372 ns); kd's sleepable class 11 (229-258 ns).
+* **Oversubscription.** TCLock cannot share a CPU between workers; kd
+  keeps 85-100 % delegated at 128 workers.
+
+### ShflLock
+
+ShflLock does not delegate: its NUMA-aware queue reorders waiters by
+socket, which cuts the loads from the other socket (0.66 against
+Native's 2.45 per operation at 64 workers, spin) but still moves the data
+with every handover; spin and rwlock follow Native (kd 2.9-4.2x).
+**ShflLock's mutex is faster than kd at 40-64 workers** (4.66-4.84 against
+3.98-4.21): AQM lets a running task take a free lock past the sleeping
+waiters (stealing), which keeps the data with the tasks that run; the
+price is the tail (p50 0.2 us, p99 262 us and p99.9 1.2 ms at 64 workers,
+against kd's 6.1 / 16 / 1 114 us). Its rwsem (RWAQM) is below kd (2.25
+against 4.12 at 64).
+
+### Latency (operation latency, from the lock call to the unlock's return), us: p50 / p99 / p99.9
+
+| lock | backend | 16 | 32 | 64 | 128 |
+|---|---|---|---|---|---|
+| spin | Native | 2.43 / 3.46 / 7.68 | 6.91 / 11.78 / 15.87 | 30.72 / 40.96 / 69.63 | 32.77 / 3015 / 3015 |
+| | kd | 1.02 / 3.07 / 47.10 | 2.30 / 3.46 / 7.94 | 2.30 / 10.75 / 507.9 | 2.56 / 12.29 / 557.1 |
+| | TCLock | 1.98 / 2.82 / 10.24 | 5.12 / 8.19 / 15.87 | 5.38 / 237.6 / 262.1 | - |
+| | ShflLock | 3.20 / 4.35 / 8.19 | 9.22 / 13.82 / 15.36 | 36.86 / 51.20 / 65.54 | 36.86 / 59.39 / 3015 |
+| mutex | Native | 4.86 / 8.19 / 11.78 | 12.80 / 19.46 / 22.53 | 49.15 / 69.63 / 917.5 | 10.24 / 34.82 / 3015 |
+| | kd | 2.30 / 2.94 / 7.17 | 5.89 / 9.22 / 11.78 | 6.14 / 16.38 / 1114 | 1.79 / 14.85 / 950.3 |
+| | TCLock | 3.71 / 5.12 / 11.78 | 9.22 / 13.82 / 22.53 | 9.73 / 376.8 / 426.0 | - |
+| | ShflLock | 0.24 / 9.73 / 12.29 | 0.25 / 21.50 / 25.60 | 0.21 / 262.1 / 1180 | - |
+| rwlock | Native | 3.97 / 6.40 / 9.73 | 11.26 / 16.38 / 18.43 | 45.06 / 57.34 / 81.92 | 47.10 / 3015 / 3015 |
+| | kd | 1.02 / 2.56 / 47.10 | 2.30 / 3.58 / 7.68 | 2.30 / 59.39 / 507.9 | 2.56 / 213.0 / 3801 |
+| | TCLock | 3.71 / 5.89 / 11.26 | 10.24 / 14.85 / 19.46 | 10.75 / 458.8 / 475.1 | - |
+| | ShflLock | 4.10 / 6.66 / 9.73 | 11.78 / 17.41 / 19.46 | 49.15 / 65.54 / 86.02 | 51.20 / 3015 / 3015 |
+| rwsem | Native | 4.10 / 6.66 / 10.24 | 11.78 / 16.38 / 19.46 | 45.06 / 63.49 / 1016 | 12.29 / 29.70 / 5505 |
+| | kd | 2.30 / 2.94 / 7.17 | 5.89 / 9.22 / 11.78 | 6.14 / 15.87 / 1016 | 2.82 / 9.73 / 1114 |
+| | TCLock | 3.71 / 4.86 / 11.26 | 9.22 / 13.82 / 22.53 | 9.73 / 376.8 / 442.4 | - |
+| | ShflLock | 0.67 / 8.70 / 11.78 | 0.99 / 21.50 / 24.58 | 43.01 / 65.54 / 94.21 | - |
+
+Buckets are 1/16 of a power of two wide (values are their lower bounds);
+`--latency` costs two serialized TSC reads per operation. At 8, 80 and
+96 workers: `fin1-tables.md`.
+
+* kd has the lowest median from 16 workers on in every family (Little's
+  law: the same queue served 2-4x faster) and the lowest p99 at 32 and
+  64 workers in the spin family (3.5 / 10.8 us against Native's 11.8 /
+  41 and TCLock's 8.2 / 238).
+* kd's p99.9 at 64 workers (0.5-1.1 ms) is above Native's spin and
+  rwlock (70-82 us): NUMA order defers the other node's waiters within a
+  session, as TCLock does (its p99 is 238-459 us there). At 128 workers,
+  two per CPU, Native's spin and rwlock reach 3 ms at p99 (a waiter
+  preempted on its CPU); kd's p99 stays at 10-15 us for spin, mutex and
+  rwsem.
+* kd's p99.9 at 16 workers (47 us spin and rwlock) comes from the
+  switches between plain and delegation mode (98 % delegated there).
+
+### Ablation of kd (`fin1-abl.jsonl`), Mops/s (share delegated)
+
+| lock | kd variant | 8 | 16 | 32 | 64 |
+|---|---|---|---|---|---|
+| spin | plain (no delegation) | 4.57 | 4.51 | 3.99 | 2.02 |
+| | delegation, no prefetch, no NUMA order | 4.00 (63) | 5.63 | 5.39 | 3.48 |
+| | + prefetch (no NUMA order) | 4.26 (49) | 7.28 | 9.06 | 4.78 |
+| | + NUMA order, no prefetch | 4.00 (63) | 5.64 | 5.44 | 5.19 |
+| | full | 4.26 (49) | 7.29 | 8.96 | **8.55** |
+| | full, no sticky hot locks | 4.50 (0) | 5.64 (61) | 9.09 | 8.56 |
+| | full, always delegate | 4.47 (50) | 7.40 | 9.10 | 8.64 |
+| mutex | plain | 4.00 | 3.86 | 3.50 | 2.33 |
+| | no prefetch, no NUMA order | 3.78 | 4.24 | 4.14 | 2.26 |
+| | + prefetch | 3.85 | 4.47 | 4.36 | 2.31 |
+| | + NUMA order, no prefetch | 3.78 | 4.22 | 4.11 | 3.78 |
+| | full | 3.83 | 4.47 | 4.37 | **3.97** |
+| rwlock | plain | 4.67 | 4.04 | 3.67 | 1.80 |
+| | no prefetch, no NUMA order | 4.71 | 5.60 | 5.30 | 3.49 |
+| | + prefetch | 4.75 | 7.47 | 9.01 | 4.92 |
+| | full | 4.77 | 7.46 | 9.08 | **8.53** |
+| rwsem | plain | 3.68 | 3.58 | 3.38 | 3.21 |
+| | no prefetch, no NUMA order | 3.25 | 4.25 | 4.10 | 3.92 |
+| | + prefetch | 3.25 | 4.47 | 4.32 | 4.10 |
+| | full | 3.26 | 4.46 | 4.33 | **4.12** |
+
+(Every variant: `fin1-tables.md`.) What each part is worth:
+
+* **Delegation alone** (no prefetch, no NUMA order) over kd's plain path:
+  spin 1.25 / 1.35 / 1.72x at 16 / 32 / 64 workers, rwlock 1.39 / 1.44 /
+  1.94x, mutex 1.10 / 1.18x on one node, rwsem 1.19-1.22x.
+* **The session prefetch**: spin and rwlock 1.29-1.70x on one node (5.4 ->
+  9.0 Mops at 32), the gap to TCLock; mutex and rwsem 1.05x (their claim
+  protocol already announces the next waiter).
+* **NUMA order**: across the nodes (64 workers) spin 4.78 -> 8.55 (1.79x),
+  rwlock 4.92 -> 8.53 (1.73x), mutex 2.31 -> 3.97 (1.72x); rwsem little
+  (4.10 -> 4.12: its sessions already stay on one node).
+* **Sticky hot locks**: spin 1.29x at 16 workers (5.64 -> 7.29), 5 %
+  below at 8 (the dip); nothing from 32. Always delegating (`kd_adapt` 0)
+  matches the defaults from 16 workers and is 15 % lower at 8 for mutex.
+* kd's plain path alone is already ahead of Native across the nodes for
+  rwsem (3.21 against 1.75 at 64: its era rule) and level for the others.

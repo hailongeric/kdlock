@@ -222,6 +222,19 @@ result READMEs it points to are the maintained record.
    shape and kd is 1.8-4.8x Native at 60; back-to-back (K = 0) Native's
    mutex and rwsem stay ahead of kd on one node (the releasing task
    re-takes the lock at once).
+   **Settled nano benchmark** (2026-11-30, the user's choice: file lock
+   list, K = 1024; `ncs_final.sh` fin1 on `kdnat25` = native twin with
+   `kd_prefetch` and `kd_deleg_sticky_depth`): Native, kd, TCLock,
+   ShflLock (all four families now: `tclock_backend` TCLOCK_SHFL, AQM /
+   RW-AQS / RWAQM; CNA has a spinlock only) at 1-64 workers and 80-128
+   oversubscribed; kd at 64 workers 2.0-4.5x Native, 1.4-2.6x TCLock;
+   latency (`run_nano.py --latency`), cache lines per operation,
+   ablation (prefetch 1.3-1.7x on one node, NUMA order 1.7-1.8x across).
+   Open: kd 6-26 % below Native at 8 workers (switch to delegation; no
+   setting removes it without a loss elsewhere; rwlock's is its plain
+   writer path), ShflLock's mutex ahead of kd at 40-64 workers (stealing,
+   p99 262 us). kdall44 (the kd source with the two new parameters) is not
+   built yet.
    **Container start storm** (2026-11-27, `analysis-20261125-60cpu` 13;
    runc 1.4 and crun 1.21 added with apt, no units): kd at 0.98-1.03 of
    native. The contention (36 % at 60 crun launchers) is `namespace_sem`,
