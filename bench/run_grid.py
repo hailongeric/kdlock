@@ -104,6 +104,19 @@ _LNAME = {"ht": lambda n: "ht", "list": lambda n: "l%02d" % n, "array": lambda n
 for (_f, _n, _l), _post in NCS_POST.items():
     PROFILES["%s_%s_ncs" % (_f, _LNAME[_l](_n))] = (_f, _n, 100, _post, _l)
 NCS = [p for p in PROFILES if p.endswith("_ncs")]
+# The "classic" set (the user, 2026-11-30): Native should rise, peak, fall
+# and settle lower across NUMA. Longer non-critical sections than *_ncs put
+# Native's peak at 6-12 workers (nano-ncs-20261127-60cpu ncs3.sh s3); fixed
+# lengths (random ones round the peak off). Workloads after the papers:
+# shared cache lines updated in the section (CST, MutexBench-style: array
+# of 2), TCLocks' rcuht hash table, and a dependent path as in CNA's AVL
+# key-value map (list of 8).
+CLASSIC_POST = {("spin", 2, "array"): 1150, ("spin", 1, "ht"): 1900, ("spin", 8, "list"): 1536,
+                ("mutex", 2, "array"): 1700, ("mutex", 1, "ht"): 1900,
+                ("rwlock", 2, "array"): 1150, ("rwsem", 2, "array"): 1150}
+for (_f, _n, _l), _post in CLASSIC_POST.items():
+    PROFILES["%s_%s_cls" % (_f, _LNAME[_l](_n))] = (_f, _n, 100, _post, _l)
+CLASSIC = [p for p in PROFILES if p.endswith("_cls")]
 # The default grid; the other profiles are run on request.
 C08 = ["mutex_c08", "rwsem_c08_w1", "rwsem_c08_w20", "rwlock_c08_w1", "rwlock_c08_w20"]
 GRID = [p for p in PROFILES
@@ -137,7 +150,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--out", required=True, help="JSON lines file (appended)")
     ap.add_argument("--profiles", nargs="+", default=GRID,
-                    choices=list(PROFILES) + ["appgrid", "list", "ht", "ncs"])
+                    choices=list(PROFILES) + ["appgrid", "list", "ht", "ncs", "classic"])
     ap.add_argument("--workers", type=int, nargs="+", default=WORKERS)
     ap.add_argument("--rounds", type=int, default=1)
     ap.add_argument("--ms", type=int, default=2000)
@@ -155,6 +168,8 @@ def main():
         args.profiles = [p for p in args.profiles if p != "ht"] + HT
     if "ncs" in args.profiles:
         args.profiles = [p for p in args.profiles if p != "ncs"] + NCS
+    if "classic" in args.profiles:
+        args.profiles = [p for p in args.profiles if p != "classic"] + CLASSIC
 
     ident = identity()
     if args.commit:
