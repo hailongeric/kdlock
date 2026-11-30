@@ -473,7 +473,8 @@ At 128 workers kd / Native 4.5, 2.7, 4.5, 2.9.
 
 1. **1-6 workers: the non-critical section bounds every lock** (rate = N
    / (1.4 us + the operation)); all four backends are equal.
-2. **6 -> 8: Native's peak and fall** (13-22 %): at 6 workers the lock
+2. **6 -> 8: Native's peak and fall** (9-22 %; rwlock 9 % at 8, 22 % at
+   10): at 6 workers the lock
    saturates; from then on every operation waits in the queue and each
    handover moves the lock word and the lines the operations wrote (the
    list head, the last fixed entry, the worker's own entry): per
@@ -491,7 +492,7 @@ At 128 workers kd / Native 4.5, 2.7, 4.5, 2.9.
    node (0.02 loads from the other socket) and its level holds (8.5-8.9).
 5. **80-128 workers, two per CPU**: Native's mutex and rwsem fall to 1.3
    (sleeping and waking waiters compete with runnable ones for the CPUs),
-   its spin and rwlock lose another 5-8 %; kd loses 3-14 % (85-97 % still
+   its spin and rwlock lose another 7-8 %; kd loses 7-14 % (85-100 % still
    delegated: a waiter whose CPU runs its sibling cannot publish).
 
 ### The dip at 8 workers
@@ -536,8 +537,9 @@ cost per handed-over section (PMU, 16 workers; spin / mutex):
   kd's spin falls from 9.0 to 5.4 Mops at 32 workers, which is TCLock's
   level (4.8-5.0).
 * **Fewer lines per section.** TCLock moves 15-19 lines for ownership per
-  operation (its stack switch writes the waiter's node and stack), kd
-  10-11 (the packet's four lines, the node, the waiter's own lines).
+  operation in spin, mutex and rwsem (its stack switch writes the
+  waiter's node and stack; 8 in rwlock), kd 10-11 (the packet's four
+  lines, the node, the waiter's own lines).
 * **Blocking locks.** TCLock's blocking combiner moves 18-19 RFO lines
   per operation (331-372 ns); kd's sleepable class 11 (229-258 ns).
 * **Oversubscription.** TCLock cannot share a CPU between workers; kd
@@ -581,10 +583,12 @@ Buckets are 1/16 of a power of two wide (values are their lower bounds);
 `--latency` costs two serialized TSC reads per operation. At 8, 80 and
 96 workers: `fin1-tables.md`.
 
-* kd has the lowest median from 16 workers on in every family (Little's
-  law: the same queue served 2-4x faster) and the lowest p99 at 32 and
-  64 workers in the spin family (3.5 / 10.8 us against Native's 11.8 /
-  41 and TCLock's 8.2 / 238).
+* kd has the lowest median from 16 workers on for spin and rwlock, and
+  for mutex and rwsem among the locks that serve in order (Little's law:
+  the same queue served 2-4x faster); ShflLock's stealing gives its mutex
+  and rwsem medians of 0.2-1 us with a p99 of 9-262 us. kd has the lowest
+  p99 at 32 and 64 workers in the spin family (3.5 / 10.8 us against
+  Native's 11.8 / 41 and TCLock's 8.2 / 238).
 * kd's p99.9 at 64 workers (0.5-1.1 ms) is above Native's spin and
   rwlock (70-82 us): NUMA order defers the other node's waiters within a
   session, as TCLock does (its p99 is 238-459 us there). At 128 workers,
@@ -632,6 +636,6 @@ Buckets are 1/16 of a power of two wide (values are their lower bounds);
   (4.10 -> 4.12: its sessions already stay on one node).
 * **Sticky hot locks**: spin 1.29x at 16 workers (5.64 -> 7.29), 5 %
   below at 8 (the dip); nothing from 32. Always delegating (`kd_adapt` 0)
-  matches the defaults from 16 workers and is 15 % lower at 8 for mutex.
+  matches the defaults from 16 workers and is 14 % lower at 8 for mutex.
 * kd's plain path alone is already ahead of Native across the nodes for
   rwsem (3.21 against 1.75 at 64: its era rule) and level for the others.
