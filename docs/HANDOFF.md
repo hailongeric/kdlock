@@ -238,7 +238,23 @@ result READMEs it points to are the maintained record.
    rwlock -7-9 %, the latency bound 2-4x lower (spin p99.9 at 64 workers
    238 us instead of 508, at or below TCLock). kdall44 (the kd source with
    `kd_prefetch`, `kd_deleg_sticky_depth` and `kd_batch` 1024) is not built
-   yet.
+   yet; built 2026-12-01 (`out3`).
+   **Metis wrmem with every lock user allowed** (2026-12-01,
+   `bench/results/kdclaude/metis-20261201-64cpu/`): still no speed-up.
+   Its kernel lock time (13% of thread time at 64 workers) is the mmap
+   lock: page faults that fall back from the per-VMA lock (11%, shared,
+   not delegable) queue behind `mmap()` writers that merge into the heap
+   VMA and must wait for the faults in it inside their section
+   (`__vma_start_exclude_readers`: `call schedule`), so every delegated
+   mmap section hands back there and the deny list takes the site out;
+   the zone lock delegates without effect. The earlier "not in the allow
+   list" explanation was wrong for the mmap site (it was in `mm.txt`).
+   **Micro benchmarks for the paper** (2026-12-01,
+   `bench/results/kdclaude/micro-select-20261201-64cpu/`): pool of 400
+   real-API and lkp micro cases, selection by native lock share at 64
+   workers; native screening, kd screening and native curves done; kd
+   curves stopped for the Metis task and to be rerun; a lock-time
+   measurement that includes sleeping waits (u4) pending.
    **Container start storm** (2026-11-27, `analysis-20261125-60cpu` 13;
    runc 1.4 and crun 1.21 added with apt, no units): kd at 0.98-1.03 of
    native. The contention (36 % at 60 crun launchers) is `namespace_sem`,
