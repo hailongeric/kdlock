@@ -1,0 +1,2 @@
+refused 1 sites outside the allow list:
+       5  0xffffffff817936b7 vm_mmap_pgoff+0xe7
