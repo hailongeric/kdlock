@@ -1,0 +1,53 @@
+delegation 0
+sessions 99244738
+delegated 4772903098
+handback 444829
+handback_pinned 130361
+done_in_region 0
+hb_region 24770
+pcpu_repair 0
+img_fixup 1090
+nested_local 276783572
+nested_delegated 20585074
+offered 4923748481
+plain 7919072265
+numa_deferred 489897771
+numa_local 14170389
+stop_plain 101356042
+stop_resched 103604
+stop_handoff 20021
+stop_ctx 0
+stop_budget 2766160
+stop_era 51732
+no_spin 1231152
+abandon 297201
+head_sleep 1102897
+parked 5410123
+handoff 85450
+mode_enter 73170864
+mode_exit 5278
+xchg_offer 122608
+xchg_taken 116425
+xchg_declined 6138
+xchg_retract 45
+hb_frontier 69540
+hb_pinned 6391
+hb_user 11659
+hb_miss 375285
+hb_acquire 4
+hb_downgrade 0
+hb_other 0
+rd_behind 27342501
+rd_queue 287777
+wr_steal 19741323
+wr_handoff 7182
+vdown 1844
+vdown_hb 1844
+site_retry 237
+era_gate 43437225
+era_claim 1636570
+era_start 174159
+[ 7529.064515] stress-ng: stress-ng-secco: potentially unexpected fatal signal 31.
+u2 on after-sng2 09:58:00: obj_stock 0:[] memcg_stock 0:[] | 4481298793 443026 67737 375285 4633096631 7756975560 93778122 24521 0 
+u2 on after-vms2 10:05:02: obj_stock 0:[] memcg_stock 0:[] | 4762494951 444580 69291 375285 4913327578 7915612795 99233711 24521 0 
+u2 on after-perfb 10:05:16: obj_stock 0:[] memcg_stock 0:[] | 4772903098 444829 69540 375285 4923748481 7919072265 99244738 24770 0 

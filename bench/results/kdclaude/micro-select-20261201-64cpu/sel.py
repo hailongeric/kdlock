@@ -3,7 +3,7 @@
 """The micro-benchmark selection: native lock share per candidate and what
 kd does at each threshold (README here).
 
-  sel.py DATA_DIR [--native u1] [--kd u2] [--pn 64] [--min 20]
+  sel.py DATA_DIR [--native u1] [--kd u2] [--pn 64] [--min 20] [--ids SHARE]
 
 DATA_DIR holds screen.txt (screen.sh lines) and prof/ (the flat profiles of
 the native pass at PN workers). Lock share: the share of the profile's
@@ -11,7 +11,9 @@ samples in kernel lock acquisition code (the slow paths and spinning of
 spinlock, rwlock, mutex and rwsem, as pass.py of the lkp round counts it).
 The profile is 3 s of perf record -a at 499 Hz on all CPUs; samples come
 only from busy CPUs, so the share is of busy time, and a task asleep on a
-lock adds nothing to it. kvm_vcpu_is_preempted counts as lock time: the
+lock adds nothing to it. The CPU lock share is that share times the busy
+fraction (capped at 1): the share of all CPU time of the machine spent
+acquiring kernel locks; the thresholds use it. kvm_vcpu_is_preempted counts as lock time: the
 optimistic spinning of mutex and rwsem (osq_lock, *_spin_on_owner) calls it
 in every iteration of its wait loop in this guest. kd off and kd on: the kd tag at PN workers, over
 the native value at PN workers (another kernel and boot: a screening).
@@ -44,6 +46,7 @@ ap.add_argument("--native", default="u1")
 ap.add_argument("--kd", default="u2")
 ap.add_argument("--pn", type=int, default=64)
 ap.add_argument("--min", type=float, default=20)
+ap.add_argument("--ids", type=float, help="print only the IDs with a CPU lock share of at least this")
 a = ap.parse_args()
 SAMPLES = 3 * 499 * 64
 
@@ -107,45 +110,50 @@ for cid in order:
     v16, vp = nat.get((cid, 16)), nat.get((cid, a.pn))
     p = profile(cid)
     off, on = kd.get((cid, a.pn, "off")), kd.get((cid, a.pn, "on"))
-    rows.append(dict(id=cid, suite=suite(cid), v16=v16, vp=vp, share=p[0] if p and vp else None,
+    share = p[0] if p and vp else None
+    cpu = share * min(p[1] or 0.0, 1.0) if share is not None else None
+    rows.append(dict(id=cid, suite=suite(cid), v16=v16, vp=vp, share=share, cpu=cpu,
                      busy=p[1] if p else None, top=p[2] if p else "-",
                      kind=max(p[3], key=p[3].get) if p and p[0] >= 1 else "-",
                      off=off / vp if off and vp else None, on=on / vp if on and vp else None,
                      onoff=on / off if on and off else None, k=cnt.get((cid, a.pn), {})))
 
+if a.ids is not None:
+    print("\n".join(x["id"] for x in rows if x["cpu"] is not None and x["cpu"] >= a.ids))
+    raise SystemExit
 f2 = lambda x: "%.2f" % x if x is not None else "-"
 g = lambda x: "%.4g" % x if x else "-"
 print("## Pool (%s, native at 16 and %d workers)\n" % (a.native, a.pn))
-print("| suite | points | with a value at %d | lock share >= 20%% | >= 50%% | >= 80%% |" % a.pn)
+print("| suite | points | with a value at %d | CPU lock share >= 20%% | >= 50%% | >= 80%% |" % a.pn)
 print("|---|---|---|---|---|---|")
 for s in [s for _, s in SUITE]:
     r = [x for x in rows if x["suite"] == s]
     if not r:
         continue
-    sh = [x["share"] for x in r if x["share"] is not None]
+    sh = [x["cpu"] for x in r if x["cpu"] is not None]
     print("| %s | %d | %d | %d | %d | %d |" % (s, len(r), sum(1 for x in r if x["vp"]),
           sum(v >= 20 for v in sh), sum(v >= 50 for v in sh), sum(v >= 80 for v in sh)))
 print("| all | %d | %d | %d | %d | %d |\n" % (
     len(rows), sum(1 for x in rows if x["vp"]),
-    *[sum(1 for x in rows if x["share"] is not None and x["share"] >= t) for t in (20, 50, 80)]))
+    *[sum(1 for x in rows if x["cpu"] is not None and x["cpu"] >= t) for t in (20, 50, 80)]))
 
-cand = sorted([x for x in rows if x["share"] is not None and x["share"] >= a.min], key=lambda x: -x["share"])
-print("## Candidates: lock share >= %.0f%% at %d workers (%d)\n" % (a.min, a.pn, len(cand)))
-print("| candidate | suite | lock share | lock | busy | native 16 | native %d | %d/16 | off/native | on/native | on/off | delegated | handbacks | hb_region | done_in_region | top symbols |" % (a.pn, a.pn))
-print("|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|")
+cand = sorted([x for x in rows if x["share"] is not None and x["share"] >= a.min], key=lambda x: -x["cpu"])
+print("## Candidates: lock share of busy time >= %.0f%% at %d workers (%d), by CPU lock share\n" % (a.min, a.pn, len(cand)))
+print("| candidate | suite | CPU lock share | of busy time | lock | busy | native 16 | native %d | %d/16 | off/native | on/native | on/off | delegated | handbacks | hb_region | done_in_region | top symbols |" % (a.pn, a.pn))
+print("|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|")
 for x in cand:
     k = x["k"]
-    print("| %s | %s | %.0f%% | %s | %s | %s | %s | %s | %s | %s | %s | %s | %s | %s | %s | %s |" % (
-        x["id"], x["suite"], x["share"], x["kind"], "%.0f%%" % (100 * x["busy"]) if x["busy"] else "-",
+    print("| %s | %s | %.0f%% | %.0f%% | %s | %s | %s | %s | %s | %s | %s | %s | %s | %s | %s | %s | %s |" % (
+        x["id"], x["suite"], x["cpu"], x["share"], x["kind"], "%.0f%%" % (100 * x["busy"]) if x["busy"] else "-",
         g(x["v16"]), g(x["vp"]), f2(x["vp"] / x["v16"]) if x["v16"] and x["vp"] else "-",
         f2(x["off"]), f2(x["on"]), f2(x["onoff"]), k.get("delegated", "-"), k.get("handback", "-"),
         k.get("hb_region", "-"), k.get("done_in_region", "-"), x["top"]))
 
-print("\n## Thresholds: kd on over native at %d workers for the cases at or above each lock share\n" % a.pn)
-print("| lock share >= | cases | with kd data | on/native >= 1.1 | 0.95-1.1 | < 0.95 | geomean | median |")
+print("\n## Thresholds: kd on over native at %d workers for the cases at or above each CPU lock share\n" % a.pn)
+print("| CPU lock share >= | cases | with kd data | on/native >= 1.1 | 0.95-1.1 | < 0.95 | geomean | median |")
 print("|---|---|---|---|---|---|---|---|")
 for t in (20, 30, 40, 50, 60, 70, 80, 90):
-    s = [x for x in rows if x["share"] is not None and x["share"] >= t]
+    s = [x for x in rows if x["cpu"] is not None and x["cpu"] >= t]
     v = sorted(x["on"] for x in s if x["on"])
     if not s:
         continue
