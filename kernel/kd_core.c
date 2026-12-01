@@ -38,16 +38,20 @@ DEFINE_STATIC_KEY_FALSE(kd_delegation);
 /*
  * Most waiters one session serves before the combiner runs its own section.
  *
- * Within one NUMA node the value does not matter from 1024 up. Across two
- * nodes every end of a session moves the lock's data to the other node,
- * so longer sessions pay (build #68, in-boot A/B, 3 rounds, 64 workers on
- * two nodes, 4096 against 1024): spin c01 +5.1%, rwlock writers +3.0%,
- * rwsem writers +2.0%, mutex +1.2 to +1.6%; 16384 adds under 1% more, 256
- * costs 10 to 17%. With NUMA order a waiter of the other node waits for up
- * to this many sections, so the bound on its delay is four times that of
- * 1024. The TCLock backend of the bench runs with 1024, its maximum.
+ * The bound on two delays: the combiner's own operation waits for its
+ * session, and with NUMA order a waiter of the other node waits for up to
+ * this many sections. 1024 since 2026-12-01 (the user's choice, kdnat26 /
+ * kdall44), TCLock's batch: with 4096 the file-lock-list nano's spin p99.9
+ * at 64 workers was 508 us and p99.99 at 32 workers 442 us, with 1024 238
+ * and 119 us, at 8 % less throughput across two nodes and 1 % on one
+ * (bench/results/kdclaude/nano-ncs-20261127-60cpu, ab_batch.sh bt1).
+ * Across two nodes every end of a session moves the lock's data to the
+ * other node, so longer sessions pay (build #68, in-boot A/B, 3 rounds, 64
+ * workers on two nodes, 4096 against 1024): spin c01 +5.1%, rwlock writers
+ * +3.0%, rwsem writers +2.0%, mutex +1.2 to +1.6%; 256 costs 10 to 17%.
+ * 4096 was the default from build #68 to kdall43 / kdnat25.
  */
-unsigned int kd_batch __read_mostly = 4096;
+unsigned int kd_batch __read_mostly = 1024;
 core_param(kd_batch, kd_batch, uint, 0644);
 /*
  * kd_session(): request the next waiter's node and packet while the current

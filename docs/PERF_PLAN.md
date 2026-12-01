@@ -302,7 +302,7 @@ Data: `tune-20261115-2700MHz/` (in-boot A/B, builds #67-#71) and
   lines back: -3 to -20%, not kept.
 * **Prefetch:** more than the existing one-ahead requests loses 1 to 27%;
   archived.
-* **Session length:** `kd_batch` 4096; +1 to +5% across nodes, nothing
+* **Session length:** `kd_batch` 4096 (1024 since 2026-12-01); +1 to +5% across nodes, nothing
   within one. TCLock runs with 1024.
 * **Downgrade under the write side (`kd_vdown`):** mmap1 kd/Native from
   0.77-0.96 to 1.11-1.38 at 4-32 threads and from 1.0 to 2.0 at 64.

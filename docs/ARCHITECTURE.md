@@ -338,7 +338,7 @@ node is unlinked, still waiting, onto a session-private list, and the session
 continues with the waiters behind it. At the end the list is spliced back
 *in front of* the queue in its original order, so its first waiter is the next
 head and combines for its own node. Passed-over waiters count against the
-batch budget (`kd_batch`, default 4096) so handbacks cannot extend it;
+batch budget (`kd_batch`, default 1024) so handbacks cannot extend it;
 waiters without an image are never passed over. `kd_numa=0` restores FIFO.
 
 The batch was 1024 until build #68. Within one node its value does not

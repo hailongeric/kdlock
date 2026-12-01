@@ -511,7 +511,7 @@ sees neither effect.
 
 | Name | Default | Meaning |
 | --- | --- | --- |
-| `kd_batch` (core param, 0644) | 4096 | executions (served + passed over) per wait; 1024 until build #68 (ARCHITECTURE 7) |
+| `kd_batch` (core param, 0644) | 1024 | executions (served + passed over) per wait (ARCHITECTURE 7); bounds the combiner's own wait and, with NUMA order, the delay of the other node's waiters; 1024 until build #68, 4096 from then to kdall43 / kdnat25, 1024 again since kdall44 / kdnat26 (tail latency, nano-ncs-20261127-60cpu) |
 | `kd_prefetch` (core param, 0644) | 1 | a combining session requests the next waiter's node and packet while the current section runs (spin class) and its packet after it (both classes); 0: neither, for ablation measurements (the sleepable class still announces its next waiter). Since kdall44 / kdnat25 |
 | `kd_deleg_sticky_depth` (core param, 0644) | 1 | with `kd_deleg_sticky`, the waiters a contended head of a hot lock must find behind it to enter or keep delegation mode (1-8). Since kdall44 / kdnat25 |
 | `kd_vdown` (core param, 0644) | 1 | a downgrade in a delegated rwsem section keeps the write side and the session goes on (section 5); 0: handed back |
