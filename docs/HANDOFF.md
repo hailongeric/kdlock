@@ -237,8 +237,8 @@ result READMEs it points to are the maintained record.
    choice; kdnat26, run fin2): one node unchanged, across nodes spin and
    rwlock -7-9 %, the latency bound 2-4x lower (spin p99.9 at 64 workers
    238 us instead of 508, at or below TCLock). kdall44 (the kd source with
-   `kd_prefetch`, `kd_deleg_sticky_depth` and `kd_batch` 1024) is not built
-   yet; built 2026-12-01 (`out3`).
+   `kd_prefetch`, `kd_deleg_sticky_depth` and `kd_batch` 1024) was built
+   on 2026-12-01 (`out3`).
    **Metis wrmem with every lock user allowed** (2026-12-01,
    `bench/results/kdclaude/metis-20261201-64cpu/`): still no speed-up.
    Its kernel lock time (13% of thread time at 64 workers) is the mmap
