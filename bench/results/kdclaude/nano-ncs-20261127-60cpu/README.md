@@ -639,3 +639,95 @@ Buckets are 1/16 of a power of two wide (values are their lower bounds);
   matches the defaults from 16 workers and is 14 % lower at 8 for mutex.
 * kd's plain path alone is already ahead of Native across the nodes for
   rwsem (3.21 against 1.75 at 64: its era rule) and level for the others.
+
+## Spinlock: why kd is ahead of TCLock, and why its p99.9 is higher (2026-12-01)
+
+### Throughput: the combiner's critical path
+
+kd 8.6-9.5 Mops against TCLock's 4.6-5.0 from 24 workers on, i.e. about
+105-121 ns against 200-221 ns per handed-over section. What TCLock's
+combiner (WWJUMP, NUMA_AWARE, PREFETCHING, as built) does for each waiter W
+(`tclock_backend/spin/combiner.inc`, `queue.inc`, `unlock.inc`):
+
+1. `komb_context_switch()` loads W's saved `rsp` from W's queue node and
+   continues on W's stack, in W's lock function.
+2. There, before W's section, `get_next_node()` reads W's node's `next`
+   (written by W's successor when it queued: a line in another core),
+   then `check_irq_node(next)` reads the successor's node (written by that
+   successor: another core), then `next->next` and the node after it. The
+   loads depend on each other: two to three transfers from other cores,
+   about 75 ns each, in a row, before W's section can start. Only then are
+   the next waiter's six stack lines requested (`prefetchw`).
+3. W's section; W's `komb_spin_unlock()` writes `rsp` into W's node (the
+   line W polls), switches to the next waiter's stack and marks the
+   previous waiter completed.
+
+kd's session (`kd_session()`) requests the next waiter's node (shared) and
+its four packet lines (for writing) while the current section runs, so
+when the section ends nothing the combiner needs next is in another core:
+no demand miss on the holder's path. Per operation at 16 workers (PMU,
+`fin1-pmu.txt`): kd 141 ns with 5.9 loads from other cores and 9.6 RFO
+misses, TCLock 208 ns with 4.6 loads and 15.5 RFO misses: kd moves about
+as many lines, but alongside the sections; TCLock waits for them. The
+ablation isolates it: kd with `kd_prefetch` 0 falls to 5.6 / 5.4 / 5.2 Mops
+at 16 / 32 / 64 workers, TCLock's level (4.9 / 4.8 / 4.6); the rest is the
+lines TCLock writes per waiter (the node it polls, six stack lines). Both
+keep the data on one socket across nodes (0.02 loads from the other
+socket per operation at 64 workers).
+
+### The latency tail: the session budget
+
+Both locks have the same two kinds of long wait, and their length is the
+session (batch) length times the time per section:
+
+* **The combiner's own operation** returns only after the waiters it
+  serves (kd runs its own section last; TCLock's combiner returns from its
+  unlock after the batch).
+* **Waiters of the other node** (NUMA order) wait until the session on the
+  first node ends.
+
+kd's budget is `kd_batch` = 4096 executions, TCLock's `komb_batch_size`
+1024. A/B in one boot (`ab_batch.sh` bt1, `bt1.jsonl`; spin, K = 1024, 2
+rounds, us):
+
+| N | lock | Mops | p99 | p99.9 | p99.99 | combiner share of operations | sections a session | deferred share |
+|---|---|---|---|---|---|---|---|---|
+| 16 | TCLock | 4.92 | 2.7 | 11.8 | **213** | - | 1024 (fixed) | - |
+| | kd, batch 4096 | 7.13 | 2.8 | **39.9** | 209 | 0.33 % | 315 | 0 |
+| | kd, batch 1024 | 7.12 | 2.7 | 51.2 | 139 | 0.33 % | 294 | 0 |
+| | kd, batch 256 | 7.08 | 3.2 | 34.8 | 38.9 | 0.71 % | 138 | 0 |
+| 32 | TCLock | 4.80 | 8.2 | 14.6 | 221 | - | 1024 | - |
+| | kd, batch 4096 | 9.08 | 3.3 | 7.8 | **442** | 0.024 % | 4090 | 0 |
+| | kd, batch 1024 | 8.99 | 3.6 | 11.3 | 119 | 0.098 % | 1024 | 0 |
+| | kd, batch 256 | 8.48 | 4.4 | 32.8 | 36.9 | 0.39 % | 256 | 0 |
+| 64 | TCLock | 4.55 | 229 | 270 | 459 | - | 1024 | - |
+| | kd, batch 4096 | 8.62 | 10.8 | **508** | 934 | 0.025 % | 4054 | 0.79 % |
+| | kd, batch 1024 | 7.92 | 131 | **238** | 262 | 0.10 % | 991 | 3.2 % |
+| | kd, batch 256 | 5.77 | 49 | 82 | 90 | 0.45 % | 224 | 14 % |
+
+* **16 workers, one node: the combiner's own operation.** kd's sessions
+  end when the queue runs empty (about 300 sections), so 0.33 % of all
+  operations are a combiner's own, each waiting about 300 x 140 ns: above
+  the 0.1 % that p99.9 looks at, so p99.9 shows them (40 us). TCLock's
+  batches are full (1024), so its combiners are 1 in 1025 operations
+  (0.098 %), just below p99.9: its p99.9 shows ordinary waiters (12 us)
+  and its combiners appear at p99.99 (213 us, as long as kd's 209).
+* **32 workers: the budget.** kd's sessions reach the budget (4090
+  sections): combiners are 0.024 % of the operations and wait 4090 x 110
+  ns = 0.44 ms (p99.99); with 1024 it is 119 us, below TCLock's 221.
+* **64 workers, both nodes: the deferred waiters.** 0.79 % of kd's
+  operations are waiters of the other node passed over during a session
+  of 4054 sections: they wait up to about 0.5 ms (p99.9 508 us). TCLock
+  defers more of them (p99 229 us) but only for 1024 sections (270 us).
+  With TCLock's budget, kd's tail is TCLock's (p99.9 238 against 270 us,
+  p99.99 262 against 459) at 1.74x its throughput (7.92 against 4.55
+  Mops); a shorter budget cuts the tail further and costs throughput
+  across nodes (256: p99.9 82 us, 5.77 Mops), because each session change
+  moves the lock and the data, and every short session defers the other
+  node again (14 % of operations deferred at 256).
+
+So kd's higher p99.9 is a choice of budget, not a property of delegation:
+4096 favours throughput (+9 % over 1024 at 64 workers). A time bound on a
+session, or a bound on how often a waiter of the other node may be passed
+over (what `kd_numa_after` does for rwsem), would cut the tail without
+shortening every session; not implemented.

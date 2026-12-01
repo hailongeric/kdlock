@@ -1,0 +1,2 @@
+bt1 start 7.0.0-38-kdnat25 04:26:20 pcpu obj_stock: acquired set on 0 of 64 CPUs: [] memcg_stock: acquired set on 0 of 64 CPUs: [] 
+ABB_DONE bt1 04:27:54 batch 4096 pcpu obj_stock: acquired set on 0 of 64 CPUs: [] memcg_stock: acquired set on 0 of 64 CPUs: []  complaints 0 daemon left 0
