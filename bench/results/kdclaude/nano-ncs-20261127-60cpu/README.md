@@ -776,7 +776,8 @@ Native 4.1, 2.7, 4.2, 2.9.
 | | 64 | 16 / 1 016 / 1 966 | 21 / 1 016 / 1 245 | 377 / 410 / 754 |
 
 * **The bound falls to TCLock's or below.** The longest waits (p99.99, and
-  p99.9 across nodes) shrink 2-8x: spin p99.99 at 32 workers 442 -> 127 us,
+  p99.9 across nodes) shrink 2-4x (the commit message of fin2 says 2-8x:
+  wrong): spin p99.99 at 32 workers 442 -> 127 us,
   mutex at 16 918 -> 238 us; at 64 workers kd is now at or below TCLock at
   every percentile in spin, mutex and rwlock (spin 131 / 238 / 262 against
   238 / 262 / 459 us).
@@ -794,4 +795,4 @@ The rest of the picture is fin1's (`fin2-tables.md`): Native's shape, kd
 ahead of TCLock by 1.4-2.5x at 64 workers, ShflLock's mutex ahead of kd
 at 40-64 workers (4.6-4.7 against 3.9-4.1, p99 262 us), the dip at 8
 workers, the ablation (with 1024 NUMA order is worth 1.7x for spin at 64
-workers, the prefetch 1.6-1.7x on one node).
+workers, the prefetch 1.3-1.7x on one node).

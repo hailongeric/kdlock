@@ -235,7 +235,7 @@ result READMEs it points to are the maintained record.
    writer path), ShflLock's mutex ahead of kd at 40-64 workers (stealing,
    p99 262 us). **`kd_batch` default 1024 since 2026-12-01** (the user's
    choice; kdnat26, run fin2): one node unchanged, across nodes spin and
-   rwlock -7-9 %, the latency bound 2-8x lower (spin p99.9 at 64 workers
+   rwlock -7-9 %, the latency bound 2-4x lower (spin p99.9 at 64 workers
    238 us instead of 508, at or below TCLock). kdall44 (the kd source with
    `kd_prefetch`, `kd_deleg_sticky_depth` and `kd_batch` 1024) is not built
    yet.
