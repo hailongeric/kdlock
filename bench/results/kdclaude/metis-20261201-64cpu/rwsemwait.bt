@@ -1,0 +1,19 @@
+// SPDX-License-Identifier: GPL-2.0
+// rwsemwait.bt: time Metis' tasks spend in the rwsem slow paths (native
+// kernel), by path and semaphore address, with the waiters' stacks; no
+// tracepoint arguments (the guest kernels have no BTF). The time from entry
+// to return of rwsem_down_{read,write}_slowpath includes the wait lock, the
+// optimistic spinning (writers) and the sleep.
+config = { max_map_keys = 65536 }
+kprobe:rwsem_down_read_slowpath, kprobe:rwsem_down_write_slowpath /comm == "wrmem"/ {
+	@s[tid] = nsecs; @sem[tid] = arg0;
+}
+kretprobe:rwsem_down_read_slowpath, kretprobe:rwsem_down_write_slowpath /@s[tid] != 0/ {
+	$d = nsecs - @s[tid];
+	@wait[probe, @sem[tid]] = sum($d);
+	@waits[probe, @sem[tid]] = count();
+	@hist_us[probe] = hist($d / 1000);
+	delete(@s, tid); delete(@sem, tid);
+}
+kprobe:rwsem_down_read_slowpath, kprobe:rwsem_down_write_slowpath /comm == "wrmem"/ { @stack[probe, kstack(7)] = count(); }
+END { clear(@s); clear(@sem); }

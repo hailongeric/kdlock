@@ -1,0 +1,15 @@
+// SPDX-License-Identifier: GPL-2.0
+// lockwait2.bt: lockwait.bt of ../micro-select-20261201-64cpu without
+// tracepoint arguments (the guest kernels have no BTF): a task leaves the
+// CPU at sched_switch (current is the previous task) and is back at
+// finish_task_switch (current is the next task).
+config = { max_map_keys = 65536 }
+profile:hz:499 { @ip[ksym(reg("ip"))] = count(); @all = count(); }
+tracepoint:lock:contention_begin { if (@t[tid] == 0) { @t[tid] = nsecs; } }
+tracepoint:lock:contention_end { delete(@t, tid); @ends = count(); }
+tracepoint:sched:sched_switch { if (@t[tid] != 0) { @off[tid] = nsecs; } }
+kprobe:finish_task_switch* {
+	$o = @off[tid];
+	if ($o != 0) { @blocked = sum(nsecs - $o); @nblocked = count(); delete(@off, tid); }
+}
+END { clear(@t); clear(@off); }

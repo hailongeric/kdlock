@@ -1,0 +1,17 @@
+m1n native start 7.0.0-38-kdnat26 13:28:59
+m1n native time 1 72.283 exit=0
+m1n native time 8 14.012 exit=0
+m1n native time 16 9.505 exit=0
+m1n native time 32 7.633 exit=0
+m1n native time 48 6.478 exit=0
+m1n native time 64 6.185 exit=0
+m1n native time 8 14.121 exit=0
+m1n native time 16 9.518 exit=0
+m1n native time 32 7.396 exit=0
+m1n native time 48 6.460 exit=0
+m1n native time 64 6.161 exit=0
+m1n native lockwait 64 6.217 exit=0
+m1n native lockcallers 64 6.218 exit=0
+m1n native mmapcallers 64 6.233 exit=0
+m1n native done 13:35:07 complaints 0
+METIS_NATIVE_DONE

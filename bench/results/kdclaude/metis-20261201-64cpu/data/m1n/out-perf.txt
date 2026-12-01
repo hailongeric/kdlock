@@ -1,0 +1,19 @@
+# --cores=64
+Lock statistics off.
+done with map
+done with map and reduce
+Runtime in millisecond [64 cores]
+	Sample:	146	Map:	1283	Reduce:	453	Merge:	0	Sum:	1884	Real:	1886	
+Real in cycles: 	5094623044
+
+Number of Tasks
+	Sample:	64	Map:	960	Reduce:	1024	
+
+wordreverseindex: results (TOP 5 from 4394 keys, 536870912 words):
+            ABA - 122171
+            ABC - 122489
+            ABE - 122321
+            ABG - 122292
+            ABI - 122269
+[ perf record: Woken up 2 times to write data ]
+[ perf record: Captured and wrote 9.134 MB /root/metis/m1n/perf.data (81536 samples) ]

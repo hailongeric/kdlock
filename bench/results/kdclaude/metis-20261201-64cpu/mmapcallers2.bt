@@ -1,0 +1,9 @@
+// SPDX-License-Identifier: GPL-2.0
+// mmapcallers2.bt: who takes Metis' mmap lock, for read (0) and write (1),
+// by kernel stack, and the memory-map system calls wrmem makes; no
+// tracepoint arguments. The tracepoint is attached only so that the kernel
+// calls its out-of-line helper, whose second argument is "write".
+config = { max_map_keys = 65536 }
+tracepoint:mmap_lock:mmap_lock_start_locking { @tp = count(); }
+kprobe:__mmap_lock_do_trace_start_locking /comm == "wrmem"/ { @mmap_lock[arg1, kstack(6)] = count(); @rw[arg1] = count(); }
+kprobe:__x64_sys_mmap, kprobe:__x64_sys_munmap, kprobe:__x64_sys_brk, kprobe:__x64_sys_madvise, kprobe:__x64_sys_mprotect, kprobe:__x64_sys_mremap /comm == "wrmem"/ { @sys[probe] = count(); }

@@ -1,0 +1,7 @@
+/root/host_fs/kdlock/bench/results/kdclaude/metis-20261201-64cpu/mmapcallers.bt:5:1-45: ERROR: Could not parse arguments of "mmap_lock:mmap_lock_start_locking": BTF is required for parsing tracepoint arguments
+tracepoint:mmap_lock:mmap_lock_start_locking /comm == "wrmem"/ { @mmap_lock[args.write, kstack(6)] = count(); }
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/root/host_fs/kdlock/bench/results/kdclaude/metis-20261201-64cpu/mmapcallers.bt:6:1-34: ERROR: Could not parse arguments of "raw_syscalls:sys_enter": BTF is required for parsing tracepoint arguments
+tracepoint:raw_syscalls:sys_enter /comm == "wrmem"/ { @syscall[args.id] = count(); }
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+elapsed 6.233 workers 64

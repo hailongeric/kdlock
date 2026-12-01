@@ -1,0 +1,16 @@
+/root/host_fs/kdlock/bench/results/kdclaude/metis-20261201-64cpu/../micro-select-20261201-64cpu/lockwait.bt:18:1-30: ERROR: Could not parse arguments of "sched:sched_switch": BTF is required for parsing tracepoint arguments
+tracepoint:sched:sched_switch {
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/root/host_fs/kdlock/bench/results/kdclaude/metis-20261201-64cpu/../micro-select-20261201-64cpu/lockwait.bt:18:1-30: ERROR: Could not parse arguments of "sched:sched_switch": BTF is required for parsing tracepoint arguments
+tracepoint:sched:sched_switch {
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/root/host_fs/kdlock/bench/results/kdclaude/metis-20261201-64cpu/../micro-select-20261201-64cpu/lockwait.bt:18:1-30: ERROR: Could not parse arguments of "sched:sched_switch": BTF is required for parsing tracepoint arguments
+tracepoint:sched:sched_switch {
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/root/host_fs/kdlock/bench/results/kdclaude/metis-20261201-64cpu/../micro-select-20261201-64cpu/lockwait.bt:18:1-30: ERROR: Could not parse arguments of "sched:sched_switch": BTF is required for parsing tracepoint arguments
+tracepoint:sched:sched_switch {
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/root/host_fs/kdlock/bench/results/kdclaude/metis-20261201-64cpu/../micro-select-20261201-64cpu/lockwait.bt:18:1-30: ERROR: Could not parse arguments of "sched:sched_switch": BTF is required for parsing tracepoint arguments
+tracepoint:sched:sched_switch {
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+elapsed 6.217 workers 64

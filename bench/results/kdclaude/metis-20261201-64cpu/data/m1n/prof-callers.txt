@@ -1,0 +1,115 @@
+# To display the perf.data header info, please use --header/--header-only options.
+#
+#
+# Total Lost Samples: 0
+#
+# Samples: 81K of event 'cpu/cycles/P'
+# Event count (approx.): 318496237850
+#
+# Overhead  Symbol                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                
+# ........  ......................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................
+#
+    13.20%  [.] 0x00000000001aa25c
+            |          
+             --13.14%--0x7fc7d31aa25c
+                       |          
+                        --2.88%--0
+                                  |          
+                                   --2.88%--0
+    10.19%  [.] values_insert
+     6.28%  [.] pch_insert_kv
+            |          
+            |--3.97%--pch_insert_kv
+            |          |          
+            |           --3.01%--0
+            |                     0
+            |          
+             --1.93%--get_leaf (inlined)
+                       pch_insert_kv
+                       |          
+                        --0.83%--0
+                                  0
+     5.88%  [.] bsearch_eq
+            |          
+             --5.87%--bsearch_eq
+                       |          
+                        --0.81%--0
+                                  0
+     4.72%  [k] _raw_spin_lock
+            |          
+             --4.68%--do_anonymous_page
+                       __handle_mm_fault
+                       handle_mm_fault
+                       do_user_addr_fault
+                       exc_page_fault
+                       asm_exc_page_fault
+                       |          
+                       |--3.19%--0x7fc7d31b0dd2
+                       |          
+                        --1.02%--(anonymous namespace)::add_free_run(void*, unsigned long)
+                                  |          
+                                   --1.02%--add_free_run (inlined)
+     4.02%  [.] mthread_entry
+            |          
+            |--2.99%--nop_pause (inlined)
+            |          mthread_entry
+            |          0x7fc7d313758c
+            |          
+             --1.02%--mthread_entry
+                       0x7fc7d313758c
+     4.01%  [k] native_queued_spin_lock_slowpath
+            |          
+             --3.48%--_raw_spin_lock_irq
+                       |          
+                        --3.38%--rwsem_down_read_slowpath
+                                  down_read_killable
+                                  lock_mm_and_find_vma
+                                  do_user_addr_fault
+                                  exc_page_fault
+                                  asm_exc_page_fault
+                                  |          
+                                  |--1.66%--0x7fc7d31b0dd2
+                                  |          
+                                   --1.46%--(anonymous namespace)::add_free_run(void*, unsigned long)
+                                             add_free_run (inlined)
+     3.65%  [.] 0x00000000001aa268
+            |          
+             --3.64%--0x7fc7d31aa268
+     3.64%  [.] 0x00000000001b0dd2
+     2.85%  [k] asm_exc_page_fault
+            |          
+             --1.85%--0x7fc7d31b0dd2
+     2.42%  [k] charge_memcg
+            |          
+             --2.42%--__mem_cgroup_charge
+                       |          
+                        --2.42%--do_anonymous_page
+                                  __handle_mm_fault
+                                  handle_mm_fault
+                                  do_user_addr_fault
+                                  exc_page_fault
+                                  asm_exc_page_fault
+                                  |          
+                                   --1.89%--0x7fc7d31b0dd2
+     2.38%  [.] keyvals_cmp
+            |          
+             --2.37%--keyvals_cmp
+     2.15%  [.] main
+            |          
+             --1.95%--main
+                       |          
+                        --1.66%--0x7ffef0bccdd0
+                                  0x6d656d72772f70
+     2.14%  [k] lock_vma_under_rcu
+            |          
+             --2.13%--do_user_addr_fault
+                       exc_page_fault
+                       asm_exc_page_fault
+                       |          
+                        --1.46%--0x7fc7d31b0dd2
+     2.09%  [.] 0x00000000001aa277
+            |          
+             --2.08%--0x7fc7d31aa277
+#
+# (Cannot load tips.txt file, please install perf!)
+#
