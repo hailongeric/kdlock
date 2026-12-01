@@ -286,3 +286,78 @@ kd (kdall44, the same boot for both; per run):
 * Open: the deny list counted mmap1's switch-offs as "in a row" while the
   images were still learning; large mm images need longer than 60 s of
   load, and the rule denied them before they converged.
+
+## 9. The daemon denied mmap1's sites while they were still learning: fixed, and mmap1 measured again (fx1)
+
+Section 8's kd run of mmap1 delegated nothing: the daemon denied
+`vm_mmap_pgoff` during the first learning run, and later `__vm_munmap`,
+as images that had "everything learned" and were switched off three times
+in a row. Looking at it (`miss_check.py`, `data/miss_check.txt`; a
+diagnostic run on kdall44 whose daemon started from section 8's state):
+
+* The images are right. Rebuilt offline from the learned state, the miss
+  that repeated before the denial (`unmapped_area_topdown+0x0`) is in the
+  image and the call from `vm_unmapped_area+0x16` reaches it; a daemon
+  that starts with that knowledge never reports it.
+* The accounting was wrong. The daemon reads the kernel's report ring
+  between builds of seconds, so reports of the image a new one replaced
+  arrive after the new one's publication. A switch-off whose reports were
+  all for code already learned counted as "complete image, in a row".
+* And learning is slow. The daemon built the sites of a batch in the
+  order they became dirty, one 35-56 k instruction image after another;
+  with every lock user allowed the mmap site's rebuild for its new misses
+  waited about 25 s behind the page allocator's sites, switched off by the
+  kernel every 256 handbacks meanwhile.
+
+The change (`jit/kd_daemon.py`, commit `ac959c33`; TRANSLATOR.md): a
+switch-off counts toward denial only if no miss was reported since the
+image was published, and the daemon builds one site per pass, the one with
+the most misses since its publication first.
+
+**In one boot** (`mmap1_fix.sh` fx1, kdall44 fresh, every lock user
+allowed): kd off (two rounds), then the previous daemon and the changed
+one, each from a new state: 12 learning runs of 10 s at 64 threads and two
+rounds at 16-64 threads, the first daemon's images dropped before the
+second started (`data/fx1`).
+
+| | previous daemon | changed daemon |
+|---|---|---|
+| switch-offs counted "in a row" | 44 | 1 |
+| sites denied | 2 (`vm_mmap_pgoff`, `__vm_munmap`, 60 s each) | 0 |
+| image builds | 51 (mmap site 26, munmap site 20) | 51 (27, 18) |
+| distinct missing paths reported | 79 | 90 |
+
+Learning itself stays slow with either: the two sections reach 80-90
+rarely taken paths (maple tree, anon_vma interval tree, `unmap_page_range`,
+`unlink_anon_vmas`, `unlink_file_vma_batch_*`), each a rebuild of a 56-59 k
+instruction image, and in the 12 learning runs (2 min) neither daemon got
+the sites to complete their sections. Both did during the measurement,
+after about 3-4 min of contended load.
+
+mmap1, operations per second (one run per point; native from kdnat26's u3
+curve, another kernel and boot):
+
+| threads | native | kd off | kd on, changed daemon, converged (round 2) | sections delegated | handed back |
+|---|---|---|---|---|---|
+| 16 | 277 k | 309 k, 297 k | 336 k | 4.36 M | 2 216 |
+| 32 | 248 k | 284 k, 329 k | 308 k | 7.43 M | 794 |
+| 48 | - | 261 k, 265 k | 298 k | 7.15 M | 710 |
+| 64 | 125 k | 263 k, 328 k | 359 k | 8.60 M | 1 206 |
+
+Once learned, mmap1's sections complete in the copy (0.01-0.05% handed
+back; at 32-64 threads 8-18 k sessions of 400-900 sections per run). kd on
+is 1.00-1.22x kd off (the mean of its two runs) and 2.9x native at 64
+threads; kd off alone is 2.1-2.6x native there. kd off scatters by up to
+25% between two runs of a point (64 threads: 263 k and 328 k), so the gain
+of delegation over kd off is within about that. The previous daemon, once
+its denials had run out, delegated as much in its second round (6.9-7.2 M
+sections at 32-64 threads) at 0.96-1.02x kd off; one run each, not
+separable from the scatter.
+
+Checks: per-CPU lock bytes 0 of 64 after each daemon, no kernel complaint.
+
+What this means for the measurements of the micro benchmarks: a case
+whose lock sections are this large needs minutes of learning; the curves
+of `../micro-select-20261201-64cpu` start the daemon from the knowledge
+learned in this boot's kernel before (the daemon's learning is cumulative
+by design) and then learn each case for two 30 s passes.
