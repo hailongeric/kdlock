@@ -1,0 +1,25 @@
+// SPDX-License-Identifier: GPL-2.0
+// contrast.bt: the same mmap() lock site in will-it-scale mmap1 and in
+// Metis wrmem (native kernel), per command: calls of
+// __vma_start_exclude_readers (a writer excluding a VMA's page-fault
+// readers), their time and how many of them slept (schedule() called
+// inside), page faults and those that fell back to the mmap lock, mmap and
+// munmap calls, VMA merges, and the mmap lock's slow paths. No tracepoint
+// arguments (no BTF in the guest kernels).
+config = { max_map_keys = 65536 }
+kprobe:__vma_start_exclude_readers /comm == "wrmem" || comm == "mmap1_threads"/ { @excl_calls[comm] = count(); @s[tid] = nsecs; }
+kretprobe:__vma_start_exclude_readers /@s[tid] != 0/ {
+	$d = nsecs - @s[tid];
+	@excl_ns[comm] = sum($d); @excl_us[comm] = hist($d / 1000); delete(@s, tid);
+}
+kprobe:schedule /@s[tid] != 0/ { @excl_sleeps[comm] = count(); }
+kprobe:handle_mm_fault /comm == "wrmem" || comm == "mmap1_threads"/ { @faults[comm] = count(); }
+kprobe:lock_mm_and_find_vma /comm == "wrmem" || comm == "mmap1_threads"/ { @fault_fallback[comm] = count(); }
+kprobe:__x64_sys_mmap /comm == "wrmem" || comm == "mmap1_threads"/ { @mmap[comm] = count(); }
+kprobe:__x64_sys_munmap /comm == "wrmem" || comm == "mmap1_threads"/ { @munmap[comm] = count(); }
+kprobe:commit_merge /comm == "wrmem" || comm == "mmap1_threads"/ { @merges[comm] = count(); }
+kprobe:rwsem_down_write_slowpath /comm == "wrmem" || comm == "mmap1_threads"/ { @w[tid] = nsecs; @wr_slow[comm] = count(); }
+kretprobe:rwsem_down_write_slowpath /@w[tid] != 0/ { @wr_slow_ns[comm] = sum(nsecs - @w[tid]); delete(@w, tid); }
+kprobe:rwsem_down_read_slowpath /comm == "wrmem" || comm == "mmap1_threads"/ { @r[tid] = nsecs; @rd_slow[comm] = count(); }
+kretprobe:rwsem_down_read_slowpath /@r[tid] != 0/ { @rd_slow_ns[comm] = sum(nsecs - @r[tid]); delete(@r, tid); }
+END { clear(@s); clear(@w); clear(@r); }
