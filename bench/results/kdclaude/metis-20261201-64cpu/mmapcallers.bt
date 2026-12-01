@@ -1,0 +1,6 @@
+// SPDX-License-Identifier: GPL-2.0
+// mmapcallers.bt: who takes Metis' mmap lock, for read and for write
+// (kernel stack, 6 frames), and the system calls wrmem makes.
+config = { max_map_keys = 65536 }
+tracepoint:mmap_lock:mmap_lock_start_locking /comm == "wrmem"/ { @mmap_lock[args.write, kstack(6)] = count(); }
+tracepoint:raw_syscalls:sys_enter /comm == "wrmem"/ { @syscall[args.id] = count(); }

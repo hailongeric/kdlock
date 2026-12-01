@@ -1,0 +1,24 @@
+// SPDX-License-Identifier: GPL-2.0
+// lockcallers.bt: where Metis waits for kernel locks (native kernel only;
+// kd locks do not fire these tracepoints). Per wait, from the first
+// contention_begin of a task to its contention_end: the time by the
+// waiter's kernel stack (10 frames) and by lock address and type flags
+// (LCB_F_SPIN 1, READ 2, WRITE 4, MUTEX 32), and the number of waits.
+// The rwsem's optimistic spinning runs before contention_begin and is not
+// in these times (the profile has it).
+config = { max_map_keys = 65536 }
+tracepoint:lock:contention_begin {
+	if (@t[tid] == 0) {
+		@t[tid] = nsecs; @s[tid] = kstack(10); @l[tid] = args.lock_addr; @f[tid] = args.flags;
+	}
+}
+tracepoint:lock:contention_end {
+	if (@t[tid] != 0) {
+		$d = nsecs - @t[tid];
+		@wait_stack[@s[tid]] = sum($d);
+		@wait_lock[@l[tid], @f[tid]] = sum($d);
+		@waits_lock[@l[tid], @f[tid]] = count();
+		delete(@t, tid); delete(@s, tid); delete(@l, tid); delete(@f, tid);
+	}
+}
+END { clear(@t); clear(@s); clear(@l); clear(@f); }
