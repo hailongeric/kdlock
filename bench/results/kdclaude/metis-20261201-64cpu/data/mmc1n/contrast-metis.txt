@@ -1,0 +1,36 @@
+/root/host_fs/kdlock/bench/results/kdclaude/metis-20261201-64cpu/contrast.bt:13:62-77: WARNING: Return value discarded.
+    @excl_ns[comm] = sum($d); @excl_us[comm] = hist($d / 1000); delete(@s, tid);
+                                                                ~~~~~~~~~~~~~~~
+/root/host_fs/kdlock/bench/results/kdclaude/metis-20261201-64cpu/contrast.bt:22:96-111: WARNING: Return value discarded.
+kretprobe:rwsem_down_write_slowpath /@w[tid] != 0/ { @wr_slow_ns[comm] = sum(nsecs - @w[tid]); delete(@w, tid); }
+                                                                                               ~~~~~~~~~~~~~~~
+/root/host_fs/kdlock/bench/results/kdclaude/metis-20261201-64cpu/contrast.bt:24:95-110: WARNING: Return value discarded.
+kretprobe:rwsem_down_read_slowpath /@r[tid] != 0/ { @rd_slow_ns[comm] = sum(nsecs - @r[tid]); delete(@r, tid); }
+                                                                                              ~~~~~~~~~~~~~~~
+Attached 13 probes
+
+
+@excl_calls[wrmem]: 32689
+@excl_ns[wrmem]: 307380906
+@excl_sleeps[wrmem]: 24403
+@excl_us[wrmem]:
+[0]                 5830 |@@@@@@@@@@@@@@@@@@@@@@                              |
+[1]                 2225 |@@@@@@@@                                            |
+[2, 4)              1474 |@@@@@                                               |
+[4, 8)              6847 |@@@@@@@@@@@@@@@@@@@@@@@@@@                          |
+[8, 16)            13416 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[16, 32)            1688 |@@@@@@                                              |
+[32, 64)             797 |@@@                                                 |
+[64, 128)            354 |@                                                   |
+[128, 256)            53 |                                                    |
+[256, 512)             5 |                                                    |
+
+@fault_fallback[wrmem]: 372506
+@faults[wrmem]: 3755441
+@merges[wrmem]: 32428
+@mmap[wrmem]: 32458
+@munmap[wrmem]: 60
+@rd_slow[wrmem]: 372360
+@rd_slow_ns[wrmem]: 47992933403
+@wr_slow[wrmem]: 28735
+@wr_slow_ns[wrmem]: 5630775028

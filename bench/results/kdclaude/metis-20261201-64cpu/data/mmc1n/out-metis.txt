@@ -1,0 +1,17 @@
+# --cores=64
+Lock statistics off.
+done with map
+done with map and reduce
+Runtime in millisecond [64 cores]
+	Sample:	148	Map:	1286	Reduce:	442	Merge:	0	Sum:	1878	Real:	1880	
+Real in cycles: 	5077364056
+
+Number of Tasks
+	Sample:	64	Map:	960	Reduce:	1024	
+
+wordreverseindex: results (TOP 5 from 4394 keys, 536870912 words):
+            ABA - 122171
+            ABC - 122489
+            ABE - 122321
+            ABG - 122292
+            ABI - 122269

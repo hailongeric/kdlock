@@ -1,0 +1,6 @@
+mmc1n start 7.0.0-38-kdnat26 14:02:49
+mmc1n native mmap1 125225 pgfault 6246
+mmc1n native metis 7.366 s pgfault 3687069
+mmc1n native traced mmap1 87079
+mmc1n native traced metis 6.453 s
+MMC_NATIVE_DONE

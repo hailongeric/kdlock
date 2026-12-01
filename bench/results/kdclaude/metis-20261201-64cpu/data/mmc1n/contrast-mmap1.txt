@@ -1,0 +1,33 @@
+/root/host_fs/kdlock/bench/results/kdclaude/metis-20261201-64cpu/contrast.bt:13:62-77: WARNING: Return value discarded.
+    @excl_ns[comm] = sum($d); @excl_us[comm] = hist($d / 1000); delete(@s, tid);
+                                                                ~~~~~~~~~~~~~~~
+/root/host_fs/kdlock/bench/results/kdclaude/metis-20261201-64cpu/contrast.bt:22:96-111: WARNING: Return value discarded.
+kretprobe:rwsem_down_write_slowpath /@w[tid] != 0/ { @wr_slow_ns[comm] = sum(nsecs - @w[tid]); delete(@w, tid); }
+                                                                                               ~~~~~~~~~~~~~~~
+/root/host_fs/kdlock/bench/results/kdclaude/metis-20261201-64cpu/contrast.bt:24:95-110: WARNING: Return value discarded.
+kretprobe:rwsem_down_read_slowpath /@r[tid] != 0/ { @rd_slow_ns[comm] = sum(nsecs - @r[tid]); delete(@r, tid); }
+                                                                                              ~~~~~~~~~~~~~~~
+Attached 13 probes
+
+
+@excl_calls[mmap1_threads]: 3145793
+@excl_ns[mmap1_threads]: 1194003869
+@excl_us[mmap1_threads]:
+[0]              3133269 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[1]                 7560 |                                                    |
+[2, 4)              1782 |                                                    |
+[4, 8)              2300 |                                                    |
+[8, 16)              868 |                                                    |
+[16, 32)               8 |                                                    |
+[32, 64)               5 |                                                    |
+[64, 128)              1 |                                                    |
+
+@fault_fallback[mmap1_threads]: 8
+@faults[mmap1_threads]: 4031
+@merges[mmap1_threads]: 1048524
+@mmap[mmap1_threads]: 1048484
+@munmap[mmap1_threads]: 1048402
+@rd_slow[mmap1_threads]: 63
+@rd_slow_ns[mmap1_threads]: 40301024
+@wr_slow[mmap1_threads]: 2096163
+@wr_slow_ns[mmap1_threads]: 754676077272

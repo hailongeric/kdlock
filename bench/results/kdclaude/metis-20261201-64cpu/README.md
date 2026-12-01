@@ -221,3 +221,68 @@ an effect on the run time.
 
 Checks: per-CPU lock bytes 0 of 64 after every step of m1 and m2,
 `done_in_region` 0, `hb_region` 0 in m1 and m2, no kernel complaint.
+
+## 8. mmap1 against Metis: the same mmap() lock site, different address spaces (mmc1, mmc1n)
+
+The user's follow-up: why does will-it-scale mmap1 gain and Metis' mmap
+not, and how do the two mmap() calls differ? Both take the mmap lock for
+write at the same call site, `vm_mmap_pgoff+0xe7`. `mm_contrast_native.sh`
+(kdnat26, fresh boot) runs mmap1 (64 threads, 6 s) and wrmem (64 workers)
+once untraced and once under `contrast.bt`; `mm_contrast_kd.sh` (kdall44,
+fresh boot) runs both with kd off and with one daemon (every lock user
+allowed, mmap1 learned for six 10 s runs and measured, then Metis).
+`data/mmc1n`, `data/mmc1`.
+
+What the programs do: mmap1 maps 128 MiB of anonymous memory and unmaps it
+again, never touching it (`bench/wis/tests/mmap1.c`). wrmem's allocator
+grows its heap with small mmap() calls next to the heap, and the threads
+write that memory at once.
+
+Native, one traced run each (the counts per run; the traced mmap1 run made
+87 k operations/s against 125 k untraced, so its rate is not used):
+
+| | mmap1 | Metis wrmem |
+|---|---|---|
+| mmap / munmap | 1 048 k / 1 048 k | 32.5 k / 60 |
+| VMA merges (`commit_merge`) | 1 048 k | 32.4 k |
+| page faults (`handle_mm_fault`) | 4 k (untraced run: 6 k) | 3 755 k (untraced: 3 687 k) |
+| faults that fell back to the mmap lock (`lock_mm_and_find_vma`) | 8 | 373 k |
+| writer excludes a VMA's readers (`__vma_start_exclude_readers`) | 3 146 k calls, **0 slept**, 99.6% under 1 us | 32.7 k calls, **24.4 k slept (75%)**, mostly 4-16 us |
+| mmap lock slow paths | writers 2 096 k, readers 63 | readers 372 k (48.0 s, 129 us each), writers 28.7 k (5.6 s) |
+
+* In mmap1 nobody faults, so no VMA has page-fault readers: excluding
+  them is an atomic add and a compare, and the writer never sleeps. The
+  waiting is writers behind writers, about 2 M times per run, for sections
+  that are short CPU work on the address space (maple tree, VMA
+  allocation and accounting; about 1 us per section in kd's copy,
+  `../numa-mm-20261124-64cpu`). That is the case combining is for.
+* In Metis every mmap() merges into the heap VMA the threads are faulting
+  in; three quarters of the writers find faults in it and sleep inside the
+  section until they leave (section 4), and the waiting is mostly the
+  faults that fell back to the mmap lock (readers).
+
+kd (kdall44, the same boot for both; per run):
+
+| | kd off | kd on | sections delegated | handed back | handback kind |
+|---|---|---|---|---|---|
+| mmap1, ops/s | 251.7 k | 251.4 k, 246.0 k | 15, 0 | 1 586, 1 340 | all `hb_miss` (code not yet in the image) |
+| Metis, s | 7.20 (first run after boot) | 7.21, 7.17 | 0, 0 | 257, 257 | 210-214 `hb_frontier` (the `schedule()` of section 4), 43-47 `hb_miss` |
+
+* mmap1's gain on this kernel is kd's plain rwsem path: kd off 251.7 k
+  against native 125.2 k operations/s (2.0x; another kernel and boot),
+  with the eras gating the other node (`era_gate` 383 k per run). Metis
+  gets nothing from that path (kd off level with native, section 1),
+  because its waiting is not a writer-to-writer handover.
+* In this run mmap1 did not delegate: in 60 s of learning its two images
+  (`vm_mmap_pgoff`, 52.8-54.6 k instructions; `__vm_munmap`, 46-55 k)
+  were still missing paths (2 816 misses: anon_vma interval tree,
+  `unmap_page_range`, maple tree), and the daemon denied each of them for
+  60 s after three switch-offs counted "in a row" (`vm_mmap_pgoff` during
+  the first learning run). Its handbacks are learnable misses, not
+  frontiers; with a converged image (kdall41, `../numa-mm-20261124-64cpu`
+  `data/ea1-summary.txt`) mmap1 delegated 3.07 M sections with 83 handed
+  back at 32 threads, and delegation added 1.10-1.23x over kd off at 48-60
+  threads. Metis' handbacks are the frontier, which no learning removes.
+* Open: the deny list counted mmap1's switch-offs as "in a row" while the
+  images were still learning; large mm images need longer than 60 s of
+  load, and the rule denied them before they converged.
