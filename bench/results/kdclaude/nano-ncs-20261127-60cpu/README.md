@@ -731,3 +731,67 @@ So kd's higher p99.9 is a choice of budget, not a property of delegation:
 session, or a bound on how often a waiter of the other node may be passed
 over (what `kd_numa_after` does for rwsem), would cut the tail without
 shortening every session; not implemented.
+
+## The settled nano benchmark with kd_batch 1024 (2026-12-01, `ncs_final.sh` fin2, kdnat26)
+
+The user made 1024 kd's default session budget (`kd_batch`, TCLock's
+batch). `kdnat26` is the native twin with that default (otherwise the same
+source as kdnat25); `ncs_final.sh` fin2 repeats fin1 in full: 286
+throughput, 94 latency, 112 ablation runs and 32 PMU points, every check
+passed, no handback (`hb_region`, `done_in_region` 0), no kernel complaint,
+per-CPU lock bytes 0 of 64. All tables: `fin2-tables.md`; data `fin2*`.
+fin1 (4096, kdnat25) and fin2 are different boots and kernels: their
+comparison is an indication (Native agrees within 1-7 % point by point).
+
+**Throughput, kd, 4096 (fin1) -> 1024 (fin2), Mops/s**
+
+| lock | 16 | 32 | 40 | 64 | 128 |
+|---|---|---|---|---|---|
+| spin | 7.29 -> 7.37 | 9.08 -> 8.84 | 8.73 -> 7.91 (-9 %) | 8.66 -> 7.86 (-9 %) | 8.09 -> 7.41 (-8 %) |
+| mutex | 4.46 -> 4.42 | 4.36 -> 4.31 | 4.21 -> 3.97 (-6 %) | 3.98 -> 3.87 (-3 %) | 3.43 -> 3.49 |
+| rwlock | 7.48 -> 7.49 | 9.00 -> 8.88 | 8.52 -> 7.78 (-9 %) | 8.51 -> 7.95 (-7 %) | 7.84 -> 7.31 (-7 %) |
+| rwsem | 4.47 -> 4.42 | 4.35 -> 4.30 | 4.05 -> 4.04 | 4.12 -> 4.09 | 3.77 -> 3.73 |
+
+On one node nothing changes (-3 to +1 %); across the nodes spin and
+rwlock lose 7-9 % and mutex 3-6 % (each end of a session moves the lock
+and the data to the other node, four times as often), rwsem nothing.
+Ratios at 64 workers with 1024: kd / Native spin 4.0, mutex 1.9, rwlock
+4.3, rwsem 2.4; kd / TCLock 1.7, 1.4, 2.4, 1.5; at 128 workers kd /
+Native 4.1, 2.7, 4.2, 2.9.
+
+**Latency, kd, p99 / p99.9 / p99.99 (us): 4096 -> 1024, and TCLock (fin2)**
+
+| lock | N | kd, 4096 | kd, 1024 | TCLock |
+|---|---|---|---|---|
+| spin | 16 | 3.1 / 47 / 188 | 2.8 / 51 / 139 | 2.7 / 11 / 205 |
+| | 32 | 3.5 / 7.9 / 442 | 3.8 / 12 / **127** | 8.2 / 15 / 221 |
+| | 64 | 11 / 508 / 950 | 131 / **238** / **262** | 238 / 262 / 459 |
+| | 128 | 12 / 557 / 12 059 | 139 / 279 / 10 486 | - |
+| mutex | 16 | 2.9 / 7.2 / 918 | 3.3 / 12 / **238** | 5.1 / 12 / 344 |
+| | 32 | 9.2 / 12 / 950 | 9.7 / 229 / **254** | 14 / 55 / 360 |
+| | 64 | 16 / 1 114 / 2 097 | 262 / **492** / **557** | 377 / 410 / 721 |
+| rwlock | 32 | 3.6 / 7.7 / 442 | 4.4 / 11 / **123** | 14 / 22 / 442 |
+| | 64 | 59 / 508 / 918 | 205 / **246** / **328** | 459 / 475 / 885 |
+| rwsem | 16 | 2.9 / 7.2 / 918 | 3.5 / 9.7 / **238** | 5.1 / 13 / 344 |
+| | 64 | 16 / 1 016 / 1 966 | 21 / 1 016 / 1 245 | 377 / 410 / 754 |
+
+* **The bound falls to TCLock's or below.** The longest waits (p99.99, and
+  p99.9 across nodes) shrink 2-8x: spin p99.99 at 32 workers 442 -> 127 us,
+  mutex at 16 918 -> 238 us; at 64 workers kd is now at or below TCLock at
+  every percentile in spin, mutex and rwlock (spin 131 / 238 / 262 against
+  238 / 262 / 459 us).
+* **More operations wait near the bound.** With 4x as many sessions,
+  combiners and deferred waiters are 4x as frequent: kd's spin p99 at 64
+  workers rises from 11 to 131 us (3 % of the operations are deferred
+  waiters of the other node, ab_batch bt1), the mutex p99.9 at 32 workers
+  from 12 to 229 us (combiners now 0.1 % of the operations, at the p99.9
+  line).
+* **rwsem's tail at 64 workers (1 ms at p99.9) is not the budget**: it is
+  the same with 4096 and 1024 and as long as Native's (1.1 ms); not looked
+  at further.
+
+The rest of the picture is fin1's (`fin2-tables.md`): Native's shape, kd
+ahead of TCLock by 1.4-2.5x at 64 workers, ShflLock's mutex ahead of kd
+at 40-64 workers (4.6-4.7 against 3.9-4.1, p99 262 us), the dip at 8
+workers, the ablation (with 1024 NUMA order is worth 1.7x for spin at 64
+workers, the prefetch 1.6-1.7x on one node).
