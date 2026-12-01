@@ -102,6 +102,7 @@ class Daemon:
         self.learn_gen = {}     # site -> number of things learned
         self.loaded_gen = {}    # site -> learn_gen of the image now loaded
         self.offs = {}          # site -> switch-offs in a row of an up-to-date image
+        self.missed = {}        # site -> miss reports since its image was published
         self.stop = False
         self._load_state()
 
@@ -277,6 +278,11 @@ class Daemon:
             self._mark(site)
             return
         learned = self.sites.setdefault(site, Learned())
+        if kind in (KD_EV_MISS_CODE, KD_EV_MISS_IND, KD_EV_MISS_RET):
+            # Counted whether or not the miss is new: a report read after
+            # the current image was published may still come from the one
+            # it replaced (the ring is read between builds of seconds).
+            self.missed[site] = self.missed.get(site, 0) + 1
         if self.args.verbose and kind in (KD_EV_MISS_CODE, KD_EV_MISS_IND, KD_EV_MISS_RET):
             names = {KD_EV_MISS_CODE: "code", KD_EV_MISS_IND: "ind", KD_EV_MISS_RET: "ret"}
             print("site %#x: miss %s at %s -> %s" %
@@ -308,9 +314,15 @@ class Daemon:
             # is pending or queued behind other sites), and the same miss
             # repeats until it arrives. Only an image that has everything
             # learned and is switched off --deny-after times in a row will
-            # not get better by itself.
+            # not get better by itself. "Everything learned" also needs no
+            # miss reported since the image was published: reports of the
+            # image it replaced arrive after its publication, and without
+            # this check they made an image that was still learning look
+            # complete (mmap's site in will-it-scale mmap1 was denied in its
+            # first 10 s of learning, metis-20261201-64cpu README section 9).
             current = site not in self.dirty and \
-                self.loaded_gen.get(site) == self.learn_gen.get(site, 0)
+                self.loaded_gen.get(site) == self.learn_gen.get(site, 0) and \
+                not self.missed.get(site, 0)
             n = self.offs.get(site, 0) + 1 if current else 0
             self.offs[site] = n
             if self.args.verbose:
@@ -335,6 +347,7 @@ class Daemon:
             self.dev.image_load(image_id, site, entry, text, gen, image.ex_entries,
                                 KD_LOAD_USER if image.user_guards else 0)
             self.loaded_gen[site] = built_gen
+            self.missed[site] = 0
         except OSError as err:
             if err.errno == errno.ESTALE:
                 # Modules came or went during the build: build again.
@@ -387,19 +400,27 @@ class Daemon:
             now = time.monotonic()
             ready = [s for s, t in self.dirty.items() if now - t >= self.args.settle]
             if ready:
+                # One build per pass, the site with the most misses since
+                # its image was published first, then the longest waiting.
+                # A build takes seconds; built in the order the sites became
+                # dirty, a site whose sections kept missing waited behind
+                # every other site of the batch (mmap's behind the page
+                # allocator's, about 25 s with every lock user allowed,
+                # metis-20261201-64cpu README section 9), switched off by
+                # the kernel meanwhile.
+                site = max(ready, key=lambda s: (self.missed.get(s, 0), -self.dirty[s]))
+                del self.dirty[site]
                 # Text may have been patched or modules may have changed.
                 gen = self.kv.sync()
-                for site in ready:
-                    del self.dirty[site]
-                    if site in self.sites and site not in self.failed and \
-                            site not in self.denied:
-                        self.publish(site, gen)
-                    # A build takes seconds and a start republishes every
-                    # known site: read the ring in between, or the reports
-                    # of the images just loaded are overwritten unread (it
-                    # holds 4096 events) and their budgets are spent.
-                    for event in self.dev.events():
-                        self.handle(event)
+                if site in self.sites and site not in self.failed and \
+                        site not in self.denied:
+                    self.publish(site, gen)
+                # A build takes seconds and a start republishes every known
+                # site: read the ring after each, or the reports of the
+                # images just loaded are overwritten unread (it holds 4096
+                # events) and their budgets are spent.
+                for event in self.dev.events():
+                    self.handle(event)
                 self._save_state()
             if not events:
                 time.sleep(self.args.poll)

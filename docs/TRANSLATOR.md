@@ -132,6 +132,23 @@ unmaps touched memory and stayed off for mmap1 until build #71; with the
 short wait the `munmap` site follows the workload, off for one that unmaps
 mapped pages and on within seconds for one whose sections complete.
 
+The daemon denies a site itself (no image for `--deny-time`, 60 s,
+doubled with each denial) when the kernel switched off an image that has
+everything learned `--deny-after` times in a row (3): such an image will
+not get better by learning. "Everything learned" means the image was
+built from all the site's knowledge, the site is not waiting for a build,
+and no miss has been reported since the image was published (since
+2026-12-01: reports of the image it replaced arrive after the
+publication, because the ring is read between builds of seconds, and made
+an image that was still learning look complete; will-it-scale mmap1's
+`vm_mmap_pgoff` site was denied in its first 10 s of learning). The
+daemon builds one site at a time, the site with the most misses since its
+image was published first (since 2026-12-01; before, the sites of a batch
+in the order they became dirty, and with every lock user allowed the mmap
+sites waited about 25 s behind the page allocator's while the kernel
+switched them off). Both: `bench/results/kdclaude/metis-20261201-64cpu/`
+README section 9.
+
 The daemon's stored knowledge is keyed by release and build (`uname -r`
 and `uname -v`). It is addresses; a rebuild under the same release moves
 the text, and until build #70 the knowledge of earlier builds was
