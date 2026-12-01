@@ -345,12 +345,12 @@ curve, another kernel and boot):
 | 64 | 125 k | 263 k, 328 k | 359 k | 8.60 M | 1 206 |
 
 Once learned, mmap1's sections complete in the copy (0.01-0.05% handed
-back; at 32-64 threads 8-18 k sessions of 400-900 sections per run). kd on
-is 1.00-1.22x kd off (the mean of its two runs) and 2.9x native at 64
+back; at 32-64 threads 8-18 k sessions of 430-910 sections per run). kd on
+is 1.00-1.21x kd off (the mean of its two runs) and 2.9x native at 64
 threads; kd off alone is 2.1-2.6x native there. kd off scatters by up to
 25% between two runs of a point (64 threads: 263 k and 328 k), so the gain
 of delegation over kd off is within about that. The previous daemon, once
-its denials had run out, delegated as much in its second round (6.9-7.2 M
+its denials had run out, delegated about as much in its second round (4.2-7.2 M
 sections at 32-64 threads) at 0.96-1.02x kd off; one run each, not
 separable from the scatter.
 
