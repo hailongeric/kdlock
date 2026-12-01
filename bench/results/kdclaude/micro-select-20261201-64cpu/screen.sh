@@ -27,6 +27,8 @@
 #   ONLY  an extended regex: run only the candidates whose ID matches
 # Output: /root/lkpres/screen.txt, one line per point:
 #   TAG MODE ID N VALUE UNIT | kd counters before | after
+# /root/lkpres/lockwait/TAG-MODE-ID.txt with LOCKWAIT (the maps of
+# lockwait.bt and "elapsed S workers N"),
 # (counters: delegated handback hb_frontier hb_miss offered plain sessions
 # hb_region done_in_region), /root/lkpres/prof/TAG-MODE-ID.txt per profiled
 # point, and after each group the memcg per-CPU lock bytes in
@@ -36,6 +38,9 @@ GROUPS_=${*:-wis wisp sng vms hackbench futex ebizzy tlbflush aim7 fsmark dbench
 B=/root/lkpbench; O=/root/lkpres; mkdir -p $O/prof $O/tmp
 OUT=$O/screen.txt
 DUR=${DUR:-10}
+# LOCKWAIT set: at PN workers measure the lock time with lockwait.bt
+# instead of the profile (/root/lkpres/lockwait/TAG-MODE-ID.txt).
+LW=$(cd "$(dirname "$0")" && pwd)/lockwait.bt
 NS=${NS:-"16 64"}
 PN=${PN:-64}
 ulimit -n 65536
@@ -83,7 +88,23 @@ point() {
 		d_start $O/tmp/kdd.log "" $O/tmp/empty.allow
 	fi
 	s0=$(st)
-	if [ $n = $PN ]; then
+	if [ -n "$LOCKWAIT" ] && [ $n = $PN ]; then
+		# The kernel lock time of the whole run (lockwait.bt), attached
+		# before the run starts and stopped when it has ended; no profile.
+		local lw=$O/lockwait/$TAG-$MODE-$id.txt lp t0 t1 i p
+		mkdir -p $O/lockwait
+		bpftrace $LW > $lw 2>&1 &
+		lp=$!
+		for i in $(seq 120); do grep -qE "^Attach" $lw && break; sleep 0.5; done
+		t0=$(date +%s.%N)
+		( "$@" > $O/tmp/out 2>&1 ) &
+		p=$!
+		wait $p
+		t1=$(date +%s.%N)
+		pkill -9 -P $p 2>/dev/null
+		kill -INT $lp; wait $lp
+		echo "elapsed $(awk -v a=$t0 -v b=$t1 'BEGIN {printf "%.3f", b - a}') workers $n" >> $lw
+	elif [ $n = $PN ]; then
 		pf=$O/prof/$TAG-$MODE-$id.txt
 		( "$@" > $O/tmp/out 2>&1 ) &
 		local p=$!

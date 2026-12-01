@@ -1,0 +1,167 @@
+# Micro benchmarks for the paper: the pool, the selection rule and the selected set (2026-12-01)
+
+The user's request (2026-12-01): describe the paper's micro benchmarks.
+They come from the real-API tests and the lkp-tests suites (will-it-scale
+and the others). Not every test case can be in the paper. The paper must
+not say that it kept the cases on which kdlock does well; it states a
+property of the workload with a threshold, and every test case above the
+threshold is measured and reported. The applications chosen before stay
+in the paper's application section and are not part of this set.
+
+The rule here is the one the selection actually used, and every case it
+selects is reported (section 5), including the ones where kd is at or
+below native.
+
+Kernels: `kdnat26` (native twin, `CONFIG_PARAVIRT_SPINLOCKS=y` with
+`nopvspin`, so the queued spinlock: `virt_spin_lock_key` 0) and `kdall44`
+(every lock a kdlock; the kd source of kdnat26: `kd_prefetch`,
+`kd_deleg_sticky_depth`, `kd_batch` 1024; built in this round, `out3`).
+
+## 1. The pool
+
+| suite | where from | test cases |
+|---|---|---|
+| real API | `bench/api_stress.c`: one kernel lock object each, through its system calls, every result checked (setfd: `files_struct.file_lock`; ofd: a file's OFD lock list, `flc_lock`; pipe: `pipe->mutex`; seek: `f_pos_lock`; xattr: a tmpfs inode's xattr lock) | 5 |
+| will-it-scale, threads and processes | lkp-tests | 59 + 60 |
+| stress-ng | lkp-tests (its stressors, lkp's options `--verify --metrics`) | 234 |
+| vm-scalability | lkp-tests | 20 |
+| perf bench (epoll wait/ctl, futex hash/lock-pi/requeue/wake, sched messaging) | lkp-tests | 9 |
+| hackbench (pipe/socket, process/thread) | lkp-tests | 4 |
+| UnixBench (execl, spawn, shell8, pipe, context1, syscall, fstime) | lkp-tests | 7 |
+| ebizzy, tlbflush | lkp-tests | 2 |
+| **all** | | **400** |
+
+Not in the pool: lkp-tests' application-level benchmarks (filebench, fio,
+dbench, fs_mark, AIM7, blogbench, pgbench, redis, memcached, netperf,
+sysbench, kbuild, schbench) and the applications measured for the paper
+before (SQLite, Apache, LevelDB, FxMark, Exim, rsync, the log follower,
+overlayfs copy-up, the container start storm). The groups and their
+command lines are the lkp round's (`../lkp-macro-20261119-64cpu/`),
+`screen.sh` here adds the group `api`.
+
+## 2. The rule: CPU lock share at 64 workers on the native kernel
+
+Every test case runs on kdnat26 at 16 and 64 workers (threads or
+processes), 6 s per point. At 64 workers `perf record -a -F 499` samples
+3 s of the run (flat profile, no call graphs). The **CPU lock share** is
+the share of all CPU time of the machine (64 CPUs x 3 s x 499 Hz) whose
+samples are in kernel lock acquisition: the slow paths of spinlocks and
+rwlocks (`native_queued_spin_lock_slowpath`, `queued_{read,write}_lock_slowpath`,
+`_raw_*_lock*`) and the optimistic spinning of mutexes and rwsems
+(`osq_lock`, `mutex_spin_on_owner`, `rwsem_spin_on_owner`,
+`rwsem_optimistic_spin`, the `__mutex_lock`/`rwsem_down_*_slowpath`
+bodies, and `kvm_vcpu_is_preempted`, which that spinning calls in every
+iteration of its wait loop in this guest). `sel.py` computes it from the
+profiles (`pass.py`'s symbol set of the lkp round plus the vCPU check).
+
+Selected: **every test case with a CPU lock share of at least 50%**, i.e.
+whose CPU time goes mostly to waiting for kernel locks.
+
+Why this measure:
+
+* A lock implementation can only change the time a workload spends
+  acquiring locks; with a small share no lock can make a large difference.
+* It is taken on the stock kernel, from the workload alone, before kd runs.
+* It is the share of the whole machine's time, not of busy time: a few
+  stress-ng stressors leave most CPUs idle in the profile window
+  (sng-touch busy 15%, sng-mmapfork and sng-affinity about 0%), where a
+  share of busy samples (94%, 63%, 56%) says nothing about the machine.
+* Its limit: a waiter that sleeps adds no samples, so a workload whose
+  contention is mainly in blocking waits is not selected even when it is
+  lock-bound (the lkp round's "sleep" rule caught those; it is not used
+  here).
+
+The threshold 50% was chosen for its meaning (more than half of the CPU
+time), not from kd's results; section 4 shows what other thresholds give.
+
+## 3. Native screening (u1, kdnat26, `u1_native.sh`)
+
+400 test cases, 800 points, 05:30-07:43; 13 cases have no value at 64
+workers on this kernel (as in the lkp round: malloc1/2 and others).
+No kernel complaint; three fatal signals, all `stress-ng-rseq` SIGSEGV,
+which that stressor raises itself. `data/u1-all.md` (every case),
+`data/u1-cand20.md` (lock share of busy time at least 20%).
+
+| suite | with a value at 64 | CPU lock share >= 20% | >= 50% | >= 80% |
+|---|---|---|---|---|
+| real API | 5 | 5 | 5 | 4 |
+| will-it-scale, threads | 58 | 25 | 25 | 25 |
+| will-it-scale, processes | 58 | 18 | 12 | 12 |
+| stress-ng | 225 | 79 | 57 | 29 |
+| vm-scalability | 19 | 6 | 5 | 3 |
+| perf bench epoll | 2 | 2 | 2 | 2 |
+| perf bench futex, sched | 7 | 0 | 0 | 0 |
+| hackbench | 4 | 0 | 0 | 0 |
+| UnixBench | 7 | 1 | 1 | 0 |
+| ebizzy, tlbflush | 2 | 0 | 0 | 0 |
+| **all** | **387** | **136** | **107** | **75** |
+
+The perf bench futex cases, hackbench and the rest of UnixBench spend their
+time elsewhere (futex hash buckets are taken briefly; the scheduler and
+pipes dominate) or sleep.
+
+## 4. kd at 64 workers (u2, kdall44, `u2_kd.sh`)
+
+The 153 cases with a lock share of busy time of at least 20%, at 64
+workers, 6 s, no profile: kd off (no daemon), two learning passes of 10 s,
+kd on (one daemon, allow lists api torture mm lkp paper grid net fs ctr).
+One run per point and the native value from u1 (another kernel and boot,
+taken with the profile running): a screening. `data/u2-sel.md`.
+
+| CPU lock share >= | cases | kd on/native >= 1.1 | 0.95-1.1 | < 0.95 | geomean | median |
+|---|---|---|---|---|---|---|
+| 20% | 136 | 63 | 54 | 19 | 1.22 | 1.09 |
+| 30% | 127 | 63 | 48 | 16 | 1.24 | 1.10 |
+| 40% | 118 | 62 | 42 | 14 | 1.27 | 1.11 |
+| **50%** | **107** | **57** | **40** | **10** | **1.29** | **1.12** |
+| 60% | 97 | 56 | 34 | 7 | 1.32 | 1.23 |
+| 70% | 86 | 54 | 25 | 7 | 1.36 | 1.31 |
+| 80% | 75 | 48 | 20 | 7 | 1.35 | 1.31 |
+| 90% | 46 | 29 | 11 | 6 | 1.32 | 1.31 |
+
+The selected 107 by suite (kd on / native, geomean, range; kd off / native
+geomean):
+
+| suite | cases | on/native | range | >= 1.1 | < 0.95 | off/native |
+|---|---|---|---|---|---|---|
+| real API | 5 | 2.04 | 1.23-3.26 | 5 | 0 | 1.53 |
+| will-it-scale, threads | 25 | 1.58 | 0.95-3.15 | 21 | 0 | 1.24 |
+| will-it-scale, processes | 12 | 1.23 | 0.91-1.83 | 6 | 2 | 1.23 |
+| stress-ng | 57 | 1.12 | 0.58-2.02 | 22 | 8 | 1.11 |
+| vm-scalability | 5 | 1.51 | 1.03-2.77 | 4 | 0 | 1.12 |
+| perf bench epoll | 2 | 1.57 | 1.03-2.39 | 1 | 0 | 1.18 |
+| UnixBench (execl) | 1 | 1.05 | | 0 | 0 | 1.08 |
+| **all** | **107** | **1.29** | | 57 | 10 | 1.17 |
+
+Below 0.95 at 64 workers: sng-dir 0.58, sng-epollmany 0.66, sng-rename
+0.78, sng-dentry 0.83, sng-open 0.84, sng-link 0.89, wisp-mmap1 0.91,
+sng-copy-file 0.92, wisp-mmap2 0.92, sng-sockdiag 0.94.
+
+Checks: per-CPU lock bytes 0 of 64 after every group, `done_in_region` 0,
+`hb_region` 24770 over the whole boot, no kernel complaint; one fatal
+signal (SIGSYS in stress-ng seccomp, the stressor's own race, lkp round
+6.4).
+
+What u2 showed about the method, used for the curves:
+
+* **Learning was too short for the mmap lock.** With two 10 s passes the
+  mm sites still handed back every section in the measured pass
+  (wis-mmap1: 0 delegated, 2671 handed back; wis-brk2: 208 and 677; the
+  lkp round found that they need about a minute of contended load).
+  Their rates in u2 are kd's plain paths (wis-mmap1 1.98 of native). The
+  curves (`u3b_kd.sh`) learn for two 30 s passes per case, as the lkp
+  round did.
+* **One run per point scatters.** Over the 66 cases with (almost) nothing
+  delegated, kd on / kd off in the same boot ranges from 0.69 (sng-chown)
+  to 1.56 (sng-chmod), median 0.99; the stress-ng stressors scatter most.
+* **Delegation loses to kd's own plain path** in some cases (kd on / kd
+  off): wis-unlink1 0.59 and wisp-unlink1 0.61 (directory rwsem, sleeping
+  sections), sng-epollmany 0.58, api-pipe 0.74 (sections copy user
+  memory), sng-open 0.75; the unlink, pwrite and writeseek cases gain more
+  from kd's plain rwsem path (1.4-1.7 of native) than from delegation.
+* **dcache stressors lose without any delegation**: sng-dir 0.54 / 0.58
+  (off / on), sng-dentry 0.83 / 0.83, sng-rename 0.80 / 0.78, sng-link
+  0.90 / 0.89, with 0 sections delegated. Lockref's cmpxchg path is on in
+  both kernels (`CONFIG_ARCH_USE_CMPXCHG_LOCKREF`, kd provides
+  `arch_spin_value_unlocked`). Not explained yet; the curves will show
+  whether it holds without the native profile.

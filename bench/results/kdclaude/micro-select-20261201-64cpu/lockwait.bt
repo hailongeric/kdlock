@@ -1,0 +1,23 @@
+// SPDX-License-Identifier: GPL-2.0
+// lockwait.bt: kernel lock time of everything that runs while it is
+// attached, for the selection rule (README section 6). Two parts:
+//   @ip     every CPU sampled at 499 Hz (the kernel IP; user mode gives
+//           non-kernel names): spinning in the lock slow paths is counted
+//           from these by symbol (sel.py), which also covers the rwsem and
+//           mutex optimistic spinning that runs before contention_begin.
+//   @blocked time off the CPU between a task's first contention_begin and
+//           its contention_end (nanoseconds): sleeping in a mutex, rwsem or
+//           rwlock wait. A task switched out while it waits is off from
+//           the switch until it runs again.
+// Stopped with SIGINT; the maps are printed then.
+config = { max_map_keys = 65536 }
+
+profile:hz:499 { @ip[ksym(reg("ip"))] = count(); @all = count(); }
+tracepoint:lock:contention_begin { if (@t[tid] == 0) { @t[tid] = nsecs; } }
+tracepoint:lock:contention_end { delete(@t, tid); @ends = count(); }
+tracepoint:sched:sched_switch {
+	if (@t[args.prev_pid] != 0) { @off[args.prev_pid] = nsecs; }
+	$o = @off[args.next_pid];
+	if ($o != 0) { @blocked = sum(nsecs - $o); @nblocked = count(); delete(@off, args.next_pid); }
+}
+END { clear(@t); clear(@off); }
