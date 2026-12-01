@@ -89,20 +89,26 @@ point() {
 	fi
 	s0=$(st)
 	if [ -n "$LOCKWAIT" ] && [ $n = $PN ]; then
-		# The kernel lock time of the whole run (lockwait.bt), attached
-		# before the run starts and stopped when it has ended; no profile.
-		local lw=$O/lockwait/$TAG-$MODE-$id.txt lp t0 t1 i p
+		# The kernel lock time of the whole run: asleep (lockwait.bt) and
+		# spinning (a flat perf profile), both started before the run and
+		# stopped when it has ended.
+		local lw=$O/lockwait/$TAG-$MODE-$id.txt lp pp t0 t1 i p
 		mkdir -p $O/lockwait
 		bpftrace $LW > $lw 2>&1 &
 		lp=$!
-		for i in $(seq 120); do grep -qE "^Attach" $lw && break; sleep 0.5; done
+		for i in $(seq 120); do grep -qE "^Attach|ERROR" $lw && break; sleep 0.5; done
+		perf record -a -F 499 -o $O/tmp/lw.data > /dev/null 2>&1 &
+		pp=$!
+		sleep 1
 		t0=$(date +%s.%N)
 		( "$@" > $O/tmp/out 2>&1 ) &
 		p=$!
 		wait $p
 		t1=$(date +%s.%N)
 		pkill -9 -P $p 2>/dev/null
-		kill -INT $lp; wait $lp
+		kill -INT $pp $lp; wait $pp $lp
+		perf report -i $O/tmp/lw.data --sort sym --stdio 2>/dev/null | grep -E "^# Samples|^[^#]" | grep . |
+			head -80 | sed 's/^/perf /' >> $lw
 		echo "elapsed $(awk -v a=$t0 -v b=$t1 'BEGIN {printf "%.3f", b - a}') workers $n" >> $lw
 	elif [ $n = $PN ]; then
 		pf=$O/prof/$TAG-$MODE-$id.txt

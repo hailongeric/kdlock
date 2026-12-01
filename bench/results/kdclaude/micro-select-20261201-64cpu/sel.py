@@ -108,19 +108,23 @@ def profile(cid):
 
 
 def lockwait(cid):
-    """Lock time share of a lockwait.bt pass: (spinning CPU time from the
-    499 Hz samples in lock code + time asleep in a lock wait) over
+    """Lock time share of a lockwait pass: (spinning CPU time from the perf
+    profile's 499 Hz samples in lock code + time asleep in a lock wait) over
     (workers x elapsed); also its two parts and the busy fraction."""
     path = os.path.join(a.dir, "lockwait", "%s-native-%s.txt" % (a.lockwait, cid))
     if not os.path.exists(path):
         return None
     spin = allc = blocked = 0.0
-    el = n = None
+    el = n = nsamp = None
     for l in open(path):
-        m = re.match(r"@ip\[(.*)\]: (\d+)", l)
+        m = re.match(r"perf # Samples: ([\d.]+)([KM]?)", l)
         if m:
-            if NATIVE_LOCK.match(m.group(1)):
-                spin += int(m.group(2))
+            nsamp = float(m.group(1)) * {"": 1, "K": 1e3, "M": 1e6}[m.group(2)]
+            continue
+        m = re.match(r"perf\s+([\d.]+)%\s+\[[k.]\]\s+(\S+)", l)
+        if m:
+            if NATIVE_LOCK.match(m.group(2)) and nsamp:
+                spin += float(m.group(1)) / 100 * nsamp
             continue
         m = re.match(r"@(all|blocked): (\d+)", l)
         if m:

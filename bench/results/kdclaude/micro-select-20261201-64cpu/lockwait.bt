@@ -1,23 +1,21 @@
 // SPDX-License-Identifier: GPL-2.0
-// lockwait.bt: kernel lock time of everything that runs while it is
-// attached, for the selection rule (README section 6). Two parts:
-//   @ip     every CPU sampled at 499 Hz (the kernel IP; user mode gives
-//           non-kernel names): spinning in the lock slow paths is counted
-//           from these by symbol (sel.py), which also covers the rwsem and
-//           mutex optimistic spinning that runs before contention_begin.
-//   @blocked time off the CPU between a task's first contention_begin and
-//           its contention_end (nanoseconds): sleeping in a mutex, rwsem or
-//           rwlock wait. A task switched out while it waits is off from
-//           the switch until it runs again.
+// lockwait.bt: time asleep in kernel lock waits of everything that runs
+// while it is attached, for the selection rule (README section 6): off
+// the CPU between a task's first contention_begin and its contention_end.
+// A task leaves the CPU at sched_switch (current is the previous task) and
+// is back at finish_task_switch (current is the next task). No tracepoint
+// arguments: the guest kernels have no BTF, which bpftrace 0.25 needs for
+// them. Spinning is counted from a perf profile taken at the same time
+// (screen.sh): perf's cycles samples are NMIs and also see spinning with
+// interrupts off, which a bpftrace profile probe attributes to the
+// instruction that turns them back on.
 // Stopped with SIGINT; the maps are printed then.
 config = { max_map_keys = 65536 }
-
-profile:hz:499 { @ip[ksym(reg("ip"))] = count(); @all = count(); }
 tracepoint:lock:contention_begin { if (@t[tid] == 0) { @t[tid] = nsecs; } }
 tracepoint:lock:contention_end { delete(@t, tid); @ends = count(); }
-tracepoint:sched:sched_switch {
-	if (@t[args.prev_pid] != 0) { @off[args.prev_pid] = nsecs; }
-	$o = @off[args.next_pid];
-	if ($o != 0) { @blocked = sum(nsecs - $o); @nblocked = count(); delete(@off, args.next_pid); }
+tracepoint:sched:sched_switch { if (@t[tid] != 0) { @off[tid] = nsecs; } }
+kprobe:finish_task_switch* {
+	$o = @off[tid];
+	if ($o != 0) { @blocked = sum(nsecs - $o); @nblocked = count(); delete(@off, tid); }
 }
 END { clear(@t); clear(@off); }
