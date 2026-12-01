@@ -1,0 +1,117 @@
+/root/host_fs/kdlock/bench/results/kdclaude/metis-20261201-64cpu/rwsemwait.bt:16:2-17: WARNING: Return value discarded.
+    delete(@s, tid); delete(@sem, tid);
+    ~~~~~~~~~~~~~~~
+/root/host_fs/kdlock/bench/results/kdclaude/metis-20261201-64cpu/rwsemwait.bt:11-17: WARNING: expanded from
+kretprobe:rwsem_down_read_slowpath, kretprobe:rwsem_down_write_slowpath /@s[tid] != 0/ {
+	$d = nsecs - @s[tid];
+	@wait[probe, @sem[tid]] = sum($d);
+	@waits[probe, @sem[tid]] = count();
+	@hist_us[probe] = hist($d / 1000);
+	delete(@s, tid); delete(@sem, tid);
+}
+/root/host_fs/kdlock/bench/results/kdclaude/metis-20261201-64cpu/rwsemwait.bt:16:19-36: WARNING: Return value discarded.
+    delete(@s, tid); delete(@sem, tid);
+                     ~~~~~~~~~~~~~~~~~
+/root/host_fs/kdlock/bench/results/kdclaude/metis-20261201-64cpu/rwsemwait.bt:11-17: WARNING: expanded from
+kretprobe:rwsem_down_read_slowpath, kretprobe:rwsem_down_write_slowpath /@s[tid] != 0/ {
+	$d = nsecs - @s[tid];
+	@wait[probe, @sem[tid]] = sum($d);
+	@waits[probe, @sem[tid]] = count();
+	@hist_us[probe] = hist($d / 1000);
+	delete(@s, tid); delete(@sem, tid);
+}
+/root/host_fs/kdlock/bench/results/kdclaude/metis-20261201-64cpu/rwsemwait.bt:16:2-17: WARNING: Return value discarded.
+    delete(@s, tid); delete(@sem, tid);
+    ~~~~~~~~~~~~~~~
+/root/host_fs/kdlock/bench/results/kdclaude/metis-20261201-64cpu/rwsemwait.bt:11-17: WARNING: expanded from
+kretprobe:rwsem_down_read_slowpath, kretprobe:rwsem_down_write_slowpath /@s[tid] != 0/ {
+	$d = nsecs - @s[tid];
+	@wait[probe, @sem[tid]] = sum($d);
+	@waits[probe, @sem[tid]] = count();
+	@hist_us[probe] = hist($d / 1000);
+	delete(@s, tid); delete(@sem, tid);
+}
+/root/host_fs/kdlock/bench/results/kdclaude/metis-20261201-64cpu/rwsemwait.bt:16:19-36: WARNING: Return value discarded.
+    delete(@s, tid); delete(@sem, tid);
+                     ~~~~~~~~~~~~~~~~~
+/root/host_fs/kdlock/bench/results/kdclaude/metis-20261201-64cpu/rwsemwait.bt:11-17: WARNING: expanded from
+kretprobe:rwsem_down_read_slowpath, kretprobe:rwsem_down_write_slowpath /@s[tid] != 0/ {
+	$d = nsecs - @s[tid];
+	@wait[probe, @sem[tid]] = sum($d);
+	@waits[probe, @sem[tid]] = count();
+	@hist_us[probe] = hist($d / 1000);
+	delete(@s, tid); delete(@sem, tid);
+}
+Attached 7 probes
+
+
+@hist_us[kretprobe:rwsem_down_write_slowpath]:
+[0]                   14 |                                                    |
+[1]                 2144 |@@@@@@@@@@@@@@                                      |
+[2, 4)              1704 |@@@@@@@@@@@                                         |
+[4, 8)              1102 |@@@@@@@                                             |
+[8, 16)             1479 |@@@@@@@@@@                                          |
+[16, 32)            1810 |@@@@@@@@@@@@                                        |
+[32, 64)            2131 |@@@@@@@@@@@@@@                                      |
+[64, 128)           2719 |@@@@@@@@@@@@@@@@@@                                  |
+[128, 256)          7462 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[256, 512)          6858 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@     |
+[512, 1K)            957 |@@@@@@                                              |
+[1K, 2K)             199 |@                                                   |
+[2K, 4K)             119 |                                                    |
+[4K, 8K)              75 |                                                    |
+[8K, 16K)              2 |                                                    |
+
+@hist_us[kretprobe:rwsem_down_read_slowpath]:
+[0]                  502 |                                                    |
+[1]                 1726 |                                                    |
+[2, 4)              1258 |                                                    |
+[4, 8)              1572 |                                                    |
+[8, 16)            10175 |@@@@                                                |
+[16, 32)           27839 |@@@@@@@@@@@                                         |
+[32, 64)           33011 |@@@@@@@@@@@@@                                       |
+[64, 128)         123121 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@ |
+[128, 256)        123794 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[256, 512)         15734 |@@@@@@                                              |
+[512, 1K)           2187 |                                                    |
+[1K, 2K)             461 |                                                    |
+[2K, 4K)             311 |                                                    |
+[4K, 8K)              64 |                                                    |
+
+@stack[kprobe:rwsem_down_read_slowpath, 
+        rwsem_down_read_slowpath+1
+        do_exit+526
+        __x64_sys_exit+27
+        x64_sys_call+9092
+        do_syscall_64+260
+        entry_SYSCALL_64_after_hwframe+118
+]: 2
+@stack[kprobe:rwsem_down_write_slowpath, 
+        rwsem_down_write_slowpath+1
+        __vm_munmap+136
+        __x64_sys_munmap+27
+        x64_sys_call+8867
+        do_syscall_64+260
+        entry_SYSCALL_64_after_hwframe+118
+]: 2
+@stack[kprobe:rwsem_down_write_slowpath, 
+        rwsem_down_write_slowpath+1
+        vm_mmap_pgoff+231
+        ksys_mmap_pgoff+68
+        __x64_sys_mmap+54
+        x64_sys_call+8132
+        do_syscall_64+260
+        entry_SYSCALL_64_after_hwframe+118
+]: 28773
+@stack[kprobe:rwsem_down_read_slowpath, 
+        rwsem_down_read_slowpath+1
+        lock_mm_and_find_vma+168
+        do_user_addr_fault+324
+        exc_page_fault+131
+        asm_exc_page_fault+39
+]: 341753
+@wait[kretprobe:rwsem_down_write_slowpath, 18379471559067072656]: 5928299811
+@wait[kretprobe:rwsem_down_read_slowpath, 18379471559067072656]: 44058764147
+@waits[kretprobe:rwsem_down_write_slowpath, 18379471559067072656]: 28775
+@waits[kretprobe:rwsem_down_read_slowpath, 18379471559067072656]: 341755
+elapsed 6.297 workers 64

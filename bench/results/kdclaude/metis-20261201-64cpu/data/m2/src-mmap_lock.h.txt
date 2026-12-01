@@ -1,0 +1,117 @@
+292:	 * __vma_start_exclude_readers() may be sleeping waiting for readers to
+293-	 * drop their reference count, so wake it up if we were the last reader
+294-	 * blocking it from being acquired.
+295-	 *
+296-	 * We may be raced by other readers temporarily incrementing the
+297-	 * reference count, though the race window is very small, this might
+298-	 * cause spurious wakeups.
+299-	 */
+300-	if (newcnt && __vma_are_readers_excluded(newcnt))
+301-		rcuwait_wake_up(&mm->vma_writer_wait);
+302-}
+303-
+304-/*
+305- * Use only while holding mmap read lock which guarantees that locking will not
+306- * fail (nobody can concurrently write-lock the vma). vma_start_read() should
+307- * not be used in such cases because it might fail due to mm_lock_seq overflow.
+308- * This functionality is used to obtain vma read lock and drop the mmap read lock.
+309- */
+310-static inline bool vma_start_read_locked_nested(struct vm_area_struct *vma, int subclass)
+311-{
+312-	int oldcnt;
+313-
+314-	mmap_assert_locked(vma->vm_mm);
+315-	if (unlikely(!__refcount_inc_not_zero_limited_acquire(&vma->vm_refcnt, &oldcnt,
+316-							      VM_REFCNT_LIMIT)))
+317-		return false;
+318-
+319-	__vma_lockdep_acquire_read(vma);
+320-	return true;
+321-}
+322-
+323-/*
+324- * Use only while holding mmap read lock which guarantees that locking will not
+325- * fail (nobody can concurrently write-lock the vma). vma_start_read() should
+326- * not be used in such cases because it might fail due to mm_lock_seq overflow.
+327- * This functionality is used to obtain vma read lock and drop the mmap read lock.
+328- */
+329-static inline bool vma_start_read_locked(struct vm_area_struct *vma)
+330-{
+331-	return vma_start_read_locked_nested(vma, 0);
+332-}
+--
+363:int __vma_start_write(struct vm_area_struct *vma, int state);
+364-
+365-/*
+366- * Begin writing to a VMA.
+367- * Exclude concurrent readers under the per-VMA lock until the currently
+368- * write-locked mmap_lock is dropped or downgraded.
+369- */
+370-static inline void vma_start_write(struct vm_area_struct *vma)
+371-{
+372-	if (__is_vma_write_locked(vma))
+373-		return;
+374-
+375:	__vma_start_write(vma, TASK_UNINTERRUPTIBLE);
+376-}
+377-
+378-/**
+379- * vma_start_write_killable - Begin writing to a VMA.
+380- * @vma: The VMA we are going to modify.
+381- *
+382- * Exclude concurrent readers under the per-VMA lock until the currently
+383- * write-locked mmap_lock is dropped or downgraded.
+384- *
+385- * Context: May sleep while waiting for readers to drop the vma read lock.
+386- * Caller must already hold the mmap_lock for write.
+387- *
+388- * Return: 0 for a successful acquisition.  -EINTR if a fatal signal was
+389- * received.
+390- */
+391-static inline __must_check
+392-int vma_start_write_killable(struct vm_area_struct *vma)
+393-{
+394-	if (__is_vma_write_locked(vma))
+395-		return 0;
+396-
+397:	return __vma_start_write(vma, TASK_KILLABLE);
+398-}
+399-
+400-/**
+401- * vma_assert_write_locked() - assert that @vma holds a VMA write lock.
+402- * @vma: The VMA to assert.
+403- */
+404-static inline void vma_assert_write_locked(struct vm_area_struct *vma)
+405-{
+406-	VM_WARN_ON_ONCE_VMA(!__is_vma_write_locked(vma), vma);
+407-}
+408-
+409-/**
+410- * vma_assert_locked() - assert that @vma holds either a VMA read or a VMA write
+411- * lock and is not detached.
+412- * @vma: The VMA to assert.
+413- */
+414-static inline void vma_assert_locked(struct vm_area_struct *vma)
+415-{
+416-	unsigned int refcnt;
+417-
+418-	if (IS_ENABLED(CONFIG_LOCKDEP)) {
+419-		if (!lock_is_held(__vma_lockdep_map(vma)))
+420-			vma_assert_write_locked(vma);
+421-		return;
+422-	}
+423-
+424-	/*
+425-	 * See the comment describing the vm_area_struct->vm_refcnt field for
+426-	 * details of possible refcnt values.
+427-	 */
+428-	refcnt = refcount_read(&vma->vm_refcnt);
+429-
+430-	/*
+431-	 * In this case we're either read-locked, write-locked with temporary
+432-	 * readers, or in the midst of excluding readers, all of which means
+433-	 * we're locked.
+434-	 */
+435-	if (refcnt > 1)
+436-		return;
+437-

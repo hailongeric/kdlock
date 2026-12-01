@@ -1,0 +1,76 @@
+ffffffff817bad30 <__vma_start_exclude_readers>:
+ffffffff817bad30:	call   ffffffff813e7a00 <__fentry__>
+ffffffff817bad35:	push   %rbp
+ffffffff817bad36:	mov    %rsp,%rbp
+ffffffff817bad39:	push   %r15
+ffffffff817bad3b:	push   %r14
+ffffffff817bad3d:	mov    %rdi,%r14
+ffffffff817bad40:	push   %r13
+ffffffff817bad42:	push   %r12
+ffffffff817bad44:	push   %rbx
+ffffffff817bad45:	movzbl 0xc(%rdi),%r13d
+ffffffff817bad4a:	mov    (%rdi),%r12
+ffffffff817bad4d:	cmp    $0x1,%r13b
+ffffffff817bad51:	ja     ffffffff81240ca6 <__vma_start_exclude_readers.cold>
+ffffffff817bad57:	mov    0x10(%r12),%rax
+ffffffff817bad5c:	mov    0x190(%rax),%rax
+ffffffff817bad63:	test   $0x1,%al
+ffffffff817bad65:	je     ffffffff817baea4 <__vma_start_exclude_readers+0x174>
+ffffffff817bad6b:	mov    0x80(%r12),%edx
+ffffffff817bad73:	lea    0x80(%r12),%rdi
+ffffffff817bad7b:	test   %edx,%edx
+ffffffff817bad7d:	je     ffffffff817bae8a <__vma_start_exclude_readers+0x15a>
+ffffffff817bad83:	lea    0x40000000(%rdx),%ecx
+ffffffff817bad89:	mov    %edx,%eax
+ffffffff817bad8b:	lock cmpxchg %ecx,(%rdi)
+ffffffff817bad8f:	sete   %r15b
+ffffffff817bad93:	jne    ffffffff817bae9d <__vma_start_exclude_readers+0x16d>
+ffffffff817bad99:	or     %ecx,%edx
+ffffffff817bad9b:	js     ffffffff817bae91 <__vma_start_exclude_readers+0x161>
+ffffffff817bada1:	shl    $0x1f,%r13d
+ffffffff817bada5:	mov    0x10(%r12),%rax
+ffffffff817badaa:	mov    %gs:0x23fc266(%rip),%rbx        # ffffffff83bb7018 <current_task>
+ffffffff817badb2:	sar    $0x1f,%r13d
+ffffffff817badb6:	add    $0x40000001,%r13d
+ffffffff817badbd:	mov    %rbx,0x1c8(%rax)
+ffffffff817badc4:	jmp    ffffffff817badd4 <__vma_start_exclude_readers+0xa4>
+ffffffff817badc6:	testb  $0x1,0xcf1(%rbx)
+ffffffff817badcd:	jne    ffffffff817bae09 <__vma_start_exclude_readers+0xd9>
+ffffffff817badcf:	call   ffffffff826a2f40 <schedule>
+ffffffff817badd4:	xchg   %ax,%ax
+ffffffff817badd6:	mov    0x8(%r14),%eax
+ffffffff817badda:	xchg   %eax,0x18(%rbx)
+ffffffff817baddd:	mov    0x80(%r12),%eax
+ffffffff817bade5:	cmp    %r13d,%eax
+ffffffff817bade8:	je     ffffffff817bae5b <__vma_start_exclude_readers+0x12b>
+ffffffff817badea:	mov    0x8(%r14),%eax
+ffffffff817badee:	test   $0x101,%eax
+ffffffff817badf3:	je     ffffffff817badcf <__vma_start_exclude_readers+0x9f>
+ffffffff817badf5:	mov    (%rbx),%rdx
+ffffffff817badf8:	and    $0x4,%edx
+ffffffff817badfb:	jne    ffffffff817bae05 <__vma_start_exclude_readers+0xd5>
+ffffffff817badfd:	mov    (%rbx),%rdx
+ffffffff817bae00:	and    $0x2,%edx
+ffffffff817bae03:	je     ffffffff817badcf <__vma_start_exclude_readers+0x9f>
+ffffffff817bae05:	test   $0x1,%al
+ffffffff817bae07:	je     ffffffff817badc6 <__vma_start_exclude_readers+0x96>
+ffffffff817bae09:	mov    0x10(%r12),%rdi
+ffffffff817bae0e:	add    $0x1c8,%rdi
+ffffffff817bae15:	call   ffffffff8150ee90 <finish_rcuwait>
+ffffffff817bae1a:	mov    (%r14),%rax
+ffffffff817bae1d:	lea    0x80(%rax),%rdi
+ffffffff817bae24:	mov    $0xc0000000,%eax
+ffffffff817bae29:	lock xadd %eax,(%rdi)
+ffffffff817bae2d:	cmp    $0x40000000,%eax
+ffffffff817bae32:	je     ffffffff817baeab <__vma_start_exclude_readers+0x17b>
+ffffffff817bae34:	test   %eax,%eax
+ffffffff817bae36:	jle    ffffffff817baead <__vma_start_exclude_readers+0x17d>
+ffffffff817bae38:	sub    $0x40000000,%eax
+ffffffff817bae3d:	js     ffffffff817baead <__vma_start_exclude_readers+0x17d>
+ffffffff817bae3f:	xor    %r15d,%r15d
+ffffffff817bae42:	mov    %r15b,0xd(%r14)
+ffffffff817bae46:	mov    $0xfffffffc,%eax
+ffffffff817bae4b:	jmp    ffffffff817bae73 <__vma_start_exclude_readers+0x143>
+ffffffff817bae4d:	rex.B
+ffffffff817bae4e:	.byte 0x8b
+ffffffff817bae4f:	.byte 0x7e

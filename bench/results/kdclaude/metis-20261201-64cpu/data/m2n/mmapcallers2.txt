@@ -1,0 +1,222 @@
+Attached 8 probes
+
+
+@mmap_lock[1, 
+        __mmap_lock_do_trace_start_locking+1
+        vm_munmap+16
+        elf_load+565
+        load_elf_binary+3122
+        bprm_execve+723
+        do_execveat_common.isra.0+395
+]: 1
+@mmap_lock[0, 
+        __mmap_lock_do_trace_start_locking+1
+        madvise_do_behavior+170
+        do_madvise+246
+        __x64_sys_madvise+43
+        x64_sys_call+7247
+        do_syscall_64+260
+]: 1
+@mmap_lock[1, 
+        __mmap_lock_do_trace_start_locking+1
+        elf_load+345
+        load_elf_binary+1698
+        bprm_execve+723
+        do_execveat_common.isra.0+395
+        __x64_sys_execve+62
+]: 1
+@mmap_lock[0, 
+        __mmap_lock_do_trace_start_locking+1
+        task_work_run+98
+        irqentry_exit+898
+        exc_page_fault+143
+        asm_exc_page_fault+39
+]: 1
+@mmap_lock[1, 
+        __mmap_lock_do_trace_start_locking+1
+        load_elf_binary+1005
+        bprm_execve+723
+        do_execveat_common.isra.0+395
+        __x64_sys_execve+62
+        x64_sys_call+3171
+]: 1
+@mmap_lock[1, 
+        __mmap_lock_do_trace_start_locking+1
+        __mmput+69
+        mmput+49
+        do_exit+669
+        do_group_exit+45
+        __x64_sys_exit_group+24
+]: 1
+@mmap_lock[1, 
+        __mmap_lock_do_trace_start_locking+1
+        arch_setup_additional_pages+44
+        load_elf_binary+3695
+        bprm_execve+723
+        do_execveat_common.isra.0+395
+        __x64_sys_execve+62
+]: 1
+@mmap_lock[1, 
+        __mmap_lock_do_trace_start_locking+1
+        elf_load+345
+        load_elf_binary+3122
+        bprm_execve+723
+        do_execveat_common.isra.0+395
+        __x64_sys_execve+62
+]: 1
+@mmap_lock[1, 
+        __mmap_lock_do_trace_start_locking+1
+        vm_mmap+45
+        elf_load+467
+        load_elf_binary+1698
+        bprm_execve+723
+        do_execveat_common.isra.0+395
+]: 1
+@mmap_lock[1, 
+        __mmap_lock_do_trace_start_locking+1
+        __x64_sys_brk+18
+        x64_sys_call+8192
+        do_syscall_64+260
+        entry_SYSCALL_64_after_hwframe+118
+]: 1
+@mmap_lock[0, 
+        __mmap_lock_do_trace_start_locking+1
+        do_group_exit+45
+        __x64_sys_exit_group+24
+        x64_sys_call+5280
+        do_syscall_64+260
+        entry_SYSCALL_64_after_hwframe+118
+]: 1
+@mmap_lock[0, 
+        __mmap_lock_do_trace_start_locking+1
+        __mmput+69
+        mmput+49
+        do_exit+669
+        do_group_exit+45
+        __x64_sys_exit_group+24
+]: 1
+@mmap_lock[1, 
+        __mmap_lock_do_trace_start_locking+1
+        vm_mmap+45
+        elf_load+467
+        load_elf_binary+3122
+        bprm_execve+723
+        do_execveat_common.isra.0+395
+]: 1
+@mmap_lock[0, 
+        __mmap_lock_do_trace_start_locking+1
+        do_exit+415
+        do_group_exit+45
+        __x64_sys_exit_group+24
+        x64_sys_call+5280
+        do_syscall_64+260
+]: 1
+@mmap_lock[1, 
+        __mmap_lock_do_trace_start_locking+1
+        vm_munmap+16
+        elf_load+565
+        load_elf_binary+1698
+        bprm_execve+723
+        do_execveat_common.isra.0+395
+]: 1
+@mmap_lock[1, 
+        __mmap_lock_do_trace_start_locking+1
+        bprm_execve+723
+        do_execveat_common.isra.0+395
+        __x64_sys_execve+62
+        x64_sys_call+3171
+        do_syscall_64+260
+]: 1
+@mmap_lock[1, 
+        __mmap_lock_do_trace_start_locking+1
+        vm_mmap+45
+        elf_load+179
+        load_elf_binary+3122
+        bprm_execve+723
+        do_execveat_common.isra.0+395
+]: 3
+@mmap_lock[1, 
+        __mmap_lock_do_trace_start_locking+1
+        vm_mmap+45
+        elf_load+179
+        load_elf_binary+1698
+        bprm_execve+723
+        do_execveat_common.isra.0+395
+]: 3
+@mmap_lock[0, 
+        __mmap_lock_do_trace_start_locking+1
+        do_wp_page+561
+        __handle_mm_fault+2793
+        handle_mm_fault+231
+        do_user_addr_fault+741
+        exc_page_fault+131
+]: 3
+@mmap_lock[0, 
+        __mmap_lock_do_trace_start_locking+1
+        do_fault+89
+        __handle_mm_fault+2554
+        handle_mm_fault+231
+        do_user_addr_fault+741
+        exc_page_fault+131
+]: 4
+@mmap_lock[0, 
+        __mmap_lock_do_trace_start_locking+1
+        task_work_run+98
+        irqentry_exit+898
+        sysvec_apic_timer_interrupt+84
+        asm_sysvec_apic_timer_interrupt+27
+]: 4
+@mmap_lock[1, 
+        __mmap_lock_do_trace_start_locking+1
+        __x64_sys_mprotect+31
+        x64_sys_call+5226
+        do_syscall_64+260
+        entry_SYSCALL_64_after_hwframe+118
+]: 6
+@mmap_lock[1, 
+        __mmap_lock_do_trace_start_locking+1
+        ksys_mmap_pgoff+387
+        __x64_sys_mmap+54
+        x64_sys_call+8132
+        do_syscall_64+260
+        entry_SYSCALL_64_after_hwframe+118
+]: 17
+@mmap_lock[0, 
+        __mmap_lock_do_trace_start_locking+1
+        do_anonymous_page+478
+        __handle_mm_fault+2997
+        handle_mm_fault+231
+        do_user_addr_fault+741
+        exc_page_fault+131
+]: 25
+@mmap_lock[1, 
+        __mmap_lock_do_trace_start_locking+1
+        __x64_sys_munmap+27
+        x64_sys_call+8867
+        do_syscall_64+260
+        entry_SYSCALL_64_after_hwframe+118
+]: 60
+@mmap_lock[0, 
+        __mmap_lock_do_trace_start_locking+1
+        __x64_sys_exit+27
+        x64_sys_call+9092
+        do_syscall_64+260
+        entry_SYSCALL_64_after_hwframe+118
+]: 63
+@mmap_lock[1, 
+        __mmap_lock_do_trace_start_locking+1
+        ksys_mmap_pgoff+68
+        __x64_sys_mmap+54
+        x64_sys_call+8132
+        do_syscall_64+260
+        entry_SYSCALL_64_after_hwframe+118
+]: 32500
+@rw[0]: 104
+@rw[1]: 32600
+@sys[kprobe:__x64_sys_brk]: 1
+@sys[kprobe:__x64_sys_mprotect]: 6
+@sys[kprobe:__x64_sys_munmap]: 60
+@sys[kprobe:__x64_sys_madvise]: 126
+@sys[kprobe:__x64_sys_mmap]: 32517
+@tp: 763249
+elapsed 6.228 workers 64

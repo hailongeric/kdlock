@@ -1,0 +1,536 @@
+text 0xffffffffc0019000-0xffffffffc001a000 gone; republishing 3 sites
+text 0xffffffffc0032000-0xffffffffc0033000 gone; republishing 3 sites
+text 0xffffffffc002e000-0xffffffffc002f000 gone; republishing 3 sites
+text 0xffffffffc0037000-0xffffffffc0038000 gone; republishing 3 sites
+text 0xffffffffc003a000-0xffffffffc003b000 gone; republishing 3 sites
+text 0xffffffffc002e000-0xffffffffc002f000 gone; republishing 3 sites
+text 0xffffffffc0030000-0xffffffffc0032000 gone; republishing 3 sites
+text 0xffffffffc002d000-0xffffffffc002e000 gone; republishing 3 sites
+text 0xffffffffc002e000-0xffffffffc002f000 gone; republishing 3 sites
+text 0xffffffffc0037000-0xffffffffc0038000 gone; republishing 3 sites
+text 0xffffffffc002e000-0xffffffffc002f000 gone; republishing 3 sites
+text 0xffffffffc0037000-0xffffffffc0038000 gone; republishing 3 sites
+text 0xffffffffc002e000-0xffffffffc002f000 gone; republishing 3 sites
+text 0xffffffffc006b000-0xffffffffc006c000 gone; republishing 3 sites
+text 0xffffffffc0070000-0xffffffffc0071000 gone; republishing 3 sites
+text 0xffffffffc0095000-0xffffffffc0096000 gone; republishing 3 sites
+text 0xffffffffc0070000-0xffffffffc0071000 gone; republishing 3 sites
+text 0xffffffffc0070000-0xffffffffc0071000 gone; republishing 3 sites
+text 0xffffffffc0070000-0xffffffffc0071000 gone; republishing 3 sites
+text 0xffffffffc01f8000-0xffffffffc01f9000 gone; republishing 3 sites
+text 0xffffffffc01ff000-0xffffffffc0200000 gone; republishing 3 sites
+text 0xffffffffc01f8000-0xffffffffc01f9000 gone; republishing 3 sites
+text 0xffffffffc080a000-0xffffffffc080b000 gone; republishing 3 sites
+text 0xffffffffc01ff000-0xffffffffc0200000 gone; republishing 3 sites
+text 0xffffffffc01ff000-0xffffffffc0200000 gone; republishing 3 sites
+text 0xffffffffc01ff000-0xffffffffc0200000 gone; republishing 3 sites
+text 0xffffffffc0820000-0xffffffffc0821000 gone; republishing 3 sites
+text 0xffffffffc0821000-0xffffffffc0822000 gone; republishing 3 sites
+text 0xffffffffc0822000-0xffffffffc0823000 gone; republishing 3 sites
+text 0xffffffffc081f000-0xffffffffc0820000 gone; republishing 3 sites
+text 0xffffffffc0845000-0xffffffffc0846000 gone; republishing 3 sites
+text 0xffffffffc0820000-0xffffffffc0821000 gone; republishing 3 sites
+text 0xffffffffc084b000-0xffffffffc084c000 gone; republishing 3 sites
+text 0xffffffffc084c000-0xffffffffc084d000 gone; republishing 3 sites
+text 0xffffffffc081f000-0xffffffffc0820000 gone; republishing 3 sites
+text 0xffffffffc0823000-0xffffffffc0824000 gone; republishing 3 sites
+text 0xffffffffc0820000-0xffffffffc0821000 gone; republishing 3 sites
+text 0xffffffffc0852000-0xffffffffc0853000 gone; republishing 3 sites
+text 0xffffffffc0823000-0xffffffffc0824000 gone; republishing 3 sites
+text 0xffffffffc081f000-0xffffffffc0820000 gone; republishing 3 sites
+text 0xffffffffc0956000-0xffffffffc0958000 gone; republishing 3 sites
+text 0xffffffffc081f000-0xffffffffc0820000 gone; republishing 3 sites
+text 0xffffffffc0956000-0xffffffffc0958000 gone; republishing 3 sites
+text 0xffffffffc0956000-0xffffffffc0958000 gone; republishing 3 sites
+text 0xffffffffc0964000-0xffffffffc0965000 gone; republishing 3 sites
+text 0xffffffffc0969000-0xffffffffc096a000 gone; republishing 3 sites
+text 0xffffffffc096c000-0xffffffffc096d000 gone; republishing 3 sites
+text 0xffffffffc096c000-0xffffffffc096d000 gone; republishing 3 sites
+text 0xffffffffc096e000-0xffffffffc096f000 gone; republishing 3 sites
+text 0xffffffffc096e000-0xffffffffc096f000 gone; republishing 3 sites
+text 0xffffffffc0972000-0xffffffffc0973000 gone; republishing 3 sites
+text 0xffffffffc096e000-0xffffffffc096f000 gone; republishing 3 sites
+site 0xffffffff817936b7: 56188 instructions, 345521 bytes at 0xffffffffc0d2a000, 0 pinned guards (0 saving flags), 2 native TLB flushes, 5 exception-table entries, 0 user access guards
+site 0xffffffff817936b7: per-CPU frontier at perf_iterate_sb.constprop.0+0x63: per-CPU variable pmu_sb_events not allowed
+site 0xffffffff817936b7: per-CPU frontier at perf_event_exit_task_context+0x194: per-CPU variable perf_cpu_context not allowed
+site 0xffffffff817936b7: per-CPU frontier at perf_iterate_ctx+0x8e: per-CPU variable perf_cpu_context not allowed
+site 0xffffffff817936b7: per-CPU frontier at psi_memstall_enter+0x48: per-CPU variable runqueues not allowed
+site 0xffffffff817936b7: per-CPU frontier at psi_memstall_leave+0x30: per-CPU variable runqueues not allowed
+site 0xffffffff817936b7: per-CPU frontier at drain_all_stock.part.0+0x38: per-CPU variable runqueues not allowed
+site 0xffffffff817936b7: per-CPU frontier at drain_all_stock.part.0+0x241: per-CPU variable runqueues not allowed
+site 0xffffffff817936b7: per-CPU frontier at tick_nohz_tick_stopped+0x6: per-CPU variable tick_cpu_sched not allowed
+site 0xffffffff817936b7: per-CPU frontier at __mod_timer+0x1d4: per-CPU variable timer_bases not allowed
+site 0xffffffff817936b7: per-CPU frontier at hrtimer_start_range_ns+0x68: per-CPU variable hrtimer_bases not allowed
+site 0xffffffff817936b7: per-CPU frontier at sched_change_begin+0x23: per-CPU variable sched_change_ctx not allowed
+site 0xffffffff817936b7: per-CPU frontier at perf_iterate_ctx+0x58: unlock_call at 0xffffffff81793724
+site 0xffffffff817936b7: per-CPU frontier at vfree_atomic+0x14: frontier at 0xffffffff8142674f
+site 0xffffffff817936b7: per-CPU frontier at drain_all_stock.part.0+0x68: frontier at 0xffffffff81885351
+site 0xffffffff81803bd4: 44580 instructions, 287452 bytes at 0xffffffffc0d80000, 246 pinned guards (84 saving flags), 0 native TLB flushes, 5 exception-table entries, 0 user access guards
+site 0xffffffff81803bd4: per-CPU frontier at touch_softlockup_watchdog+0x0: per-CPU variable watchdog_report_ts not allowed
+site 0xffffffff81803bd4: per-CPU frontier at psi_memstall_enter+0x48: per-CPU variable runqueues not allowed
+site 0xffffffff81803bd4: per-CPU frontier at psi_memstall_leave+0x30: per-CPU variable runqueues not allowed
+site 0xffffffff81803bd4: per-CPU frontier at drain_all_stock.part.0+0x38: per-CPU variable runqueues not allowed
+site 0xffffffff81803bd4: per-CPU frontier at drain_all_stock.part.0+0x241: per-CPU variable runqueues not allowed
+site 0xffffffff81803bd4: per-CPU frontier at __mod_timer+0x1d4: per-CPU variable timer_bases not allowed
+site 0xffffffff81803bd4: per-CPU frontier at tick_nohz_tick_stopped+0x6: per-CPU variable tick_cpu_sched not allowed
+site 0xffffffff81803bd4: per-CPU frontier at sched_change_begin+0x23: per-CPU variable sched_change_ctx not allowed
+site 0xffffffff81803bd4: per-CPU frontier at hrtimer_start_range_ns+0x68: per-CPU variable hrtimer_bases not allowed
+site 0xffffffff81803bd4: per-CPU frontier at drain_all_stock.part.0+0x68: frontier at 0xffffffff81885351
+site 0xffffffff81801003: 4816 instructions, 28749 bytes at 0xffffffffc0c49000, 4 pinned guards (0 saving flags), 0 native TLB flushes, 5 exception-table entries, 0 user access guards
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7 switched off by the kernel (99 handed back; 1 in a row)
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7: handback at __vma_start_exclude_readers+0x9f, exit 0x6
+site 0xffffffff817936b7 switched off by the kernel (190 handed back; 2 in a row)
+site 0xffffffff817fb4c9: 1412 instructions, 8451 bytes at 0xffffffffc0c52000, 4 pinned guards (0 saving flags), 0 native TLB flushes, 0 exception-table entries, 0 user access guards
+site 0xffffffff81801003: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff817936b7 switched off by the kernel (155 handed back; 3 in a row)
+site 0xffffffff817936b7 (vm_mmap_pgoff+0xe7): denied: handed back too much: a complete image switched off 3 times in a row; denied for 60 s
+site 0xffffffff817fb4c9: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff817fb4c9: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff817fb4c9: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff817fb4c9: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff817fb4c9: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff817fb4c9: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff817fb4c9: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff817fb4c9: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff817fb4c9: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff817fb4c9: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff817fb4c9: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff817fb4c9: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff817fb4c9: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff817fb4c9: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff817fb4c9: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff817fb4c9: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff817fb4c9: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff817fb4c9: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff817fb4c9: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff817fb4c9: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff817fb4c9: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff817fb4c9: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff817fb4c9: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff817fb4c9: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff817fb4c9: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff817fb4c9: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff817fb4c9: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff817fb4c9: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff81801003: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff817fb4c9: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff81801003: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff81801003: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff81801003: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff81801003: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff81801003: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff81801003: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff81801003: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff81801003: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff81801003: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff81801003: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff81801003: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff81801003: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff81801003: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff81801003: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff81801003: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff81801003: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff81801003: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff81801003: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff81801003: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff81801003: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff81801003: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff81801003: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff81801003: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff81801003: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff81801003: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff81801003: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff81801003: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff81801003: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff81801003: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff81801003: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff81801003: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff81801003: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff81801003: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff81801003: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff81801003: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff81801003: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff81801003: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff81801003: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff81801003: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff81801003: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff81801003: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff81801003: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff81801003: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff81801003: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff81801003: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff81801003: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff81801003: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff81801003: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff81801003: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff81801003: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff81801003: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff81801003: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff81801003: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff81801003: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff81801003: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff81801003: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff81801003: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff81801003: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff81801003: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff81801003: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff81801003: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff81801003: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff81801003: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff81801003: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff81801003: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff81801003: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff81801003: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff81801003: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff81801003: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff81801003: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff81801003: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff81801003: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff81801003: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff81801003: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff81801003: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff81801003: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff81801003: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff81801003: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff81801003: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff81801003: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff81801003: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff81801003: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff81801003: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff81801003: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff81801003: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff81801003: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff81801003: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff81801003: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff81801003: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff81801003: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff81801003: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff81801003: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff81801003: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff81801003: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff81801003: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff81801003: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff81801003: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff81801003: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff81801003: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff81801003: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff81801003: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff81801003: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff81801003: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff81801003: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff81801003: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff817fb4c9: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff817fb4c9: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff817fb4c9: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff817fb4c9: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff817fb4c9: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff81801003: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff81801003: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff81801003: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff81801003: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff817fb4c9: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff817fb4c9: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff817fb4c9: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff817fb4c9: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff817fb4c9: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff817fb4c9: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff817fb4c9: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff817fb4c9: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff81801003: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff81801003: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff81801003: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff81801003: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff81801003: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff81801003: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff81801003: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff81801003: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff81801003: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff817fb4c9: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff817fb4c9: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff817fb4c9: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff817fb4c9: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff817fb4c9: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff81801003: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff817fb4c9: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff817fb4c9: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff817fb4c9: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff817fb4c9: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff81801003: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff817fb4c9: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff81801003: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff817fb4c9: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff817fb4c9: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff817fb4c9: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff817fb4c9: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff817fb4c9: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff817fb4c9: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff817fb4c9: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff817fb4c9: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff817fb4c9: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff817fb4c9: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff817fb4c9: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff817fb4c9: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff817fb4c9: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff817fb4c9: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff817fb4c9: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff817fb4c9: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff817fb4c9: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff817fb4c9: handback at __mod_zone_page_state+0x12, exit 0x106
+site 0xffffffff817fb4c9: handback at __mod_zone_page_state+0x12, exit 0x106
+denied 1 sites:
+  0xffffffff817936b7 vm_mmap_pgoff+0xe7: handed back too much: a complete image switched off 3 times in a row; denied for 60 s

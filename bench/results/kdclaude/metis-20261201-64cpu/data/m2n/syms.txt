@@ -1,0 +1,11 @@
+ffffffff81215fe0 t finish_task_switch.isra.0.cold
+ffffffff813966b0 T __x64_sys_mmap
+ffffffff81482dc0 t finish_task_switch.isra.0
+ffffffff817bbe10 T __mmap_lock_do_trace_start_locking
+ffffffff817d3b70 T __x64_sys_munmap
+ffffffff817d4b80 T __x64_sys_brk
+ffffffff817dab50 T __x64_sys_mprotect
+ffffffff817dd7c0 T __x64_sys_mremap
+ffffffff81827950 T __x64_sys_madvise
+ffffffff826a5070 t rwsem_down_read_slowpath
+ffffffff826a5820 t rwsem_down_write_slowpath

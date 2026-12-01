@@ -34,7 +34,13 @@ def runs(path):
                 t = float(f[3]) if f[1] != "native" else float(f[4])
             except ValueError:
                 t = None
-            step, n = (f[1], int(f[2])) if f[1] != "native" else (f[2], int(f[3]))
+            try:
+                step, n = (f[1], int(f[2])) if f[1] != "native" else (f[2], int(f[3]))
+            except (ValueError, IndexError):
+                continue
+            m = re.search(r"daemon_ticks (\d+)", head)
+            if m:
+                c["daemon_ticks"] = int(m.group(1))
             out.append((step, n, t, c))
     return out
 

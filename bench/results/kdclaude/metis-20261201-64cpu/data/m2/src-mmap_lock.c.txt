@@ -1,0 +1,124 @@
+105:static int __vma_start_exclude_readers(struct vma_exclude_readers_state *ves)
+106-{
+107-	struct vm_area_struct *vma = ves->vma;
+108-	unsigned int tgt_refcnt = get_target_refcnt(ves);
+109-	int err = 0;
+110-
+111-	mmap_assert_write_locked(vma->vm_mm);
+112-
+113-	/*
+114-	 * If vma is detached then only vma_mark_attached() can raise the
+115-	 * vm_refcnt. mmap_write_lock prevents racing with vma_mark_attached().
+116-	 *
+117-	 * See the comment describing the vm_area_struct->vm_refcnt field for
+118-	 * details of possible refcnt values.
+119-	 */
+120-	if (!refcount_add_not_zero(VM_REFCNT_EXCLUDE_READERS_FLAG, &vma->vm_refcnt)) {
+121-		ves->detached = true;
+122-		return 0;
+123-	}
+124-
+125-	__vma_lockdep_acquire_exclusive(vma);
+126-	err = rcuwait_wait_event(&vma->vm_mm->vma_writer_wait,
+127-		   refcount_read(&vma->vm_refcnt) == tgt_refcnt,
+128-		   ves->state);
+129-	if (err) {
+130-		__vma_end_exclude_readers(ves);
+131-		return err;
+132-	}
+133-
+134-	__vma_lockdep_stat_mark_acquired(vma);
+135-	ves->exclusive = true;
+136-	return 0;
+137-}
+138-
+139:int __vma_start_write(struct vm_area_struct *vma, int state)
+140-{
+141-	const unsigned int mm_lock_seq = __vma_raw_mm_seqnum(vma);
+142-	struct vma_exclude_readers_state ves = {
+143-		.vma = vma,
+144-		.state = state,
+145-	};
+146-	int err;
+147-
+148:	err = __vma_start_exclude_readers(&ves);
+149-	if (err) {
+150-		WARN_ON_ONCE(ves.detached);
+151-		return err;
+152-	}
+153-
+154-	/*
+155-	 * We should use WRITE_ONCE() here because we can have concurrent reads
+156-	 * from the early lockless pessimistic check in vma_start_read().
+157-	 * We don't really care about the correctness of that early check, but
+158-	 * we should use WRITE_ONCE() for cleanliness and to keep KCSAN happy.
+159-	 */
+160-	WRITE_ONCE(vma->vm_lock_seq, mm_lock_seq);
+161-
+162-	if (ves.exclusive) {
+163-		__vma_end_exclude_readers(&ves);
+164-		/* VMA should remain attached. */
+165-		WARN_ON_ONCE(ves.detached);
+166-	}
+167-
+168-	return 0;
+169-}
+170:EXPORT_SYMBOL_GPL(__vma_start_write);
+171-
+172-void __vma_exclude_readers_for_detach(struct vm_area_struct *vma)
+173-{
+174-	struct vma_exclude_readers_state ves = {
+175-		.vma = vma,
+176-		.state = TASK_UNINTERRUPTIBLE,
+177-		.detaching = true,
+178-	};
+179-	int err;
+180-
+181-	/*
+182-	 * Wait until the VMA is detached with no readers. Since we hold the VMA
+183-	 * write lock, the only read locks that might be present are those from
+184-	 * threads trying to acquire the read lock and incrementing the
+185-	 * reference count before realising the write lock is held and
+186-	 * decrementing it.
+187-	 */
+188:	err = __vma_start_exclude_readers(&ves);
+189-	if (!err && ves.exclusive) {
+190-		/*
+191-		 * Once this is complete, no readers can increment the
+192-		 * reference count, and the VMA is marked detached.
+193-		 */
+194-		__vma_end_exclude_readers(&ves);
+195-	}
+196-	/* If an error arose but we were detached anyway, we don't care. */
+197-	WARN_ON_ONCE(!ves.detached);
+198-}
+199-
+200-/*
+201- * Try to read-lock a vma. The function is allowed to occasionally yield false
+202- * locked result to avoid performance overhead, in which case we fall back to
+203- * using mmap_lock. The function should never yield false unlocked result.
+204- * False locked result is possible if mm_lock_seq overflows or if vma gets
+205- * reused and attached to a different mm before we lock it.
+206- * Returns the vma on success, NULL on failure to lock and EAGAIN if vma got
+207- * detached.
+208- *
+209- * IMPORTANT: RCU lock must be held upon entering the function, but upon error
+210- *            IT IS RELEASED. The caller must handle this correctly.
+211- */
+212-static inline struct vm_area_struct *vma_start_read(struct mm_struct *mm,
+213-						    struct vm_area_struct *vma)
+214-{
+215-	struct mm_struct *other_mm;
+216-	int oldcnt;
+217-
+218-	RCU_LOCKDEP_WARN(!rcu_read_lock_held(), "no rcu lock held");
+219-	/*
+220-	 * Check before locking. A race might cause false locked result.
+221-	 * We can use READ_ONCE() for the mm_lock_seq here, and don't need
+222-	 * ACQUIRE semantics, because this is just a lockless check whose result
+223-	 * we don't rely on for anything - the mm_lock_seq read against which we
+224-	 * need ordering is below.
+225-	 */
+226-	if (READ_ONCE(vma->vm_lock_seq) == READ_ONCE(mm->mm_lock_seq.sequence)) {
+227-		vma = NULL;
+228-		goto err;
