@@ -7,7 +7,9 @@
 # found that those sites need about a minute of contended load). On kdall44,
 # fresh boot: kd off; learning (new daemon state); kd on (allow lists api
 # torture mm lkp paper grid net fs ctr). 1, 8, 16, 32 and 64 workers, 6 s
-# per point, no profile, one run per point, tag u3.
+# per point, no profile, one run per point, tag u3. Since 2026-12-01 14:45
+# with the changed daemon (deny accounting, build order; commit ac959c33)
+# and a seeded state (below).
 S=$(cd "$(dirname "$0")" && pwd)/screen.sh
 O=/root/lkpres
 G="api wis wisp sng vms hackbench futex ebizzy tlbflush unixbench wis2 wisp2 sng2 vms2 perfb"
@@ -16,7 +18,10 @@ export ALLOW="api torture mm lkp paper grid net fs ctr"
 export NS="1 8 16 32 64" PN=999 DUR=6
 bash $S off u3 $G > $O/u3-off.out 2>&1
 echo "U3_OFF_DONE $(date +%T)" >> $O/progress.txt
-rm -f /root/kds_lkp.json
+# The daemon's learning is cumulative: start from what this kernel's daemons
+# learned before (/root/kds_seed.json: u2's state and the converged mmap1
+# state of ../metis-20261201-64cpu section 9, merged), if it is there.
+if [ -f /root/kds_seed.json ]; then cp /root/kds_seed.json /root/kds_lkp.json; else rm -f /root/kds_lkp.json; fi
 for p in 1 2; do NS=64 DUR=30 bash $S on learn-u3-$p $G > $O/u3-learn$p.out 2>&1; done
 echo "U3_LEARN_DONE $(date +%T)" >> $O/progress.txt
 bash $S on u3 $G > $O/u3-on.out 2>&1
