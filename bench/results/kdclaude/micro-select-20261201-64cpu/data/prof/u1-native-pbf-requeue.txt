@@ -1,0 +1,37 @@
+               411      context-switches                                                      
+                66      cpu-migrations                                                        
+# Samples: 42  of event 'cpu/cycles/P'
+    11.96%  [k] update_sd_lb_stats.constprop.0
+     7.42%  [k] irqentry_enter
+     7.42%  [k] pvclock_clocksource_read_nowd
+     4.85%  [k] kernel_init_pages
+     4.66%  [k] _raw_spin_lock
+     3.77%  [k] link_path_walk
+     3.71%  [k] _find_next_and_bit
+     3.71%  [k] collect_percpu_times
+     3.71%  [k] folios_put_refs
+     3.71%  [k] llist_reverse_order
+     3.71%  [k] mem_cgroup_stat_aggregate
+     3.71%  [k] smp_call_function_many_cond
+     3.71%  [k] update_group_capacity
+     3.71%  [k] xas_load
+     3.30%  [.] 0x000000000000bddb
+     2.92%  [k] _raw_spin_lock_irqsave
+     2.87%  [k] perf_poll
+     2.36%  [k] sched_balance_rq
+     2.17%  [k] tsc_verify_tsc_adjust
+     1.67%  [k] __hrtimer_next_event_base
+     1.65%  [k] tick_nohz_stop_idle
+     1.51%  [k] psi_task_switch
+     1.46%  [k] enqueue_task_fair
+     1.44%  [k] sched_clock
+     1.20%  [k] idle_cpu
+     1.08%  [k] __free_one_page
+     0.98%  [k] perf_swevent_start
+     0.97%  [k] __sysvec_apic_timer_interrupt
+     0.93%  [k] tmigr_requires_handle_remote
+     0.89%  [k] timerqueue_add
+     0.88%  [k] __intel_pmu_enable_all.isra.0
+     0.73%  [k] __nr_to_section
+     0.62%  [k] refresh_cpu_vm_stats
+     0.59%  [.] evlist_cpu_iterator__next

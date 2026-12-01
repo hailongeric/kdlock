@@ -1,0 +1,43 @@
+              2119      context-switches                                                      
+                86      cpu-migrations                                                        
+# Samples: 2K of event 'cpu/cycles/P'
+     5.26%  [.] 0x000000000002c9b5
+     4.99%  [.] _PyEval_EvalFrameDefault
+     3.79%  [.] 0x000000000002c9a5
+     2.81%  [.] pkgCache::FindGrp(std::basic_string_view<char, std::char_traits<char> >)
+     2.75%  [.] pkgDepCache::MarkRequired(pkgDepCache::InRootSetFunc&)
+     2.12%  [.] pkgDepCache::Sweep()
+     1.60%  [.] pkgTagSection::Scan(char const*, unsigned long, bool)
+     1.50%  [.] PyType_GenericAlloc
+     1.43%  [k] kernel_init_pages
+     1.37%  [.] PyObject_GC_Del
+     1.33%  [.] 0x00000000001b6081
+     1.16%  [.] pkgCache::sHash(std::basic_string_view<char, std::char_traits<char> >) const
+     1.12%  [.] 0x00000000000b237c
+     1.12%  [.] debListParser::ParseDepends(char const*, char const*, std::basic_string_view<char, std::char_traits<char> >&, std::basic_string_view<char, std::char_traits<char> >&, unsigned int&, bool, bool, bool, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >)
+     1.12%  [k] asm_exc_page_fault
+     1.09%  [.] pkgDepCache::CheckDep(pkgCache::DepIterator const&, int, pkgCache::PkgIterator&)
+     1.04%  [.] cfree
+     0.91%  [.] pkgCache::PkgIterator::operator++()
+     0.87%  [.] g_pointer_bit_lock_and_get
+     0.86%  [.] XXH3_64bits_update
+     0.81%  [.] g_str_hash
+     0.75%  [.] 0x00000000001aaa62
+     0.73%  [.] malloc
+     0.72%  [.] 0x00000000000b2369
+     0.70%  [.] _PyObject_MakeTpCall
+     0.69%  [.] g_hash_table_lookup_extended
+     0.66%  [.] 0x00000000001aa25c
+     0.65%  [.] pkgPolicy::GetPriority(pkgCache::VerIterator const&, bool)
+     0.63%  [.] 0x00000000001a741e
+     0.60%  [.] Configuration::Lookup(Configuration::Item*, char const*, unsigned long const&, bool const&)
+     0.54%  [k] _copy_to_iter
+     0.52%  [.] _GetErrorObj()
+     0.52%  [.] g_mutex_lock
+     0.48%  [k] sync_regs
+     0.44%  [.] _PyObject_GenericGetAttrWithDict
+     0.43%  [.] pkgCache::PkgIterator::FullName[abi:cxx11](bool const&) const
+     0.43%  [k] __rmqueue_pcplist
+     0.39%  [.] 0x00000000000088df
+     0.38%  [.] _PyEval_FrameClearAndPop
+     0.38%  [.] PyObject_Vectorcall

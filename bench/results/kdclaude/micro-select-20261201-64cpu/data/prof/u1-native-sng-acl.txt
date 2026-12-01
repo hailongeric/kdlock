@@ -1,0 +1,34 @@
+               284      context-switches                                                      
+                68      cpu-migrations                                                        
+# Samples: 35  of event 'cpu/cycles/P'
+     9.98%  [k] pvclock_clocksource_read_nowd
+     6.30%  [k] asm_sysvec_apic_timer_interrupt
+     5.35%  [k] _raw_spin_lock_irqsave
+     4.37%  [k] memcpy
+     4.37%  [k] native_apic_msr_eoi
+     4.37%  [k] perf_pmu_nop_void
+     4.37%  [k] place_entity
+     4.37%  [k] rcu_sched_clock_irq
+     4.37%  [k] smp_call_function_many_cond
+     4.37%  [k] sysvec_reschedule_ipi
+     4.37%  [k] tsc_verify_tsc_adjust
+     4.37%  [k] unlink_anon_vmas
+     4.37%  [k] update_rq_clock
+     4.37%  [k] update_sd_lb_stats.constprop.0
+     3.97%  [k] __hrtimer_next_event_base
+     3.74%  [k] __folio_batch_add_and_move
+     3.47%  [k] kernel_init_pages
+     2.08%  [k] default_idle_call
+     1.94%  [k] raw_spin_rq_lock_nested
+     1.81%  [k] ktime_get
+     1.66%  [k] timerqueue_add
+     1.53%  [k] rb_next
+     1.44%  [k] wb_timer_fn
+     1.36%  [k] arch_scale_cpu_capacity
+     1.26%  [k] _raw_spin_lock
+     1.24%  [k] tick_check_oneshot_broadcast_this_cpu
+     1.17%  [k] _find_first_bit
+     1.10%  [k] update_process_times
+     0.92%  [k] __dequeue_entity
+     0.91%  [k] hrtimer_cancel
+     0.74%  [k] __schedule

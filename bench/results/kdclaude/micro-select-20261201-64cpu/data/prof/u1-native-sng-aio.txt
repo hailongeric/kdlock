@@ -1,0 +1,29 @@
+               244      context-switches                                                      
+                64      cpu-migrations                                                        
+# Samples: 27  of event 'cpu/cycles/P'
+    13.44%  [k] folios_put_refs
+     8.98%  [k] xas_load
+     6.87%  [k] _raw_spin_lock
+     4.80%  [k] __free_one_page
+     4.80%  [k] fput
+     4.80%  [k] free_pcppages_bulk
+     4.80%  [k] perf_adjust_freq_unthr_context
+     4.80%  [k] process_one_work
+     4.80%  [k] pvclock_clocksource_read_nowd
+     4.80%  [k] smp_call_function_many_cond
+     4.80%  [k] vmalloc_to_page
+     4.80%  [k] wb_timer_fn
+     4.78%  [k] copy_mc_enhanced_fast_string
+     4.78%  [k] filemap_get_entry
+     2.22%  [k] collect_percpu_times
+     2.22%  [k] mod_memcg_lruvec_state
+     1.76%  [k] worker_thread
+     1.65%  [k] futex_wake_mark
+     1.62%  [k] psi_group_change
+     1.37%  [k] __irq_exit_rcu
+     1.35%  [.] affinity__set
+     1.35%  [k] update_rq_clock
+     1.29%  [k] asm_sysvec_apic_timer_interrupt
+     1.18%  [k] __sched_balance_update_blocked_averages
+     1.02%  [k] check_tsc_unstable
+     0.94%  [k] pv_native_safe_halt
