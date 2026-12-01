@@ -165,3 +165,55 @@ What u2 showed about the method, used for the curves:
   both kernels (`CONFIG_ARCH_USE_CMPXCHG_LOCKREF`, kd provides
   `arch_spin_value_unlocked`). Not explained yet; the curves will show
   whether it holds without the native profile.
+
+## 5. kd curves: the kd-on pass hung (2026-12-01 18:31, kdall44)
+
+`u3b_kd.sh` with the changed daemon (`ac959c33`) and the seeded state
+(u2's knowledge plus the converged mmap1 state of
+`../metis-20261201-64cpu` section 9): kd off at 1-64 workers (535 points,
+14:46-17:00), two learning passes (17:00-18:25), kd on from 18:25. The
+pass stopped after `wis-mmap2` at 1 thread (18:30); at 23:06 the guest
+had load 29, `ps` blocked, and soft lockups on several CPUs. Evidence in
+`data/hang/` (kernel log `dmesg-full.txt`, every CPU's NMI backtrace
+`sysrq-l.txt`, the measured pass's daemon log `kdd-u3.log.gz`,
+`region-reports.txt`, `region-by-pass.txt`, `sites.txt`). Then forced
+reboot (sysrq b).
+
+What the CPUs did (`sysrq-l.txt`; 55 of 63 idle):
+
+* **CPU 0**: timer softirq, `run_timer_softirq` -> `_raw_spin_lock_irq`
+  (its own timer base) -> `kd_q_lock_plain`, spinning with interrupts off.
+* **CPU 1**: an exec, `setup_arg_pages` -> `vma_expand` -> `commit_merge`
+  -> maple tree store -> `kvfree_call_rcu` -> `_raw_spin_lock` (its own
+  per-CPU kfree_rcu lock, `krc_this_cpu_lock()`, interrupts off) ->
+  `kd_q_lock_plain`, spinning.
+* CPUs 8, 20, 22, 37, 46: waiting in `smp_call_function_many_cond()` for
+  TLB flush IPIs that CPUs 0 and 1 do not answer (CPU 8 is the daemon,
+  publishing an image: `set_memory_rox()` -> `flush_tlb_kernel_range()`);
+  CPU 58 in `multi_cpu_stop()`. No CPU runs the holder of either lock.
+
+What led there: sections handed back **with a per-CPU region open**
+(`hb_region`; the daemon's "handback with a region open" reports): 9 127,
+10 473 and 9 466 reports in the two learning passes and the measured pass,
+and the boot's `hb_region` counter went from 2 793 to 28 206 during
+`wis-mmap1` at 64 threads, the point before the hang. Nearly all at
+`__mod_timer+0x1d4` (the read of `timer_bases`, a denied per-CPU
+variable), preempt count +2, interrupts off: the section is inside
+`kvfree_call_rcu()` holding the executor's `krcp->lock` and a timer base
+lock when the monitor work's timer is armed. Sites (`sites.txt`):
+`__do_sys_brk`, `vma_prepare`, `__vm_munmap`, `vm_mmap_pgoff`,
+`filename_unlinkat`, `do_epoll_ctl` (sleepable class) and
+`do_send_sig_info` (at `x2apic_send_IPI`, preempt +1, interrupts on). The
+two locks the CPUs spin on are of exactly these kinds. TRANSLATOR.md
+(denied per-CPU variables) already noted that `mod_timer()` and
+`hrtimer_start_range_ns()` in sections hand back with a raw spinlock held,
+about 7 000 times per pass; with the mm sites now learned (fewer misses,
+more of their sections reach `kvfree_call_rcu()` in the copy) it is about
+10 000 per pass, and here one of them ended in a lock that no running task
+holds. The exact chain is not established: a resumed origin releases what
+the copy took (kd's unlock is a store, independent of the CPU), and an
+offered sleepable waiter spins pinned until its section is resumed
+(`KD_SLEEPABLE_SLOW`, `kd_finish_resume()`).
+
+The kd-on pass of the curves is therefore not usable; kd off (535 points)
+and native are.

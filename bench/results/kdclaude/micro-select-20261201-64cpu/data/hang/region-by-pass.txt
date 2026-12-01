@@ -1,0 +1,15 @@
+== kdd-learn-u3-1: 9127 region-open handbacks
+   2492 0xffffffff817d39f9: handback with a region open at __mod_timer+0x1d4, preempt count +0x2, interrupts off
+   1668 0xffffffff817f2193: handback with a region open at __mod_timer+0x1d4, preempt count +0x2, interrupts off
+   1330 0xffffffff818cbfd0: handback with a region open at __mod_timer+0x1d4, preempt count +0x3, interrupts off
+   1226 0xffffffff81936f4e: handback with a region open at __mod_timer+0x1d4, preempt count +0x2, interrupts off
+    812 0xffffffff81444dab: handback with a region open at x2apic_send_IPI+0x50, preempt count +0x1, interrupts on
+    724 0xffffffff817f74f8: handback with a region open at __mod_timer+0x1d4, preempt count +0x2, interrupts off
+== kdd-learn-u3-2: 10473 region-open handbacks
+   3246 0xffffffff817d39f9: handback with a region open at __mod_timer+0x1d4, preempt count +0x2, interrupts off
+   2037 0xffffffff817f2193: handback with a region open at __mod_timer+0x1d4, preempt count +0x2, interrupts off
+   1292 0xffffffff81936f4e: handback with a region open at __mod_timer+0x1d4, preempt count +0x2, interrupts off
+   1088 0xffffffff81444dab: handback with a region open at x2apic_send_IPI+0x50, preempt count +0x1, interrupts on
+   1005 0xffffffff817f74f8: handback with a region open at __mod_timer+0x1d4, preempt count +0x2, interrupts off
+    636 0xffffffff818cbfd0: handback with a region open at __mod_timer+0x1d4, preempt count +0x3, interrupts off
+== kdd-u3: 9466 region-open handbacks

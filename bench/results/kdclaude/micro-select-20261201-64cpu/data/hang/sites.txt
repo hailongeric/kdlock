@@ -1,0 +1,7 @@
+0xffffffff81444dab do_send_sig_info+0x3b
+0xffffffff817936b7 vm_mmap_pgoff+0xe7
+0xffffffff817d39f9 __do_sys_brk+0x69
+0xffffffff817f2193 vma_prepare+0x63
+0xffffffff817f74f8 __vm_munmap+0x88
+0xffffffff818cbfd0 filename_unlinkat+0x180
+0xffffffff81936f4e do_epoll_ctl+0x59e

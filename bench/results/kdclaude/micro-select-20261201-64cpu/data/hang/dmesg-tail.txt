@@ -1,0 +1,150 @@
+[30176.778187]  ? clear_bhb_loop+0x70/0xc0
+[30176.778189]  ? clear_bhb_loop+0x70/0xc0
+[30176.778191]  entry_SYSCALL_64_after_hwframe+0x76/0x7e
+[30176.778192] RIP: 0033:0x77bcd06ac7c2
+[30176.778194] Code: 08 0f 85 61 3a ff ff 49 89 fb 48 89 f0 48 89 d7 48 89 ce 4c 89 c2 4d 89 ca 4c 8b 44 24 08 4c 8b 4c 24 10 4c 89 5c 24 08 0f 05 <c3> 66 2e 0f 1f 84 00 00 00 00 00 66 2e 0f 1f 84 00 00 00 00 00 66
+[30176.778195] RSP: 002b:000077bccddd6ce8 EFLAGS: 00000246 ORIG_RAX: 000000000000004a
+[30176.778196] RAX: ffffffffffffffda RBX: 00006472af75a000 RCX: 000077bcd06ac7c2
+[30176.778197] RDX: 0000000000000000 RSI: 0000000000000000 RDI: 0000000000000017
+[30176.778198] RBP: 000077bccddd6d10 R08: 0000000000000000 R09: 0000000000000000
+[30176.778198] R10: 0000000000000000 R11: 0000000000000246 R12: 000077bcd0df6b24
+[30176.778199] R13: 00007ffe22f38100 R14: 000077bccddd7ce4 R15: 00007ffe22f38207
+[30176.778202]  </TASK>
+[30180.779119] watchdog: BUG: soft lockup - CPU#22 stuck for 2377s! [snapd:1750]
+[30180.779121] Modules linked in: xfs(E) ppp_async(E) serport(E) slip(E) unix_diag(E) kcm(E) bluetooth(E) can_raw(E) can(E) llc2(E) pppoe(E) pppox(E) smc(E) dibs(E) ib_core(E) nfc(E) phonet(E) atm(E) af_key(E) xfrm_algo(E) appletalk(E) psnap(E) llc(E) af_alg(E) 9p(E) nfnetlink(E) cfg80211(E) binfmt_misc(E) nls_iso8859_1(E) intel_rapl_msr(E) intel_rapl_common(E) intel_uncore_frequency_common(E) skx_edac_common(E) nfit(E) kvm_intel(E) ppdev(E) kvm(E) 9pnet_virtio(E) irqbypass(E) 9pnet(E) rapl(E) joydev(E) input_leds(E) i2c_piix4(E) parport_pc(E) netfs(E) mac_hid(E) i2c_smbus(E) parport(E) sch_fq_codel(E) efi_pstore(E) dm_multipath(E) dmi_sysfs(E) qemu_fw_cfg(E) virtiofs(E) vmw_vsock_virtio_transport(E) vmw_vsock_virtio_transport_common(E) vsock(E) autofs4(E) btrfs(E) libblake2b(E) raid10(E) raid456(E) async_raid6_recov(E) async_memcpy(E) async_pq(E) async_xor(E) async_tx(E) xor(E) raid6_pq(E) raid1(E) raid0(E) linear(E) psmouse(E) serio_raw(E) vga16fb(E) ghash_clmulni_intel(E) bochs(E) floppy(E) pata_acpi(E) vgastate(E)
+[30180.779152]  aesni_intel(E)
+[30180.779154] CPU: 22 UID: 0 PID: 1750 Comm: snapd Tainted: G        W   EL      7.0.0-38-kdall44 #49 PREEMPT(lazy) 
+[30180.779156] Tainted: [W]=WARN, [E]=UNSIGNED_MODULE, [L]=SOFTLOCKUP
+[30180.779157] Hardware name: QEMU Ubuntu 24.04 PC v2 (i440FX + PIIX, arch_caps fix, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+[30180.779158] RIP: 0010:smp_call_function_many_cond+0x122/0x5d0
+[30180.779160] Code: 02 48 89 c3 73 30 4c 63 e3 49 8b 0f 49 81 fc 00 20 00 00 0f 83 78 04 00 00 4a 03 0c e5 60 ff fd 82 8b 41 08 a8 01 74 09 f3 90 <8b> 41 08 a8 01 75 f7 83 c3 01 eb b3 48 83 c4 48 5b 41 5c 41 5d 41
+[30180.779162] RSP: 0000:ffa0000004f2fb48 EFLAGS: 00000202
+[30180.779163] RAX: 0000000000000011 RBX: 0000000000000001 RCX: ff11000332ebbbc0
+[30180.779164] RDX: 0000000000000000 RSI: 0000000000000000 RDI: 0000000000000000
+[30180.779164] RBP: ffa0000004f2fbb8 R08: 0000000000000000 R09: 0000000000000000
+[30180.779165] R10: 0000000000000000 R11: 0000000000000000 R12: 0000000000000001
+[30180.779166] R13: 0000000000000001 R14: 0000000000000016 R15: ff110003339340c0
+[30180.779169] FS:  0000790cfaffd640(0000) GS:ff110003afd61000(0000) knlGS:0000000000000000
+[30180.779170] CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+[30180.779171] CR2: 000000c00071d010 CR3: 000000035033f005 CR4: 0000000000773ef0
+[30180.779172] PKRU: 55555554
+[30180.779172] Call Trace:
+[30180.779173]  <TASK>
+[30180.779174]  ? __pfx_flush_tlb_func+0x10/0x10
+[30180.779177]  on_each_cpu_cond_mask+0x24/0x60
+[30180.779179]  native_flush_tlb_multi+0x119/0x180
+[30180.779181]  kvm_flush_tlb_multi+0xc3/0x130
+[30180.779183]  flush_tlb_mm_range+0x2bc/0x780
+[30180.779186]  tlb_flush_mmu_tlbonly+0x45/0x170
+[30180.779187]  tlb_finish_mmu+0x46/0xe0
+[30180.779189]  change_prot_numa+0x7c/0xf0
+[30180.779192]  task_numa_work+0x447/0xa90
+[30180.779195]  task_work_run+0x62/0xa0
+[30180.779197]  irqentry_exit+0x382/0x6d0
+[30180.779199]  ? __irq_exit_rcu+0x40/0x110
+[30180.779202]  sysvec_apic_timer_interrupt+0x54/0xd0
+[30180.779204]  asm_sysvec_apic_timer_interrupt+0x1b/0x20
+[30180.779206] RIP: 0033:0x5b98bc1bf943
+[30180.779207] Code: 24 20 c3 cc cc cc cc 48 8b 7c 24 08 8b 74 24 10 8b 54 24 14 4c 8b 54 24 18 4c 8b 44 24 20 44 8b 4c 24 28 b8 ca 00 00 00 0f 05 <89> 44 24 30 c3 cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc
+[30180.779209] RSP: 002b:0000790cfaffcc48 EFLAGS: 00000206
+[30180.779210] RAX: ffffffffffffff92 RBX: 0000000000000000 RCX: 00005b98bc1bf943
+[30180.779211] RDX: 0000000000000000 RSI: 0000000000000080 RDI: 00005b98be2e3b50
+[30180.779211] RBP: 0000790cfaffcc90 R08: 0000000000000000 R09: 0000000000000000
+[30180.779212] R10: 0000790cfaffcc80 R11: 0000000000000206 R12: 0000790cfaffcc80
+[30180.779213] R13: 0000000000000001 R14: 000000c00048cfc0 R15: 0000000000000003
+[30180.779215]  </TASK>
+[30184.798192] watchdog: BUG: soft lockup - CPU#58 stuck for 4638s! [migration/58:370]
+[30184.798196] Modules linked in: xfs(E) ppp_async(E) serport(E) slip(E) unix_diag(E) kcm(E) bluetooth(E) can_raw(E) can(E) llc2(E) pppoe(E) pppox(E) smc(E) dibs(E) ib_core(E) nfc(E) phonet(E) atm(E) af_key(E) xfrm_algo(E) appletalk(E) psnap(E) llc(E) af_alg(E) 9p(E) nfnetlink(E) cfg80211(E) binfmt_misc(E) nls_iso8859_1(E) intel_rapl_msr(E) intel_rapl_common(E) intel_uncore_frequency_common(E) skx_edac_common(E) nfit(E) kvm_intel(E) ppdev(E) kvm(E) 9pnet_virtio(E) irqbypass(E) 9pnet(E) rapl(E) joydev(E) input_leds(E) i2c_piix4(E) parport_pc(E) netfs(E) mac_hid(E) i2c_smbus(E) parport(E) sch_fq_codel(E) efi_pstore(E) dm_multipath(E) dmi_sysfs(E) qemu_fw_cfg(E) virtiofs(E) vmw_vsock_virtio_transport(E) vmw_vsock_virtio_transport_common(E) vsock(E) autofs4(E) btrfs(E) libblake2b(E) raid10(E) raid456(E) async_raid6_recov(E) async_memcpy(E) async_pq(E) async_xor(E) async_tx(E) xor(E) raid6_pq(E) raid1(E) raid0(E) linear(E) psmouse(E) serio_raw(E) vga16fb(E) ghash_clmulni_intel(E) bochs(E) floppy(E) pata_acpi(E) vgastate(E)
+[30184.798249]  aesni_intel(E)
+[30184.798252] CPU: 58 UID: 0 PID: 370 Comm: migration/58 Tainted: G        W   EL      7.0.0-38-kdall44 #49 PREEMPT(lazy) 
+[30184.798254] Tainted: [W]=WARN, [E]=UNSIGNED_MODULE, [L]=SOFTLOCKUP
+[30184.798255] Hardware name: QEMU Ubuntu 24.04 PC v2 (i440FX + PIIX, arch_caps fix, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+[30184.798256] Stopper: multi_cpu_stop+0x0/0x130 <- migrate_swap+0x9e/0x150
+[30184.798266] RIP: 0010:stop_machine_yield+0x2/0x10
+[30184.798270] Code: 01 b8 fe ff ff ff eb da e8 fb df 0e 01 66 66 2e 0f 1f 84 00 00 00 00 00 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 f3 90 <c3> cc cc cc cc 66 0f 1f 84 00 00 00 00 00 90 90 90 90 90 90 90 90
+[30184.798271] RSP: 0000:ffa0000003f9fe18 EFLAGS: 00000246
+[30184.798273] RAX: ffffffff8148771e RBX: ffa0000005c2bacc RCX: 0000000000000000
+[30184.798275] RDX: ff11000633b215d0 RSI: 0000000000000000 RDI: ffffffff82818960
+[30184.798275] RBP: ffa0000003f9fe58 R08: 0000000000000000 R09: 0000000000000000
+[30184.798277] R10: 0000000000000000 R11: 0000000000000000 R12: 0000000000000001
+[30184.798277] R13: ffffffff82818960 R14: ffa0000005c2baa8 R15: 0000000000000001
+[30184.798281] FS:  0000000000000000(0000) GS:ff110006aff61000(0000) knlGS:0000000000000000
+[30184.798282] CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+[30184.798283] CR2: 0000790d1bf30d90 CR3: 000000035033f003 CR4: 0000000000773ef0
+[30184.798284] PKRU: 55555554
+[30184.798285] Call Trace:
+[30184.798286]  <TASK>
+[30184.798287]  ? multi_cpu_stop+0x7f/0x130
+[30184.798290]  ? __pfx_multi_cpu_stop+0x10/0x10
+[30184.798291]  cpu_stopper_thread+0xaf/0x160
+[30184.798295]  ? __pfx_smpboot_thread_fn+0x10/0x10
+[30184.798299]  smpboot_thread_fn+0xfd/0x230
+[30184.798302]  kthread+0xf7/0x130
+[30184.798306]  ? __pfx_kthread+0x10/0x10
+[30184.798309]  ret_from_fork+0x2c5/0x380
+[30184.798313]  ? __pfx_kthread+0x10/0x10
+[30184.798315]  ? __pfx_kthread+0x10/0x10
+[30184.798318]  ret_from_fork_asm+0x1a/0x30
+[30184.798322]  </TASK>
+[30188.792265] watchdog: BUG: soft lockup - CPU#46 stuck for 3278s! [kworker/u258:2:4050925]
+[30188.792268] Modules linked in: xfs(E) ppp_async(E) serport(E) slip(E) unix_diag(E) kcm(E) bluetooth(E) can_raw(E) can(E) llc2(E) pppoe(E) pppox(E) smc(E) dibs(E) ib_core(E) nfc(E) phonet(E) atm(E) af_key(E) xfrm_algo(E) appletalk(E) psnap(E) llc(E) af_alg(E) 9p(E) nfnetlink(E) cfg80211(E) binfmt_misc(E) nls_iso8859_1(E) intel_rapl_msr(E) intel_rapl_common(E) intel_uncore_frequency_common(E) skx_edac_common(E) nfit(E) kvm_intel(E) ppdev(E) kvm(E) 9pnet_virtio(E) irqbypass(E) 9pnet(E) rapl(E) joydev(E) input_leds(E) i2c_piix4(E) parport_pc(E) netfs(E) mac_hid(E) i2c_smbus(E) parport(E) sch_fq_codel(E) efi_pstore(E) dm_multipath(E) dmi_sysfs(E) qemu_fw_cfg(E) virtiofs(E) vmw_vsock_virtio_transport(E) vmw_vsock_virtio_transport_common(E) vsock(E) autofs4(E) btrfs(E) libblake2b(E) raid10(E) raid456(E) async_raid6_recov(E) async_memcpy(E) async_pq(E) async_xor(E) async_tx(E) xor(E) raid6_pq(E) raid1(E) raid0(E) linear(E) psmouse(E) serio_raw(E) vga16fb(E) ghash_clmulni_intel(E) bochs(E) floppy(E) pata_acpi(E) vgastate(E)
+[30188.792304]  aesni_intel(E)
+[30188.792306] CPU: 46 UID: 0 PID: 4050925 Comm: kworker/u258:2 Tainted: G        W   EL      7.0.0-38-kdall44 #49 PREEMPT(lazy) 
+[30188.792308] Tainted: [W]=WARN, [E]=UNSIGNED_MODULE, [L]=SOFTLOCKUP
+[30188.792309] Hardware name: QEMU Ubuntu 24.04 PC v2 (i440FX + PIIX, arch_caps fix, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+[30188.792310] Workqueue: writeback wb_workfn (flush-8:0)
+[30188.792314] RIP: 0010:smp_call_function_many_cond+0x122/0x5d0
+[30188.792317] Code: 02 48 89 c3 73 30 4c 63 e3 49 8b 0f 49 81 fc 00 20 00 00 0f 83 78 04 00 00 4a 03 0c e5 60 ff fd 82 8b 41 08 a8 01 74 09 f3 90 <8b> 41 08 a8 01 75 f7 83 c3 01 eb b3 48 83 c4 48 5b 41 5c 41 5d 41
+[30188.792318] RSP: 0018:ffa00000070cf300 EFLAGS: 00000202
+[30188.792320] RAX: 0000000000000011 RBX: 0000000000000001 RCX: ff11000332ebbec0
+[30188.792321] RDX: 0000000000000000 RSI: 0000000000000000 RDI: 0000000000000000
+[30188.792321] RBP: ffa00000070cf370 R08: 0000000000000000 R09: 0000000000000029
+[30188.792322] R10: 0000000000000000 R11: 0000000000000000 R12: 0000000000000001
+[30188.792323] R13: 0000000000000001 R14: 000000000000002e R15: ff110006335340c0
+[30188.792326] FS:  0000000000000000(0000) GS:ff110006af961000(0000) knlGS:0000000000000000
+[30188.792327] CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+[30188.792328] CR2: 000073bd038d4fa4 CR3: 0000000003242003 CR4: 0000000000773ef0
+[30188.792329] PKRU: 55555554
+[30188.792330] Call Trace:
+[30188.792330]  <TASK>
+[30188.792332]  ? __pfx_flush_tlb_func+0x10/0x10
+[30188.792336]  on_each_cpu_cond_mask+0x24/0x60
+[30188.792338]  native_flush_tlb_multi+0x119/0x180
+[30188.792340]  kvm_flush_tlb_multi+0xc3/0x130
+[30188.792343]  flush_tlb_mm_range+0x2bc/0x780
+[30188.792345]  ? page_vma_mapped_walk+0x5b5/0xa70
+[30188.792349]  ptep_clear_flush+0x6f/0x90
+[30188.792352]  page_vma_mkclean_one.constprop.0+0x12b/0x290
+[30188.792355]  page_mkclean_one+0x83/0xb0
+[30188.792359]  __rmap_walk_file+0xc8/0x1e0
+[30188.792362]  rmap_walk+0x43/0xa0
+[30188.792363]  folio_mkclean+0xab/0xc0
+[30188.792365]  ? __pfx_page_mkclean_one+0x10/0x10
+[30188.792367]  ? __pfx_invalid_mkclean_vma+0x10/0x10
+[30188.792370]  folio_clear_dirty_for_io+0x6d/0x210
+[30188.792373]  mpage_submit_folio+0x30/0xc0
+[30188.792376]  mpage_process_page_bufs+0xda/0x1b0
+[30188.792378]  mpage_prepare_extent_to_map+0x2e6/0x590
+[30188.792382]  ext4_do_writepages+0x395/0x1120
+[30188.792386]  ext4_writepages+0xc8/0x1b0
+[30188.792388]  ? ext4_writepages+0xc8/0x1b0
+[30188.792391]  do_writepages+0xcb/0x180
+[30188.792393]  ? __ext4_handle_dirty_metadata+0x63/0x1c0
+[30188.792397]  __writeback_single_inode+0x45/0x360
+[30188.792398]  ? __ext4_ext_dirty+0x5b/0xd0
+[30188.792401]  writeback_sb_inodes+0x25e/0x5e0
+[30188.792405]  __writeback_inodes_wb+0x54/0x100
+[30188.792407]  ? queue_io+0x83/0x170
+[30188.792410]  wb_writeback+0x2e0/0x370
+[30188.792412]  ? get_nr_dirty_inodes+0x5a/0xc0
+[30188.792416]  wb_workfn+0x39e/0x470
+[30188.792418]  process_one_work+0x1ac/0x3d0
+[30188.792422]  worker_thread+0x1b8/0x360
+[30188.792424]  ? __pfx_worker_thread+0x10/0x10
+[30188.792426]  kthread+0xf7/0x130
+[30188.792429]  ? __pfx_kthread+0x10/0x10
+[30188.792432]  ret_from_fork+0x2c5/0x380
+[30188.792435]  ? __pfx_kthread+0x10/0x10
+[30188.792437]  ? __pfx_kthread+0x10/0x10
+[30188.792439]  ret_from_fork_asm+0x1a/0x30
+[30188.792443]  </TASK>

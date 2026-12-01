@@ -1,0 +1,19 @@
+-rw-r--r-- 1 root root 1968210 Dec  1 17:22 /root/lkpres/kdd-learn-u3-1.log
+-rw-r--r-- 1 root root 1963284 Dec  1 18:25 /root/lkpres/kdd-learn-u3-2.log
+-rw-r--r-- 1 root root 1518332 Dec  1 20:03 /root/lkpres/kdd-u3.log
+9466
+   5994 site 0xffffffff817d39f9: handback with a region open at __mod_timer+0x1d4, preempt count +0x2, interrupts off
+   2999 site 0xffffffff817f74f8: handback with a region open at __mod_timer+0x1d4, preempt count +0x2, interrupts off
+    340 site 0xffffffff817936b7: handback with a region open at __mod_timer+0x1d4, preempt count +0x2, interrupts off
+     62 site 0xffffffff817f74f8: handback with a region open at hrtimer_start_range_ns+0x68, preempt count +0x2, interrupts off
+     44 site 0xffffffff817d39f9: handback with a region open at hrtimer_start_range_ns+0x68, preempt count +0x2, interrupts off
+     11 site 0xffffffff81444dab: handback with a region open at x2apic_send_IPI+0x50, preempt count +0x1, interrupts on
+     10 site 0xffffffff817936b7: handback with a region open at hrtimer_start_range_ns+0x68, preempt count +0x2, interrupts off
+      4 site 0xffffffff817f74f8: handback with a region open at x2apic_send_IPI+0x50, preempt count +0x1, interrupts on
+      1 site 0xffffffff817f74f8: handback with a region open at kick_process+0x94, preempt count +0x1, interrupts on
+      1 site 0xffffffff81444dab: handback with a region open at try_to_wake_up+0x19a, preempt count +0x2, interrupts on
+site 0xffffffff81444dab: miss ind at try_to_wake_up+0x19a -> select_task_rq_fair+0x0
+site 0xffffffff81444dab: handback with a region open at x2apic_send_IPI+0x50, exit 0x20006, preempt count +0x1, interrupts on, cpu 36, 20:03:10
+site 0xffffffff81444dab: handback with a region open at x2apic_send_IPI+0x50, exit 0x20006, preempt count +0x1, interrupts on, cpu 53, 20:03:10
+site 0xffffffff81444dab: handback with a region open at x2apic_send_IPI+0x50, exit 0x20006, preempt count +0x1, interrupts on, cpu 53, 20:03:10
+site 0xffffffff81444dab: handback with a region open at x2apic_send_IPI+0x50, exit 0x20006, preempt count +0x1, interrupts on, cpu 53, 20:03:10
