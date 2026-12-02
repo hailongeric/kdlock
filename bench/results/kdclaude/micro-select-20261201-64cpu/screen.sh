@@ -121,8 +121,14 @@ point() {
 		[ $DUR -lt 9 ] && { w=1; cs=1; }
 		sleep $w
 		{ perf stat -a -e context-switches,cpu-migrations -- sleep $cs 2>&1 | grep -E "context|migr"
-		  perf record -a -F 499 -o $O/tmp/p.data -- sleep 3 > /dev/null 2>&1
-		  perf report -i $O/tmp/p.data --sort sym --stdio 2>/dev/null | grep -E "^# Samples|^[^#]" | grep . | head -41
+		  perf record -a -F 499 ${PROFG:+-g} -o $O/tmp/p.data -- sleep 3 > /dev/null 2>&1
+		  perf report -i $O/tmp/p.data --no-children --sort sym --stdio -g none 2>/dev/null |
+			grep -E "^# Samples|^[^#]" | grep . | head -41
+		  # PROFG set: call chains (callers) of the lock slow paths, to
+		  # name the lock each case contends on.
+		  [ -n "$PROFG" ] && perf report -i $O/tmp/p.data --no-children --stdio --percent-limit 3 \
+			-S native_queued_spin_lock_slowpath,osq_lock,rwsem_down_write_slowpath,rwsem_down_read_slowpath,__mutex_lock.constprop.0,queued_read_lock_slowpath,queued_write_lock_slowpath \
+			-g caller,1,callee,function,percent 2>/dev/null | grep -v "^$" | grep -v "^#" | head -150 | sed 's/^/callers /'
 		} > $pf
 		wait $p
 		# Nothing of the point may outlive it (child processes included).
