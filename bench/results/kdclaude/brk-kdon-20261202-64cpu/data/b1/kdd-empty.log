@@ -1,0 +1,9 @@
+site 0xffffffff817d39f9 (__do_sys_brk+0x69): not allowed (allow or deny list)
+site 0xffffffff8181a1ea (__refill_objects_node+0xaa): not allowed (allow or deny list)
+site 0xffffffff8181a5e9 (__refill_objects_node+0x4a9): not allowed (allow or deny list)
+site 0xffffffff81818c35 (__slab_free+0x195): not allowed (allow or deny list)
+refused 4 sites outside the allow list:
+   10275  0xffffffff817d39f9 __do_sys_brk+0x69
+       2  0xffffffff8181a1ea __refill_objects_node+0xaa
+       2  0xffffffff8181a5e9 __refill_objects_node+0x4a9
+       2  0xffffffff81818c35 __slab_free+0x195

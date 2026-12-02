@@ -1,0 +1,40 @@
+b1 start 7.0.0-38-kdall44 07:17:22
+off          32   408749 plain=5154006 parked=3257 head_sle=3111 no_spin=2 abandon=197 wr_steal=1013 era_star=9 rd_behin=15 handoff=115
+off          64   732001 plain=8647386 parked=1236 head_sle=987 no_spin=106 abandon=199 wr_steal=605 era_gate=381853 era_clai=12044 era_star=9 rd_behin=37 handoff=50
+off          32   379543 plain=4949810 parked=2655 head_sle=2515 no_spin=4 abandon=174 wr_steal=1113 era_star=7 rd_behin=17 handoff=106
+off          64   744595 plain=8616529 parked=583 head_sle=317 no_spin=70 abandon=232 wr_steal=399 era_gate=381102 era_clai=12036 era_star=26 rd_behin=23 rd_queue=12 handoff=19
+off          32   706655 plain=8565079 parked=1789 head_sle=1605 no_spin=5 abandon=245 wr_steal=1350 era_star=1 rd_behin=26 rd_queue=1 handoff=79
+off          64   747615 plain=8686694 parked=871 head_sle=674 no_spin=41 abandon=217 wr_steal=728 era_gate=381995 era_clai=12056 era_star=14 rd_behin=31 handoff=28
+b1 on daemon up, 18 images after 1 s
+learn        64   722141 delegate=768 offered=1762 plain=11353068 sessions=983 mode_ent=8572 parked=1324 head_sle=866 no_spin=262 abandon=286 wr_steal=6904 wr_hando=1 era_gate=505120 era_clai=16008 era_star=31 rd_behin=30 handoff=35 site_ret=4 handback=981
+learn        64   749934 offered=6 plain=11518153 mode_ent=11308 parked=1204 head_sle=719 no_spin=283 abandon=304 wr_steal=11742 era_gate=505005 era_clai=15998 era_star=30 rd_behin=16 handoff=20
+on           32   694399 offered=11 plain=8409523 mode_ent=10101 parked=2372 head_sle=2201 no_spin=1 abandon=240 wr_steal=1631 era_star=1 rd_behin=11 rd_queue=3 handoff=74
+on           64   469691 offered=7 plain=5672705 mode_ent=18555 parked=3281 head_sle=2835 no_spin=221 abandon=306 wr_steal=1162 era_gate=381186 era_clai=11966 era_star=13 rd_behin=56 handoff=82
+on           32   447941 offered=15 plain=5634616 mode_ent=16007 parked=2889 head_sle=2696 no_spin=5 abandon=253 wr_steal=1273 era_star=11 rd_behin=18 handoff=111
+on           64   739848 delegate=637 offered=1168 plain=8619334 sessions=525 mode_ent=8650 parked=905 head_sle=601 no_spin=148 abandon=231 wr_steal=270 era_gate=381167 era_clai=12037 era_star=15 rd_behin=43 handoff=18 site_ret=2 handback=521
+on           32   715921 offered=13 plain=8615648 mode_ent=9821 parked=2099 head_sle=1936 no_spin=2 abandon=232 wr_steal=1221 era_star=4 rd_behin=23 handoff=74
+on           64   406317 offered=6 plain=5237720 mode_ent=26674 parked=5409 head_sle=4654 no_spin=513 abandon=330 wr_steal=2051 era_gate=381215 era_clai=11928 era_star=27 rd_behin=41 handoff=128
+b1 empty daemon up, 0 images after 60 s
+empty        32   696119 plain=8458645 mode_ent=10246 parked=1721 head_sle=1511 no_spin=3 abandon=282 wr_steal=1410 era_star=3 rd_behin=26 handoff=45
+empty        64   734056 plain=8498355 mode_ent=7705 parked=506 head_sle=307 no_spin=53 abandon=226 wr_steal=231 era_gate=381887 era_clai=11991 era_star=16 rd_behin=50 rd_queue=3 handoff=9
+empty        32   755076 plain=8578906 mode_ent=9218 parked=1883 head_sle=1728 no_spin=1 abandon=218 wr_steal=1945 era_star=2 rd_behin=26 handoff=54
+empty        64   396158 plain=5233878 mode_ent=29785 parked=5112 head_sle=4593 no_spin=294 abandon=302 wr_steal=2446 era_gate=380551 era_clai=11912 era_star=28 rd_behin=25 handoff=118
+empty        32   379892 plain=4986220 mode_ent=23071 parked=2864 head_sle=2674 no_spin=21 abandon=208 wr_steal=1302 era_star=6 rd_behin=27 handoff=92
+empty        64   750987 plain=8467909 mode_ent=8995 parked=828 head_sle=634 no_spin=45 abandon=231 wr_steal=380 era_gate=381532 era_clai=11988 era_star=24 rd_behin=20 rd_queue=2 handoff=30
+b1 nobrk daemon up, 17 images after 1 s
+learn-nobrk  64   709468 offered=7 plain=10932989 mode_ent=10507 parked=1331 head_sle=917 no_spin=179 abandon=320 wr_steal=2164 wr_hando=1 era_gate=504871 era_clai=16007 era_star=31 rd_behin=18 handoff=20
+nobrk        32   705014 offered=13 plain=8521047 mode_ent=9604 parked=2054 head_sle=1912 no_spin=1 abandon=211 wr_steal=1749 era_star=3 rd_behin=26 handoff=60
+nobrk        64   755916 offered=6 plain=8759983 mode_ent=9452 parked=1018 head_sle=806 no_spin=75 abandon=220 wr_steal=625 era_gate=381959 era_clai=12033 era_star=22 rd_behin=39 rd_queue=1 handoff=20
+nobrk        32   388942 offered=16 plain=5053913 mode_ent=22026 parked=2881 head_sle=2668 no_spin=14 abandon=230 wr_steal=1015 era_star=7 rd_behin=24 handoff=94
+nobrk        64   480898 offered=6 plain=5881061 mode_ent=21885 parked=5207 head_sle=3990 no_spin=451 abandon=309 wr_steal=1834 era_gate=379774 era_clai=11920 era_star=27 rd_behin=61 handoff=151
+nobrk        32   704922 offered=14 plain=8495739 mode_ent=9220 parked=1651 head_sle=1493 no_spin=2 abandon=231 wr_steal=1520 era_star=19 rd_behin=25 handoff=39
+nobrk        64   720553 offered=6 plain=8501298 mode_ent=4512 parked=701 head_sle=489 no_spin=66 abandon=209 wr_steal=265 era_gate=382792 era_clai=12050 era_star=4 rd_behin=39 handoff=17
+off2         32   704249 plain=8565966 parked=1610 head_sle=1451 no_spin=1 abandon=217 wr_steal=1696 era_star=9 rd_behin=32 rd_queue=2 handoff=79
+off2         64   738032 plain=8609492 parked=511 head_sle=343 no_spin=6 abandon=209 wr_steal=127 era_gate=381646 era_clai=12041 era_star=27 rd_behin=38 rd_queue=1 handoff=18
+off2         32   703399 plain=8470168 parked=2264 head_sle=2119 no_spin=1 abandon=218 wr_steal=1968 era_star=16 rd_behin=23 handoff=93
+off2         64   426303 plain=5345090 parked=5395 head_sle=4787 no_spin=445 abandon=236 wr_steal=2388 era_gate=380397 era_clai=11937 era_star=39 rd_behin=16 rd_queue=2 handoff=198
+b1 pcpu obj_stock: acquired set on 0 of 64 CPUs: [] memcg_stock: acquired set on 0 of 64 CPUs: []
+b1 done 07:25:17 complaints 0
+BRK_AB_DONE
+
+[exited with code 0]
