@@ -1,0 +1,30 @@
+p1 start 7.0.0-38-kdall44 13:15:31
+p1 off 16 716911 | plain 6764284 numa_local 804488 abandon 21 head_sleep 40 parked 48 handoff 4 
+p1 off 32 737929 | plain 11929366 numa_local 271311 abandon 54 head_sleep 164 parked 200 handoff 36 rd_behind 5 
+p1 off 64 745659 | plain 12243889 numa_local 212242 abandon 93 head_sleep 93 parked 151 handoff 45 rd_behind 3 
+p1 off 16 746475 | plain 7067731 numa_local 895929 abandon 17 head_sleep 37 parked 39 handoff 8 rd_behind 1 
+p1 off 32 728723 | plain 11848909 numa_local 274038 abandon 46 head_sleep 82 parked 113 handoff 15 rd_behind 1 
+p1 off 64 735951 | plain 12077451 numa_local 218153 abandon 161 head_sleep 59 parked 151 handoff 34 rd_behind 4 
+p1 learn 64 523457 | sessions 1928526 delegated 3571718 handback 1611 handback_pinned 1 offered 7774915 plain 7943145 numa_deferred 585337 numa_local 182333 stop_plain 4201100 stop_resched 3 stop_handoff 137 no_spin 2 abandon 403 head_sleep 132 parked 439 handoff 115 mode_enter 6 mode_exit 1 xchg_offer 812 xchg_taken 812 hb_frontier 1611 hb_user 1610 rd_behind 5 site_retry 4 
+p1 learn 64 552466 | sessions 2020075 delegated 3747774 nested_local 2 offered 8140085 plain 8350018 numa_deferred 586322 numa_local 187898 stop_plain 4391668 stop_handoff 200 no_spin 7 abandon 535 head_sleep 132 parked 559 handoff 149 mode_enter 2 mode_exit 1 rd_behind 2 
+p1 on 16 574857 | sessions 998351 delegated 1697598 offered 4188569 plain 4265271 numa_deferred 701095 numa_local 447155 stop_plain 2490896 stop_handoff 14 no_spin 3 abandon 14 head_sleep 52 parked 67 handoff 13 mode_enter 1 rd_behind 1 
+p1 on 32 597475 | sessions 1361592 delegated 2474903 offered 5438560 plain 5591564 numa_deferred 455662 numa_local 95143 stop_plain 2963539 stop_handoff 35 abandon 53 head_sleep 72 parked 113 handoff 29 mode_enter 1 rd_behind 1 
+p1 on 64 552670 | sessions 1203574 delegated 2225023 offered 4837538 plain 4961970 numa_deferred 349703 numa_local 107627 stop_plain 2612344 stop_resched 2 stop_handoff 56 no_spin 1 abandon 153 head_sleep 52 parked 150 handoff 39 mode_enter 1 rd_behind 2 
+p1 adapt0 16 586852 | sessions 977482 delegated 1652623 offered 4160139 plain 4272564 numa_deferred 726008 numa_local 517633 stop_plain 2507400 stop_resched 2 stop_handoff 15 no_spin 1 abandon 15 head_sleep 70 parked 75 handoff 12 
+p1 adapt0 32 589257 | sessions 1352511 delegated 2455987 offered 5403911 plain 5532471 numa_deferred 471231 numa_local 106728 stop_plain 2947814 stop_resched 1 stop_handoff 20 no_spin 1 abandon 50 head_sleep 61 parked 97 handoff 23 rd_behind 2 rd_queue 1 
+p1 adapt0 64 560173 | sessions 1229320 delegated 2275181 nested_local 2 offered 4938486 plain 5022542 numa_deferred 369108 numa_local 110627 stop_plain 2663087 stop_handoff 69 abandon 162 head_sleep 46 parked 147 handoff 44 rd_behind 4 
+p1 sticky0 16 565324 | sessions 978145 delegated 1661628 offered 4118181 plain 4201641 numa_deferred 697465 numa_local 451464 stop_plain 2456480 stop_resched 3 stop_handoff 12 no_spin 2 abandon 23 head_sleep 80 parked 99 handoff 18 mode_enter 4 mode_exit 3 
+p1 sticky0 32 590631 | sessions 1333393 delegated 2426993 handback 1830 offered 5362177 plain 5494768 numa_deferred 459797 numa_local 115946 stop_plain 2933655 stop_resched 3 stop_handoff 34 abandon 38 head_sleep 43 parked 73 handoff 21 mode_enter 1 xchg_offer 1106 xchg_taken 1106 hb_frontier 1830 hb_user 1830 rd_behind 2 site_retry 3 
+p1 sticky0 64 571587 | sessions 1190269 delegated 2207573 handback 270 offered 4796534 plain 4917496 numa_deferred 355317 numa_local 110312 stop_plain 2588510 stop_resched 1 stop_handoff 57 no_spin 1 abandon 229 head_sleep 29 parked 171 handoff 49 mode_enter 3 mode_exit 2 xchg_offer 163 xchg_taken 163 hb_frontier 270 hb_user 270 rd_behind 3 site_retry 1 
+p1 on 16 582162 | sessions 956616 delegated 1621026 nested_local 1 offered 4035356 plain 4124478 numa_deferred 682845 numa_local 458713 stop_plain 2414307 stop_handoff 1 abandon 12 head_sleep 12 parked 17 handoff 2 mode_enter 1 rd_behind 1 
+p1 on 32 586745 | sessions 1333562 delegated 2429481 offered 5336156 plain 5486157 numa_deferred 458300 numa_local 102509 stop_plain 2906580 stop_resched 3 stop_handoff 17 abandon 64 head_sleep 56 parked 105 handoff 18 mode_enter 2 rd_behind 1 
+p1 on 64 541777 | sessions 1150955 delegated 2130626 nested_local 1 offered 4636313 plain 4752171 numa_deferred 338753 numa_local 107900 stop_plain 2505496 stop_resched 2 stop_handoff 45 abandon 184 head_sleep 65 parked 185 handoff 42 mode_enter 1 rd_behind 2 
+p1 adapt0 16 593462 | sessions 929560 delegated 1566645 offered 3954290 plain 4063889 numa_deferred 684725 numa_local 491322 stop_plain 2387583 stop_resched 1 stop_handoff 15 no_spin 1 abandon 12 head_sleep 38 parked 41 handoff 13 rd_behind 1 
+p1 adapt0 32 586134 | sessions 1349643 delegated 2456444 nested_local 3 offered 5389558 plain 5498224 numa_deferred 466884 numa_local 103481 stop_plain 2932994 stop_handoff 30 no_spin 1 abandon 36 head_sleep 56 parked 85 handoff 26 rd_behind 11 
+p1 adapt0 64 548251 | sessions 1224730 delegated 2268641 nested_local 2 offered 4917155 plain 4990865 numa_deferred 365871 numa_local 112175 stop_plain 2648298 stop_resched 1 stop_handoff 75 abandon 181 head_sleep 41 parked 187 handoff 58 
+p1 sticky0 16 574662 | sessions 974213 delegated 1653816 offered 4108688 plain 4200999 numa_deferred 695289 numa_local 464955 stop_plain 2454846 stop_resched 2 stop_handoff 5 no_spin 4 abandon 11 head_sleep 30 parked 41 handoff 7 mode_enter 3 mode_exit 2 
+p1 sticky0 32 592471 | sessions 1335879 delegated 2426361 nested_local 1 offered 5359210 plain 5500245 numa_deferred 483546 numa_local 121801 stop_plain 2932724 stop_handoff 44 abandon 64 head_sleep 103 parked 154 handoff 36 mode_enter 4 mode_exit 3 rd_behind 1 
+p1 sticky0 64 556578 | sessions 1205447 delegated 2232721 offered 4855224 plain 4984385 numa_deferred 345803 numa_local 110083 stop_plain 2622348 stop_resched 1 stop_handoff 44 abandon 145 head_sleep 51 parked 144 handoff 48 mode_enter 1 rd_behind 3 
+p1 pcpu obj_stock: acquired set on 0 of 64 CPUs: [] memcg_stock: acquired set on 0 of 64 CPUs: [] 
+p1 done 13:18:34 complaints 0
+PIPE_AB_DONE
