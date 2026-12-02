@@ -1,0 +1,50 @@
+samples 96916, lost records 0
+| node | samples | copy | combining | wait | kernel | user |
+|---|---|---|---|---|---|---|
+| 0 | 96145 | 0.0 % | 0.3 % | 96.3 % | 3.3 % | 0.1 % |
+| 1 | 771 | 0.0 % | 0.0 % | 0.0 % | 99.6 % | 0.4 % |
+
+copy samples 0: page allocator 0 (0 %), slab 0 (0 %), other 0 (0 %), stubs 0 (0 %)
+
+| share | function |
+|---|---|
+| 92.81 % | kd_wait_sleepable |
+| 2.42 % | kd_rwsem_spin_for |
+| 0.24 % | mas_topiary_replace |
+| 0.23 % | kd_q_lock_slow |
+| 0.23 % | mas_walk |
+| 0.22 % | __refill_objects_node |
+| 0.16 % | mas_spanning_rebalance |
+| 0.11 % | mas_wr_spanning_store |
+| 0.10 % | pvclock_clocksource_read_nowd |
+| 0.10 % | memcpy |
+| 0.10 % | mab_mas_cp |
+| 0.10 % | kd_down_write_killable |
+| 0.10 % | lapic_next_deadline |
+| 0.09 % | __do_sys_brk |
+| 0.09 % | __slab_free |
+| 0.08 % | kd_arch_spin_lock |
+| 0.08 % | kd_up_write |
+| 0.08 % | __vma_start_exclude_readers |
+| 0.07 % | kd_mutex_can_spin |
+| 0.06 % | __memcg_slab_free_hook |
+| 0.06 % | mas_mab_cp |
+| 0.06 % | mas_next_slot |
+| 0.05 % | [user] |
+| 0.05 % | entry_SYSCALL_64 |
+| 0.05 % | do_brk_flags |
+| 0.05 % | kvfree_call_rcu |
+| 0.05 % | vms_gather_munmap_vmas |
+| 0.05 % | anon_vma_clone |
+| 0.05 % | anon_vma_interval_tree_remove |
+| 0.05 % | kd_spin_lock_irqsave |
+| 0.05 % | pv_native_safe_halt |
+| 0.04 % | kd_rwsem_post |
+| 0.04 % | vms_complete_munmap_vmas |
+| 0.04 % | anon_vma_interval_tree_insert |
+| 0.04 % | do_syscall_64 |
+| 0.04 % | __kfree_rcu_sheaf |
+| 0.04 % | asm_sysvec_apic_timer_interrupt |
+| 0.04 % | vma_prepare |
+| 0.03 % | kd_downgrade_write |
+| 0.03 % | kmem_cache_alloc_from_sheaf_noprof |

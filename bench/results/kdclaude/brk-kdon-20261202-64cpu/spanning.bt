@@ -1,0 +1,7 @@
+// SPDX-License-Identifier: GPL-2.0
+// spanning.bt: maple tree work in brk1's sections: spanning stores and
+// rebalances against plain node stores, per run.
+kprobe:mas_wr_spanning_store /comm == "brk1_threads"/ { @spanning = count(); }
+kprobe:mas_spanning_rebalance /comm == "brk1_threads"/ { @rebalance = count(); }
+kprobe:mas_wr_node_store /comm == "brk1_threads"/ { @node_store = count(); }
+kprobe:__do_sys_brk /comm == "brk1_threads"/ { @brk = count(); }
