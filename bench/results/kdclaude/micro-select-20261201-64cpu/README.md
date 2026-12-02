@@ -348,3 +348,47 @@ Open:
 * kd's plain spinlock under the `percpu_counter` lock (wisp-mmap1/2) and
   the futex hash bucket (wis-pthread_mutex1/4: 0.83-0.84 of native in kd
   off).
+
+## 9. For the paper (draft, rule of section 2)
+
+**Micro-benchmarks.** We take micro-benchmarks from two sources. The first
+is a set of five system-call tests, each driving one kernel lock object
+through its real API and checking every result: the file-descriptor table
+lock (`fcntl(F_SETFD)` with `dup`/`close`), the lock list of a file with
+open-file-description locks (`F_OFD_GETLK`/`F_OFD_SETLK`), a pipe's mutex
+(`write`/`read` of records), a shared file position (`read`/`lseek` on one
+descriptor) and the extended-attribute lock of a tmpfs inode
+(`getxattr`/`setxattr`). The second is the micro-level part of lkp-tests,
+the test framework of the Linux kernel test robot: will-it-scale (thread
+and process variants), stress-ng, vm-scalability, perf bench (epoll, futex,
+sched messaging), hackbench, UnixBench, ebizzy and tlbflush. Together these
+are 400 test cases. lkp-tests' application-level benchmarks (filebench,
+fio, dbench, fs_mark and others) are evaluated with the applications in
+§X.
+
+**Selection.** A lock implementation can only change the time a workload
+spends acquiring locks. We run every test case on the unmodified Linux 7.0
+kernel with 64 threads (or processes) and sample all CPUs with perf (499
+Hz, 3 s in the middle of a 6 s run). A test case's *lock share* is the
+fraction of the machine's CPU time spent in kernel lock acquisition: the
+slow paths of spinlocks and rwlocks and the optimistic spinning of mutexes
+and rwsems. We select every test case with a lock share of at least 50%,
+i.e., that spends most of its CPU time waiting for kernel locks: 107 of the
+400 test cases (5 API tests, 25 will-it-scale thread and 12 process tests,
+57 stress-ng stressors, 5 vm-scalability cases, 2 perf bench epoll tests and
+UnixBench execl). We report results for all of them. The lock share does
+not count time that waiters spend asleep, so a workload whose contention
+is mainly in blocking waits is not selected.
+
+**Results (for the evaluation).** With one thread kdlock is level with
+stock Linux (geometric mean over the 107 test cases 1.00). With 64 threads
+it is 1.24x faster (1.15x with delegation disabled, from kdlock's own
+lock paths); 56 test cases are at least 10% faster, 13 are more than 5%
+slower. In the 46 test cases where delegation runs (more than 100 k
+critical sections delegated in 6 s), it adds 1.29x over kdlock without
+delegation. [Per-suite table: section 8.] The slower cases are (a) spinlocks
+with very short sections under extreme contention in kdlock's plain path
+(the `percpu_counter` and futex hash bucket locks), (b) delegation with
+very short sessions (signal delivery: 1.75 sections per session) and (c)
+an open case of the brk path; mm sections that free memory to RCU are not
+delegated, because their per-CPU regions can exit (§Y).
