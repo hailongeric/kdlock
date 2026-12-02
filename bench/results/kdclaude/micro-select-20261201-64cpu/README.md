@@ -387,10 +387,65 @@ count time that waiters spend asleep.]
 
 **Results (for the evaluation).** With one thread kdlock is level with
 stock Linux (geometric mean over the nine 1.00). With 64 threads it is
-1.55x faster (1.11-1.94x; 1.25x with delegation disabled). On the five
-spinlocks the gain comes from delegation (1.11-1.89x, against 0.83-1.21x
+1.58x faster (1.25-2.04x; 1.28x with delegation disabled). On the five
+spinlocks the gain comes from delegation (1.25-2.04x, against 0.96-1.21x
 without it); on the four sleeping locks from kdlock's own mutex and rwsem
-paths (1.25-1.94x). [Table: section 10.]
+paths (1.25-1.94x). With will-it-scale lock1 and mmap1 added, 1.74x over
+eleven test cases (lock1 2.94x, mmap1 2.39x). will-it-scale runs without
+address-space randomisation (`setarch -R`, the same layout on both
+kernels), three runs per point, median. [Table: section 11.]
+
+## 10. The reduced set: nine cases, one per lock (the user's request, 2026-12-02)
+
+The user asked for about ten cases. The rule, applied to the 400 cases
+with the measurements above (nothing re-selected by kd's results):
+
+1. CPU lock share of at least 90% at 64 workers (section 2: almost all
+   CPU time in kernel lock acquisition);
+2. native throughput at 64 workers at most half of its peak over 1-64
+   workers (u3): the lock makes the stock kernel collapse;
+3. one case per contended lock: the one with the highest CPU lock share
+   (ties: the larger drop from the peak).
+
+1 and 2 leave 16 cases (wis-brk2 is at 89.6%, shown as 90% before); call
+chains at 64 workers on kdnat26 (`lockid.sh`, `screen.sh` with PROFG,
+`data/lk1/`) name their locks: nine distinct ones.
+
+| lock (from the call chains) | candidates (CPU lock share) | kept |
+|---|---|---|
+| `files_struct.file_lock` (`alloc_fd`, `file_close_fd`, `fcntl_setlk`) | wis-dup1 98.9%, wis-lock1 97.5% | wis-dup1 |
+| quota (`dquot_add_space`) | wis-fallocate2, wisp-fallocate2 96.7% (64/peak 0.493, 0.489) | wisp-fallocate2 |
+| futex hash bucket (`futex_wake`, `futex_q_lock`) | wis-pthread_mutex1 95.7%, 3 95.8%, 4 95.8%, 5 94.8% | wis-pthread_mutex4 |
+| page cache `i_pages` (`__filemap_add_folio`) | vms-mmap-xread-rand-mt 95.8%, vms-mmap-pread-rand-mt 94.4% | vms-mmap-xread-rand-mt |
+| slab allocator (`allocate_slab`) | vms-mremap-xread-rand-mt 96.0% | vms-mremap-xread-rand-mt |
+| epoll `ep->mtx` | pbe-ctl 95.2% | pbe-ctl |
+| pipe mutex | api-pipe 90.9% | api-pipe |
+| `f_pos_lock` (`ksys_read`) | api-seek 91.5% | api-seek |
+| inode `i_rwsem` (`shmem_file_write_iter`) | wis-pwrite3 90.1%, wisp-pwrite3 90.2% | wisp-pwrite3 |
+
+kd on / native with the curves of section 8 (one run per point, layouts
+randomised; section 11 has the will-it-scale cases again without
+randomisation, which the paper uses):
+
+| case | lock | 1 | 8 | 16 | 32 | 64 | kd off 64 | sections delegated at 64 | handed back |
+|---|---|---|---|---|---|---|---|---|---|
+| wis-dup1 | fd table | 1.00 | 1.06 | 1.07 | 1.28 | 1.89 | 0.96 | 54.2 M | 77 |
+| wisp-fallocate2 | quota | 1.01 | 0.85 | 1.06 | 1.12 | 1.85 | 1.01 | 47.4 M | 0 |
+| wis-pthread_mutex4 | futex bucket | 1.00 | 1.17 | 0.90 | 1.02 | 1.11 | 0.83 | 38.8 M | 0 |
+| vms-mmap-xread-rand-mt | page cache | 0.99 | 1.15 | 1.02 | 1.14 | 1.73 | 0.98 | 81.7 M | 195 k |
+| vms-mremap-xread-rand-mt | slab | 1.02 | 1.06 | 1.04 | 1.16 | 1.25 | 1.21 | 82.5 M | 194 k |
+| pbe-ctl | epoll mutex | 1.00 | 1.15 | 1.11 | 1.11 | 1.48 | 1.42 | 0 | 0 |
+| api-pipe | pipe mutex | 1.00 | 1.10 | 1.29 | 1.29 | 1.25 | 1.68 | 2.25 M | 0 |
+| api-seek | f_pos_lock | 1.00 | 2.23 | 2.16 | 1.70 | 1.94 | 1.91 | 12 k | 0 |
+| wisp-pwrite3 | inode rwsem | 0.97 | 1.13 | 1.00 | 1.05 | 1.71 | 1.72 | 0 | 0 |
+| geomean | | 1.00 | 1.17 | 1.14 | 1.19 | 1.55 | 1.25 | | |
+
+* Spinlocks (fd table, quota, futex bucket, page cache, slab): the gain at
+  64 workers comes from delegation.
+* Sleeping locks (epoll, pipe, f_pos, inode rwsem): kd's plain mutex and
+  rwsem paths; the epoll and inode rwsem sites do not delegate under the
+  region policy of section 7, f_pos hardly; the pipe mutex delegates and
+  loses against kd off (1.25 against 1.68).
 
 **Added at the user's request (2026-12-02): will-it-scale lock1 and mmap1.**
 Neither is selected by the rule: lock1 contends on the file-descriptor
