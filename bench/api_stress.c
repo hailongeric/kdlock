@@ -84,7 +84,10 @@ static struct worker *ws;
 static int ufault;		/* drop a page every this many operations; 0: never */
 static long pgsz;
 
-/* @len bytes across the boundary of two pages of a shared memfd mapping. */
+/*
+ * @len bytes of a shared memfd mapping of two pages, half before the page
+ * boundary and half after it (@len at least 2; not aligned for len 8).
+ */
 static void *ubuf_new(size_t len)
 {
 	int fd = memfd_create("api_stress", 0);
@@ -97,15 +100,18 @@ static void *ubuf_new(size_t len)
 	if (base == MAP_FAILED)
 		return NULL;
 	memset(base, 0, 2 * pgsz);
-	return base + pgsz - ((len / 2) & ~7UL);
+	return base + pgsz - len / 2;
 }
 
-/* Drop the page the buffer ends in (@second) or starts in. */
+/* Drop the page the buffer (of ubuf_new()) ends in (@second) or starts in. */
 static void ubuf_drop(void *buf, int second)
 {
 	char *page = (char *)((unsigned long)buf & ~(pgsz - 1));
 
-	madvise(second ? page + pgsz : page, pgsz, MADV_DONTNEED);
+	if (madvise(second ? page + pgsz : page, pgsz, MADV_DONTNEED)) {
+		perror("madvise");
+		_exit(3);
+	}
 }
 
 static unsigned long rnd(unsigned long *s)
@@ -340,14 +346,15 @@ static void *seek_work(void *a)
 			if (ufault) {
 				int phase = w->ops % ufault;
 
-				*vp = ~0ULL;		/* out of range unless the read writes all of it */
+				v = ~0ULL;		/* out of range unless the read writes all of it */
+				memcpy(vp, &v, 8);
 				if (phase == 1 || phase == 2)
 					ubuf_drop(vp, phase == 1);
 			}
 			r = read(sfd, vp, 8);
 			if (r != 8)
 				break;
-			v = *vp;
+			memcpy(&v, vp, 8);
 			if (v >= (uint64_t)nidx || __atomic_fetch_add(&seen[v], 1, __ATOMIC_RELAXED))
 				SFAIL("index %lu read twice or out of range", (unsigned long)v);
 			w->ops++;
