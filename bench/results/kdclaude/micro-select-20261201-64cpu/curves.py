@@ -24,6 +24,7 @@ C = "delegated handback hb_frontier hb_miss offered plain sessions hb_region don
 ap = argparse.ArgumentParser()
 ap.add_argument("dir")
 ap.add_argument("--tag", default="u3")
+ap.add_argument("--on-tag", help="tag of the kd-on points, if not --tag (u3c: the rerun of README section 8)")
 ap.add_argument("--ids")
 a = ap.parse_args()
 want = set(open(a.ids).read().split()) if a.ids else None
@@ -40,7 +41,9 @@ V, K, order, ns = {}, {}, [], set()
 for line in open(os.path.join(a.dir, "screen.txt")):
     parts = line.rstrip("\n").split(" | ")
     f = parts[0].split()
-    if len(f) < 6 or f[0] != a.tag or f[1] not in ("native", "off", "on"):
+    if len(f) < 6 or f[1] not in ("native", "off", "on"):
+        continue
+    if f[0] != (a.on_tag or a.tag if f[1] == "on" else a.tag):
         continue
     cid, n = f[2], int(f[3])
     if want is not None and cid not in want:

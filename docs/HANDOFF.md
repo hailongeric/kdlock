@@ -253,8 +253,23 @@ result READMEs it points to are the maintained record.
    `bench/results/kdclaude/micro-select-20261201-64cpu/`): pool of 400
    real-API and lkp micro cases, selection by native lock share at 64
    workers; native screening, kd screening and native curves done; kd
-   curves stopped for the Metis task and to be rerun; a lock-time
-   measurement that includes sleeping waits (u4) pending.
+   curves stopped for the Metis task and rerun; a lock-time measurement
+   that includes sleeping waits (u4: 140 cases at 50%) done.
+   **2026-12-01/02, three changes from this work:** (1) the daemon denied
+   sites that were still learning (reports of the replaced image counted
+   as "complete, switched off in a row") and built the site that missed
+   most last; fixed (`ac959c33`, TRANSLATOR.md). (2) The kd-on pass of the
+   micro curves **hung the guest** (CPUs 0 and 1 spinning with interrupts
+   off on their timer base and kfree_rcu locks, held by no running task;
+   about 10 000 sections per pass had been handed back with a per-CPU
+   region open inside `kvfree_call_rcu()` at `__mod_timer()`):
+   `micro-select-20261201-64cpu` README section 5, evidence in its
+   `data/hang/`; exact chain not established. (3) The user's choice of
+   the conservative fix: every exit inside a per-CPU region makes its start
+   a frontier (`pcpu_near_depth` null, `pcpu_ind_exits` true, `b624c2bd`):
+   no region-open handback since (rc1), at the cost of most mm sites'
+   delegation (brk, mmap2, munmap, unlink, epoll ctl); a finer policy that
+   recovers them is open.
    **Container start storm** (2026-11-27, `analysis-20261125-60cpu` 13;
    runc 1.4 and crun 1.21 added with apt, no units): kd at 0.98-1.03 of
    native. The contention (36 % at 60 crun launchers) is `namespace_sem`,
