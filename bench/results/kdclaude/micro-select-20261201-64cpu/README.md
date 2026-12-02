@@ -262,3 +262,28 @@ denominator (sng-unshare 204x, ub-shell8 13x, sng-madvise 5.3x, sng-clone
 3.8x, sng-filerace 2.5x, sng-mmapfork, sng-cpu-sched, sng-seccomp,
 sng-pipeherd, sng-vma 1.0-1.7x) and is capped; whether those are limited by
 lock waits or merely have many waiting tasks is not decided by it.
+
+## 7. The fix: every exit inside a per-CPU region makes its start a frontier (rc1)
+
+The user's choice (2026-12-02) of the conservative fix for section 5:
+translator `pcpu_near_depth` null and `pcpu_ind_exits` true (commit
+`b624c2bd`, TRANSLATOR.md section 3a): no section is handed back with a
+per-CPU region open any more. `rc_check.sh` rc1 on kdall44 (fresh boot,
+the seeded state, the same allow lists): the cases whose sections had been
+handed back with a region open, 64 workers, kd off, two learning passes
+of 10 s, kd on (`data/rc1.txt`):
+
+| case | kd on / kd off | sections delegated | handed back (all frontiers) | hb_region |
+|---|---|---|---|---|
+| wis-mmap1 | 0.96 | 1.49 M | 817 | 0 |
+| wis-signal1 | 0.88 | 6.03 M | 1 600 | 0 |
+| wis-brk1 | 0.96 | 565 | 321 | 0 |
+| wis-mmap2 | 0.99 | 74 | 984 | 0 |
+| wis-unlink1 | 0.99 | 595 | 923 | 0 |
+| pbe-ctl (epoll ctl) | 1.01 | 448 | 1 229 | 0 |
+
+No region-open report in any of the three passes (they had been 9 000-10 000
+per pass), `hb_region` 0, per-CPU lock bytes 0 of 64. Each image now has
+about 1 000 per-CPU frontiers. As expected from the policy's first trial,
+the brk, mmap2, unlink and epoll ctl sites hardly delegate any more; mmap1
+and signal1 still delegate, without a gain (signal1 0.88 of kd off).
