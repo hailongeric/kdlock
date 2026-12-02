@@ -238,26 +238,37 @@ its `acquired` byte set on 57 of 64 CPUs for the rest of the boot
   instead of its `*_jit` entry, so a contended one waits on the executor
   (`kd_cpu.busy` stops it from publishing) instead of continuing on another
   combiner.
-* **Policy.** An exit found in the read's own function
-  (`pcpu_near_depth`, 0) makes the read a frontier: the origin derives its
-  own identity there. Deeper exits stay in the copy and carry `KD_X_REGION`;
-  `kd_exec_one()` counts one taken with the section's preempt count or
-  IRQ-off raised as `hb_region` (an upper bound: an inner lock held at the
-  exit counts too). Region code is decoded `pcpu_walk_depth` (4) calls deep
-  whatever `call_depth` says, so regions do not miss there. The analysis is
-  repeated until no region changes and no new read turns up. With `-v` the
-  daemon prints each per-CPU frontier and its reason.
-* **Why not every exit:** without value analysis the walk cannot tell that
-  a slab or memcg slow path runs only after the lock was dropped. With every
-  exit a frontier (`pcpu_near_depth: null`) or the depth 1-2 tried first,
-  the slab and `obj_stock` regions became frontiers at every vma
-  allocation and the mmap sites were switched off: in the per-CPU check
-  (64 threads, 10 s each) mmap1 and mmap2 delegated 0 sections and brk1
-  451 362, against 11.29 M, 11.22 M and 14.09 M with this policy
+* **Policy (since 2026-12-02).** Any exit the walk finds in a region, at
+  any depth, makes the region's identity read a frontier
+  (`pcpu_near_depth: null`): the origin derives its own identity there and
+  runs the whole region on its CPU. A call below `pcpu_walk_depth` (4)
+  counts as an exit, and so does an indirect call's unknown target
+  (`pcpu_ind_exits: true`). Region code is decoded `pcpu_walk_depth` calls
+  deep whatever `call_depth` says. The analysis is repeated until no region
+  changes and no new read turns up. With `-v` the daemon prints each
+  per-CPU frontier and its reason.
+* **Why every exit.** Until 2026-12-01 only an exit in the read's own
+  function made the read a frontier (`pcpu_near_depth` 0); deeper exits
+  stayed in the copy with `KD_X_REGION` and were counted as `hb_region`
+  when taken with the region open. With the mm sites learned, about 10 000
+  sections per pass were handed back inside `kvfree_call_rcu()` at
+  `__mod_timer()` (the denied `timer_bases`), holding the executor's
+  `krcp->lock` and a timer base lock with interrupts off, and one pass ended
+  in a guest whose timer base and kfree_rcu locks on two CPUs were held by
+  no running task, every other CPU waiting for those two to answer TLB
+  flush IPIs (`bench/results/kdclaude/micro-select-20261201-64cpu/` README
+  section 5; the exact chain is not established). The price, measured when
+  this policy was first tried: without value analysis the walk cannot tell
+  that a slab or memcg slow path runs only after the lock was dropped, so
+  the slab and `obj_stock` regions become frontiers at every vma
+  allocation; in the per-CPU check of 2026-11-19 (64 threads, 10 s each)
+  mmap1 and mmap2 delegated 0 sections and brk1 451 362, against 11.29 M,
+  11.22 M and 14.09 M with the depth-0 policy
   (`bench/results/kdclaude/appgrid-20261118-64cpu/`, section 8).
-* **Limit:** the far exits are not proven unreachable with a region open.
-  `hb_region` shows whether any was taken; runs report it with the
-  per-CPU lock bytes (`pcpu_check.sh`).
+* **Limits:** reporting paths are stepped over (above); `kd_exec_one()`
+  still counts `hb_region` (an upper bound: an inner lock held at an exit
+  counts too), and runs report it with the per-CPU lock bytes
+  (`pcpu_check.sh`).
 
 ### Which per-CPU data a section can touch
 

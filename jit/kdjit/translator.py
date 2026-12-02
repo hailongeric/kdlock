@@ -63,8 +63,13 @@ DEFAULT_CONFIG = {
     # region's start a frontier; deeper ones (slow paths: a slab page freed
     # under a sheaf flush, kfence, memcg teardown) stay in the copy as
     # KD_X_REGION exits, which kd_exec_one() counts as hb_region when one
-    # is taken with the region open. None makes every exit a frontier.
-    "pcpu_near_depth": 0,
+    # is taken with the region open. None makes every exit a frontier, and
+    # a call below "pcpu_walk_depth" counts as one. None since 2026-12-02
+    # (0 before): sections handed back with a region open, about 10 000
+    # per pass in kvfree_call_rcu() at __mod_timer(), ended in a guest whose
+    # timer base and kfree_rcu per-CPU locks were held by no running task
+    # (bench/results/kdclaude/micro-select-20261201-64cpu/ README section 5).
+    "pcpu_near_depth": None,
     # The walk decodes and follows a region this many calls deep (its code
     # is decoded whatever "call_depth" says, so the region does not miss
     # there) and steps over deeper calls; their exits are left to the copy.
@@ -72,8 +77,9 @@ DEFAULT_CONFIG = {
     # An indirect call inside a region is walked through its learned
     # targets; its unknown-target exit (a target never seen before) is not
     # treated as an exit of the region (KD_X_REGION covers it at run time).
-    # True treats it as an exit like any other.
-    "pcpu_ind_exits": False,
+    # True treats it as an exit like any other (since 2026-12-02, with
+    # "pcpu_near_depth" None: no exit is left inside a region).
+    "pcpu_ind_exits": True,
     # Callees run natively: leaf helpers that do not depend on the current
     # task or on return addresses. The kd_ functions that may be called
     # natively come from the kernel's own list (KD_SYM_LOCAL); they act for
