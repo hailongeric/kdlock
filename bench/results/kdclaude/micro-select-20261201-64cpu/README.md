@@ -287,3 +287,64 @@ per pass), `hb_region` 0, per-CPU lock bytes 0 of 64. Each image now has
 about 1 000 per-CPU frontiers. As expected from the policy's first trial,
 the brk, mmap2, unlink and epoll ctl sites hardly delegate any more; mmap1
 and signal1 still delegate, without a gain (signal1 0.88 of kd off).
+
+## 8. Curves of the 107 cases (CPU lock share >= 50%)
+
+Native: kdnat26, fresh boot (u3, 10:08-11:42 on 2026-12-01). kd off:
+kdall44, fresh boot (u3, 14:46-17:00). kd on: kdall44, fresh boot (u3c,
+02:56-06:34 on 2026-12-02): the daemon of `ac959c33`, the translator of
+`b624c2bd` (every per-CPU region exit a frontier), the seeded state, two
+learning passes of 30 s per case at 64 workers, allow lists api torture mm
+lkp paper grid net fs ctr. 1, 8, 16, 32, 64 workers, 6 s, one run per
+point, no profile. kd against native is across kernels and boots; kd off
+and kd on are the same kernel, in two boots. Tables: `data/u3c-curves.md`
+(`curves.py data/... --on-tag u3c`; points `data/u3-curves-screen.txt`).
+
+Geometric means of kd on / native (kd off / native in brackets):
+
+| suite | cases | 1 | 8 | 16 | 32 | 64 | >= 1.1x at 64 | < 0.95x at 64 |
+|---|---|---|---|---|---|---|---|---|
+| real API | 5 | 1.00 (1.00) | 1.15 (1.33) | 1.44 (1.45) | 1.44 (1.36) | 1.51 (1.47) | 4 | 0 |
+| will-it-scale, threads | 25 | 1.00 (1.00) | 1.09 (1.03) | 1.11 (1.02) | 1.10 (1.04) | 1.52 (1.22) | 19 | 2 |
+| will-it-scale, processes | 12 | 1.00 (1.00) | 0.98 (1.04) | 1.03 (1.04) | 0.99 (1.04) | 1.20 (1.18) | 8 | 2 |
+| stress-ng | 57 | 1.00 (1.01) | 1.01 (1.04) | 1.05 (1.07) | 1.08 (1.08) | 1.11 (1.08) | 20 | 8 |
+| vm-scalability | 5 | 1.07 (1.02) | 1.02 (0.95) | 1.00 (1.07) | 1.12 (1.12) | 1.49 (1.24) | 4 | 0 |
+| UnixBench (execl) | 1 | 0.99 (1.00) | 0.98 (0.99) | 0.98 (0.98) | 0.94 (1.07) | 0.90 (1.10) | 0 | 1 |
+| perf bench epoll | 2 | 0.86 (0.99) | 0.77 (0.82) | 1.10 (1.04) | 1.08 (1.08) | 1.20 (1.17) | 1 | 0 |
+| **all** | **107** | **1.00 (1.01)** | **1.02 (1.04)** | **1.07 (1.07)** | **1.09 (1.08)** | **1.24 (1.15)** | **56** | **13** |
+
+* One worker: 1.00, no cost without contention.
+* At 64 workers kd on is 1.24x native over the 107 cases, kd's own plain
+  paths 1.15x. Where sections are delegated (46 cases with more than
+  100 k sections delegated at 64 workers), kd on is 1.29x kd off.
+* Largest at 64 (kd on / native, kd on / kd off): will-it-scale lock1
+  3.24 / 2.89, writeseek2 3.09 / 2.14, pwrite2 2.97 / 2.10, brk2 2.89 / 0.99
+  (plain path), api setfd 2.85 / 2.76, vm-scalability small-allocs
+  2.65 / 1.72, mmap1 2.03 / 1.02 (plain path), stress-ng sockfd 2.02 / 1.90,
+  open2 1.97 / 1.75, dup1 1.89 / 1.98, fallocate1 (processes) 1.88 / 1.72.
+* Below 0.95x native at 64: wisp-mmap2 0.65 and wisp-mmap1 0.73 (kd's
+  plain spinlock at 0.79-0.83 already, `percpu_counter` lock; nothing
+  delegated), wis-brk1 0.73 (see below), sng-open 0.72 (16 M sections
+  delegated, 0.70 of kd off), sng-umask 0.81, wis-signal1 0.82 (6 M
+  delegated in sessions of 1.75 sections, 0.81 of kd off), ub-execl 0.90,
+  sng-io 0.90, sng-copy-file 0.91, sng-mknod, sng-handle, sng-ptrace 0.93,
+  sng-sigstop 0.94.
+* Checks of the kd-on pass: 3.93 G sections delegated, 2.69 M handed back
+  (0.07%, nearly all frontiers), `hb_region` 0, `done_in_region` 0, per-CPU
+  lock bytes 0 of 64, no kernel complaint; one fatal signal (the kernel
+  log was lost with the next boot; the only ones seen before in these
+  stressors were stress-ng seccomp's SIGSYS and rseq's SIGSEGV).
+
+Open:
+
+* **brk with kd on, nothing delegated**: wis-brk1 at 32 and 64 workers and
+  wis-brk2 at 32 ran at 0.44-0.55 of kd off (382 k, 312 k, 383 k against
+  705 k, 730 k, 696 k), with 6-14 sections delegated and the waiters
+  queued plainly (`plain` about half of kd off's count); brk2 at 64 was
+  level (730 k). In rc1 brk1 at 64 was level once and 0.63 once. Not
+  looked at; the lock is in kd-on mode with a published image whose
+  sections all hand back at their first per-CPU region.
+* sng-open and wis-signal1 lose with delegation (0.70, 0.81 of kd off).
+* kd's plain spinlock under the `percpu_counter` lock (wisp-mmap1/2) and
+  the futex hash bucket (wis-pthread_mutex1/4: 0.83-0.84 of native in kd
+  off).
