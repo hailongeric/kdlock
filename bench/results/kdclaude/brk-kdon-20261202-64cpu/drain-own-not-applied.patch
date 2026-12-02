@@ -1,0 +1,91 @@
+diff --git a/kernel/kd_era.c b/kernel/kd_era.c
+index ac062517..3ff7e4e0 100644
+--- a/kernel/kd_era.c
++++ b/kernel/kd_era.c
+@@ -123,6 +123,9 @@ static struct kd_rw_era_avg {
+ 	u32	press;		/* callers, fixed point KD_ERA_PRESS_ONE */
+ 	u32	queue;		/* rwsem writers waiting behind a head, same fixed point */
+ 	atomic_t parked;	/* ... of which parked (kd_rwsem_park()), now */
++	/* The lock and the time (jiffies) of the last drain sample. */
++	const void *drain_lock;
++	unsigned long drain_at;
+ } ____cacheline_aligned_in_smp kd_rw_era_avgs[1 << KD_RW_ERA_BITS];
+ 
+ /*
+@@ -143,6 +146,27 @@ u32 kd_rw_era_drain(const void *lock)
+ 	return READ_ONCE(kd_rw_era_avgs[hash_ptr((void *)lock, KD_RW_ERA_BITS)].drain);
+ }
+ 
++/*
++ * Whether @lock's own readers set the drain average, recently. The
++ * averages are kept per hash bucket, shared by every rw lock that hashes
++ * there, and a lock without readers adds no drain sample, so the value it
++ * reads may be another lock's, or the one an earlier lock at the same
++ * address left (an mm_struct freed and allocated again: the next process's
++ * mmap lock). For kd_rwsem_park(): will-it-scale brk1, whose mmap lock has
++ * no readers, parked its writers in about one run of three (a run is a new
++ * process) and ran at 0.55 of the other runs, with nothing to bring the
++ * averages down again (bench/results/kdclaude/brk-kdon-20261202-64cpu/).
++ */
++#define KD_RW_ERA_DRAIN_FRESH	(HZ / 100 ?: 1)
++
++bool kd_rw_era_drain_own(const void *lock)
++{
++	struct kd_rw_era_avg *a = &kd_rw_era_avgs[hash_ptr((void *)lock, KD_RW_ERA_BITS)];
++
++	return READ_ONCE(a->drain_lock) == lock &&
++	       time_before(jiffies, READ_ONCE(a->drain_at) + KD_RW_ERA_DRAIN_FRESH);
++}
++
+ /*
+  * rwsem: how many writers wait behind the one that waits for the readers,
+  * averaged like the pressure (kd_rwsem_park()): the ones that spin in the
+@@ -324,6 +348,11 @@ void kd_rw_era_writer(const void *lock, long nr, int queued, u64 drain_ns)
+ 	if (nr) {
+ 		d = d - d / 8 + (u32)min_t(u64, drain_ns, 1000000) / 8;
+ 		WRITE_ONCE(a->drain, d);
++		/* At most one store each per tick and lock (kd_rw_era_drain_own()). */
++		if (READ_ONCE(a->drain_lock) != lock)
++			WRITE_ONCE(a->drain_lock, lock);
++		if (READ_ONCE(a->drain_at) != jiffies)
++			WRITE_ONCE(a->drain_at, jiffies);
+ 	}
+ 	p = p - p / 8 + (u32)min_t(long, nr + queued, 255) * KD_ERA_PRESS_ONE / 8;
+ 	WRITE_ONCE(a->press, p);
+diff --git a/kernel/kd_internal.h b/kernel/kd_internal.h
+index 2968efba..19fdf174 100644
+--- a/kernel/kd_internal.h
++++ b/kernel/kd_internal.h
+@@ -422,6 +422,7 @@ static __always_inline bool kd_rw_era_other(const void *lock)
+ void kd_rw_era_wait(const void *lock, unsigned int max_ns);
+ void kd_rw_era_writer(const void *lock, long nr, int queued, u64 drain_ns);
+ u32 kd_rw_era_drain(const void *lock);
++bool kd_rw_era_drain_own(const void *lock);
+ u32 kd_rw_era_queue(const void *lock);
+ void kd_rw_era_queue_note(const void *lock, int queued);
+ void kd_rw_era_parked(const void *lock, int d);
+diff --git a/kernel/kd_rwsem.c b/kernel/kd_rwsem.c
+index 7b66ec6d..1ff98326 100644
+--- a/kernel/kd_rwsem.c
++++ b/kernel/kd_rwsem.c
+@@ -339,11 +339,19 @@ core_param(kd_rwsem_park_drain_ns, kd_rwsem_park_drain_ns, uint, 0644);
+ static unsigned int kd_rwsem_park_queue __read_mostly = 6;
+ core_param(kd_rwsem_park_queue, kd_rwsem_park_queue, uint, 0644);
+ 
++/*
++ * ... and only if this lock's own readers set that average, recently
++ * (kd_rw_era_drain_own(); 0: any lock's, at any time, as before 2026-12-02).
++ */
++static bool kd_rwsem_park_own __read_mostly = true;
++core_param(kd_rwsem_park_own, kd_rwsem_park_own, bool, 0644);
++
+ static __always_inline bool kd_rwsem_park_slow(struct kd_rwsem *sem)
+ {
+ 	unsigned int ns = READ_ONCE(kd_rwsem_park_drain_ns);
+ 
+-	return ns && READ_ONCE(kd_rw_era_ns) && kd_rw_era_drain(sem) > ns;
++	return ns && READ_ONCE(kd_rw_era_ns) && kd_rw_era_drain(sem) > ns &&
++	       (!READ_ONCE(kd_rwsem_park_own) || kd_rw_era_drain_own(sem));
+ }
+ 
+ static bool kd_rwsem_post(void *root, struct kd_node *head)

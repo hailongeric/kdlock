@@ -1,0 +1,11 @@
+p1 start 7.0.0-38-kdall44 07:52:30 park_drain 5000 wspin 50000
+p1 done 07:59:44 complaints 0
+BRK_PARK_DONE
+def     32: 408k(cs 19k, park 3064, hs 2870)  691k(cs 16k, park 1914, hs 1730)  469k(cs 19k, park 2465, hs 2304)  707k(cs 16k, park 1906, hs 1734)  712k(cs 14k, park 1554, hs 1373)  451k(cs 19k, park 2602, hs 2416)
+def     64: 765k(cs 12k, park 1166, hs 938)  764k(cs 10k, park 538, hs 369)  765k(cs 11k, park 760, hs 560)  477k(cs 21k, park 4578, hs 3444)  736k(cs 10k, park 516, hs 376)  428k(cs 21k, park 4817, hs 4194)
+nopark  32: 711k(cs 16k, park 2099, hs 1911)  706k(cs 14k, park 1781, hs 1620)  451k(cs 18k, park 2064, hs 1868)  702k(cs 16k, park 1659, hs 1497)  387k(cs 21k, park 3043, hs 2872)  703k(cs 15k, park 1704, hs 1545)
+nopark  64: 753k(cs 10k, park 556, hs 429)  414k(cs 20k, park 4447, hs 3859)  782k(cs 10k, park 802, hs 549)  767k(cs 11k, park 649, hs 455)  408k(cs 20k, park 4752, hs 4166)  761k(cs 10k, park 580, hs 394)
+wspin   32: 385k(cs 15k, park 473, hs 304)  719k(cs 12k, park 568, hs 368)  687k(cs 12k, park 463, hs 278)  454k(cs 15k, park 766, hs 569)  708k(cs 13k, park 453, hs 275)  385k(cs 15k, park 516, hs 358)
+wspin   64: 740k(cs 10k, park 375, hs 178)  745k(cs 9k, park 265, hs 122)  740k(cs 9k, park 299, hs 120)  789k(cs 9k, park 234, hs 90)  735k(cs 9k, park 295, hs 155)  768k(cs 10k, park 427, hs 260)
+
+[exited with code 0]
