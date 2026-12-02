@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-2.0
-"""final_tables.py DATA_DIR: the table of the reduced set (README section
-11). will-it-scale cases from rm1 (no address-space randomisation, three
-runs per point: median, and the spread of kd on / native over the runs),
-the others from u3 (native, kd off) and u3c (kd on), one run per point.
-Reads DATA_DIR/rm1.txt (screen.sh lines of tag rm1) and
-DATA_DIR/u3-curves-screen.txt. Markdown on stdout."""
+"""final_tables.py DATA_DIR [--no-f1]: the table of the reduced set (README
+sections 11 and 12). A case's points come from the newest run that has
+them: f1 (final_curves.sh: kdall45 and the final allow lists, three runs
+per point), else rm1 (will-it-scale without address-space randomisation,
+kdall44, three runs), else u3 (native, kd off) and u3c (kd on), one run.
+Median of the runs, and the spread of kd on / native over the runs at 64
+workers. Reads DATA_DIR/f1.txt, rm1.txt and u3-curves-screen.txt (screen.sh
+lines). --no-f1: section 11's table. Markdown on stdout."""
 import collections
 import math
 import os
@@ -43,12 +45,16 @@ def load(path, tags):
     return v
 
 
+f1 = {} if "--no-f1" in sys.argv else load(os.path.join(d, "f1.txt"), ("f1",))
 rm = load(os.path.join(d, "rm1.txt"), ("rm1",))
 u3 = load(os.path.join(d, "u3-curves-screen.txt"), ("u3", "u3c"))
 
 
 def src(c):
-    return rm if any(k[1] == c for k in rm) else u3
+    for s in (f1, rm):
+        if any(k[1] == c and k[0] == "on" for k in s):
+            return s
+    return u3
 
 
 def med(v):
@@ -66,7 +72,7 @@ def row(c):
     r = [x / med(s[("native", c, 64)]) for x in s.get(("on", c, 64), [])] if s.get(("native", c, 64)) else []
     if len(r) > 1:
         spread = (min(r), max(r))
-    return on, off, spread, "rm1" if s is rm else "u3/u3c"
+    return on, off, spread, "f1" if s is f1 else "rm1" if s is rm else "u3/u3c"
 
 
 f2 = lambda x: "%.2f" % x if x is not None else "-"
