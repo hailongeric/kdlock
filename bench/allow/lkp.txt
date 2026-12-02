@@ -13,8 +13,13 @@ signal_setup_done
 # futex hash bucket lock (will-it-scale pthread_mutex*, perf bench futex)
 futex_wake
 futex_q_lock
-# shmem inode i_rwsem, writers (will-it-scale pwrite2/3, writeseek3; tier B)
-shmem_file_write_iter
+# shmem inode i_rwsem, writers (will-it-scale pwrite2/3, writeseek3; tier B;
+# shmem_file_write_iter): taken out on 2026-12-02 at the user's word. Until
+# kdall45 its sections were handed back at fault_in_readable(); with user
+# copies delegated they complete in the copy, and that loses: pwrite3 in
+# threads at 16 / 32 / 64 threads 0.81 / 0.80 / 0.80 of kd off with it,
+# 1.02 / 1.02 / 1.01 without (bench/results/kdclaude/
+# pipe-deleg-20261202-64cpu/, ua2).
 # directory i_rwsem, writers (will-it-scale unlink1, aim7, stress-ng unlink; tier B)
 filename_unlinkat
 path_openat

@@ -12,8 +12,12 @@ pipe_fcntl
 pipe_ioctl
 anon_pipe_read
 anon_pipe_write
-# file.f_pos_lock
-fdget_pos
+# file.f_pos_lock (fdget_pos): taken out on 2026-12-02 at the user's word.
+# Its section is the whole read() or write() behind the lock. Until kdall45
+# it never ran in a copy (handed back at the first user access); with user
+# copies delegated (TRANSLATOR.md) it does, and loses: api_stress seek at
+# 16 / 32 / 64 threads 0.77 / 0.93 / 0.85 of kd off with it, 0.99 / 1.01 /
+# 1.00 without (bench/results/kdclaude/pipe-deleg-20261202-64cpu/, ua2).
 # uts_sem
 __x64_sys_sethostname
 # simple_xattrs.lock

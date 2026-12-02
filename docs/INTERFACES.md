@@ -14,13 +14,13 @@ device. Structures are in `include/kdlock/kd_uapi.h` and
 | `KD_IOC_INFO` | `struct kd_info`: ABI version, address of `kd_jit_exit`, GS-relative addresses of the `kd_cpu` fields generated code uses (`pcpu_task`, `canary`, `stack_top`, `root`, `exit_ip`, `resume`, `aux`, `exit_code`, `anc`), the kernel per-CPU symbols to redirect, and up to 96 `struct kd_sym` (address, class, op, alternative entry) for the lock API |
 | `KD_IOC_READ` | copy kernel text/data to user space (the translator's only view of the kernel) |
 | `KD_IOC_IMAGE_ALLOC` | allocate executable memory of a given size; returns the address the image will run at and an id |
-| `KD_IOC_IMAGE_LOAD` | copy image bytes, make them read-only executable, bind them to a site, publish the entry. Carries the text generation the image was built from: `-ESTALE` if text changed since, `-ENOENT` if the site is not in live text. A refused image is freed. Also carries the image's exception-table entries (`struct kd_ex_entry`: copy, fixup, original instruction); the kernel checks each against the original entry (allowed type, copy identical, fixup right after it), writes the table past the code and makes it searchable before publishing (`-EINVAL` if one fails) |
+| `KD_IOC_IMAGE_LOAD` | copy image bytes, make them read-only executable, bind them to a site, publish the entry. Carries the text generation the image was built from: `-ESTALE` if text changed since, `-ENOENT` if the site is not in live text. A refused image is freed. Also carries the image's exception-table entries (`struct kd_ex_entry`: copy, fixup, original instruction, and since ABI 9 a restart stub for a user access, 0 for none); the kernel checks each against the original entry (allowed type, copy identical, fixup right after it; a restart stub only on a user-access type), writes the table and the table of restart twins past the code and makes them searchable before publishing (`-EINVAL` if one fails) |
 | `KD_IOC_SITE_DROP` | unpublish a site (image freed after an RCU grace period) |
 | `KD_IOC_ENABLE` | global delegation switch (static key) |
 | `KD_IOC_TEXT` | for an address: the text region holding it (core kernel text, or one module's text / init text while it is coming), every instruction in that region with an exception-table entry, and the current text generation. Address 0 reads only the generation |
 | `KD_IOC_FIXUP` | for an instruction: its kernel or module exception-table entry (fixup address, type and operands) and whether an image may carry it (`EX_TYPE_ZEROPAD`; with SMAP also `EX_TYPE_UACCESS`, `EX_TYPE_UCOPY_LEN`, `EX_TYPE_IMM_REG`) |
 
-ABI version is `KD_ABI_VERSION` (8 since 2026-11-24: user-access types in image exception tables, `kd_info.task_pf_off`, `KD_LOAD_USER`, `KD_X_OP_USER`; 7: image exception tables and `KD_IOC_FIXUP`; 6 added `pcpu_pinned`; version 4 had a release class and an exit for the clobber entries, removed 2026-11-19); the translator refuses a mismatch.
+ABI version is `KD_ABI_VERSION` (9 since 2026-12-02, kdall45: `kd_ex_entry.restart_off`, a user access of a sleepable-class section restarts in its origin on a fault the native kernel would handle, TRANSLATOR.md; the translator also works with ABI 8 kernels, without restart stubs; 8 since 2026-11-24: user-access types in image exception tables, `kd_info.task_pf_off`, `KD_LOAD_USER`, `KD_X_OP_USER`; 7: image exception tables and `KD_IOC_FIXUP`; 6 added `pcpu_pinned`; version 4 had a release class and an exit for the clobber entries, removed 2026-11-19); the translator refuses a version outside 8-9.
 
 ### Text generation
 
@@ -75,6 +75,7 @@ Read-only, `/sys/kernel/debug/kdlock_stats`. One `name value` line each:
 | `delegated` | sections completed in generated code |
 | `handback` | sections returned to their origin unfinished |
 | `handback_pinned` | ... while the section had preemption disabled beyond its locks |
+| `img_fixup`, `user_restart` | faults of a copy fixed up through its image's exception table, and of these the user accesses handed back to their origin to be run again (a fault the native kernel handles; ABI 9) |
 | `nested_local` | contended inner locks the executor took itself |
 | `nested_delegated` | inner sections advanced by the inner lock's combiner |
 | `offered` | waiters queued with an image |

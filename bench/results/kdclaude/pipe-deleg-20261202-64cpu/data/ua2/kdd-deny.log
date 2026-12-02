@@ -1,0 +1,957 @@
+site 0xffffffff818c0054: 20947 instructions, 136379 bytes at 0xffffffffc0d21000, 0 pinned guards (0 saving flags), 0 native TLB flushes, 1 exception-table entries, 0 user access guards
+site 0xffffffff818c0054: per-CPU frontier at aa_capable+0x1fd: per-CPU variable audit_cache not allowed
+site 0xffffffff818c0054: per-CPU frontier at task_work_add+0x54: per-CPU variable irq_work_NMI_resume not allowed
+site 0xffffffff818c0054: per-CPU frontier at tick_nohz_tick_stopped+0x6: per-CPU variable tick_cpu_sched not allowed
+site 0xffffffff818c0054: per-CPU frontier at do_softirq+0x2f: per-CPU variable hardirq_stack_ptr not allowed
+site 0xffffffff818c0054: per-CPU frontier at __queue_delayed_work+0x97: add_timer_on > enqueue_timer > wake_up_nohz_cpu > ind_call at 0xffffffff81484bf0
+site 0xffffffff818c0054: per-CPU frontier at kick_process+0x18: ind_call at 0xffffffff814810b4
+site 0xffffffff818c0054: per-CPU frontier at kvfree_call_rcu+0x42: __schedule_delayed_monitor_work > mod_delayed_work_on > try_to_grab_pending > idr_find > calls nested too deeply at 0xffffffff82678060
+site 0xffffffff818c0054: per-CPU frontier at slab_out_of_memory+0x13: __memcg_slab_post_alloc_hook > memcg_list_lru_alloc > xa_load > xas_load > calls nested too deeply at 0xffffffff826860d0
+site 0xffffffff818c0054: per-CPU frontier at __kmalloc_cache_noprof+0x80: ___slab_alloc > allocate_slab > __alloc_frozen_pages_noprof > get_page_from_freelist > calls nested too deeply at 0xffffffff815a4710
+site 0xffffffff818c0054: per-CPU frontier at __kmalloc_cache_noprof+0x9f: ___slab_alloc > allocate_slab > __alloc_frozen_pages_noprof > get_page_from_freelist > calls nested too deeply at 0xffffffff815a4710
+site 0xffffffff818c0054: per-CPU frontier at kfree_nolock+0xae: __pcs_replace_full_main > __sheaf_flush_main_batch > __kmem_cache_free_bulk.part.0 > build_detached_freelist > calls nested too deeply at 0xffffffff818132f0
+site 0xffffffff818c0054: per-CPU frontier at kfree_nolock+0xc5: __pcs_replace_full_main > __sheaf_flush_main_batch > __kmem_cache_free_bulk.part.0 > build_detached_freelist > calls nested too deeply at 0xffffffff818132f0
+site 0xffffffff818c0054: per-CPU frontier at kfree_nolock+0x13e: irq_work_queue > __irq_work_queue_local > tick_nohz_tick_stopped > frontier at 0xffffffff81569976
+site 0xffffffff818c0054: per-CPU frontier at kfree+0xe7: __pcs_replace_full_main > __sheaf_flush_main_batch > __kmem_cache_free_bulk.part.0 > build_detached_freelist > calls nested too deeply at 0xffffffff818132f0
+site 0xffffffff818c0054: per-CPU frontier at kfree+0x106: __pcs_replace_full_main > __sheaf_flush_main_batch > __kmem_cache_free_bulk.part.0 > build_detached_freelist > calls nested too deeply at 0xffffffff818132f0
+site 0xffffffff818c0054: per-CPU frontier at kmem_cache_free+0xe3: __pcs_replace_full_main > __sheaf_flush_main_batch > __kmem_cache_free_bulk.part.0 > build_detached_freelist > calls nested too deeply at 0xffffffff818132f0
+site 0xffffffff818c0054: per-CPU frontier at kmem_cache_free+0x102: __pcs_replace_full_main > __sheaf_flush_main_batch > __kmem_cache_free_bulk.part.0 > build_detached_freelist > calls nested too deeply at 0xffffffff818132f0
+site 0xffffffff818c0054: per-CPU frontier at kmem_cache_alloc_noprof+0x82: ___slab_alloc > allocate_slab > __alloc_frozen_pages_noprof > get_page_from_freelist > calls nested too deeply at 0xffffffff815a4710
+site 0xffffffff818c0054: per-CPU frontier at kmem_cache_alloc_noprof+0xa1: ___slab_alloc > allocate_slab > __alloc_frozen_pages_noprof > get_page_from_freelist > calls nested too deeply at 0xffffffff815a4710
+site 0xffffffff818c0054: per-CPU frontier at __kmalloc_node_noprof+0xde: ___slab_alloc > allocate_slab > __alloc_frozen_pages_noprof > get_page_from_freelist > calls nested too deeply at 0xffffffff815a4710
+site 0xffffffff818c0054: per-CPU frontier at __kmalloc_node_noprof+0xfd: ___slab_alloc > allocate_slab > __alloc_frozen_pages_noprof > get_page_from_freelist > calls nested too deeply at 0xffffffff815a4710
+site 0xffffffff818c0054: per-CPU frontier at __kmalloc_noprof+0xff: ___slab_alloc > allocate_slab > __alloc_frozen_pages_noprof > get_page_from_freelist > calls nested too deeply at 0xffffffff815a4710
+site 0xffffffff818c0054: per-CPU frontier at __kmalloc_noprof+0x11e: ___slab_alloc > allocate_slab > __alloc_frozen_pages_noprof > get_page_from_freelist > calls nested too deeply at 0xffffffff815a4710
+site 0xffffffff818c0054: per-CPU frontier at kmalloc_nolock_noprof+0xc1: ___slab_alloc > allocate_slab > __alloc_frozen_pages_noprof > get_page_from_freelist > calls nested too deeply at 0xffffffff815a4710
+site 0xffffffff818c0054: per-CPU frontier at kmalloc_nolock_noprof+0xe0: ___slab_alloc > allocate_slab > __alloc_frozen_pages_noprof > get_page_from_freelist > calls nested too deeply at 0xffffffff815a4710
+site 0xffffffff818c0054: per-CPU frontier at metadata_update_state+0x7d: local_clock > local_clock_noinstr > sched_clock_noinstr > kvm_sched_clock_read > calls nested too deeply at 0xffffffff82699ad0
+site 0xffffffff818c0054: per-CPU frontier at refill_obj_stock+0x2b: drain_obj_stock > ind_call at 0xffffffff81885160
+site 0xffffffff818c0054: per-CPU frontier at refill_obj_stock+0x55: drain_obj_stock > ind_call at 0xffffffff81885160
+site 0xffffffff818c0054: per-CPU frontier at try_charge_memcg+0x77: __memcg_memory_event > cgroup_file_notify > timer_reduce > __mod_timer > calls nested too deeply at 0xffffffff815496a0
+site 0xffffffff818c0054: per-CPU frontier at obj_cgroup_charge_account+0x1f: try_charge_memcg > frontier at 0xffffffff818877e7
+site 0xffffffff818c0054: per-CPU frontier at __alloc_skb+0x1cd: kmalloc_reserve > kmem_cache_alloc_node_noprof > __memcg_slab_post_alloc_hook > memcg_list_lru_alloc > calls nested too deeply at 0xffffffff826880c0
+site 0xffffffff818c0054: per-CPU frontier at __alloc_skb+0x234: __local_bh_enable_ip > do_softirq > frontier at 0xffffffff8143547f
+site 0xffffffff818c0054: per-CPU frontier at wake_up_nohz_cpu+0x39: ind_call at 0xffffffff81484bf0
+site 0xffffffff818c0054: per-CPU frontier at __irq_work_queue_local+0x3: tick_nohz_tick_stopped > frontier at 0xffffffff81569976
+site 0xffffffff818c0054: per-CPU frontier at __pcs_replace_full_main+0x14b: __sheaf_flush_main_batch > __kmem_cache_free_bulk.part.0 > build_detached_freelist > free_large_kmalloc > calls nested too deeply at 0xffffffff81883390
+site 0xffffffff818c0054: per-CPU frontier at kmem_cache_alloc_node_noprof+0x91: ___slab_alloc > allocate_slab > __alloc_frozen_pages_noprof > get_page_from_freelist > calls nested too deeply at 0xffffffff815a4710
+site 0xffffffff818c0054: per-CPU frontier at kmem_cache_alloc_node_noprof+0xb0: ___slab_alloc > allocate_slab > __alloc_frozen_pages_noprof > get_page_from_freelist > calls nested too deeply at 0xffffffff815a4710
+site 0xffffffff818be354: 21653 instructions, 135344 bytes at 0xffffffffc0d44000, 0 pinned guards (0 saving flags), 0 native TLB flushes, 2 exception-table entries, 2 user access guards
+site 0xffffffff818be354: per-CPU frontier at psi_memstall_enter+0x48: per-CPU variable runqueues not allowed
+site 0xffffffff818be354: per-CPU frontier at psi_memstall_leave+0x30: per-CPU variable runqueues not allowed
+site 0xffffffff818be354: per-CPU frontier at __queue_work+0x233: kick_pool > wake_up_process > try_to_wake_up > ttwu_queue_wakelist > calls nested too deeply at 0xffffffff814c3260
+site 0xffffffff818be354: per-CPU frontier at free_frozen_page_commit.isra.0+0x22: free_pcppages_bulk > __free_one_page > change_pageblock_range > __set_pfnblock_flags_mask.constprop.0 > calls nested too deeply at 0xffffffff817f8af0
+site 0xffffffff818be354: per-CPU frontier at free_frozen_page_commit.isra.0+0x1d5: free_pcppages_bulk > __free_one_page > change_pageblock_range > __set_pfnblock_flags_mask.constprop.0 > calls nested too deeply at 0xffffffff817f8af0
+site 0xffffffff818be354: per-CPU frontier at free_frozen_page_commit.isra.0+0x1fc: free_pcppages_bulk > __free_one_page > change_pageblock_range > __set_pfnblock_flags_mask.constprop.0 > calls nested too deeply at 0xffffffff817f8af0
+site 0xffffffff818be354: per-CPU frontier at __free_frozen_pages+0x209: free_frozen_page_commit.isra.0 > frontier at 0xffffffff817fbc02
+site 0xffffffff818be354: per-CPU frontier at get_page_from_freelist+0x2d1: __rmqueue_pcplist > try_to_claim_block > change_pageblock_range > __set_pfnblock_flags_mask.constprop.0 > calls nested too deeply at 0xffffffff817f8af0
+site 0xffffffff818be354: per-CPU frontier at __pcs_replace_full_main+0x14b: __sheaf_flush_main_batch > __kmem_cache_free_bulk.part.0 > build_detached_freelist > free_large_kmalloc > calls nested too deeply at 0xffffffff81883390
+site 0xffffffff818be354: per-CPU frontier at kfree+0xe7: __pcs_replace_full_main > frontier at 0xffffffff81817bbb
+site 0xffffffff818be354: per-CPU frontier at kfree+0x106: __pcs_replace_full_main > frontier at 0xffffffff81817bbb
+site 0xffffffff818be354: per-CPU frontier at try_charge_memcg+0x77: __memcg_memory_event > cgroup_file_notify > timer_reduce > __mod_timer > calls nested too deeply at 0xffffffff815496a0
+site 0xffffffff818be354: per-CPU frontier at ttwu_queue_wakelist+0x4c: ind_call at 0xffffffff8148ccca
+site 0xffffffff818bd3a8: 26 instructions, 262 bytes at 0xffffffffc0c47000, 0 pinned guards (0 saving flags), 0 native TLB flushes, 0 exception-table entries, 0 user access guards
+site 0xffffffff818bd66d: 2669 instructions, 16653 bytes at 0xffffffffc0d67000, 0 pinned guards (0 saving flags), 0 native TLB flushes, 2 exception-table entries, 2 user access guards
+site 0xffffffff818bd66d: miss ind at anon_pipe_read+0x191 -> anon_pipe_buf_release+0x0
+site 0xffffffff818bd66d: miss ind at anon_pipe_read+0x191 -> anon_pipe_buf_release+0x0
+site 0xffffffff818bd66d: miss ind at anon_pipe_read+0x191 -> anon_pipe_buf_release+0x0
+site 0xffffffff818bd66d: miss ind at anon_pipe_read+0x191 -> anon_pipe_buf_release+0x0
+site 0xffffffff818bd66d: miss ind at anon_pipe_read+0x191 -> anon_pipe_buf_release+0x0
+site 0xffffffff818bd66d: miss ind at anon_pipe_read+0x191 -> anon_pipe_buf_release+0x0
+site 0xffffffff818bd66d: miss ind at anon_pipe_read+0x191 -> anon_pipe_buf_release+0x0
+site 0xffffffff818c0054: 20947 instructions, 136379 bytes at 0xffffffffc0d6d000, 0 pinned guards (0 saving flags), 0 native TLB flushes, 1 exception-table entries, 0 user access guards
+site 0xffffffff818c0054: per-CPU frontier at aa_capable+0x1fd: per-CPU variable audit_cache not allowed
+site 0xffffffff818c0054: per-CPU frontier at task_work_add+0x54: per-CPU variable irq_work_NMI_resume not allowed
+site 0xffffffff818c0054: per-CPU frontier at tick_nohz_tick_stopped+0x6: per-CPU variable tick_cpu_sched not allowed
+site 0xffffffff818c0054: per-CPU frontier at do_softirq+0x2f: per-CPU variable hardirq_stack_ptr not allowed
+site 0xffffffff818c0054: per-CPU frontier at __queue_delayed_work+0x97: add_timer_on > enqueue_timer > wake_up_nohz_cpu > ind_call at 0xffffffff81484bf0
+site 0xffffffff818c0054: per-CPU frontier at kick_process+0x18: ind_call at 0xffffffff814810b4
+site 0xffffffff818c0054: per-CPU frontier at kvfree_call_rcu+0x42: __schedule_delayed_monitor_work > mod_delayed_work_on > try_to_grab_pending > idr_find > calls nested too deeply at 0xffffffff82678060
+site 0xffffffff818c0054: per-CPU frontier at slab_out_of_memory+0x13: __memcg_slab_post_alloc_hook > memcg_list_lru_alloc > xa_load > xas_load > calls nested too deeply at 0xffffffff826860d0
+site 0xffffffff818c0054: per-CPU frontier at __kmalloc_cache_noprof+0x80: ___slab_alloc > allocate_slab > __alloc_frozen_pages_noprof > get_page_from_freelist > calls nested too deeply at 0xffffffff815a4710
+site 0xffffffff818c0054: per-CPU frontier at __kmalloc_cache_noprof+0x9f: ___slab_alloc > allocate_slab > __alloc_frozen_pages_noprof > get_page_from_freelist > calls nested too deeply at 0xffffffff815a4710
+site 0xffffffff818c0054: per-CPU frontier at kfree_nolock+0xae: __pcs_replace_full_main > __sheaf_flush_main_batch > __kmem_cache_free_bulk.part.0 > build_detached_freelist > calls nested too deeply at 0xffffffff818132f0
+site 0xffffffff818c0054: per-CPU frontier at kfree_nolock+0xc5: __pcs_replace_full_main > __sheaf_flush_main_batch > __kmem_cache_free_bulk.part.0 > build_detached_freelist > calls nested too deeply at 0xffffffff818132f0
+site 0xffffffff818c0054: per-CPU frontier at kfree_nolock+0x13e: irq_work_queue > __irq_work_queue_local > tick_nohz_tick_stopped > frontier at 0xffffffff81569976
+site 0xffffffff818c0054: per-CPU frontier at kfree+0xe7: __pcs_replace_full_main > __sheaf_flush_main_batch > __kmem_cache_free_bulk.part.0 > build_detached_freelist > calls nested too deeply at 0xffffffff818132f0
+site 0xffffffff818c0054: per-CPU frontier at kfree+0x106: __pcs_replace_full_main > __sheaf_flush_main_batch > __kmem_cache_free_bulk.part.0 > build_detached_freelist > calls nested too deeply at 0xffffffff818132f0
+site 0xffffffff818c0054: per-CPU frontier at kmem_cache_free+0xe3: __pcs_replace_full_main > __sheaf_flush_main_batch > __kmem_cache_free_bulk.part.0 > build_detached_freelist > calls nested too deeply at 0xffffffff818132f0
+site 0xffffffff818c0054: per-CPU frontier at kmem_cache_free+0x102: __pcs_replace_full_main > __sheaf_flush_main_batch > __kmem_cache_free_bulk.part.0 > build_detached_freelist > calls nested too deeply at 0xffffffff818132f0
+site 0xffffffff818c0054: per-CPU frontier at kmem_cache_alloc_noprof+0x82: ___slab_alloc > allocate_slab > __alloc_frozen_pages_noprof > get_page_from_freelist > calls nested too deeply at 0xffffffff815a4710
+site 0xffffffff818c0054: per-CPU frontier at kmem_cache_alloc_noprof+0xa1: ___slab_alloc > allocate_slab > __alloc_frozen_pages_noprof > get_page_from_freelist > calls nested too deeply at 0xffffffff815a4710
+site 0xffffffff818c0054: per-CPU frontier at __kmalloc_node_noprof+0xde: ___slab_alloc > allocate_slab > __alloc_frozen_pages_noprof > get_page_from_freelist > calls nested too deeply at 0xffffffff815a4710
+site 0xffffffff818c0054: per-CPU frontier at __kmalloc_node_noprof+0xfd: ___slab_alloc > allocate_slab > __alloc_frozen_pages_noprof > get_page_from_freelist > calls nested too deeply at 0xffffffff815a4710
+site 0xffffffff818c0054: per-CPU frontier at __kmalloc_noprof+0xff: ___slab_alloc > allocate_slab > __alloc_frozen_pages_noprof > get_page_from_freelist > calls nested too deeply at 0xffffffff815a4710
+site 0xffffffff818c0054: per-CPU frontier at __kmalloc_noprof+0x11e: ___slab_alloc > allocate_slab > __alloc_frozen_pages_noprof > get_page_from_freelist > calls nested too deeply at 0xffffffff815a4710
+site 0xffffffff818c0054: per-CPU frontier at kmalloc_nolock_noprof+0xc1: ___slab_alloc > allocate_slab > __alloc_frozen_pages_noprof > get_page_from_freelist > calls nested too deeply at 0xffffffff815a4710
+site 0xffffffff818c0054: per-CPU frontier at kmalloc_nolock_noprof+0xe0: ___slab_alloc > allocate_slab > __alloc_frozen_pages_noprof > get_page_from_freelist > calls nested too deeply at 0xffffffff815a4710
+site 0xffffffff818c0054: per-CPU frontier at metadata_update_state+0x7d: local_clock > local_clock_noinstr > sched_clock_noinstr > kvm_sched_clock_read > calls nested too deeply at 0xffffffff82699ad0
+site 0xffffffff818c0054: per-CPU frontier at refill_obj_stock+0x2b: drain_obj_stock > ind_call at 0xffffffff81885160
+site 0xffffffff818c0054: per-CPU frontier at refill_obj_stock+0x55: drain_obj_stock > ind_call at 0xffffffff81885160
+site 0xffffffff818c0054: per-CPU frontier at try_charge_memcg+0x77: __memcg_memory_event > cgroup_file_notify > timer_reduce > __mod_timer > calls nested too deeply at 0xffffffff815496a0
+site 0xffffffff818c0054: per-CPU frontier at obj_cgroup_charge_account+0x1f: try_charge_memcg > frontier at 0xffffffff818877e7
+site 0xffffffff818c0054: per-CPU frontier at __alloc_skb+0x1cd: kmalloc_reserve > kmem_cache_alloc_node_noprof > __memcg_slab_post_alloc_hook > memcg_list_lru_alloc > calls nested too deeply at 0xffffffff826880c0
+site 0xffffffff818c0054: per-CPU frontier at __alloc_skb+0x234: __local_bh_enable_ip > do_softirq > frontier at 0xffffffff8143547f
+site 0xffffffff818c0054: per-CPU frontier at wake_up_nohz_cpu+0x39: ind_call at 0xffffffff81484bf0
+site 0xffffffff818c0054: per-CPU frontier at __irq_work_queue_local+0x3: tick_nohz_tick_stopped > frontier at 0xffffffff81569976
+site 0xffffffff818c0054: per-CPU frontier at __pcs_replace_full_main+0x14b: __sheaf_flush_main_batch > __kmem_cache_free_bulk.part.0 > build_detached_freelist > free_large_kmalloc > calls nested too deeply at 0xffffffff81883390
+site 0xffffffff818c0054: per-CPU frontier at kmem_cache_alloc_node_noprof+0x91: ___slab_alloc > allocate_slab > __alloc_frozen_pages_noprof > get_page_from_freelist > calls nested too deeply at 0xffffffff815a4710
+site 0xffffffff818c0054: per-CPU frontier at kmem_cache_alloc_node_noprof+0xb0: ___slab_alloc > allocate_slab > __alloc_frozen_pages_noprof > get_page_from_freelist > calls nested too deeply at 0xffffffff815a4710
+site 0xffffffff818bd66d: miss ind at anon_pipe_read+0x191 -> anon_pipe_buf_release+0x0
+site 0xffffffff818bd66d: miss ind at anon_pipe_read+0x191 -> anon_pipe_buf_release+0x0
+site 0xffffffff818bd66d: miss ind at anon_pipe_read+0x191 -> anon_pipe_buf_release+0x0
+site 0xffffffff818bd66d: miss ind at anon_pipe_read+0x191 -> anon_pipe_buf_release+0x0
+site 0xffffffff818bd66d: miss ind at anon_pipe_read+0x191 -> anon_pipe_buf_release+0x0
+site 0xffffffff818bd66d: miss ind at anon_pipe_read+0x191 -> anon_pipe_buf_release+0x0
+site 0xffffffff818bd66d: miss ind at anon_pipe_read+0x191 -> anon_pipe_buf_release+0x0
+site 0xffffffff818bd66d: miss ind at anon_pipe_read+0x191 -> anon_pipe_buf_release+0x0
+site 0xffffffff818bd66d: miss ind at anon_pipe_read+0x191 -> anon_pipe_buf_release+0x0
+site 0xffffffff818bd66d: miss ind at anon_pipe_read+0x191 -> anon_pipe_buf_release+0x0
+site 0xffffffff818bd66d: miss ind at anon_pipe_read+0x191 -> anon_pipe_buf_release+0x0
+site 0xffffffff818bd66d: miss ind at anon_pipe_read+0x191 -> anon_pipe_buf_release+0x0
+site 0xffffffff818bd66d: miss ind at anon_pipe_read+0x191 -> anon_pipe_buf_release+0x0
+site 0xffffffff818bd66d: miss ind at anon_pipe_read+0x191 -> anon_pipe_buf_release+0x0
+site 0xffffffff818bd66d: miss ind at anon_pipe_read+0x191 -> anon_pipe_buf_release+0x0
+site 0xffffffff818bd66d: miss ind at anon_pipe_read+0x191 -> anon_pipe_buf_release+0x0
+site 0xffffffff818bd66d: miss ind at anon_pipe_read+0x191 -> anon_pipe_buf_release+0x0
+site 0xffffffff818bd66d: miss ind at anon_pipe_read+0x191 -> anon_pipe_buf_release+0x0
+site 0xffffffff818bd66d: miss ind at anon_pipe_read+0x191 -> anon_pipe_buf_release+0x0
+site 0xffffffff818bd66d: miss ind at anon_pipe_read+0x191 -> anon_pipe_buf_release+0x0
+site 0xffffffff818bd66d: miss ind at anon_pipe_read+0x191 -> anon_pipe_buf_release+0x0
+site 0xffffffff818bd66d: miss ind at anon_pipe_read+0x191 -> anon_pipe_buf_release+0x0
+site 0xffffffff818bd66d: miss ind at anon_pipe_read+0x191 -> anon_pipe_buf_release+0x0
+site 0xffffffff818bd66d: miss ind at anon_pipe_read+0x191 -> anon_pipe_buf_release+0x0
+site 0xffffffff818bd66d: miss ind at anon_pipe_read+0x191 -> anon_pipe_buf_release+0x0
+site 0xffffffff818bd66d: miss ind at anon_pipe_read+0x191 -> anon_pipe_buf_release+0x0
+site 0xffffffff818bd66d: miss ind at anon_pipe_read+0x191 -> anon_pipe_buf_release+0x0
+site 0xffffffff818bd66d: miss ind at anon_pipe_read+0x191 -> anon_pipe_buf_release+0x0
+site 0xffffffff818bd66d: miss ind at anon_pipe_read+0x191 -> anon_pipe_buf_release+0x0
+site 0xffffffff818bd66d: miss ind at anon_pipe_read+0x191 -> anon_pipe_buf_release+0x0
+site 0xffffffff818bd66d: miss ind at anon_pipe_read+0x191 -> anon_pipe_buf_release+0x0
+site 0xffffffff818bd66d: miss ind at anon_pipe_read+0x191 -> anon_pipe_buf_release+0x0
+site 0xffffffff818bd66d: miss ind at anon_pipe_read+0x191 -> anon_pipe_buf_release+0x0
+site 0xffffffff818bd66d: miss ind at anon_pipe_read+0x191 -> anon_pipe_buf_release+0x0
+site 0xffffffff818bd66d: miss ind at anon_pipe_read+0x191 -> anon_pipe_buf_release+0x0
+site 0xffffffff818bd66d: miss ind at anon_pipe_read+0x191 -> anon_pipe_buf_release+0x0
+site 0xffffffff818bd66d: miss ind at anon_pipe_read+0x191 -> anon_pipe_buf_release+0x0
+site 0xffffffff818bd66d: miss ind at anon_pipe_read+0x191 -> anon_pipe_buf_release+0x0
+site 0xffffffff818bd66d: miss ind at anon_pipe_read+0x191 -> anon_pipe_buf_release+0x0
+site 0xffffffff818bd66d: miss ind at anon_pipe_read+0x191 -> anon_pipe_buf_release+0x0
+site 0xffffffff818bd66d: miss ind at anon_pipe_read+0x191 -> anon_pipe_buf_release+0x0
+site 0xffffffff818bd66d: miss ind at anon_pipe_read+0x191 -> anon_pipe_buf_release+0x0
+site 0xffffffff818bd66d: miss ind at anon_pipe_read+0x191 -> anon_pipe_buf_release+0x0
+site 0xffffffff818bd66d: miss ind at anon_pipe_read+0x191 -> anon_pipe_buf_release+0x0
+site 0xffffffff818bd66d: miss ind at anon_pipe_read+0x191 -> anon_pipe_buf_release+0x0
+site 0xffffffff818bd66d: miss ind at anon_pipe_read+0x191 -> anon_pipe_buf_release+0x0
+site 0xffffffff818bd66d: miss ind at anon_pipe_read+0x191 -> anon_pipe_buf_release+0x0
+site 0xffffffff818bd66d: miss ind at anon_pipe_read+0x191 -> anon_pipe_buf_release+0x0
+site 0xffffffff818bd66d: miss ind at anon_pipe_read+0x191 -> anon_pipe_buf_release+0x0
+site 0xffffffff818bd66d: miss ind at anon_pipe_read+0x191 -> anon_pipe_buf_release+0x0
+site 0xffffffff818bd66d: miss ind at anon_pipe_read+0x191 -> anon_pipe_buf_release+0x0
+site 0xffffffff818bd66d: miss ind at anon_pipe_read+0x191 -> anon_pipe_buf_release+0x0
+site 0xffffffff818bd66d: miss ind at anon_pipe_read+0x191 -> anon_pipe_buf_release+0x0
+site 0xffffffff818bd66d: miss ind at anon_pipe_read+0x191 -> anon_pipe_buf_release+0x0
+site 0xffffffff818bd66d: miss ind at anon_pipe_read+0x191 -> anon_pipe_buf_release+0x0
+site 0xffffffff818bd66d: miss ind at anon_pipe_read+0x191 -> anon_pipe_buf_release+0x0
+site 0xffffffff818bd66d: miss ind at anon_pipe_read+0x191 -> anon_pipe_buf_release+0x0
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: 10243 instructions, 63791 bytes at 0xffffffffc0d21000, 0 pinned guards (0 saving flags), 0 native TLB flushes, 2 exception-table entries, 2 user access guards
+site 0xffffffff818bd66d: per-CPU frontier at __queue_work+0x233: kick_pool > wake_up_process > try_to_wake_up > ttwu_queue_wakelist > calls nested too deeply at 0xffffffff814c3260
+site 0xffffffff818bd66d: per-CPU frontier at free_frozen_page_commit.isra.0+0x22: free_pcppages_bulk > __free_one_page > change_pageblock_range > __set_pfnblock_flags_mask.constprop.0 > calls nested too deeply at 0xffffffff817f8af0
+site 0xffffffff818bd66d: per-CPU frontier at free_frozen_page_commit.isra.0+0x1d5: free_pcppages_bulk > __free_one_page > change_pageblock_range > __set_pfnblock_flags_mask.constprop.0 > calls nested too deeply at 0xffffffff817f8af0
+site 0xffffffff818bd66d: per-CPU frontier at free_frozen_page_commit.isra.0+0x1fc: free_pcppages_bulk > __free_one_page > change_pageblock_range > __set_pfnblock_flags_mask.constprop.0 > calls nested too deeply at 0xffffffff817f8af0
+site 0xffffffff818bd66d: per-CPU frontier at __free_frozen_pages+0x209: free_frozen_page_commit.isra.0 > frontier at 0xffffffff817fbc02
+site 0xffffffff818bd66d: per-CPU frontier at __pcs_replace_full_main+0x14b: __sheaf_flush_main_batch > __kmem_cache_free_bulk.part.0 > build_detached_freelist > free_large_kmalloc > calls nested too deeply at 0xffffffff81883390
+site 0xffffffff818bd66d: per-CPU frontier at kfree+0xe7: __pcs_replace_full_main > frontier at 0xffffffff81817bbb
+site 0xffffffff818bd66d: per-CPU frontier at kfree+0x106: __pcs_replace_full_main > frontier at 0xffffffff81817bbb
+site 0xffffffff818bd66d: per-CPU frontier at ttwu_queue_wakelist+0x4c: ind_call at 0xffffffff8148ccca
+site 0xffffffff818bd66d: miss ind at anon_pipe_read+0x191 -> anon_pipe_buf_release+0x0
+site 0xffffffff818be354: 21653 instructions, 135344 bytes at 0xffffffffc0d90000, 0 pinned guards (0 saving flags), 0 native TLB flushes, 2 exception-table entries, 2 user access guards
+site 0xffffffff818be354: per-CPU frontier at psi_memstall_enter+0x48: per-CPU variable runqueues not allowed
+site 0xffffffff818be354: per-CPU frontier at psi_memstall_leave+0x30: per-CPU variable runqueues not allowed
+site 0xffffffff818be354: per-CPU frontier at __queue_work+0x233: kick_pool > wake_up_process > try_to_wake_up > ttwu_queue_wakelist > calls nested too deeply at 0xffffffff814c3260
+site 0xffffffff818be354: per-CPU frontier at free_frozen_page_commit.isra.0+0x22: free_pcppages_bulk > __free_one_page > change_pageblock_range > __set_pfnblock_flags_mask.constprop.0 > calls nested too deeply at 0xffffffff817f8af0
+site 0xffffffff818be354: per-CPU frontier at free_frozen_page_commit.isra.0+0x1d5: free_pcppages_bulk > __free_one_page > change_pageblock_range > __set_pfnblock_flags_mask.constprop.0 > calls nested too deeply at 0xffffffff817f8af0
+site 0xffffffff818be354: per-CPU frontier at free_frozen_page_commit.isra.0+0x1fc: free_pcppages_bulk > __free_one_page > change_pageblock_range > __set_pfnblock_flags_mask.constprop.0 > calls nested too deeply at 0xffffffff817f8af0
+site 0xffffffff818be354: per-CPU frontier at __free_frozen_pages+0x209: free_frozen_page_commit.isra.0 > frontier at 0xffffffff817fbc02
+site 0xffffffff818be354: per-CPU frontier at get_page_from_freelist+0x2d1: __rmqueue_pcplist > try_to_claim_block > change_pageblock_range > __set_pfnblock_flags_mask.constprop.0 > calls nested too deeply at 0xffffffff817f8af0
+site 0xffffffff818be354: per-CPU frontier at __pcs_replace_full_main+0x14b: __sheaf_flush_main_batch > __kmem_cache_free_bulk.part.0 > build_detached_freelist > free_large_kmalloc > calls nested too deeply at 0xffffffff81883390
+site 0xffffffff818be354: per-CPU frontier at kfree+0xe7: __pcs_replace_full_main > frontier at 0xffffffff81817bbb
+site 0xffffffff818be354: per-CPU frontier at kfree+0x106: __pcs_replace_full_main > frontier at 0xffffffff81817bbb
+site 0xffffffff818be354: per-CPU frontier at try_charge_memcg+0x77: __memcg_memory_event > cgroup_file_notify > timer_reduce > __mod_timer > calls nested too deeply at 0xffffffff815496a0
+site 0xffffffff818be354: per-CPU frontier at ttwu_queue_wakelist+0x4c: ind_call at 0xffffffff8148ccca
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d switched off by the kernel (61 handed back; still learning)
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354 switched off by the kernel (134 handed back; 1 in a row)
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d switched off by the kernel (125 handed back; still learning)
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354 switched off by the kernel (124 handed back; 2 in a row)
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d: handback at _copy_to_iter+0x91, exit 0x206
+site 0xffffffff818bd66d switched off by the kernel (132 handed back; still learning)
+site 0xffffffff818be354 switched off by the kernel (131 handed back; 3 in a row)
+site 0xffffffff818be354 (anon_pipe_write+0x54): denied: handed back too much: a complete image switched off 3 times in a row; denied for 60 s
+site 0xffffffff818bd66d switched off by the kernel (129 handed back; still learning)
+site 0xffffffff818e4066 (fdget_pos+0x86): not allowed (allow or deny list)
+site 0xffffffff8157281c: 5 instructions, 37 bytes at 0xffffffffc0c49000, 0 pinned guards (0 saving flags), 0 native TLB flushes, 0 exception-table entries, 0 user access guards
+site 0xffffffff8157281c: miss ret at futex_q_lock+0x23 -> futex_wait_setup+0x6a
+site 0xffffffff8157281c: miss ret at futex_q_lock+0x23 -> futex_wait_setup+0x6a
+site 0xffffffff8157281c: miss ret at futex_q_lock+0x23 -> futex_wait_setup+0x6a
+site 0xffffffff8157281c: miss ret at futex_q_lock+0x23 -> futex_wait_setup+0x6a
+site 0xffffffff8157281c: miss ret at futex_q_lock+0x23 -> futex_wait_setup+0x6a
+site 0xffffffff8157281c: miss ret at futex_q_lock+0x23 -> futex_wait_setup+0x6a
+site 0xffffffff8157281c: miss ret at futex_q_lock+0x23 -> futex_wait_setup+0x6a
+site 0xffffffff8157281c: miss ret at futex_q_lock+0x23 -> futex_wait_setup+0x6a
+site 0xffffffff8157281c: miss ret at futex_q_lock+0x23 -> futex_wait_setup+0x6a
+site 0xffffffff8157281c: miss ret at futex_q_lock+0x23 -> futex_wait_setup+0x6a
+site 0xffffffff8157281c: miss ret at futex_q_lock+0x23 -> futex_wait_setup+0x6a
+site 0xffffffff8157281c: miss ret at futex_q_lock+0x23 -> futex_wait_setup+0x6a
+site 0xffffffff8157281c: miss ret at futex_q_lock+0x23 -> futex_wait_setup+0x6a
+site 0xffffffff8157281c: miss ret at futex_q_lock+0x23 -> futex_wait_setup+0x6a
+site 0xffffffff8157281c: miss ret at futex_q_lock+0x23 -> futex_wait_setup+0x6a
+site 0xffffffff8157281c: miss ret at futex_q_lock+0x23 -> futex_wait_setup+0x6a
+site 0xffffffff8157281c: miss ret at futex_q_lock+0x23 -> futex_wait_setup+0x6a
+site 0xffffffff8157281c: miss ret at futex_q_lock+0x23 -> futex_wait_setup+0x6a
+site 0xffffffff8157281c: miss ret at futex_q_lock+0x23 -> futex_wait_setup+0x6a
+site 0xffffffff8157281c: miss ret at futex_q_lock+0x23 -> futex_wait_setup+0x6a
+site 0xffffffff8157281c: miss ret at futex_q_lock+0x23 -> futex_wait_setup+0x6a
+site 0xffffffff8157281c: miss ret at futex_q_lock+0x23 -> futex_wait_setup+0x6a
+site 0xffffffff8157281c: miss ret at futex_q_lock+0x23 -> futex_wait_setup+0x6a
+site 0xffffffff8157281c: miss ret at futex_q_lock+0x23 -> futex_wait_setup+0x6a
+site 0xffffffff8157281c: miss ret at futex_q_lock+0x23 -> futex_wait_setup+0x6a
+site 0xffffffff8157281c: miss ret at futex_q_lock+0x23 -> futex_wait_setup+0x6a
+site 0xffffffff8157281c: miss ret at futex_q_lock+0x23 -> futex_wait_setup+0x6a
+site 0xffffffff8157281c: miss ret at futex_q_lock+0x23 -> futex_wait_setup+0x6a
+site 0xffffffff8157281c: miss ret at futex_q_lock+0x23 -> futex_wait_setup+0x6a
+site 0xffffffff8157281c: miss ret at futex_q_lock+0x23 -> futex_wait_setup+0x6a
+site 0xffffffff8157281c: miss ret at futex_q_lock+0x23 -> futex_wait_setup+0x6a
+site 0xffffffff8157281c: miss ret at futex_q_lock+0x23 -> futex_wait_setup+0x6a
+site 0xffffffff8157281c: miss ret at futex_q_lock+0x23 -> futex_wait_setup+0x6a
+site 0xffffffff8157281c: miss ret at futex_q_lock+0x23 -> futex_wait_setup+0x6a
+site 0xffffffff8157281c: miss ret at futex_q_lock+0x23 -> futex_wait_setup+0x6a
+site 0xffffffff8157281c: miss ret at futex_q_lock+0x23 -> futex_wait_setup+0x6a
+site 0xffffffff8157281c: miss ret at futex_q_lock+0x23 -> futex_wait_setup+0x6a
+site 0xffffffff8157281c: miss ret at futex_q_lock+0x23 -> futex_wait_setup+0x6a
+site 0xffffffff8157281c: miss ret at futex_q_lock+0x23 -> futex_wait_setup+0x6a
+site 0xffffffff8157281c: miss ret at futex_q_lock+0x23 -> futex_wait_setup+0x6a
+site 0xffffffff8157281c: miss ret at futex_q_lock+0x23 -> futex_wait_setup+0x6a
+site 0xffffffff8157281c: miss ret at futex_q_lock+0x23 -> futex_wait_setup+0x6a
+site 0xffffffff8157281c: miss ret at futex_q_lock+0x23 -> futex_wait_setup+0x6a
+site 0xffffffff8157281c: miss ret at futex_q_lock+0x23 -> futex_wait_setup+0x6a
+site 0xffffffff8157281c: miss ret at futex_q_lock+0x23 -> futex_wait_setup+0x6a
+site 0xffffffff8157281c: miss ret at futex_q_lock+0x23 -> futex_wait_setup+0x6a
+site 0xffffffff8157281c: miss ret at futex_q_lock+0x23 -> futex_wait_setup+0x6a
+site 0xffffffff8157281c: miss ret at futex_q_lock+0x23 -> futex_wait_setup+0x6a
+site 0xffffffff8157281c: miss ret at futex_q_lock+0x23 -> futex_wait_setup+0x6a
+site 0xffffffff8157281c: miss ret at futex_q_lock+0x23 -> futex_wait_setup+0x6a
+site 0xffffffff8157281c: miss ret at futex_q_lock+0x23 -> futex_wait_setup+0x6a
+site 0xffffffff8157281c: miss ret at futex_q_lock+0x23 -> futex_wait_setup+0x6a
+site 0xffffffff8157281c: miss ret at futex_q_lock+0x23 -> futex_wait_setup+0x6a
+site 0xffffffff8157281c: miss ret at futex_q_lock+0x23 -> futex_wait_setup+0x6a
+site 0xffffffff8157281c: miss ret at futex_q_lock+0x23 -> futex_wait_setup+0x6a
+site 0xffffffff8157281c: miss ret at futex_q_lock+0x23 -> futex_wait_setup+0x6a
+site 0xffffffff8157281c: miss ret at futex_q_lock+0x23 -> futex_wait_setup+0x6a
+site 0xffffffff8157281c: miss ret at futex_q_lock+0x23 -> futex_wait_setup+0x6a
+site 0xffffffff8157281c: miss ret at futex_q_lock+0x23 -> futex_wait_setup+0x6a
+site 0xffffffff8157281c: miss ret at futex_q_lock+0x23 -> futex_wait_setup+0x6a
+site 0xffffffff8157281c: miss ret at futex_q_lock+0x23 -> futex_wait_setup+0x6a
+site 0xffffffff8157281c: miss ret at futex_q_lock+0x23 -> futex_wait_setup+0x6a
+site 0xffffffff8157281c: miss ret at futex_q_lock+0x23 -> futex_wait_setup+0x6a
+site 0xffffffff8157281c: miss ret at futex_q_lock+0x23 -> futex_wait_setup+0x6a
+site 0xffffffff8157281c: 388 instructions, 2695 bytes at 0xffffffffc0c4b000, 1 pinned guards (1 saving flags), 0 native TLB flushes, 1 exception-table entries, 1 user access guards
+site 0xffffffff8157281c switched off by the kernel (256 handed back; 1 in a row)
+site 0xffffffff817e060f (pte_offset_map_lock+0x7f): not allowed (allow or deny list)
+site 0xffffffff81788471 (shmem_file_write_iter+0x31): not allowed (allow or deny list)
+site 0xffffffff818be354 (anon_pipe_write+0x54): denial over
+site 0xffffffff818be354: 21653 instructions, 135344 bytes at 0xffffffffc0d32000, 0 pinned guards (0 saving flags), 0 native TLB flushes, 2 exception-table entries, 2 user access guards
+site 0xffffffff818be354: per-CPU frontier at psi_memstall_enter+0x48: per-CPU variable runqueues not allowed
+site 0xffffffff818be354: per-CPU frontier at psi_memstall_leave+0x30: per-CPU variable runqueues not allowed
+site 0xffffffff818be354: per-CPU frontier at __queue_work+0x233: kick_pool > wake_up_process > try_to_wake_up > ttwu_queue_wakelist > calls nested too deeply at 0xffffffff814c3260
+site 0xffffffff818be354: per-CPU frontier at free_frozen_page_commit.isra.0+0x22: free_pcppages_bulk > __free_one_page > change_pageblock_range > __set_pfnblock_flags_mask.constprop.0 > calls nested too deeply at 0xffffffff817f8af0
+site 0xffffffff818be354: per-CPU frontier at free_frozen_page_commit.isra.0+0x1d5: free_pcppages_bulk > __free_one_page > change_pageblock_range > __set_pfnblock_flags_mask.constprop.0 > calls nested too deeply at 0xffffffff817f8af0
+site 0xffffffff818be354: per-CPU frontier at free_frozen_page_commit.isra.0+0x1fc: free_pcppages_bulk > __free_one_page > change_pageblock_range > __set_pfnblock_flags_mask.constprop.0 > calls nested too deeply at 0xffffffff817f8af0
+site 0xffffffff818be354: per-CPU frontier at __free_frozen_pages+0x209: free_frozen_page_commit.isra.0 > frontier at 0xffffffff817fbc02
+site 0xffffffff818be354: per-CPU frontier at get_page_from_freelist+0x2d1: __rmqueue_pcplist > try_to_claim_block > change_pageblock_range > __set_pfnblock_flags_mask.constprop.0 > calls nested too deeply at 0xffffffff817f8af0
+site 0xffffffff818be354: per-CPU frontier at __pcs_replace_full_main+0x14b: __sheaf_flush_main_batch > __kmem_cache_free_bulk.part.0 > build_detached_freelist > free_large_kmalloc > calls nested too deeply at 0xffffffff81883390
+site 0xffffffff818be354: per-CPU frontier at kfree+0xe7: __pcs_replace_full_main > frontier at 0xffffffff81817bbb
+site 0xffffffff818be354: per-CPU frontier at kfree+0x106: __pcs_replace_full_main > frontier at 0xffffffff81817bbb
+site 0xffffffff818be354: per-CPU frontier at try_charge_memcg+0x77: __memcg_memory_event > cgroup_file_notify > timer_reduce > __mod_timer > calls nested too deeply at 0xffffffff815496a0
+site 0xffffffff818be354: per-CPU frontier at ttwu_queue_wakelist+0x4c: ind_call at 0xffffffff8148ccca
+site 0xffffffff818be354: 21653 instructions, 135344 bytes at 0xffffffffc0d90000, 0 pinned guards (0 saving flags), 0 native TLB flushes, 2 exception-table entries, 2 user access guards
+site 0xffffffff818be354: per-CPU frontier at psi_memstall_enter+0x48: per-CPU variable runqueues not allowed
+site 0xffffffff818be354: per-CPU frontier at psi_memstall_leave+0x30: per-CPU variable runqueues not allowed
+site 0xffffffff818be354: per-CPU frontier at __queue_work+0x233: kick_pool > wake_up_process > try_to_wake_up > ttwu_queue_wakelist > calls nested too deeply at 0xffffffff814c3260
+site 0xffffffff818be354: per-CPU frontier at free_frozen_page_commit.isra.0+0x22: free_pcppages_bulk > __free_one_page > change_pageblock_range > __set_pfnblock_flags_mask.constprop.0 > calls nested too deeply at 0xffffffff817f8af0
+site 0xffffffff818be354: per-CPU frontier at free_frozen_page_commit.isra.0+0x1d5: free_pcppages_bulk > __free_one_page > change_pageblock_range > __set_pfnblock_flags_mask.constprop.0 > calls nested too deeply at 0xffffffff817f8af0
+site 0xffffffff818be354: per-CPU frontier at free_frozen_page_commit.isra.0+0x1fc: free_pcppages_bulk > __free_one_page > change_pageblock_range > __set_pfnblock_flags_mask.constprop.0 > calls nested too deeply at 0xffffffff817f8af0
+site 0xffffffff818be354: per-CPU frontier at __free_frozen_pages+0x209: free_frozen_page_commit.isra.0 > frontier at 0xffffffff817fbc02
+site 0xffffffff818be354: per-CPU frontier at get_page_from_freelist+0x2d1: __rmqueue_pcplist > try_to_claim_block > change_pageblock_range > __set_pfnblock_flags_mask.constprop.0 > calls nested too deeply at 0xffffffff817f8af0
+site 0xffffffff818be354: per-CPU frontier at __pcs_replace_full_main+0x14b: __sheaf_flush_main_batch > __kmem_cache_free_bulk.part.0 > build_detached_freelist > free_large_kmalloc > calls nested too deeply at 0xffffffff81883390
+site 0xffffffff818be354: per-CPU frontier at kfree+0xe7: __pcs_replace_full_main > frontier at 0xffffffff81817bbb
+site 0xffffffff818be354: per-CPU frontier at kfree+0x106: __pcs_replace_full_main > frontier at 0xffffffff81817bbb
+site 0xffffffff818be354: per-CPU frontier at try_charge_memcg+0x77: __memcg_memory_event > cgroup_file_notify > timer_reduce > __mod_timer > calls nested too deeply at 0xffffffff815496a0
+site 0xffffffff818be354: per-CPU frontier at ttwu_queue_wakelist+0x4c: ind_call at 0xffffffff8148ccca
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at get_page_from_freelist+0x2d1, exit 0x6
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+site 0xffffffff818be354: handback at _copy_from_iter+0x7c, exit 0x206
+refused 3 sites outside the allow list:
+   64737  0xffffffff81788471 shmem_file_write_iter+0x31
+   18605  0xffffffff818e4066 fdget_pos+0x86
+       1  0xffffffff817e060f pte_offset_map_lock+0x7f
