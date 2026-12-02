@@ -1,0 +1,9 @@
+wis-dup1
+wisp-fallocate2
+wis-pthread_mutex4
+vms-mmap-xread-rand-mt
+vms-mremap-xread-rand-mt
+pbe-ctl
+api-pipe
+api-seek
+wisp-pwrite3

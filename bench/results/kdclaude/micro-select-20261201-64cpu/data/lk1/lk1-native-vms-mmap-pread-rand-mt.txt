@@ -1,0 +1,119 @@
+               434      context-switches                                                      
+                66      cpu-migrations                                                        
+# Samples: 95K of event 'cpu/cycles/P'
+    90.99%  [k] native_queued_spin_lock_slowpath
+     2.04%  [k] kernel_init_pages
+     1.26%  [k] __filemap_add_folio
+     0.50%  [k] _raw_spin_lock_irq
+     0.46%  [k] folio_add_lru
+     0.37%  [k] xas_start
+     0.23%  [k] filemap_add_folio
+     0.19%  [k] try_charge_memcg
+     0.18%  [k] page_vma_mapped_walk
+     0.14%  [k] walk_pud_range
+     0.14%  [k] next_uptodate_folio
+     0.12%  [k] iomap_set_range_uptodate
+     0.12%  [k] shmem_mapping
+     0.12%  [k] get_page_from_freelist
+     0.10%  [k] smp_call_function_many_cond
+     0.09%  [k] __rmqueue_pcplist
+     0.09%  [k] get_pte_pfn.isra.0
+     0.09%  [k] page_cache_ra_order
+     0.08%  [k] xas_load
+     0.07%  [k] xas_find_conflict
+     0.07%  [k] filemap_map_pages
+     0.06%  [k] asm_sysvec_call_function
+     0.06%  [k] _raw_spin_trylock
+     0.06%  [k] folio_referenced_one
+     0.06%  [k] get_mem_cgroup_from_mm
+     0.06%  [k] shrink_folio_list
+     0.06%  [k] __remove_mapping
+     0.06%  [k] lru_add
+     0.05%  [k] lru_gen_add_folio
+     0.05%  [k] __rcu_read_lock
+     0.05%  [k] __rcu_read_unlock
+     0.05%  [k] try_to_unmap_one
+     0.05%  [k] down_read_trylock
+     0.05%  [k] its_return_thunk
+     0.05%  [k] folio_unlock
+     0.05%  [k] _raw_spin_lock
+     0.05%  [k] isolate_folios
+     0.04%  [k] asm_sysvec_apic_timer_interrupt
+     0.04%  [k] page_counter_try_charge
+     0.04%  [k] lapic_next_deadline
+callers     90.28%  usemem      [kernel.kallsyms]  [k] native_queued_spin_lock_slowpath
+callers             |
+callers             ---native_queued_spin_lock_slowpath
+callers                |          
+callers                |--72.64%--_raw_spin_lock_irq
+callers                |          |          
+callers                |           --72.55%--__filemap_add_folio
+callers                |                     filemap_add_folio
+callers                |                     |          
+callers                |                     |--63.97%--page_cache_ra_order
+callers                |                     |          |          
+callers                |                     |           --63.76%--filemap_fault
+callers                |                     |                     xfs_filemap_fault
+callers                |                     |                     __do_fault
+callers                |                     |                     do_fault
+callers                |                     |                     __handle_mm_fault
+callers                |                     |                     handle_mm_fault
+callers                |                     |                     do_user_addr_fault
+callers                |                     |                     exc_page_fault
+callers                |                     |                     asm_exc_page_fault
+callers                |                     |                     do_access
+callers                |                     |          
+callers                |                      --8.57%--page_cache_ra_unbounded
+callers                |                                do_page_cache_ra
+callers                |                                page_cache_ra_order
+callers                |                                |          
+callers                |                                 --8.56%--filemap_fault
+callers                |                                           xfs_filemap_fault
+callers                |                                           __do_fault
+callers                |                                           do_fault
+callers                |                                           __handle_mm_fault
+callers                |                                           handle_mm_fault
+callers                |                                           do_user_addr_fault
+callers                |                                           exc_page_fault
+callers                |                                           asm_exc_page_fault
+callers                |                                           do_access
+callers                |          
+callers                 --17.44%--_raw_spin_lock
+callers                           |          
+callers                            --17.44%--__remove_mapping
+callers                                      shrink_folio_list
+callers                                      evict_folios
+callers                                      try_to_shrink_lruvec
+callers                                      shrink_one
+callers                                      shrink_node
+callers                                      do_try_to_free_pages
+callers                                      try_to_free_pages
+callers                                      __alloc_frozen_pages_noprof
+callers                                      |          
+callers                                       --17.42%--alloc_pages_mpol
+callers                                                 |          
+callers                                                 |--12.85%--alloc_pages_noprof
+callers                                                 |          pte_alloc_one
+callers                                                 |          do_fault
+callers                                                 |          __handle_mm_fault
+callers                                                 |          handle_mm_fault
+callers                                                 |          do_user_addr_fault
+callers                                                 |          exc_page_fault
+callers                                                 |          asm_exc_page_fault
+callers                                                 |          do_access
+callers                                                 |          
+callers                                                  --4.56%--folio_alloc_noprof
+callers                                                            filemap_alloc_folio_noprof
+callers                                                            |          
+callers                                                             --3.76%--page_cache_ra_order
+callers                                                                       |          
+callers                                                                        --3.68%--filemap_fault
+callers                                                                                  xfs_filemap_fault
+callers                                                                                  __do_fault
+callers                                                                                  do_fault
+callers                                                                                  __handle_mm_fault
+callers                                                                                  handle_mm_fault
+callers                                                                                  do_user_addr_fault
+callers                                                                                  exc_page_fault
+callers                                                                                  asm_exc_page_fault
+callers                                                                                  do_access

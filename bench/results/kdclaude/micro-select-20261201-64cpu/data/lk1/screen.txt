@@ -1,0 +1,17 @@
+lk1 native api-pipe 64 453367 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+lk1 native api-seek 64 978796 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+lk1 native wis-brk2 64 272097 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+lk1 native wis-dup1 64 1113818 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+lk1 native wis-pwrite3 64 1244212 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+lk1 native wis-pthread_mutex1 64 11164093 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+lk1 native wis-pthread_mutex3 64 11218135 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+lk1 native wis-pthread_mutex4 64 11295032 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+lk1 native wisp-pwrite3 64 1233240 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+lk1 native pbe-ctl 64 23543 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+lk1 native wis-fallocate2 64 1097848 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+lk1 native wis-lock1 64 5916323 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+lk1 native wis-pthread_mutex5 64 11234897 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+lk1 native wisp-fallocate2 64 1089189 ops/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+lk1 native vms-mmap-pread-rand-mt 64 3390167 KB/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+lk1 native vms-mmap-xread-rand-mt 64 3735111 KB/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 
+lk1 native vms-mremap-xread-rand-mt 64 11290605 KB/s | 0 0 0 0 0 0 0 0 0 | 0 0 0 0 0 0 0 0 0 

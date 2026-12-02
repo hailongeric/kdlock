@@ -1,0 +1,62 @@
+             11750      context-switches                                                      
+               131      cpu-migrations                                                        
+# Samples: 81K of event 'cpu/cycles/P'
+    82.72%  [k] osq_lock
+    12.66%  [k] __raw_callee_save___kvm_vcpu_is_preempted
+     0.68%  [k] mutex_spin_on_owner
+     0.45%  [k] __mutex_lock.constprop.0
+     0.31%  [k] native_queued_spin_lock_slowpath
+     0.27%  [.] seek_work
+     0.24%  [k] mutex_unlock
+     0.23%  [k] filemap_get_entry
+     0.19%  [k] mutex_lock
+     0.15%  [k] touch_atime
+     0.14%  [k] osq_unlock
+     0.13%  [k] _raw_spin_lock_irqsave
+     0.12%  [k] fdget_pos
+     0.10%  [k] __mutex_unlock_slowpath.isra.0
+     0.10%  [k] _copy_to_iter
+     0.08%  [k] do_syscall_64
+     0.07%  [k] update_cfs_group
+     0.07%  [k] entry_SYSCALL_64
+     0.06%  [k] ksys_read
+     0.06%  [k] __rcu_read_lock
+     0.06%  [k] clear_bhb_loop
+     0.05%  [k] get_jiffies_update
+     0.04%  [k] shmem_file_read_iter
+     0.04%  [k] fput
+     0.04%  [.] 0x00000000000ac7c2
+     0.04%  [k] lapic_next_deadline
+     0.03%  [k] vfs_read
+     0.03%  [k] asm_sysvec_apic_timer_interrupt
+     0.03%  [k] task_tick_fair
+     0.03%  [k] shmem_get_folio_gfp
+     0.02%  [k] wake_q_add
+     0.02%  [k] xas_load
+     0.02%  [k] pvclock_clocksource_read_nowd
+     0.02%  [k] intel_pmu_disable_all
+     0.02%  [k] aa_file_perm
+     0.02%  [k] __intel_pmu_enable_all.isra.0
+     0.02%  [k] __update_load_avg_se
+     0.02%  [k] folio_unlock
+     0.02%  [k] update_se
+     0.02%  [k] ktime_get_update_offsets_now
+callers     82.72%  api_stress       [kernel.kallsyms]  [k] osq_lock
+callers             |
+callers             ---osq_lock
+callers                |          
+callers                 --82.47%--__mutex_lock.constprop.0
+callers                           __mutex_lock_slowpath
+callers                           mutex_lock
+callers                           fdget_pos
+callers                           |          
+callers                            --82.44%--ksys_read
+callers                                      __x64_sys_read
+callers                                      x64_sys_call
+callers                                      do_syscall_64
+callers                                      entry_SYSCALL_64_after_hwframe
+callers                                      0x7a690a6ac7c2
+callers                                      |          
+callers                                       --82.43%--read
+callers                                                 seek_work
+callers                                                 0x1d

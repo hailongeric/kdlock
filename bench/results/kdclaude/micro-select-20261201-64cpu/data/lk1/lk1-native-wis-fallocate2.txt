@@ -1,0 +1,64 @@
+               925      context-switches                                                      
+                67      cpu-migrations                                                        
+# Samples: 96K of event 'cpu/cycles/P'
+    96.16%  [k] native_queued_spin_lock_slowpath
+     0.54%  [k] __srcu_read_unlock
+     0.34%  [k] dquot_add_space
+     0.21%  [k] _raw_spin_lock
+     0.11%  [k] shmem_add_to_page_cache
+     0.10%  [k] __dquot_alloc_space
+     0.09%  [k] find_lock_entries
+     0.08%  [k] lru_gen_add_folio
+     0.07%  [k] lru_gen_del_folio.constprop.0
+     0.07%  [k] mod_memcg_lruvec_state
+     0.06%  [k] mod_node_page_state
+     0.06%  [k] kernel_init_pages
+     0.06%  [k] folios_put_refs
+     0.05%  [k] _raw_spin_lock_irq
+     0.05%  [k] get_jiffies_update
+     0.05%  [k] static_key_count
+     0.05%  [k] get_page_from_freelist
+     0.05%  [k] clear_bhb_loop
+     0.05%  [k] lru_add
+     0.04%  [k] entry_SYSCALL_64
+     0.04%  [k] folio_unlock
+     0.04%  [k] shmem_fallocate
+     0.04%  [k] __rcu_read_lock
+     0.04%  [k] xas_store
+     0.04%  [k] lapic_next_deadline
+     0.04%  [k] xas_clear_mark
+     0.04%  [k] get_mem_cgroup_from_mm
+     0.04%  [k] __rmqueue_pcplist
+     0.04%  [k] do_syscall_64
+     0.04%  [k] filemap_remove_folio
+     0.03%  [k] asm_sysvec_apic_timer_interrupt
+     0.03%  [k] __css_rstat_updated
+     0.03%  [k] __rcu_read_unlock
+     0.03%  [k] lruvec_stat_mod_folio
+     0.03%  [k] shmem_inode_acct_blocks
+     0.03%  [k] fdget
+     0.03%  [k] vfs_fallocate
+     0.03%  [k] pvclock_clocksource_read_nowd
+     0.03%  [k] __alloc_frozen_pages_noprof
+     0.03%  [k] __folio_batch_add_and_move
+callers     96.16%  fallocate2_thre  [kernel.kallsyms]  [k] native_queued_spin_lock_slowpath
+callers             |
+callers             ---native_queued_spin_lock_slowpath
+callers                |          
+callers                 --96.12%--_raw_spin_lock
+callers                           |          
+callers                            --95.68%--dquot_add_space
+callers                                      __dquot_alloc_space
+callers                                      shmem_inode_acct_blocks
+callers                                      shmem_alloc_and_add_folio
+callers                                      shmem_get_folio_gfp
+callers                                      shmem_fallocate
+callers                                      vfs_fallocate
+callers                                      __x64_sys_fallocate
+callers                                      x64_sys_call
+callers                                      do_syscall_64
+callers                                      entry_SYSCALL_64_after_hwframe
+callers                                      0x72609c0ac7c2
+callers                                      fallocate64
+callers                                      testcase
+callers                                      0

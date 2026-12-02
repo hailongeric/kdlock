@@ -1,0 +1,70 @@
+            177602      context-switches                                                      
+                70      cpu-migrations                                                        
+# Samples: 96K of event 'cpu/cycles/P'
+    95.82%  [k] native_queued_spin_lock_slowpath
+     0.73%  [.] pthread_mutex_lock
+     0.39%  [k] futex_hash
+     0.38%  [.] pthread_mutex_unlock
+     0.24%  [k] _raw_spin_lock
+     0.14%  [k] futex_q_unlock
+     0.14%  [.] 0x00000000000a08c5
+     0.13%  [k] futex_wait_setup
+     0.08%  [k] get_jiffies_update
+     0.08%  [k] entry_SYSCALL_64
+     0.08%  [k] do_syscall_64
+     0.08%  [k] futex_q_lock
+     0.07%  [k] clear_bhb_loop
+     0.07%  [.] 0x00000000000a08b6
+     0.07%  [k] pvclock_clocksource_read_nowd
+     0.06%  [k] futex_hash_put
+     0.06%  [k] futex_wake
+     0.05%  [k] pv_native_safe_halt
+     0.04%  [k] asm_sysvec_call_function_single
+     0.04%  [k] __schedule
+     0.04%  [k] x2apic_send_IPI
+     0.04%  [k] __update_load_avg_se
+     0.03%  [k] lapic_next_deadline
+     0.03%  [k] native_apic_msr_eoi
+     0.03%  [k] futex_ref_get
+     0.03%  [k] __switch_to
+     0.03%  [k] asm_sysvec_apic_timer_interrupt
+     0.02%  [.] 0x00000000000a0947
+     0.02%  [.] testcase
+     0.02%  [k] __futex_hash
+     0.02%  [k] intel_pmu_disable_all
+     0.02%  [k] enqueue_task_fair
+     0.02%  [k] finish_task_switch.isra.0
+     0.02%  [k] psi_group_change
+     0.02%  [k] __flush_smp_call_function_queue
+     0.02%  [k] ktime_get_update_offsets_now
+     0.02%  [k] _raw_spin_lock_irqsave
+     0.02%  [k] get_futex_key
+     0.02%  [k] futex_wake_mark
+     0.02%  [k] update_process_times
+callers     95.82%  pthread_mutex1_  [kernel.kallsyms]  [k] native_queued_spin_lock_slowpath
+callers             |
+callers             ---native_queued_spin_lock_slowpath
+callers                |          
+callers                 --95.79%--_raw_spin_lock
+callers                           |          
+callers                           |--58.30%--futex_wake
+callers                           |          do_futex
+callers                           |          __x64_sys_futex
+callers                           |          x64_sys_call
+callers                           |          do_syscall_64
+callers                           |          entry_SYSCALL_64_after_hwframe
+callers                           |          0x736cd7ca0947
+callers                           |          |          
+callers                           |           --58.30%--testcase
+callers                           |          
+callers                            --37.49%--futex_q_lock
+callers                                      futex_wait_setup
+callers                                      __futex_wait
+callers                                      futex_wait
+callers                                      do_futex
+callers                                      __x64_sys_futex
+callers                                      x64_sys_call
+callers                                      do_syscall_64
+callers                                      entry_SYSCALL_64_after_hwframe
+callers                                      0x736cd7ca08e0
+callers                                      testcase

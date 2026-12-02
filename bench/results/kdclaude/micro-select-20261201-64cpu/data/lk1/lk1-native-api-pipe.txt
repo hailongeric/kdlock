@@ -1,0 +1,91 @@
+              8615      context-switches                                                      
+                77      cpu-migrations                                                        
+# Samples: 65K of event 'cpu/cycles/P'
+    82.06%  [k] osq_lock
+    12.50%  [k] __raw_callee_save___kvm_vcpu_is_preempted
+     1.07%  [k] native_queued_spin_lock_slowpath
+     0.58%  [k] __mutex_lock.constprop.0
+     0.44%  [k] mutex_unlock
+     0.30%  [k] mutex_spin_on_owner
+     0.23%  [k] mutex_lock
+     0.22%  [k] do_syscall_64
+     0.19%  [k] osq_unlock
+     0.17%  [k] _raw_spin_lock_irqsave
+     0.17%  [k] fput
+     0.16%  [.] pipe_work
+     0.15%  [k] fdget_pos
+     0.12%  [k] __mutex_unlock_slowpath.isra.0
+     0.12%  [k] entry_SYSCALL_64
+     0.10%  [k] clear_bhb_loop
+     0.09%  [k] wake_q_add
+     0.07%  [k] fdget
+     0.07%  [k] _copy_to_iter
+     0.07%  [k] fdget_raw
+     0.05%  [k] lapic_next_deadline
+     0.05%  [k] pipe_ioctl
+     0.05%  [k] anon_pipe_read
+     0.05%  [k] asm_sysvec_apic_timer_interrupt
+     0.04%  [k] anon_pipe_write
+     0.04%  [k] pvclock_clocksource_read_nowd
+     0.03%  [k] update_cfs_group
+     0.03%  [k] get_jiffies_update
+     0.03%  [.] 0x00000000000ac7c2
+     0.03%  [k] wake_up_q
+     0.02%  [k] native_apic_msr_eoi
+     0.02%  [k] syscall_return_via_sysret
+     0.02%  [k] entry_SYSCALL_64_safe_stack
+     0.02%  [.] ioctl
+     0.02%  [k] _copy_from_iter
+     0.02%  [.] 0x00000000000a035c
+     0.02%  [k] __update_load_avg_cfs_rq
+     0.01%  [k] x64_sys_call
+     0.01%  [k] intel_pmu_disable_all
+     0.01%  [.] 0x0000000000128d37
+callers     82.06%  api_stress  [kernel.kallsyms]  [k] osq_lock
+callers             |
+callers             ---osq_lock
+callers                |          
+callers                 --81.77%--__mutex_lock.constprop.0
+callers                           __mutex_lock_slowpath
+callers                           mutex_lock
+callers                           |          
+callers                           |--21.46%--anon_pipe_read
+callers                           |          vfs_read
+callers                           |          ksys_read
+callers                           |          __x64_sys_read
+callers                           |          x64_sys_call
+callers                           |          do_syscall_64
+callers                           |          entry_SYSCALL_64_after_hwframe
+callers                           |          0x76d1c12ac7c2
+callers                           |          read
+callers                           |          pipe_work
+callers                           |          
+callers                           |--20.47%--pipe_ioctl
+callers                           |          do_vfs_ioctl
+callers                           |          __x64_sys_ioctl
+callers                           |          x64_sys_call
+callers                           |          do_syscall_64
+callers                           |          entry_SYSCALL_64_after_hwframe
+callers                           |          ioctl
+callers                           |          pipe_work
+callers                           |          
+callers                           |--20.36%--pipe_fcntl
+callers                           |          do_fcntl
+callers                           |          __x64_sys_fcntl
+callers                           |          x64_sys_call
+callers                           |          do_syscall_64
+callers                           |          entry_SYSCALL_64_after_hwframe
+callers                           |          0x76d1c1328d37
+callers                           |          fcntl64
+callers                           |          pipe_work
+callers                           |          
+callers                            --19.47%--anon_pipe_write
+callers                                      vfs_write
+callers                                      ksys_write
+callers                                      __x64_sys_write
+callers                                      x64_sys_call
+callers                                      do_syscall_64
+callers                                      entry_SYSCALL_64_after_hwframe
+callers                                      0x76d1c12ac7c2
+callers                                      write
+callers                                      pipe_work

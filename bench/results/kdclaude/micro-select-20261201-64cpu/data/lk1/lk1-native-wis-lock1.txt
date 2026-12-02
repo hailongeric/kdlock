@@ -1,0 +1,58 @@
+               710      context-switches                                                      
+                70      cpu-migrations                                                        
+# Samples: 96K of event 'cpu/cycles/P'
+    96.83%  [k] native_queued_spin_lock_slowpath
+     0.48%  [k] _raw_spin_lock
+     0.45%  [k] fput
+     0.24%  [k] kmem_cache_alloc_noprof
+     0.22%  [k] entry_SYSCALL_64
+     0.16%  [k] do_syscall_64
+     0.15%  [k] clear_bhb_loop
+     0.11%  [k] kmem_cache_free
+     0.11%  [k] memset
+     0.10%  [k] fdget_raw
+     0.10%  [k] _copy_from_user
+     0.08%  [k] posix_lock_inode
+     0.08%  [.] 0x00000000000ac7c2
+     0.07%  [k] fcntl_setlk
+     0.05%  [k] __init_waitqueue_head
+     0.04%  [k] asm_sysvec_apic_timer_interrupt
+     0.04%  [k] syscall_return_via_sysret
+     0.03%  [k] entry_SYSCALL_64_safe_stack
+     0.03%  [k] lapic_next_deadline
+     0.03%  [k] pvclock_clocksource_read_nowd
+     0.03%  [k] begin_current_label_crit_section
+     0.03%  [k] locks_release_private
+     0.03%  [.] fcntl64
+     0.02%  [k] do_fcntl
+     0.02%  [k] flock64_to_posix_lock
+     0.02%  [k] ktime_get_update_offsets_now
+     0.02%  [.] 0x00000000000a0360
+     0.02%  [k] apparmor_file_lock
+     0.02%  [.] 0x00000000000a035c
+     0.02%  [k] __rcu_read_unlock
+     0.02%  [.] testcase
+     0.02%  [k] entry_SYSCALL_64_after_hwframe
+     0.02%  [k] __intel_pmu_enable_all.isra.0
+     0.01%  [k] __rcu_read_lock
+     0.01%  [k] native_apic_msr_eoi
+     0.01%  [k] intel_pmu_disable_all
+     0.01%  [k] __x64_sys_fcntl
+     0.01%  [k] x64_sys_call
+     0.01%  [k] get_jiffies_update
+     0.01%  [k] fpregs_assert_state_consistent
+callers     96.83%  lock1_threads    [kernel.kallsyms]  [k] native_queued_spin_lock_slowpath
+callers             |
+callers             ---native_queued_spin_lock_slowpath
+callers                |          
+callers                 --96.82%--_raw_spin_lock
+callers                           fcntl_setlk
+callers                           do_fcntl
+callers                           __x64_sys_fcntl
+callers                           x64_sys_call
+callers                           do_syscall_64
+callers                           entry_SYSCALL_64_after_hwframe
+callers                           0x70255baac7c2
+callers                           fcntl64
+callers                           testcase
+callers                           0
