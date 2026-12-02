@@ -269,7 +269,14 @@ result READMEs it points to are the maintained record.
    a frontier (`pcpu_near_depth` null, `pcpu_ind_exits` true, `b624c2bd`):
    no region-open handback since (rc1), at the cost of most mm sites'
    delegation (brk, mmap2, munmap, unlink, epoll ctl); a finer policy that
-   recovers them is open.
+   recovers them is open. **Reduced micro set for the paper (2026-12-02,
+   the user's choice):** CPU lock share >= 90%, native 64-thread throughput
+   at most half its peak, one case per lock: nine cases, 1.58x native at 64
+   workers (1.74x with lock1 and mmap1 added at the user's request);
+   `micro-select-20261201-64cpu` sections 9-11. will-it-scale is measured
+   without address-space randomisation since then (`screen.sh` NORAND):
+   brk1's two rates were layouts whose maple tree needs spanning stores in
+   every brk, not kd (`brk-kdon-20261202-64cpu`).
    **Container start storm** (2026-11-27, `analysis-20261125-60cpu` 13;
    runc 1.4 and crun 1.21 added with apt, no units): kd at 0.98-1.03 of
    native. The contention (36 % at 60 crun launchers) is `namespace_sem`,
