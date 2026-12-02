@@ -1,0 +1,8 @@
+rm1 native complaints 0 fatal signals 0
+rm1 off complaints 0 fatal signals 0
+learn-rm1-1 on complaints 0 fatal signals 0
+learn-rm1-2 on complaints 0 fatal signals 0
+rm1 on complaints 0 fatal signals 0
+obj_stock: acquired set on 0 of 64 CPUs: []
+memcg_stock: acquired set on 0 of 64 CPUs: []
+0

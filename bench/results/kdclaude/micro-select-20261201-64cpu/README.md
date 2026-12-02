@@ -408,3 +408,49 @@ With them, 11 cases: geomean kd on / native 1.00, 1.19, 1.17, 1.24, **1.70** at
 1, 8, 16, 32, 64 workers (kd off 1.29 at 64). mmap1's gain is kd's plain
 rwsem path (its sections do not delegate under the region policy of
 section 7).
+
+## 11. The reduced set with will-it-scale measured without randomisation (rm1, 2026-12-02)
+
+`../brk-kdon-20261202-64cpu` found that will-it-scale brk1's rate depends
+on the random address-space layout of each run (maple tree spanning stores
+in the sections). The will-it-scale cases of the set are measured again
+with `setarch -R` (`screen.sh` NORAND), three runs per point
+(`rm_curves.sh`): native kdnat26 (08:26-08:50), kd off and kd on kdall44
+(08:51-09:50; the seeded state, two 30 s learning passes, the translator
+of `b624c2bd`, the daemon of `ac959c33`). The others keep their u3 / u3c
+values (one run per point; their rates do not depend on a heap layout).
+Table `data/final-tables.md` (`final_tables.py data`): kd on / native,
+the median of the runs; the last column is the range of kd on / native
+over the three runs at 64 workers.
+
+| case | lock | data | 1 | 8 | 16 | 32 | 64 | kd off 64 | kd on 64, runs |
+|---|---|---|---|---|---|---|---|---|---|
+| wis-dup1 | fd table | rm1 | 0.99 | 1.02 | 1.10 | 1.28 | **2.04** | 1.01 | 2.04-2.06 |
+| wisp-fallocate2 | quota | rm1 | 0.99 | 0.92 | 1.18 | 1.09 | **1.85** | 1.07 | 1.84-1.85 |
+| wis-pthread_mutex4 | futex bucket | rm1 | 1.00 | 1.21 | 0.98 | 1.07 | **1.28** | 0.96 | 1.26-1.28 |
+| vms-mmap-xread-rand-mt | page cache | u3/u3c | 0.99 | 1.15 | 1.02 | 1.14 | **1.73** | 0.98 | - |
+| vms-mremap-xread-rand-mt | slab | u3/u3c | 1.02 | 1.06 | 1.04 | 1.16 | **1.25** | 1.21 | - |
+| pbe-ctl | epoll mutex | u3/u3c | 1.00 | 1.15 | 1.11 | 1.11 | **1.48** | 1.42 | - |
+| api-pipe | pipe mutex | u3/u3c | 1.00 | 1.10 | 1.29 | 1.29 | **1.25** | 1.68 | - |
+| api-seek | f_pos_lock | u3/u3c | 1.00 | 2.23 | 2.16 | 1.70 | **1.94** | 1.91 | - |
+| wisp-pwrite3 | inode rwsem | rm1 | 1.00 | 1.03 | 1.03 | 1.03 | **1.69** | 1.70 | 1.66-1.70 |
+| wis-lock1 (added) | fd table | rm1 | 0.97 | 1.66 | 1.55 | 1.86 | **2.94** | 1.01 | 2.91-2.96 |
+| wis-mmap1 (added) | mmap lock | rm1 | 1.00 | 1.12 | 1.01 | 1.11 | **2.39** | 2.57 | 2.05-2.43 |
+| wis-brk1 (extra) | mmap lock | rm1 | 0.96 | 0.99 | 1.63 | 1.03 | **2.00** | 2.12 | 1.31-2.04 |
+| wis-brk2 (extra) | mmap lock | rm1 | 0.99 | 1.06 | 0.66 | 1.04 | **1.90** | 1.93 | 1.82-1.90 |
+| **geomean, the nine of the rule** | | | 1.00 | 1.17 | 1.17 | 1.19 | 1.58 | 1.28 | |
+| **geomean, with lock1 and mmap1** | | | 1.00 | 1.20 | 1.19 | 1.24 | 1.74 | 1.34 | |
+
+* Over the three runs the will-it-scale points are close (dup1 2.04-2.06,
+  lock1 2.91-2.96, pthread_mutex4 1.26-1.28); mmap1 2.05-2.43.
+* Against section 10: dup1 1.89 -> 2.04, pthread_mutex4 1.11 -> 1.28,
+  lock1 3.24 -> 2.94, mmap1 2.03 -> 2.39, the others within 0.02.
+* brk1 and brk2 (not in the set): with the layout fixed, 32 workers are
+  stable in all three modes, but at 16 and 64 workers kd off and kd on
+  still have runs at about 450 k among runs at 700-830 k (brk1 kd off at 16:
+  829 k, 501 k, 725 k); native is consistent at each point but at 16
+  workers (445 k) below its 32 (660 k). Probably the same maple tree effect
+  with the order in which thread stacks and the heap enter the tree; not
+  verified.
+* Checks of rm1: no kernel complaint, no fatal signal, per-CPU lock bytes
+  0 of 64.
