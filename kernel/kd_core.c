@@ -651,6 +651,38 @@ static u32 kd_user_bits(const struct kd_regs *r, bool spin)
 	return b;
 }
 
+/*
+ * A user access of the copy this CPU is executing has faulted. Would the
+ * native kernel handle that fault for the origin (do_user_addr_fault():
+ * not faulthandler_disabled())? Then the copy must not take the
+ * instruction's fixup, which reports the access as failed: the executor
+ * cannot handle the fault (it is pinned, and the fault is the origin's
+ * to take), so the section goes back to the origin at the faulting
+ * instruction (the entry's restart stub, kd_search_extables()), and the
+ * origin runs it again and faults itself.
+ *
+ * Natively the fault is handled when the section holds a sleepable-class
+ * lock (bit 3 of ->pinned clear), has not disabled page faults (the copy's
+ * pagefault_disable() counts in the origin's task, through the substituted
+ * current) and has not raised the preempt count (a spinlock inside the
+ * section, kmap_atomic()). The executor runs the origin's address space
+ * and keys, or the guard in front of the stac would not have let the copy
+ * get here (bit 2). Otherwise the fixup is what the native kernel does as
+ * well, and the copy takes it.
+ *
+ * Called from the fault's fixup on the executor's CPU, where the count is
+ * the one the copy had (a fault from kernel mode adds nothing).
+ */
+bool kd_user_fault_restarts(void)
+{
+	struct kd_cpu *kc = raw_cpu_ptr(&kd_cpu);
+	struct task_struct *origin = READ_ONCE(kc->task);
+
+	return origin && !(kc->pinned & (4 | 8)) &&
+	       preempt_count() == kc->exec_pc0 &&
+	       !READ_ONCE(origin->pagefault_disabled);
+}
+
 static bool kd_exec_one(void *root, struct kd_node *n, const struct kd_family *f,
 			struct kd_irq_hold *hold, bool spin)
 {
@@ -701,6 +733,7 @@ static bool kd_exec_one(void *root, struct kd_node *n, const struct kd_family *f
 		kc->anc = level;
 		WRITE_ONCE(kc->task, r->task);
 		kc->pinned = r->pinned | (r->wait_irqoff << 1) | user;
+		kc->exec_pc0 = pc0;	/* kd_user_fault_restarts() */
 
 		kd_jit_enter(r, code);
 
@@ -993,6 +1026,17 @@ static bool kd_exec_one(void *root, struct kd_node *n, const struct kd_family *f
  */
 static bool kd_ctx_compatible(const struct kd_regs *r)
 {
+	/*
+	 * A continuation published inside a user access window (AC set in
+	 * its flags) is nobody else's to run: an executor installs the
+	 * packet's flags, and AC may only be set where the copy's own guard
+	 * found the origin's address space and protection keys (translator
+	 * _user_guard(), _thread_guard()). The kernel does not call lock
+	 * functions with AC set (objtool enforces it), so this is not
+	 * expected; the waiter then runs its section itself.
+	 */
+	if (unlikely(r->rflags & X86_EFLAGS_AC))
+		return false;
 	return !(irqs_disabled() && (r->rflags & X86_EFLAGS_IF));
 }
 

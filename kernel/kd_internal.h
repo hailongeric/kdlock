@@ -217,6 +217,7 @@ enum {
 	KD_STAT_HB_REGION,	/* handback at a KD_X_REGION exit with the region open */
 	KD_STAT_PCPU_REPAIR,	/* per-CPU lock bytes left set by such a handback, cleared */
 	KD_STAT_IMG_FIXUP,	/* faults fixed up in an image (its own exception table) */
+	KD_STAT_USER_RESTART,	/* ... of which: a user access handed back to be run again (restart stub) */
 	KD_STAT_NESTED_LOCAL,	/* contended inner locks the executor obtained itself */
 	KD_STAT_NESTED_DELEGATED,/* inner sections advanced by the inner lock's combiner */
 	KD_STAT_OFFERED,	/* waiters queued with generated code */
@@ -347,6 +348,8 @@ struct kd_cpu {
 
 	/* ---- this CPU only ---- */
 	unsigned long	stat[KD_STAT_NR] __aligned(KD_BLOCK);
+	/* The preempt count the section being executed started with (kd_exec_one()). */
+	int		exec_pc0;
 } __aligned(KD_BLOCK);
 
 DECLARE_PER_CPU_ALIGNED(struct kd_cpu, kd_cpu);
@@ -596,6 +599,9 @@ void kd_mutex_wake_matching(struct kd_mutex *m,
 /* kd_rwsem.c */
 bool kd_down_read_trylock_raw(struct kd_rwsem *sem);
 bool kd_down_write_trylock_raw(struct kd_rwsem *sem);
+
+/* kd_core.c, for kd_image.c's exception tables */
+bool kd_user_fault_restarts(void);
 
 /* kd_image.c */
 /*

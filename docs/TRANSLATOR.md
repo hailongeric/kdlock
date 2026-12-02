@@ -353,6 +353,97 @@ with segment-register operands are frontiers (some carry `EX_TYPE_IMM_REG`
 entries; a selector is the executor's task's). Out-of-line helpers
 (`__get_user_*`, `copy_user_*`, `_copy_from_user`) stay frontiers.
 
+**User accesses whose fault the native kernel handles** (since 2026-12-02,
+ABI 9, translator setting `user_restart`; sleepable-class images only,
+spin-class images are as above). Condition 3 kept every section that copies
+user memory under a mutex or rwsem out of the copy: the pipe mutex,
+`f_pos_lock` around `read()`, `write()` at `fault_in_readable()`
+(`bench/results/kdclaude/pipe-deleg-20261202-64cpu/`). Now the guard of
+such an image tests conditions 1 and 2 only, and what a fault means is
+decided when one happens:
+
+* Every user-access instruction of the image has, beside its entry, a
+  **restart stub**: an exit that hands the section back at that
+  instruction (`KD_X_OP_USER`; `kd_ex_entry.restart_off`). The kernel keeps
+  the stubs in a second table, entry for entry, as plain jumps
+  (`EX_TYPE_DEFAULT`: no register is touched).
+* On a fault in the copy, `kd_search_extables()` returns the restart entry
+  when the native kernel would handle the fault for the origin
+  (`kd_user_fault_restarts()`): a sleepable-class root, the origin's
+  `pagefault_disabled` zero, and the executor's preempt count as the
+  section started (`kd_cpu.exec_pc0`: the section has taken no spinlock
+  and not disabled preemption). The fault returns to the stub with the
+  registers and flags of the fault; the origin runs the instruction again
+  on its own CPU and takes the fault itself. Otherwise the fixup is what
+  the native kernel does too, and the copy takes it. Counter
+  `user_restart`.
+
+**Why this is the origin's access** (the argument; each point was checked
+against the 7.0 source the kernels are built from):
+
+1. *What a user access depends on.* In kernel mode a load or store to a
+   user address depends on the address space (page tables), the thread's
+   protection keys (PKRU), AC, and the page-table view of the CPU it runs
+   on. The executor is a thread with the origin's `mm` loaded and the
+   origin's PKRU (bit 2, computed per run), and it is a CPU of that mm's
+   `mm_cpumask`, flushed like any other. The origin itself could have been
+   running on that CPU. So an access that succeeds in the copy is an access
+   the origin could have made natively, with the same effect on memory, and
+   accessed/dirty bits are set in the same page tables.
+2. *AC is set only behind the guard.* A user access needs AC (SMAP is
+   required, `kd_ex_allowed()`). In the copy AC is set by a guarded `stac`,
+   by a `popfq` whose flags image has AC (`smap_restore()`; guarded the
+   same way since 2026-12-02, `_thread_guard()`), or by an executor
+   installing a packet's flags, and `kd_ctx_compatible()` refuses to run
+   another task's packet with AC set (the kernel calls no lock function
+   with AC set; objtool enforces that). Within one run the executor's mm
+   and PKRU do not change (`wrpkru` is a frontier), and the origin's do not
+   while it waits.
+3. *A fault that would be handled natively is taken by the origin.* The
+   executor never handles a user fault: it runs pinned, so
+   `do_user_addr_fault()` returns at `faulthandler_disabled()` before it
+   enables interrupts, counts the fault or looks at the mm, and goes to
+   `fixup_exception()` (`kernelmode_fixup_or_oops()`). With the restart
+   entry the only effect is `regs->ip`. x86 faults are restartable: the
+   registers of the fault are the state before the instruction, or for
+   `rep movs` the progress so far, exactly what a native fault leaves for
+   the return from the handler. The origin continues from that state
+   (source return addresses on its own stack, section 2), so the fault's
+   handling, with its accounting, memory cgroup charge, userfaultfd wait,
+   NUMA hinting or SIGBUS-turned-`-EFAULT`, happens in the origin as it
+   would have. What remains on the executor is the fault's tracepoint.
+4. *A fault that would not be handled natively takes the fixup in the
+   copy.* The decision must never report an access as failed that the
+   native kernel would have completed. It takes the fixup only when the
+   root is spin-class, or the section raised the preempt count, or the
+   origin has page faults disabled: in each case `faulthandler_disabled()`
+   is true natively as well (`in_atomic()` or `pagefault_disabled()`;
+   `CONFIG_PREEMPT_COUNT` is on with `PREEMPT_DYNAMIC`). In every other
+   case it restarts, which is right even when the native kernel would not
+   handle the fault either (interrupts off, a `#GP` on a non-canonical
+   address, a kernel address under `copy_from_kernel_nofault()`): the
+   origin then gets the native fixup natively.
+5. *Nothing else reaches the fault path differently.* KVM injects an
+   asynchronous "page not present" fault only in user mode
+   (`__kvm_handle_async_pf()` panics otherwise). A machine check in the
+   copy sees the preempt count of NMI context, so it gets the real entry
+   and its type. A handback at the stub is an exit inside the access
+   window like any other (AC goes to the origin with its flags).
+6. *Per-CPU regions.* A user access with a restart stub is an exit for
+   the region walk (section 3a): a region that contains one starts with a
+   frontier, so no restart hands back with a region open.
+
+The thread's protection keys are also read by code that is not a user
+access: `pte_access_permitted()` in GUP reads PKRU. `rdpkru` is therefore
+guarded by bit 2 like a `stac` (an image with such a guard is loaded with
+`KD_LOAD_USER`), and `wrpkru` is a frontier (both since 2026-12-02; before,
+a copy read and wrote the executor's keys).
+
+Limits: the site accounting counts a restart as a handback, so a workload
+whose copies mostly fault switches its site off (15%); the measurements
+and the forced-fault test are in
+`bench/results/kdclaude/pipe-deleg-20261202-64cpu/`.
+
 **TLB shootdown in the copy** (`native_flush`, since 2026-11-23,
 `kdall37`). `flush_tlb_mm_range()` is called natively on the executor
 instead of being a frontier: it flushes for the mm it is given from any

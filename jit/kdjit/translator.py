@@ -135,6 +135,17 @@ DEFAULT_CONFIG = {
     # entries in the image's exception table for the accesses; false makes
     # stac and every user access frontiers again.
     "user_access": True,
+    # A sleepable-class image (mutex, rwsem writer) may run a user access
+    # whose fault the native kernel would handle: each such instruction gets
+    # a second exit (a restart stub, Image.ex_entries), and on a fault that
+    # would be handled natively the kernel continues at it instead of the
+    # native fixup (kd_user_fault_restarts()): the origin gets the section
+    # back at the faulting instruction with the registers of the fault and
+    # takes the fault itself. Before 2026-12-02 (false) the guard handed
+    # such a section back at its first stac: pipes, read() under f_pos_lock
+    # and write() after fault_in_readable() never completed in the copy.
+    # Spin-class images are not changed (their accesses are atomic).
+    "user_restart": True,
     # A per-CPU access whose variable is not known statically: %gs with a
     # register (this_cpu_*() of a dynamically allocated variable: percpu
     # refcounts and counters, slab CPU caches), and this_cpu_ptr() whose
@@ -346,7 +357,7 @@ def _loc(addr):
 class Ins:
     __slots__ = ("addr", "size", "raw", "kind", "target", "op", "falls", "depth",
                  "reg", "mem", "patch", "pcpu", "plevel", "pdec", "orig", "guard", "irqguard",
-                 "exfix")
+                 "exfix", "exrs", "uguard")
 
     def __init__(self, addr, raw, depth):
         self.addr = addr
@@ -364,6 +375,8 @@ class Ins:
         self.guard = False      # per-CPU access behind the pinned-origin guard (_pinned_guard)
         self.irqguard = False   # native TLB shootdown behind the origin's interrupt guard
         self.exfix = None       # fixup target: the image carries an exception-table entry (_carried_fixup)
+        self.exrs = False       # ... of a user access, with a restart stub (_user_restart())
+        self.uguard = None      # "pkru" (rdpkru) or "popf": behind _thread_guard()
         self.plevel = 0         # +1 opens a preempt/IRQ-off region, -1 closes one
         self.orig = None        # native target of a nested-class lock call
         self.pdec = False       # decrements the preempt count (sets ZF at zero)
@@ -516,10 +529,31 @@ class Translator:
                 return frontier()
             ins.kind = "stac"           # behind _user_guard()
             return ins, ()
+        # The protection keys register is the thread's, like current: the
+        # origin's value is not the executor's. Writing it is the origin's to
+        # do. Reading it (page table permission checks: pte_access_permitted()
+        # in GUP) gives the origin's value only on an executor with the same
+        # keys, which the guard in front of a stac already tests (bit 2 of
+        # kd_cpu.pinned, kd_user_bits()).
+        if cs.id == getattr(X, "X86_INS_WRPKRU", -1) or ins.raw == b"\x0f\x01\xef":
+            return frontier()
+        if cs.id == getattr(X, "X86_INS_RDPKRU", -1) or ins.raw == b"\x0f\x01\xee":
+            if not self._user_access():
+                return frontier()
+            ins.uguard = "pkru"
+        # popfq can set AC without a stac (smap_restore(): "push; popf" after
+        # a call inside a user access window). Guarded like a stac when the
+        # flags image on the stack has AC, so that AC is never set on an
+        # executor that runs another address space or other keys, whatever
+        # happened to the section in between.
+        if cs.id == getattr(X, "X86_INS_POPFQ", -1) and self._user_access():
+            ins.uguard = "popf"
         if self.kv.has_fixup(addr):
             ins.exfix = self._carried_fixup(cs)
             if ins.exfix is None:
                 return frontier()
+            ins.exrs = self._user_restart() and \
+                (self.kv.fixup_entry(addr)[1] & 0xFF) in self._EX_USER
         # A scheduling point, whatever its static call is patched to. Patched
         # to a real call, it is a frontier. Patched to `xor %eax,%eax` or a
         # NOP, it is copied behind a check of the origin's need_resched
@@ -669,6 +703,13 @@ class Translator:
 
     def _user_access(self):
         return bool(self.cfg["user_access"] and getattr(self.info, "task_pf_off", 0))
+
+    def _user_restart(self):
+        """Whether this image's user accesses get restart stubs
+        (cfg["user_restart"]): a sleepable-class site, whose section runs
+        preemptibly, so that natively a fault on user memory is handled."""
+        return bool(self.cfg["user_restart"] and not self._guarded and self._user_access() and
+                    getattr(self.info, "abi", 0) >= 9)
 
     def _carried_fixup(self, cs):
         """The fixup target of an instruction whose exception-table entry the
@@ -946,7 +987,9 @@ class Translator:
         spin-class lock (bit 3) or the origin has page faults disabled
         (task_struct.pagefault_disabled, which the copy's own
         pagefault_disable() raised through the substituted current).
-        Otherwise the origin continues at the stac (KD_X_OP_USER).
+        Otherwise the origin continues at the stac (KD_X_OP_USER). A
+        sleepable-class image with restart stubs (_user_restart()) only makes
+        the first test.
 
             testb $4, %gs:pinned;  jnz hb
             testb $8, %gs:pinned;  jnz ok
@@ -964,13 +1007,17 @@ class Translator:
             self.asm.raw(b"\x9c")                          # pushfq
         self.asm.raw(b"\x65\xf6" + pinned + b"\x04")
         self._jcc(0x5, hb)
-        self.asm.raw(b"\x65\xf6" + pinned + b"\x08")
-        self._jcc(0x5, ok)
-        self.asm.raw(b"\x50" +                              # push %rax
-                     b"\x65\x48\x8b" + _gs_abs_modrm(self.info.pcpu_task) +
-                     b"\x83\xb8" + _s32(self.info.task_pf_off) + b"\x00" +
-                     b"\x58")                               # pop %rax
-        self._jcc(0x4, hb)
+        if not self._user_restart():
+            self.asm.raw(b"\x65\xf6" + pinned + b"\x08")
+            self._jcc(0x5, ok)
+            self.asm.raw(b"\x50" +                          # push %rax
+                         b"\x65\x48\x8b" + _gs_abs_modrm(self.info.pcpu_task) +
+                         b"\x83\xb8" + _s32(self.info.task_pf_off) + b"\x00" +
+                         b"\x58")                           # pop %rax
+            self._jcc(0x4, hb)
+        # With restart stubs (_user_restart()) the same address space and
+        # keys are enough: whether a fault would be handled natively is
+        # decided when one happens (kd_user_fault_restarts()).
         self.asm.label(ok)
         if live:
             self.asm.raw(b"\x9d")                          # popfq
@@ -1319,6 +1366,11 @@ class Translator:
                 if j is not None and j.kind == "jcc" and j.op in (4, 5):
                     push(j.addr + j.size if j.op == 4 else j.target, level)
                     continue
+            if kind == "plain" and ins.exrs:
+                # A fault here may hand the section back (the restart stub).
+                why = exit_("user access at %#x" % addr)
+                if why:
+                    return why
             if kind == "plain" and ins.exfix is not None and ins.exfix != nxt:
                 push(ins.exfix, level)          # the fault path (_carried_fixup())
             if kind in ("plain", "stac", "skip", "native_call") or \
@@ -1774,7 +1826,42 @@ class Translator:
         self._ind_capture(ins)
         self._exit(KD_X_MISS_IND, ins.addr, cold=True)
 
+    def _thread_guard(self, ins):
+        """In front of rdpkru, and of a popfq whose flags image has AC:
+
+            [testb $4, 2(%rsp);  jz ok]        popfq only: AC in the image?
+            testb $4, %gs:pinned;  jnz hb      another address space or keys
+          ok:
+
+        hb is a frontier exit at the instruction (KD_X_OP_USER): the origin
+        runs it. popfq replaces the flags, so they are dead in front of it;
+        rdpkru leaves them alone (pushfq/popfq around the test when live)."""
+        hb, ok = "thrhb_%x" % ins.addr, "throk_%x" % ins.addr
+        pinned = _gs_abs_modrm(self.info.pcpu_pinned)
+        live = False
+        if ins.uguard == "popf":
+            self.asm.raw(b"\xf6\x44\x24\x02\x04")       # testb $4, 2(%rsp)
+            self._jcc(0x4, ok)
+        else:
+            nxt = self.ins.get(ins.addr + ins.size)
+            live = nxt is None or self._flags_live(nxt)
+            if live:
+                self.asm.raw(b"\x9c")                      # pushfq
+        self.asm.raw(b"\x65\xf6" + pinned + b"\x04")
+        self._jcc(0x5, hb)
+        if live:
+            self.asm.raw(b"\x9d")                          # popfq
+        self.asm.label(ok)
+        self.asm.label(hb, cold=True)
+        if live:
+            self.asm.raw(b"\x9d", cold=True)
+        self._exit(KD_X_FRONTIER | (KD_X_OP_USER << 8), ins.addr, cold=True)
+        if ins.uguard == "pkru":
+            self.user_guards += 1       # the image depends on bit 2 (KD_LOAD_USER)
+
     def _plain(self, ins):
+        if ins.uguard is not None:
+            self._thread_guard(ins)
         if ins.guard:
             self._pinned_guard(ins)
         if ins.exfix is not None:
@@ -1791,7 +1878,7 @@ class Translator:
                 self.asm.label(fix)
             else:
                 fix = self._ref(ins.exfix)
-            self.ex.append((ins.addr, "ex_%d" % n, fix))
+            self.ex.append((ins.addr, "ex_%d" % n, fix, "exrs_%d" % n if ins.exrs else None))
             return
         if ins.patch is None:
             self.asm.raw(ins.raw)
@@ -1872,7 +1959,9 @@ class Translator:
         self.native_flushes = 0
         self.missing = set()
         self.ret_pads = set()
-        self.ex = []                # (source address, copy label, fixup label): exception-table entries
+        # Exception-table entries: (source address, copy label, fixup label,
+        # restart label or None).
+        self.ex = []
         self.user_guards = 0
 
         addrs = sorted(self.ins)
@@ -1888,6 +1977,15 @@ class Translator:
             self.asm.label("retpad_%x" % target, cold=True)
             self.asm.raw(b"\x48\x8d\x64\x24\x08", cold=True)    # lea rsp,[rsp+8]
             self._jmp(self._ref(target), cold=True)
+        # Restart stubs: the kernel continues here after a fault of the
+        # entry's instruction that the native kernel would handle, with the
+        # registers and flags of the fault (AC included; kd_jit_exit clears
+        # it and the origin gets it back with its flags). The origin then
+        # runs that instruction again itself.
+        for orig, _insn, _fix, rs in list(self.ex):
+            if rs is not None:
+                self.asm.label(rs, cold=True)
+                self._exit(KD_X_FRONTIER | (KD_X_OP_USER << 8), orig, cold=True)
         for addr in sorted(self.missing):
             self.asm.label("miss_%x" % addr, cold=True)
             self._exit(KD_X_MISS_CODE, addr, cold=True)
@@ -1913,18 +2011,21 @@ class Image:
         self.user_guards = 0
 
     def alloc_size(self):
-        """Bytes to reserve: the code, then the exception table the kernel
-        writes at its 8-byte aligned end (12 bytes an entry)."""
+        """Bytes to reserve: the code, then the two exception tables the
+        kernel writes at its 8-byte aligned end (12 bytes an entry each: the
+        entries, and their restart twins)."""
         if not self.ex:
             return self.size
-        return ((self.size + 7) & ~7) + 12 * len(self.ex)
+        return ((self.size + 7) & ~7) + 24 * len(self.ex)
 
     def link(self, base):
         """Returns (bytes, offset of the site's entry) for load address `base`,
-        and sets ex_entries: (insn_off, fixup_off, orig) for the kernel."""
+        and sets ex_entries: (insn_off, fixup_off, orig, restart_off) for the
+        kernel (restart_off 0: the entry has no restart stub)."""
         text, labels = self.asm.link(base)
-        self.ex_entries = [(labels[insn] - base, labels[fix] - base, orig)
-                           for orig, insn, fix in self.ex]
+        self.ex_entries = [(labels[insn] - base, labels[fix] - base, orig,
+                            labels[rs] - base if rs is not None else 0)
+                           for orig, insn, fix, rs in self.ex]
         self.labels = labels
         return text, labels[_loc(self.site)] - base
 

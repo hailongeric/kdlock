@@ -9,7 +9,7 @@
 #include <linux/types.h>
 #include <linux/ioctl.h>
 
-#define KD_ABI_VERSION		8
+#define KD_ABI_VERSION		9
 
 /* ---- exit codes written by generated code ----------------------------- */
 
@@ -163,14 +163,21 @@ struct kd_image_load {
  * An exception-table entry of an image: a copied instruction that has one
  * in the kernel (orig), where its copy is and where its fixup lands in the
  * image. The kernel takes the type and its operands from the original
- * entry, writes the image's table past its code (the image must have room:
- * ex_count entries of 12 bytes at the 8-byte aligned end of the code), and
- * accepts only the types KD_IOC_FIXUP reports as allowed.
+ * entry, writes the image's tables past its code (the image must have room:
+ * twice ex_count entries of 12 bytes at the 8-byte aligned end of the
+ * code), and accepts only the types KD_IOC_FIXUP reports as allowed.
+ *
+ * restart_off (ABI 9), for a user-access entry, 0 for none: an exit stub of
+ * the image that hands the section back at the instruction. A fault of the
+ * copy that the native kernel would handle (kd_user_fault_restarts())
+ * continues there instead of at the fixup, with the registers of the
+ * fault, and the origin runs the instruction again itself.
  */
 struct kd_ex_entry {
 	__u64 insn_off;
 	__u64 fixup_off;
 	__u64 orig;
+	__u64 restart_off;
 };
 
 /*

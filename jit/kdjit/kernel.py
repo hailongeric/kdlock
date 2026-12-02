@@ -27,7 +27,7 @@ INFO_FMT = "<II" + "Q" * 17 + "QQII" * KD_MAX_SYMS
 READ_FMT = "<QQQ"
 ALLOC_FMT = "<QQII"
 LOAD_FMT = "<IIQQQQQII"
-EX_FMT = "<QQQ"
+EX_FMT = "<QQQQ"        # struct kd_ex_entry (ABI 9; ABI 8 has the first three fields)
 FIXUP_FMT = "<QQII"
 SITE_FMT = "<Q"
 EVENT_FMT = "<IIQQQ"
@@ -42,7 +42,8 @@ KD_IOC_ENABLE = _ioc(_IOC_WRITE, 6, 4)
 KD_IOC_TEXT = _ioc(_IOC_READ | _IOC_WRITE, 7, struct.calcsize(TEXT_FMT))
 KD_IOC_FIXUP = _ioc(_IOC_READ | _IOC_WRITE, 8, struct.calcsize(FIXUP_FMT))
 
-KD_ABI_VERSION = 8
+KD_ABI_VERSION = 9
+KD_ABI_MIN = 8          # ABI 8 kernels (up to kdall44): no restart stubs (struct kd_ex_entry)
 KD_X_OP_PINNED = 1      # frontier op of the guard of a pinned origin's per-CPU access
 KD_X_OP_USER = 2        # frontier op of the guard in front of a stac (user access)
 KD_LOAD_USER = 1        # kd_image_load.flags: the image guards user accesses
@@ -78,8 +79,9 @@ class Info:
         # addr -> (class, op, alternative entry for generated code)
         self.syms = {syms[4 * i]: (syms[4 * i + 2], syms[4 * i + 3], syms[4 * i + 1])
                      for i in range(nr_syms)}
-        if self.abi != KD_ABI_VERSION:
-            raise RuntimeError("kdlock ABI %d, translator expects %d" % (self.abi, KD_ABI_VERSION))
+        if not KD_ABI_MIN <= self.abi <= KD_ABI_VERSION:
+            raise RuntimeError("kdlock ABI %d, translator expects %d to %d" %
+                               (self.abi, KD_ABI_MIN, KD_ABI_VERSION))
 
     def gs_substitutions(self):
         """Per-CPU symbol -> kd_cpu field holding the origin's value."""
@@ -92,6 +94,7 @@ class Info:
 class Device:
     def __init__(self, path="/dev/kdlock"):
         self.fd = os.open(path, os.O_RDWR)
+        self.abi = KD_ABI_VERSION       # set by info()
 
     def close(self):
         os.close(self.fd)
@@ -99,7 +102,9 @@ class Device:
     def info(self):
         buf = bytearray(struct.calcsize(INFO_FMT))
         fcntl.ioctl(self.fd, KD_IOC_INFO, buf, True)
-        return Info(bytes(buf))
+        info = Info(bytes(buf))
+        self.abi = info.abi
+        return info
 
     def read_kernel(self, addr, length):
         buf = ctypes.create_string_buffer(length)
@@ -116,11 +121,16 @@ class Device:
     def image_load(self, image_id, site, entry_off, text, gen, ex=(), flags=0):
         """Publish an image. Fails with ESTALE if text changed since `gen`.
 
-        `ex`: (insn_off, fixup_off, orig) exception-table entries of the
-        copy (struct kd_ex_entry); the kernel writes them past the code.
+        `ex`: (insn_off, fixup_off, orig, restart_off) exception-table
+        entries of the copy (struct kd_ex_entry; restart_off 0: no restart
+        stub); the kernel writes them past the code. An ABI 8 kernel gets
+        the first three fields (the translator made no restart stubs).
         """
         buf = ctypes.create_string_buffer(text, len(text))
-        exb = b"".join(struct.pack(EX_FMT, *e) for e in ex)
+        if getattr(self, "abi", KD_ABI_VERSION) >= 9:
+            exb = b"".join(struct.pack(EX_FMT, *e) for e in ex)
+        else:
+            exb = b"".join(struct.pack("<QQQ", *e[:3]) for e in ex)
         exbuf = ctypes.create_string_buffer(exb, max(len(exb), 1))
         req = struct.pack(LOAD_FMT, image_id, gen, site & MASK64, entry_off, len(text),
                           ctypes.addressof(buf), ctypes.addressof(exbuf), len(ex), flags)

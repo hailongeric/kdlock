@@ -69,6 +69,8 @@ struct kd_image {
 	u32		ex_count;
 	/* The image's exception table, in its tail past the code. */
 	const struct exception_table_entry *ex;
+	/* The entries' restart twins, same order; ->data 0: none (kd_image_extable()). */
+	const struct exception_table_entry *ex_rs;
 	struct list_head ex_link;
 };
 
@@ -358,6 +360,19 @@ const struct exception_table_entry *kd_search_extables(unsigned long addr)
 	list_for_each_entry_rcu(img, &kd_ex_images, ex_link) {
 		if (addr - (unsigned long)img->text < img->size) {
 			e = search_extable(img->ex, img->ex_count, addr);
+			/*
+			 * A user access whose fault the native kernel would
+			 * handle: not the fixup (the access has not failed),
+			 * the restart stub, which hands the section back at
+			 * this instruction. The twin entry is a plain jump
+			 * (EX_TYPE_DEFAULT): the registers stay as the fault
+			 * left them, for the origin to run it again.
+			 */
+			if (e && img->ex_rs && img->ex_rs[e - img->ex].data &&
+			    kd_user_fault_restarts()) {
+				e = &img->ex_rs[e - img->ex];
+				kd_stat_cpu_inc(KD_STAT_USER_RESTART);
+			}
 			break;
 		}
 	}
@@ -377,7 +392,10 @@ static int kd_ex_cmp(const void *a, const void *b)
 /*
  * Write the image's exception table into its tail past the code, so that
  * the entries' 32-bit self-relative offsets reach the copied instructions
- * (as BPF places a program's table in its image). Called before the image
+ * (as BPF places a program's table in its image), and behind it the table
+ * of restart twins: for an entry with a restart stub (a user-access type
+ * only), the same instruction with a plain jump to the stub
+ * (kd_search_extables() says when it is used). Called before the image
  * becomes read-only. Each entry names an original instruction with an
  * allowed entry, and the copy must be that instruction byte for byte. For
  * EX_TYPE_ZEROPAD the fixup must follow it, as in the original:
@@ -387,7 +405,7 @@ static int kd_ex_cmp(const void *a, const void *b)
  */
 static int kd_image_extable(struct kd_image *img, const struct kd_image_load *l)
 {
-	struct exception_table_entry *t;
+	struct exception_table_entry *t, *rs;
 	struct kd_ex_entry *x;
 	unsigned long toff;
 	u32 i, n = l->ex_count;
@@ -396,7 +414,7 @@ static int kd_image_extable(struct kd_image *img, const struct kd_image_load *l)
 	if (!n)
 		return 0;
 	toff = ALIGN(l->len, sizeof(u64));
-	if (n > KD_EX_MAX || toff + (u64)n * sizeof(*t) > img->size)
+	if (n > KD_EX_MAX || toff + (u64)2 * n * sizeof(*t) > img->size)
 		return -EINVAL;
 	x = kvmalloc_array(n, sizeof(*x), GFP_KERNEL);
 	if (!x)
@@ -407,6 +425,7 @@ static int kd_image_extable(struct kd_image *img, const struct kd_image_load *l)
 	}
 	sort(x, n, sizeof(*x), kd_ex_cmp, NULL);
 	t = img->text + toff;
+	rs = t + n;
 	for (i = 0; i < n; i++) {
 		/* Text is live: kd_image_mutex is held and the generation matched. */
 		const struct exception_table_entry *e = kd_orig_extable(x[i].orig);
@@ -432,8 +451,22 @@ static int kd_image_extable(struct kd_image *img, const struct kd_image_load *l)
 		t[i].insn = (long)(img->text + x[i].insn_off) - (long)&t[i].insn;
 		t[i].fixup = (long)(img->text + x[i].fixup_off) - (long)&t[i].fixup;
 		t[i].data = e->data;
+		rs[i].insn = (long)(img->text + x[i].insn_off) - (long)&rs[i].insn;
+		rs[i].fixup = 0;
+		rs[i].data = 0;
+		if (x[i].restart_off) {
+			/* Only where running the instruction again is the native outcome. */
+			if (FIELD_GET(EX_DATA_TYPE_MASK, e->data) == EX_TYPE_ZEROPAD ||
+			    x[i].restart_off >= l->len) {
+				ret = -EINVAL;
+				goto out;
+			}
+			rs[i].fixup = (long)(img->text + x[i].restart_off) - (long)&rs[i].fixup;
+			rs[i].data = EX_TYPE_DEFAULT;
+		}
 	}
 	img->ex = t;
+	img->ex_rs = rs;
 	img->ex_count = n;
 out:
 	kvfree(x);

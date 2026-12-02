@@ -33,6 +33,16 @@
  *
  * Output: "mode M threads N seconds S ops X rate R ok|FAILED". Exit 1 on the
  * first mismatch.
+ *
+ * KD_UFAULT=K in the environment (pipe and seek): the user buffers of the
+ * read() and write() calls are in a shared memfd mapping, across a page
+ * boundary, and every K operations a thread drops a page of one
+ * (MADV_DONTNEED: the data stays in the page cache, the next access
+ * faults). The kernel's copy then faults under the pipe mutex or
+ * f_pos_lock, at its first byte or in the middle of the record, in turn
+ * for the source and the destination. The checks are the same: a copy
+ * that is cut short, repeated or reported as failed shows as a wrong
+ * return value or a torn record. Unset: buffers on the stack, as before.
  */
 #define _GNU_SOURCE
 #include <errno.h>
@@ -44,6 +54,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <sys/ioctl.h>
+#include <sys/mman.h>
 #include <sys/stat.h>
 #include <sys/time.h>
 #include <sys/utsname.h>
@@ -67,6 +78,35 @@ struct worker {
 static struct worker *ws;
 
 #define FAIL(...) do { fprintf(stderr, __VA_ARGS__); fputc('\n', stderr); failed = 1; stop = 1; return NULL; } while (0)
+
+/* ---- user buffers whose pages go away (KD_UFAULT) --------------------------- */
+
+static int ufault;		/* drop a page every this many operations; 0: never */
+static long pgsz;
+
+/* @len bytes across the boundary of two pages of a shared memfd mapping. */
+static void *ubuf_new(size_t len)
+{
+	int fd = memfd_create("api_stress", 0);
+	char *base;
+
+	if (fd < 0 || ftruncate(fd, 2 * pgsz))
+		return NULL;
+	base = mmap(NULL, 2 * pgsz, PROT_READ | PROT_WRITE, MAP_SHARED, fd, 0);
+	close(fd);
+	if (base == MAP_FAILED)
+		return NULL;
+	memset(base, 0, 2 * pgsz);
+	return base + pgsz - ((len / 2) & ~7UL);
+}
+
+/* Drop the page the buffer ends in (@second) or starts in. */
+static void ubuf_drop(void *buf, int second)
+{
+	char *page = (char *)((unsigned long)buf & ~(pgsz - 1));
+
+	madvise(second ? page + pgsz : page, pgsz, MADV_DONTNEED);
+}
 
 static unsigned long rnd(unsigned long *s)
 {
@@ -220,19 +260,28 @@ static uint64_t rec_sum(const struct rec *r)
 static void *pipe_work(void *a)
 {
 	struct worker *w = a;
-	struct rec r;
+	struct rec r, *src = &r, *dst = &r;
 	unsigned long s = w->id + 1;
 	int cap = fcntl(pfd[1], F_GETPIPE_SZ);
 
+	if (ufault) {
+		src = ubuf_new(sizeof(r));
+		dst = ubuf_new(sizeof(r));
+		if (!src || !dst)
+			FAIL("user buffers: %s", strerror(errno));
+	}
 	while (!stop) {
-		int i, avail;
+		int i, avail, phase = ufault ? w->ops % ufault : -1;
 
-		r.writer = w->id;
-		r.seq = w->sent;
+		src->writer = w->id;
+		src->seq = w->sent;
 		for (i = 0; i < 6; i++)
-			r.body[i] = rnd(&s);
-		r.sum = rec_sum(&r);
-		if (write(pfd[1], &r, sizeof(r)) == sizeof(r))
+			src->body[i] = rnd(&s);
+		src->sum = rec_sum(src);
+		/* The source's page in the middle of the record, or its first. */
+		if (phase == 1 || phase == 3)
+			ubuf_drop(src, phase == 1);
+		if (write(pfd[1], src, sizeof(r)) == sizeof(r))
 			w->sent++;
 		else if (errno != EAGAIN)
 			FAIL("pipe write: %s", strerror(errno));
@@ -240,11 +289,17 @@ static void *pipe_work(void *a)
 			FAIL("FIONREAD %d (capacity %d)", avail, cap);
 		if (fcntl(pfd[1], F_GETPIPE_SZ) != cap)
 			FAIL("F_GETPIPE_SZ changed");
-		avail = read(pfd[0], &r, sizeof(r));
+		if (ufault) {
+			/* Whatever the read leaves unwritten fails the checksum. */
+			memset(dst, 0x5a, sizeof(r));
+			if (phase == 2 || phase == 3)
+				ubuf_drop(dst, phase == 2);
+		}
+		avail = read(pfd[0], dst, sizeof(r));
 		if (avail == sizeof(r)) {
-			if (r.writer >= (unsigned)nthreads || r.sum != rec_sum(&r))
-				FAIL("torn pipe record: writer %u seq %u", r.writer, r.seq);
-			__atomic_fetch_add(&ws[r.writer].got, 1, __ATOMIC_RELAXED);
+			if (dst->writer >= (unsigned)nthreads || dst->sum != rec_sum(dst))
+				FAIL("torn pipe record: writer %u seq %u", dst->writer, dst->seq);
+			__atomic_fetch_add(&ws[dst->writer].got, 1, __ATOMIC_RELAXED);
 		} else if (avail >= 0 || errno != EAGAIN) {
 			FAIL("pipe read: %d %s", avail, strerror(errno));
 		}
@@ -269,7 +324,10 @@ static void *seek_work(void *a)
 {
 	struct worker *w = a;
 	struct stat stt;
+	uint64_t stack_v, *vp = &stack_v;
 
+	if (ufault && !(vp = ubuf_new(8)))
+		SFAIL("user buffer: %s", strerror(errno));
 	fstat(sfd, &stt);
 	while (1) {
 		uint64_t v;
@@ -278,7 +336,18 @@ static void *seek_work(void *a)
 		pthread_barrier_wait(&bar);		/* main rewound and cleared */
 		if (stop)
 			break;
-		while ((r = read(sfd, &v, 8)) == 8) {
+		while (1) {
+			if (ufault) {
+				int phase = w->ops % ufault;
+
+				*vp = ~0ULL;		/* out of range unless the read writes all of it */
+				if (phase == 1 || phase == 2)
+					ubuf_drop(vp, phase == 1);
+			}
+			r = read(sfd, vp, 8);
+			if (r != 8)
+				break;
+			v = *vp;
 			if (v >= (uint64_t)nidx || __atomic_fetch_add(&seen[v], 1, __ATOMIC_RELAXED))
 				SFAIL("index %lu read twice or out of range", (unsigned long)v);
 			w->ops++;
@@ -437,6 +506,8 @@ int main(int argc, char **argv)
 		return 2;
 	}
 	mode = argv[1];
+	pgsz = sysconf(_SC_PAGESIZE);
+	ufault = getenv("KD_UFAULT") ? atoi(getenv("KD_UFAULT")) : 0;
 	nthreads = atoi(argv[2]);
 	secs = atoi(argv[3]);
 	arg = argc > 4 ? atoi(argv[4]) : -1;
