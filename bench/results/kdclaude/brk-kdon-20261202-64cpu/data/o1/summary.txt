@@ -1,0 +1,21 @@
+o1 32 1 457966 | plain 5785065 no_spin 12 abandon 237 head_sleep 1989 parked 2185 handoff 76 rd_behind 15 wr_steal 1486 era_start 7 
+o1 64 1 761433 | plain 8713181 no_spin 7 abandon 196 head_sleep 397 parked 550 handoff 22 rd_behind 46 wr_steal 115 era_gate 382516 era_claim 12078 era_start 2 
+o1 32 2 712185 | plain 8614505 no_spin 4 abandon 246 head_sleep 1736 parked 1919 handoff 87 rd_behind 19 wr_steal 1026 era_start 3 
+o1 64 2 743611 | plain 8611468 no_spin 91 abandon 179 head_sleep 481 parked 698 handoff 25 rd_behind 39 wr_steal 184 era_gate 382182 era_claim 12055 era_start 2 
+o1 32 3 705843 | plain 8568723 abandon 240 head_sleep 1592 parked 1773 handoff 64 rd_behind 23 wr_steal 874 era_start 1 
+o1 64 3 763357 | plain 8700375 no_spin 128 abandon 184 head_sleep 371 parked 623 handoff 19 rd_behind 47 wr_steal 186 era_gate 379947 era_claim 11983 era_start 5 
+o1 32 4 698922 | plain 8428979 abandon 245 head_sleep 1734 parked 1919 handoff 91 rd_behind 18 wr_steal 1204 era_start 3 
+o1 64 4 738973 | plain 8671815 no_spin 5 abandon 178 head_sleep 440 parked 572 handoff 21 rd_behind 18 wr_steal 166 era_gate 382401 era_claim 12080 era_start 3 
+o1 32 5 386801 | plain 5071448 no_spin 12 abandon 180 head_sleep 2686 parked 2842 handoff 112 rd_behind 15 rd_queue 1 wr_steal 1493 era_start 4 
+o1 64 5 734204 | plain 8608516 numa_local 1 no_spin 38 abandon 188 head_sleep 295 parked 477 handoff 14 rd_behind 25 rd_queue 10 wr_steal 155 era_gate 381419 era_claim 12037 era_start 7 
+o1 32 6 389196 | plain 5048338 no_spin 1 abandon 184 head_sleep 2729 parked 2872 handoff 122 rd_behind 20 wr_steal 1460 era_start 10 
+o1 64 6 759344 | plain 8555984 numa_local 167 no_spin 39 abandon 266 head_sleep 735 parked 983 handoff 47 rd_behind 27 wr_steal 370 era_gate 352454 era_claim 11160 era_start 8 
+o1 32 7 385943 | plain 5064158 no_spin 4 abandon 182 head_sleep 3261 parked 3427 handoff 115 rd_behind 17 wr_steal 1891 era_start 5 
+o1 64 7 750900 | plain 8627772 no_spin 39 abandon 195 head_sleep 433 parked 604 handoff 16 rd_behind 16 wr_steal 189 era_gate 381840 era_claim 12066 era_start 19 
+o1 32 8 713947 | plain 8629940 abandon 248 head_sleep 1398 parked 1587 handoff 67 rd_behind 15 wr_steal 817 era_start 3 
+o1 64 8 490046 | plain 5857251 numa_local 3 no_spin 147 abandon 242 head_sleep 2909 parked 3232 handoff 98 rd_behind 22 wr_steal 1324 era_gate 381561 era_claim 12008 era_start 17 
+o1 32 9 704952 | plain 8436904 no_spin 3 abandon 227 head_sleep 2063 parked 2230 handoff 92 rd_behind 12 wr_steal 1166 era_start 3 
+o1 64 9 407104 | plain 5281387 numa_local 25 no_spin 292 abandon 255 head_sleep 4460 parked 4949 handoff 121 rd_behind 49 wr_steal 2489 era_gate 381555 era_claim 11962 era_start 20 
+o1 32 10 713047 | plain 8641067 no_spin 2 abandon 224 head_sleep 1735 parked 1906 handoff 92 rd_behind 15 wr_steal 1246 era_start 1 
+o1 64 10 741891 | plain 8601089 no_spin 39 abandon 172 head_sleep 464 parked 622 handoff 16 rd_behind 26 wr_steal 152 era_gate 382054 era_claim 12076 era_start 14 
+BRK_OFFCPU_DONE

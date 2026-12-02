@@ -1,0 +1,212 @@
+Attached 1 probe
+
+
+@n: 4630
+@off[
+        __schedule+1877
+        preempt_schedule_irq+47
+        raw_irqentry_exit_cond_resched+49
+        irqentry_exit+48
+        sysvec_apic_timer_interrupt+84
+        asm_sysvec_apic_timer_interrupt+27
+        __vma_start_exclude_readers+173
+        __vma_start_write+81
+        __split_vma+469
+        vms_gather_munmap_vmas+75
+]: 1
+@off[
+        __schedule+1877
+        schedule+39
+        futex_do_wait+72
+        __futex_wait+156
+        futex_wait+123
+        do_futex+258
+        __x64_sys_futex+288
+        x64_sys_call+6542
+        do_syscall_64+260
+        entry_SYSCALL_64_after_hwframe+118
+]: 1
+@off[
+        __schedule+1877
+        preempt_schedule_irq+47
+        raw_irqentry_exit_cond_resched+49
+        irqentry_exit+48
+        sysvec_apic_timer_interrupt+84
+        asm_sysvec_apic_timer_interrupt+27
+        can_vma_merge_left.constprop.0+54
+        vma_merge_new_range+82
+        do_brk_flags+770
+        __do_sys_brk+820
+]: 1
+@off[
+        __schedule+1877
+        do_task_dead+77
+        do_exit+1916
+        do_group_exit+45
+        __x64_sys_exit_group+24
+        x64_sys_call+5280
+        do_syscall_64+260
+        entry_SYSCALL_64_after_hwframe+118
+]: 1
+@off[
+        __schedule+1877
+        preempt_schedule_irq+47
+        raw_irqentry_exit_cond_resched+49
+        irqentry_exit+48
+        sysvec_apic_timer_interrupt+84
+        asm_sysvec_apic_timer_interrupt+27
+        mod_node_page_state+37
+        allocate_slab+378
+        refill_objects+568
+        __pcs_replace_empty_main+691
+]: 1
+@off[
+        __schedule+1877
+        preempt_schedule+50
+        preempt_schedule_thunk+22
+        kd_mutex_sleep+1405
+        __kd_down_write_sleep+118
+        kd_down_write_slow_killable+278
+        kd_down_write_killable+31
+        __x64_sys_brk+18
+        x64_sys_call+8192
+        do_syscall_64+260
+]: 1
+@off[
+        __schedule+1877
+        preempt_schedule_irq+47
+        raw_irqentry_exit_cond_resched+49
+        irqentry_exit+48
+        sysvec_reschedule_ipi+108
+        asm_sysvec_reschedule_ipi+27
+        __kd_down_write_sleep+253
+        kd_down_write_slow_killable+278
+        kd_down_write_killable+31
+        __x64_sys_brk+18
+]: 1
+@off[
+        __schedule+1877
+        preempt_schedule_irq+47
+        raw_irqentry_exit_cond_resched+49
+        irqentry_exit+48
+        sysvec_apic_timer_interrupt+84
+        asm_sysvec_apic_timer_interrupt+27
+        do_brk_flags+179
+        __do_sys_brk+820
+        __x64_sys_brk+18
+        x64_sys_call+8192
+]: 1
+@off[
+        __schedule+1877
+        preempt_schedule_irq+47
+        raw_irqentry_exit_cond_resched+49
+        irqentry_exit+48
+        sysvec_apic_timer_interrupt+84
+        asm_sysvec_apic_timer_interrupt+27
+        do_syscall_64+81
+        entry_SYSCALL_64_after_hwframe+118
+]: 1
+@off[
+        __schedule+1877
+        schedule+39
+        irqentry_exit+334
+        sysvec_apic_timer_interrupt+84
+        asm_sysvec_apic_timer_interrupt+27
+]: 3
+@off[
+        __schedule+1877
+        preempt_schedule_irq+47
+        raw_irqentry_exit_cond_resched+49
+        irqentry_exit+48
+        sysvec_reschedule_ipi+108
+        asm_sysvec_reschedule_ipi+27
+        kd_mutex_sleep+720
+        __kd_down_write_sleep+118
+        kd_down_write_slow_killable+278
+        kd_down_write_killable+31
+]: 4
+@off[
+        __schedule+1877
+        schedule+39
+        do_nanosleep+94
+        hrtimer_nanosleep+139
+        common_nsleep+52
+        __x64_sys_clock_nanosleep+238
+        x64_sys_call+9077
+        do_syscall_64+260
+        entry_SYSCALL_64_after_hwframe+118
+]: 12
+@off[
+        __schedule+1877
+        schedule+39
+        schedule_hrtimeout_range_clock+277
+        schedule_hrtimeout_range+19
+        poll_schedule_timeout.constprop.0+62
+        do_sys_poll+1049
+        __x64_sys_poll+78
+        x64_sys_call+3048
+        do_syscall_64+260
+        entry_SYSCALL_64_after_hwframe+118
+]: 31
+@off[
+        __schedule+1877
+        do_task_dead+77
+        do_exit+1916
+        __x64_sys_exit+27
+        x64_sys_call+9092
+        do_syscall_64+260
+        entry_SYSCALL_64_after_hwframe+118
+]: 32
+@off[
+        __schedule+1877
+        preempt_schedule+50
+        preempt_schedule_thunk+22
+        affine_move_task+1331
+        __set_cpus_allowed_ptr_locked+358
+        __set_cpus_allowed_ptr+100
+        __sched_setaffinity+243
+        sched_setaffinity+450
+        __x64_sys_sched_setaffinity+157
+        x64_sys_call+2577
+]: 96
+@off[
+        __schedule+1877
+        preempt_schedule+50
+        preempt_schedule_thunk+22
+        kd_down_write_slow_killable+474
+        kd_down_write_killable+31
+        __x64_sys_brk+18
+        x64_sys_call+8192
+        do_syscall_64+260
+        entry_SYSCALL_64_after_hwframe+118
+]: 107
+@off[
+        __schedule+1877
+        schedule+39
+        __kd_down_write_sleep+459
+        kd_down_write_slow_killable+278
+        kd_down_write_killable+31
+        __x64_sys_brk+18
+        x64_sys_call+8192
+        do_syscall_64+260
+        entry_SYSCALL_64_after_hwframe+118
+]: 205
+@off[
+        __schedule+1877
+        schedule+39
+        kd_mutex_sleep+739
+        __kd_down_write_sleep+118
+        kd_down_write_slow_killable+278
+        kd_down_write_killable+31
+        __x64_sys_brk+18
+        x64_sys_call+8192
+        do_syscall_64+260
+        entry_SYSCALL_64_after_hwframe+118
+]: 1769
+@off[
+        __schedule+1877
+        schedule+39
+        exit_to_user_mode_loop+94
+        do_syscall_64+647
+        entry_SYSCALL_64_after_hwframe+118
+]: 2362
