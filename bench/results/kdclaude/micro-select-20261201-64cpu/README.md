@@ -391,3 +391,20 @@ stock Linux (geometric mean over the nine 1.00). With 64 threads it is
 spinlocks the gain comes from delegation (1.11-1.89x, against 0.83-1.21x
 without it); on the four sleeping locks from kdlock's own mutex and rwsem
 paths (1.25-1.94x). [Table: section 10.]
+
+**Added at the user's request (2026-12-02): will-it-scale lock1 and mmap1.**
+Neither is selected by the rule: lock1 contends on the file-descriptor
+table lock that dup1 already represents (CPU lock share 97.5% against
+98.9%), and mmap1's CPU lock share is 85% (native 64/peak 0.30). The paper
+has to say why they are added (for example that related work uses them),
+not present them as selected.
+
+| case | lock | 1 | 8 | 16 | 32 | 64 | kd off 64 | sections delegated at 64 |
+|---|---|---|---|---|---|---|---|---|
+| wis-lock1 | fd table (`fcntl_setlk`) | 1.00 | 1.57 | 1.48 | 1.86 | **3.24** | 1.12 | 107.3 M |
+| wis-mmap1 | mmap lock | 1.02 | 1.08 | 1.19 | 1.17 | **2.03** | 1.99 | 8 |
+
+With them, 11 cases: geomean kd on / native 1.00, 1.19, 1.17, 1.24, **1.70** at
+1, 8, 16, 32, 64 workers (kd off 1.29 at 64). mmap1's gain is kd's plain
+rwsem path (its sections do not delegate under the region policy of
+section 7).
