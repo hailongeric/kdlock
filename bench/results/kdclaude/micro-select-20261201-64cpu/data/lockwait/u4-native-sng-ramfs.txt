@@ -1,0 +1,93 @@
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:15:34-49: WARNING: Return value discarded.
+tracepoint:lock:contention_end { delete(@t, tid); @ends = count(); }
+                                 ~~~~~~~~~~~~~~~
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:19:66-83: WARNING: Return value discarded.
+    if ($o != 0) { @blocked = sum(nsecs - $o); @nblocked = count(); delete(@off, tid); }
+                                                                    ~~~~~~~~~~~~~~~~~
+Attached 5 probes
+
+
+@blocked: 362765121889
+@ends: 1379155
+@nblocked: 155228
+perf # Samples: 128K of event 'cpu/cycles/P'
+perf     33.06%  [k] native_queued_spin_lock_slowpath
+perf      5.44%  [k] rwsem_spin_on_owner
+perf      4.95%  [k] osq_lock
+perf      3.18%  [k] memset
+perf      3.11%  [k] smp_call_function_single
+perf      2.96%  [k] path_init
+perf      2.21%  [k] _raw_spin_lock_irqsave
+perf      1.61%  [k] mnt_get_count
+perf      1.48%  [k] _raw_spin_lock
+perf      1.44%  [k] __raw_callee_save___kvm_vcpu_is_preempted
+perf      1.25%  [k] x2apic_send_IPI
+perf      1.15%  [k] pv_native_safe_halt
+perf      1.14%  [k] mnt_add_to_ns
+perf      1.02%  [k] pvclock_clocksource_read_nowd
+perf      0.94%  [k] asm_sysvec_call_function_single
+perf      0.72%  [.] stress_rndstr
+perf      0.69%  [k] _find_next_bit
+perf      0.55%  [k] mnt_get_writers
+perf      0.46%  [k] native_apic_msr_eoi
+perf      0.45%  [k] mutex_spin_on_owner
+perf      0.45%  [k] mutex_lock_killable
+perf      0.44%  [k] __resched_curr
+perf      0.40%  [k] rwsem_down_write_slowpath
+perf      0.40%  [k] lookup_mnt
+perf      0.39%  [k] _raw_spin_lock_irq
+perf      0.38%  [k] kthread_worker_fn
+perf      0.38%  [k] pick_next_task_fair
+perf      0.37%  [k] ttwu_queue_wakelist
+perf      0.37%  [k] htab_map_delete_elem
+perf      0.37%  [k] __flush_smp_call_function_queue
+perf      0.37%  [k] __schedule
+perf      0.36%  [k] try_to_wake_up
+perf      0.34%  [k] llist_reverse_order
+perf      0.33%  [k] irqentry_enter
+perf      0.33%  [k] __rcu_read_lock
+perf      0.32%  [k] __sync_rcu_exp_select_node_cpus
+perf      0.32%  [k] lapic_next_deadline
+perf      0.32%  [k] pcpu_alloc_noprof
+perf      0.31%  [k] select_task_rq_fair
+perf      0.30%  [k] update_rq_clock
+perf      0.30%  [k] setup_mnt
+perf      0.29%  [k] mntput_no_expire_slowpath
+perf      0.29%  [k] __smp_call_single_queue
+perf      0.28%  [k] rb_erase
+perf      0.26%  [k] lookup_nulls_elem_raw
+perf      0.25%  [k] xas_find_marked
+perf      0.23%  [k] _find_next_zero_bit
+perf      0.23%  [k] place_entity
+perf      0.22%  [k] rcu_segcblist_enqueue
+perf      0.22%  [k] kfree
+perf      0.22%  [k] __memcg_slab_post_alloc_hook
+perf      0.20%  [k] update_sd_lb_stats.constprop.0
+perf      0.20%  [k] __memcg_slab_free_hook
+perf      0.20%  [k] pcpu_alloc_area
+perf      0.20%  [k] ct_kernel_enter_state
+perf      0.20%  [.] 0x0000000000275189
+perf      0.19%  [k] xas_load
+perf      0.19%  [k] its_return_thunk
+perf      0.18%  [k] uclamp_rq_inc_id
+perf      0.18%  [k] strncpy_from_user
+perf      0.18%  [k] asm_sysvec_apic_timer_interrupt
+perf      0.18%  [k] clear_bhb_loop
+perf      0.17%  [k] task_work_add
+perf      0.17%  [k] resilient_queued_spin_lock_slowpath
+perf      0.17%  [k] alloc_vfsmnt
+perf      0.17%  [k] do_idle
+perf      0.17%  [k] entry_SYSCALL_64
+perf      0.17%  [k] enqueue_task_fair
+perf      0.16%  [k] do_syscall_64
+perf      0.16%  [k] update_load_avg
+perf      0.16%  [k] cpuacct_charge
+perf      0.15%  [k] lockref_put_return
+perf      0.15%  [k] rcu_report_exp_cpu_mult
+perf      0.15%  [k] pcpu_next_fit_region.constprop.0
+perf      0.15%  [k] step_into_slowpath
+perf      0.14%  [k] mutex_lock
+perf      0.14%  [k] __d_lookup_rcu
+perf      0.13%  [k] psi_group_change
+perf      0.13%  [k] __update_load_avg_cfs_rq
+elapsed 6.044 workers 64

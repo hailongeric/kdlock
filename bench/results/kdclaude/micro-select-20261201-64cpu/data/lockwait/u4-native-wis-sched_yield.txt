@@ -1,0 +1,93 @@
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:15:34-49: WARNING: Return value discarded.
+tracepoint:lock:contention_end { delete(@t, tid); @ends = count(); }
+                                 ~~~~~~~~~~~~~~~
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:19:66-83: WARNING: Return value discarded.
+    if ($o != 0) { @blocked = sum(nsecs - $o); @nblocked = count(); delete(@off, tid); }
+                                                                    ~~~~~~~~~~~~~~~~~
+Attached 5 probes
+
+
+@blocked: 69550
+@ends: 769
+@nblocked: 9
+perf # Samples: 381K of event 'cpu/cycles/P'
+perf     10.70%  [k] entry_SYSCALL_64
+perf      9.31%  [k] do_syscall_64
+perf      8.42%  [k] pvclock_clocksource_read_nowd
+perf      8.41%  [k] clear_bhb_loop
+perf      6.68%  [k] pick_task_fair
+perf      5.79%  [k] _raw_spin_lock
+perf      5.02%  [.] __sched_yield
+perf      4.99%  [k] __schedule
+perf      4.47%  [k] __calc_delta.constprop.0
+perf      3.44%  [k] update_curr
+perf      3.21%  [k] update_se
+perf      3.00%  [k] pick_eevdf
+perf      2.53%  [k] update_rq_clock
+perf      2.35%  [.] testcase
+perf      1.75%  [k] update_deadline
+perf      1.67%  [k] pick_next_task_fair
+perf      1.48%  [k] entry_SYSCALL_64_safe_stack
+perf      1.48%  [k] syscall_return_via_sysret
+perf      1.17%  [k] do_sched_yield
+perf      1.17%  [k] entry_SYSCALL_64_after_hwframe
+perf      1.16%  [k] cpuacct_charge
+perf      0.99%  [k] rcu_note_context_switch
+perf      0.90%  [k] update_curr_dl_se
+perf      0.90%  [k] __cgroup_account_cputime
+perf      0.84%  [k] schedule
+perf      0.78%  [k] raw_spin_rq_lock_nested
+perf      0.78%  [k] x64_sys_call
+perf      0.77%  [k] fpregs_assert_state_consistent
+perf      0.66%  [k] migrate_disable_switch.isra.0
+perf      0.54%  [k] __pick_next_task
+perf      0.54%  [k] raw_spin_rq_unlock
+perf      0.52%  [k] its_return_thunk
+perf      0.48%  [k] __css_rstat_updated
+perf      0.45%  [k] _raw_spin_unlock
+perf      0.34%  [k] sched_clock_cpu
+perf      0.30%  [k] dl_server_update
+perf      0.24%  [k] sched_clock
+perf      0.23%  [k] entry_SYSRETQ_unsafe_stack
+perf      0.22%  [k] kvm_sched_clock_read
+perf      0.22%  [k] __ia32_sys_sched_yield
+perf      0.22%  [k] rcu_preempt_deferred_qs
+perf      0.13%  [.] sched_yield@plt
+perf      0.12%  [k] sched_clock_noinstr
+perf      0.11%  [k] 0xffffffffc0000826
+perf      0.11%  [k] yield_task_fair
+perf      0.10%  [k] arch_scale_cpu_capacity
+perf      0.03%  [k] lapic_next_deadline
+perf      0.03%  [k] get_jiffies_update
+perf      0.03%  [k] asm_sysvec_apic_timer_interrupt
+perf      0.02%  [k] intel_pmu_disable_all
+perf      0.02%  [k] __intel_pmu_enable_all.isra.0
+perf      0.01%  [k] native_apic_msr_eoi
+perf      0.01%  [k] tick_nohz_handler
+perf      0.01%  [k] ktime_get_update_offsets_now
+perf      0.01%  [k] __update_load_avg_se
+perf      0.01%  [k] hrtimer_interrupt
+perf      0.01%  [k] __update_load_avg_cfs_rq
+perf      0.01%  [k] perf_adjust_freq_unthr_context
+perf      0.01%  [k] calc_global_load_tick
+perf      0.01%  [k] update_process_times
+perf      0.00%  [k] update_cfs_group
+perf      0.00%  [k] kvm_clock_get_cycles
+perf      0.00%  [k] task_tick_fair
+perf      0.00%  [k] ktime_get
+perf      0.00%  [k] __sysvec_apic_timer_interrupt
+perf      0.00%  [k] clockevents_program_event
+perf      0.00%  [k] sched_tick
+perf      0.00%  [k] run_posix_cpu_timers
+perf      0.00%  [k] _raw_spin_lock_irqsave
+perf      0.00%  [k] sync_regs
+perf      0.00%  [k] tick_program_event
+perf      0.00%  [k] perf_adjust_freq_unthr_events
+perf      0.00%  [k] x86_pmu_enable
+perf      0.00%  [k] sysvec_apic_timer_interrupt
+perf      0.00%  [k] _raw_spin_lock_irq
+perf      0.00%  [k] kvm_guest_apic_eoi_write
+perf      0.00%  [k] rcu_sched_clock_irq
+perf      0.00%  [k] __cgroup_account_cputime_field
+perf      0.00%  [k] profile_tick
+elapsed 12.083 workers 64

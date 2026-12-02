@@ -1,0 +1,93 @@
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:15:34-49: WARNING: Return value discarded.
+tracepoint:lock:contention_end { delete(@t, tid); @ends = count(); }
+                                 ~~~~~~~~~~~~~~~
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:19:66-83: WARNING: Return value discarded.
+    if ($o != 0) { @blocked = sum(nsecs - $o); @nblocked = count(); delete(@off, tid); }
+                                                                    ~~~~~~~~~~~~~~~~~
+Attached 5 probes
+
+
+@blocked: 368311045665
+@ends: 994459
+@nblocked: 112
+perf # Samples: 200K of event 'cpu/cycles/P'
+perf     32.55%  [k] asm_exc_page_fault
+perf     16.49%  [k] sync_regs
+perf      9.51%  [.] do_access
+perf      5.97%  [k] _raw_spin_lock
+perf      5.55%  [k] __handle_mm_fault
+perf      4.67%  [.] do_access
+perf      2.81%  [k] native_queued_spin_lock_slowpath
+perf      2.76%  [k] irqentry_exit
+perf      2.59%  [k] mas_walk
+perf      2.10%  [k] unmap_page_range
+perf      1.92%  [k] lock_vma_under_rcu
+perf      1.87%  [k] do_user_addr_fault
+perf      1.35%  [k] error_entry
+perf      0.77%  [k] do_anonymous_page
+perf      0.71%  [k] handle_mm_fault
+perf      0.70%  [k] __rcu_read_lock
+perf      0.53%  [k] __pte_offset_map
+perf      0.50%  [k] exc_page_fault
+perf      0.41%  [k] __rcu_read_unlock
+perf      0.38%  [k] count_memcg_events
+perf      0.37%  [k] pte_offset_map_lock
+perf      0.28%  [k] mod_memcg_state
+perf      0.28%  [k] pte_offset_map_rw_nolock
+perf      0.27%  [k] vm_normal_page
+perf      0.26%  [k] pmd_install
+perf      0.26%  [k] its_return_thunk
+perf      0.21%  [k] __css_rstat_updated
+perf      0.17%  [k] p4d_offset
+perf      0.17%  [k] __pkru_allows_pkey
+perf      0.16%  [.] do_rw_once
+perf      0.15%  [k] __irqentry_text_end
+perf      0.14%  [.] nrand48_r
+perf      0.14%  [k] irqentry_enter
+perf      0.14%  [k] fpregs_assert_state_consistent
+perf      0.12%  [k] __kvm_handle_async_pf
+perf      0.12%  [k] kvm_read_and_reset_apf_flags
+perf      0.12%  [.] 0x00000000000482c0
+perf      0.11%  [k] lapic_next_deadline
+perf      0.11%  [k] mod_node_page_state
+perf      0.10%  [k] asm_sysvec_apic_timer_interrupt
+perf      0.10%  [k] arch_check_zapped_pte
+perf      0.10%  [.] do_rw_once
+perf      0.09%  [k] _raw_spin_unlock
+perf      0.09%  [k] pvclock_clocksource_read_nowd
+perf      0.08%  [k] mem_cgroup_from_task
+perf      0.07%  [k] lruvec_stat_mod_folio
+perf      0.07%  [k] pte_alloc_one
+perf      0.07%  [.] nrand48_r
+perf      0.06%  [k] intel_pmu_disable_all
+perf      0.06%  [k] update_cfs_group
+perf      0.06%  [k] mod_memcg_lruvec_state
+perf      0.06%  [.] lrand48_r
+perf      0.06%  [k] __intel_pmu_enable_all.isra.0
+perf      0.05%  [k] native_apic_msr_eoi
+perf      0.05%  [k] update_curr
+perf      0.05%  [k] perf_adjust_freq_unthr_context
+perf      0.05%  [.] 0x00000000000482eb
+perf      0.04%  [.] 0x00000000000482cf
+perf      0.04%  [k] __rmqueue_pcplist
+perf      0.04%  [.] 0x00000000000482f8
+perf      0.04%  [k] task_tick_fair
+perf      0.03%  [k] native_irq_return_iret
+perf      0.03%  [.] lrand48_r@plt
+perf      0.03%  [.] 0x00000000000482de
+perf      0.03%  [.] lrand48_r
+perf      0.03%  [k] get_page_from_freelist
+perf      0.03%  [k] kernel_init_pages
+perf      0.03%  [k] __update_load_avg_se
+perf      0.03%  [k] perf_adjust_freq_unthr_events
+perf      0.02%  [.] lrand48_r@plt
+perf      0.02%  [k] hrtimer_interrupt
+perf      0.02%  [k] kvm_clock_get_cycles
+perf      0.02%  [k] sched_balance_trigger
+perf      0.02%  [k] __update_load_avg_cfs_rq
+perf      0.02%  [k] _raw_spin_lock_irqsave
+perf      0.02%  [k] page_counter_try_charge
+perf      0.02%  [k] __free_one_page
+perf      0.02%  [k] ktime_get
+perf      0.02%  [k] ktime_get_update_offsets_now
+elapsed 17.711 workers 64

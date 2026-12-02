@@ -1,0 +1,93 @@
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:15:34-49: WARNING: Return value discarded.
+tracepoint:lock:contention_end { delete(@t, tid); @ends = count(); }
+                                 ~~~~~~~~~~~~~~~
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:19:66-83: WARNING: Return value discarded.
+    if ($o != 0) { @blocked = sum(nsecs - $o); @nblocked = count(); delete(@off, tid); }
+                                                                    ~~~~~~~~~~~~~~~~~
+Attached 5 probes
+
+
+@blocked: 14249593
+@ends: 10525
+@nblocked: 235
+perf # Samples: 190K of event 'cpu/cycles/P'
+perf     12.60%  [k] fdget
+perf      6.38%  [k] fput
+perf      3.73%  [k] entry_SYSCALL_64
+perf      3.62%  [k] switch_mm_irqs_off
+perf      3.49%  [k] do_syscall_64
+perf      3.40%  [k] pvclock_clocksource_read_nowd
+perf      3.36%  [k] clear_bhb_loop
+perf      2.33%  [k] reweight_entity
+perf      2.25%  [k] restore_fpregs_from_fpstate
+perf      2.06%  [k] psi_group_change
+perf      1.80%  [k] __calc_delta.constprop.0
+perf      1.72%  [k] __schedule
+perf      1.55%  [k] save_fpregs_to_fpstate
+perf      1.48%  [k] update_cfs_group
+perf      1.42%  [k] _raw_spin_lock
+perf      1.38%  [k] _copy_from_user
+perf      1.30%  [k] __switch_to
+perf      1.23%  [k] kfree
+perf      1.19%  [.] 0x00000000000ac7c2
+perf      1.15%  [k] update_se
+perf      1.12%  [k] enqueue_task_fair
+perf      1.06%  [k] syscall_return_via_sysret
+perf      1.05%  [.] stress_mq
+perf      1.03%  [k] __update_load_avg_cfs_rq
+perf      1.01%  [k] pick_task_fair
+perf      0.84%  [k] do_mq_timedreceive
+perf      0.84%  [k] psi_task_switch
+perf      0.84%  [k] __update_load_avg_se
+perf      0.84%  [k] update_curr
+perf      0.82%  [k] fprobe_ftrace_entry
+perf      0.82%  [k] dequeue_entities
+perf      0.61%  [k] avg_vruntime
+perf      0.59%  [k] do_mq_timedsend
+perf      0.58%  [k] entry_SYSCALL_64_safe_stack
+perf      0.58%  [k] __kmalloc_noprof
+perf      0.56%  [.] 0x00000000000a035c
+perf      0.55%  [k] __wrgsbase_inactive
+perf      0.55%  [k] entry_SYSCALL_64_after_hwframe
+perf      0.54%  [k] pick_eevdf
+perf      0.52%  [k] _copy_to_user
+perf      0.52%  [k] switch_fpu_return
+perf      0.52%  [k] update_entity_lag
+perf      0.50%  [k] x64_sys_call
+perf      0.50%  [k] update_rq_clock
+perf      0.50%  [k] _raw_spin_lock_irqsave
+perf      0.49%  [k] update_load_avg
+perf      0.48%  [k] place_entity
+perf      0.44%  [k] cpuacct_charge
+perf      0.43%  [k] __enqueue_entity
+perf      0.42%  [k] perf_trace_buf_alloc
+perf      0.41%  [k] psi_task_change
+perf      0.40%  [k] __virt_addr_valid
+perf      0.40%  [k] __x64_sys_mq_timedsend
+perf      0.40%  [k] pick_next_task_fair
+perf      0.39%  [k] update_cfs_rq_load_avg
+perf      0.38%  [k] vruntime_eligible
+perf      0.38%  [k] schedule_hrtimeout_range_clock
+perf      0.38%  [k] wq_sleep
+perf      0.36%  [k] perf_trace_sched_switch
+perf      0.36%  [.] mq_timedsend
+perf      0.36%  [k] fpregs_assert_state_consistent
+perf      0.36%  [k] __put_user_4
+perf      0.36%  [k] __check_heap_object
+perf      0.34%  [k] exit_to_user_mode_loop
+perf      0.34%  [k] lookup_nulls_elem_raw
+perf      0.34%  [k] its_return_thunk
+perf      0.33%  [k] set_next_entity
+perf      0.32%  [k] __memcg_slab_post_alloc_hook
+perf      0.32%  [k] trace_call_bpf
+perf      0.30%  [k] select_task_rq_fair
+perf      0.30%  [k] __cgroup_account_cputime
+perf      0.30%  [.] 0x00000000000a0360
+perf      0.30%  [k] __memcg_slab_free_hook
+perf      0.30%  [k] __rcu_read_lock
+perf      0.30%  [.] 0x00000000000a03a6
+perf      0.29%  [k] get_timespec64
+perf      0.29%  [k] __dequeue_entity
+perf      0.29%  [k] set_next_buddy
+perf      0.28%  [k] __rdgsbase_inactive
+elapsed 6.039 workers 64

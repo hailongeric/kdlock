@@ -1,0 +1,93 @@
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:15:34-49: WARNING: Return value discarded.
+tracepoint:lock:contention_end { delete(@t, tid); @ends = count(); }
+                                 ~~~~~~~~~~~~~~~
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:19:66-83: WARNING: Return value discarded.
+    if ($o != 0) { @blocked = sum(nsecs - $o); @nblocked = count(); delete(@off, tid); }
+                                                                    ~~~~~~~~~~~~~~~~~
+Attached 5 probes
+
+
+@blocked: 37819340580
+@ends: 2528190
+@nblocked: 23831
+perf # Samples: 174K of event 'cpu/cycles/P'
+perf     82.76%  [k] osq_lock
+perf     12.75%  [k] __raw_callee_save___kvm_vcpu_is_preempted
+perf      1.05%  [k] mutex_spin_on_owner
+perf      0.31%  [k] __mutex_lock.constprop.0
+perf      0.18%  [k] native_queued_spin_lock_slowpath
+perf      0.14%  [k] netlink_unicast
+perf      0.13%  [k] htab_map_delete_elem
+perf      0.13%  [k] apparmor_capable
+perf      0.12%  [k] find_get_task_by_vpid
+perf      0.11%  [k] taskstats_user_cmd
+perf      0.10%  [k] mutex_unlock
+perf      0.10%  [k] osq_unlock
+perf      0.09%  [k] get_file_rcu
+perf      0.08%  [k] do_syscall_64
+perf      0.08%  [k] bacct_add_tsk
+perf      0.08%  [k] mutex_lock
+perf      0.07%  [k] _raw_spin_lock_irqsave
+perf      0.06%  [k] pvclock_clocksource_read_nowd
+perf      0.06%  [k] kmem_cache_alloc_node_noprof
+perf      0.05%  [k] entry_SYSCALL_64
+perf      0.05%  [k] memset
+perf      0.05%  [k] __mutex_unlock_slowpath.isra.0
+perf      0.05%  [k] clear_bhb_loop
+perf      0.04%  [k] __alloc_skb
+perf      0.03%  [k] memcpy
+perf      0.03%  [k] _copy_to_iter
+perf      0.03%  [k] __kmalloc_node_track_caller_noprof
+perf      0.03%  [.] stress_netlink_taskstats_monitor.isra.0
+perf      0.03%  [k] up_read
+perf      0.03%  [k] __radix_tree_lookup
+perf      0.03%  [.] 0x00000000000a03a6
+perf      0.02%  [k] _raw_spin_lock
+perf      0.02%  [k] fdget
+perf      0.02%  [k] ns_capable
+perf      0.02%  [k] __sys_sendto
+perf      0.02%  [k] kfree
+perf      0.02%  [k] __rcu_read_lock
+perf      0.02%  [k] __check_object_size
+perf      0.02%  [k] _copy_from_user
+perf      0.02%  [k] htab_map_update_elem
+perf      0.02%  [k] netlink_recvmsg
+perf      0.02%  [k] trace_call_bpf
+perf      0.02%  [k] __netlink_lookup
+perf      0.02%  [.] sendto
+perf      0.02%  [k] __pcpu_freelist_push
+perf      0.02%  [k] sock_rfree
+perf      0.02%  [k] _copy_from_iter
+perf      0.02%  [k] __check_heap_object
+perf      0.02%  [k] netlink_sendmsg
+perf      0.01%  [k] sock_def_readable
+perf      0.01%  [k] syscall_return_via_sysret
+perf      0.01%  [.] stress_netlink_sendcmd
+perf      0.01%  [k] __sys_recvfrom
+perf      0.01%  [k] down_read
+perf      0.01%  [k] netlink_rcv_skb
+perf      0.01%  [k] entry_SYSCALL_64_safe_stack
+perf      0.01%  [k] fill_stats
+perf      0.01%  [k] its_return_thunk
+perf      0.01%  [k] __rcu_read_unlock
+perf      0.01%  [k] genl_family_rcv_msg_doit
+perf      0.01%  [k] ___pcpu_freelist_pop
+perf      0.01%  [k] wake_q_add
+perf      0.01%  [k] netlink_attachskb
+perf      0.01%  [k] import_ubuf
+perf      0.01%  [k] get_task_mm
+perf      0.01%  [k] kmalloc_reserve
+perf      0.01%  [k] __kmalloc_noprof
+perf      0.01%  [k] genl_rcv_msg
+perf      0.01%  [k] lapic_next_deadline
+perf      0.01%  [k] is_vmalloc_addr
+perf      0.01%  [k] __virt_addr_valid
+perf      0.01%  [k] _raw_spin_unlock_irqrestore
+perf      0.01%  [k] genl_get_cmd
+perf      0.01%  [k] kmem_cache_free
+perf      0.01%  [k] asm_sysvec_apic_timer_interrupt
+perf      0.01%  [k] aa_sk_perm
+perf      0.01%  [k] htab_map_hash
+perf      0.01%  [k] fput
+perf      0.01%  [k] mmput
+elapsed 6.040 workers 64

@@ -1,0 +1,93 @@
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:15:34-49: WARNING: Return value discarded.
+tracepoint:lock:contention_end { delete(@t, tid); @ends = count(); }
+                                 ~~~~~~~~~~~~~~~
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:19:66-83: WARNING: Return value discarded.
+    if ($o != 0) { @blocked = sum(nsecs - $o); @nblocked = count(); delete(@off, tid); }
+                                                                    ~~~~~~~~~~~~~~~~~
+Attached 5 probes
+
+
+@blocked: 346511
+@ends: 8531018
+@nblocked: 14
+perf # Samples: 191K of event 'cpu/cycles/P'
+perf     76.01%  [k] native_queued_spin_lock_slowpath
+perf      2.01%  [k] shmem_add_to_page_cache
+perf      1.13%  [k] asm_exc_page_fault
+perf      0.89%  [.] stress_memfd_child
+perf      0.69%  [k] native_flush_tlb_one_user
+perf      0.63%  [k] _raw_spin_lock
+perf      0.56%  [k] __rcu_read_lock
+perf      0.56%  [k] sync_regs
+perf      0.41%  [k] __refill_objects_node
+perf      0.40%  [k] mod_memcg_lruvec_state
+perf      0.37%  [k] page_counter_uncharge
+perf      0.36%  [k] clear_bhb_loop
+perf      0.36%  [k] entry_SYSCALL_64
+perf      0.33%  [k] do_syscall_64
+perf      0.29%  [k] lruvec_stat_mod_folio
+perf      0.29%  [k] kernel_init_pages
+perf      0.25%  [k] fdget
+perf      0.24%  [k] lru_gen_add_folio
+perf      0.23%  [k] __handle_mm_fault
+perf      0.23%  [k] __rmqueue_pcplist
+perf      0.23%  [k] unmap_page_range
+perf      0.22%  [k] mas_walk
+perf      0.22%  [k] mas_empty_area_rev
+perf      0.22%  [k] shmem_get_folio_gfp
+perf      0.22%  [k] __memcg_slab_post_alloc_hook
+perf      0.21%  [k] syscall_return_via_sysret
+perf      0.18%  [k] _raw_spin_lock_irqsave
+perf      0.16%  [k] htab_map_delete_elem
+perf      0.15%  [k] down_write
+perf      0.15%  [k] __destroy_inode
+perf      0.14%  [k] __memcg_slab_free_hook
+perf      0.14%  [k] percpu_counter_add_batch
+perf      0.14%  [k] xas_start
+perf      0.13%  [k] lru_gen_del_folio.constprop.0
+perf      0.13%  [k] kmem_cache_alloc_noprof
+perf      0.12%  [k] folios_put_refs
+perf      0.12%  [k] get_mem_cgroup_from_mm
+perf      0.12%  [k] charge_memcg
+perf      0.11%  [k] apparmor_file_truncate
+perf      0.11%  [k] clear_nlink
+perf      0.11%  [k] memset
+perf      0.11%  [k] __rcu_read_unlock
+perf      0.11%  [k] mapping_seek_hole_data
+perf      0.11%  [k] shmem_file_llseek
+perf      0.10%  [k] mod_node_page_state
+perf      0.10%  [k] inode_sb_list_add
+perf      0.10%  [k] inode_set_ctime_current
+perf      0.10%  [k] flush_tlb_mm_range
+perf      0.10%  [k] xas_store
+perf      0.10%  [k] do_ftruncate
+perf      0.09%  [k] vms_gather_munmap_vmas
+perf      0.09%  [k] xas_find
+perf      0.09%  [k] evm_inode_alloc_security
+perf      0.09%  [k] kvfree_call_rcu
+perf      0.09%  [k] fdget_pos
+perf      0.08%  [k] __mmap_region
+perf      0.08%  [k] irqentry_exit
+perf      0.08%  [k] static_key_count
+perf      0.08%  [k] find_lock_entries
+perf      0.08%  [.] llseek
+perf      0.08%  [k] folio_unlock
+perf      0.08%  [.] __munmap
+perf      0.08%  [k] _raw_spin_lock_irq
+perf      0.08%  [k] xas_load
+perf      0.08%  [k] __kfree_rcu_sheaf
+perf      0.08%  [k] evict
+perf      0.07%  [k] filemap_get_entry
+perf      0.07%  [k] mas_topiary_replace
+perf      0.07%  [k] get_page_from_freelist
+perf      0.07%  [k] mas_prev_slot
+perf      0.07%  [k] lru_add
+perf      0.07%  [k] _raw_spin_trylock
+perf      0.07%  [k] perf_iterate_sb.constprop.0
+perf      0.07%  [.] 0x00000000000a03b2
+perf      0.07%  [k] pvclock_clocksource_read_nowd
+perf      0.07%  [k] xas_clear_mark
+perf      0.07%  [k] __css_rstat_updated
+perf      0.07%  [k] fault_dirty_shared_page
+perf      0.07%  [k] up_write
+elapsed 6.051 workers 64

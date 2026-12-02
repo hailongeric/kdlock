@@ -1,0 +1,93 @@
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:15:34-49: WARNING: Return value discarded.
+tracepoint:lock:contention_end { delete(@t, tid); @ends = count(); }
+                                 ~~~~~~~~~~~~~~~
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:19:66-83: WARNING: Return value discarded.
+    if ($o != 0) { @blocked = sum(nsecs - $o); @nblocked = count(); delete(@off, tid); }
+                                                                    ~~~~~~~~~~~~~~~~~
+Attached 5 probes
+
+
+@blocked: 4589769
+@ends: 15353949
+@nblocked: 31
+perf # Samples: 382K of event 'cpu/cycles/P'
+perf     97.11%  [k] native_queued_spin_lock_slowpath
+perf      0.31%  [k] dquot_add_space
+perf      0.18%  [k] _raw_spin_lock
+perf      0.15%  [k] __srcu_read_unlock
+perf      0.15%  [k] htab_map_delete_elem
+perf      0.09%  [k] lapic_next_deadline
+perf      0.08%  [k] pvclock_clocksource_read_nowd
+perf      0.07%  [k] asm_sysvec_apic_timer_interrupt
+perf      0.05%  [k] __dquot_alloc_space
+perf      0.05%  [k] shmem_add_to_page_cache
+perf      0.04%  [k] intel_pmu_disable_all
+perf      0.04%  [k] mod_memcg_lruvec_state
+perf      0.04%  [k] __intel_pmu_enable_all.isra.0
+perf      0.04%  [k] native_apic_msr_eoi
+perf      0.03%  [k] lru_gen_add_folio
+perf      0.03%  [k] lru_gen_del_folio.constprop.0
+perf      0.03%  [k] kernel_init_pages
+perf      0.03%  [k] get_jiffies_update
+perf      0.03%  [k] find_lock_entries
+perf      0.03%  [k] mod_node_page_state
+perf      0.03%  [k] _raw_spin_lock_irq
+perf      0.03%  [k] perf_adjust_freq_unthr_context
+perf      0.03%  [k] rcu_sched_clock_irq
+perf      0.03%  [k] trace_call_bpf
+perf      0.03%  [k] do_syscall_64
+perf      0.02%  [k] xas_store
+perf      0.02%  [k] htab_map_update_elem
+perf      0.02%  [k] static_key_count
+perf      0.02%  [k] update_cfs_group
+perf      0.02%  [k] get_mem_cgroup_from_mm
+perf      0.02%  [k] xas_clear_mark
+perf      0.02%  [k] folios_put_refs
+perf      0.02%  [k] get_page_from_freelist
+perf      0.02%  [k] folio_unlock
+perf      0.02%  [k] __rcu_read_unlock
+perf      0.02%  [k] filemap_remove_folio
+perf      0.02%  [k] ___pcpu_freelist_pop
+perf      0.02%  [k] clear_bhb_loop
+perf      0.02%  [k] ktime_get
+perf      0.02%  [k] htab_map_hash
+perf      0.02%  [k] entry_SYSCALL_64
+perf      0.02%  [k] ktime_get_update_offsets_now
+perf      0.02%  [k] __update_load_avg_cfs_rq
+perf      0.02%  [k] free_unref_folios
+perf      0.02%  [k] __css_rstat_updated
+perf      0.02%  [k] _raw_spin_lock_irqsave
+perf      0.01%  [k] vfs_fallocate
+perf      0.01%  [k] __rcu_read_lock
+perf      0.01%  [k] lru_add
+perf      0.01%  [k] __folio_batch_add_and_move
+perf      0.01%  [k] shmem_fallocate
+perf      0.01%  [k] its_return_thunk
+perf      0.01%  [k] lruvec_stat_mod_folio
+perf      0.01%  [k] update_curr
+perf      0.01%  [k] task_tick_fair
+perf      0.01%  [k] __pcpu_freelist_push
+perf      0.01%  [k] __update_load_avg_se
+perf      0.01%  [k] free_frozen_page_commit.isra.0
+perf      0.01%  [k] hrtimer_interrupt
+perf      0.01%  [k] _raw_spin_unlock
+perf      0.01%  [k] __srcu_read_lock
+perf      0.01%  [k] __folio_cancel_dirty
+perf      0.01%  [k] xas_load
+perf      0.01%  [.] fallocate64
+perf      0.01%  [k] percpu_counter_add_batch
+perf      0.01%  [k] tick_nohz_handler
+perf      0.01%  [k] __rmqueue_pcplist
+perf      0.01%  [k] folio_batch_move_lru
+perf      0.01%  [k] _raw_spin_trylock
+perf      0.01%  [k] pcpu_freelist_push
+perf      0.01%  [k] shmem_inode_acct_blocks
+perf      0.01%  [k] __alloc_frozen_pages_noprof
+perf      0.01%  [k] shmem_alloc_and_add_folio
+perf      0.01%  [k] syscall_return_via_sysret
+perf      0.01%  [k] noop_dirty_folio
+perf      0.01%  [k] folio_mapping
+perf      0.01%  [k] __next_zones_zonelist
+perf      0.01%  [k] kvm_clock_get_cycles
+perf      0.01%  [k] perf_trace_run_bpf_submit
+elapsed 12.090 workers 64

@@ -1,0 +1,93 @@
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:15:34-49: WARNING: Return value discarded.
+tracepoint:lock:contention_end { delete(@t, tid); @ends = count(); }
+                                 ~~~~~~~~~~~~~~~
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:19:66-83: WARNING: Return value discarded.
+    if ($o != 0) { @blocked = sum(nsecs - $o); @nblocked = count(); delete(@off, tid); }
+                                                                    ~~~~~~~~~~~~~~~~~
+Attached 5 probes
+
+
+@blocked: 40546998548
+@ends: 3914379
+@nblocked: 8122
+perf # Samples: 219K of event 'cpu/cycles/P'
+perf     26.93%  [k] native_queued_spin_lock_slowpath
+perf      7.58%  [k] osq_lock
+perf      3.24%  [k] should_skip_vma
+perf      3.13%  [k] dnotify_flush
+perf      3.13%  [k] mas_next_slot
+perf      3.05%  [k] filp_flush
+perf      2.77%  [k] tear_down_vmas
+perf      2.59%  [k] down_write
+perf      2.12%  [k] __refill_objects_node
+perf      2.04%  [k] unmap_vmas
+perf      1.76%  [k] dup_mmap
+perf      1.33%  [k] dup_fd
+perf      1.31%  [k] userfaultfd_release_all
+perf      1.25%  [k] vm_area_dup
+perf      1.20%  [k] locks_remove_posix
+perf      1.19%  [k] vma_interval_tree_remove
+perf      1.17%  [k] __raw_callee_save___kvm_vcpu_is_preempted
+perf      1.13%  [k] _raw_spin_lock
+perf      1.12%  [k] unmap_single_vma
+perf      1.11%  [k] fput
+perf      1.05%  [k] shmem_add_to_page_cache
+perf      0.96%  [k] __vma_start_exclude_readers
+perf      0.95%  [k] acct_collect
+perf      0.81%  [k] kernel_init_pages
+perf      0.75%  [k] posix_lock_inode
+perf      0.69%  [k] __memcg_slab_free_hook
+perf      0.62%  [k] mas_find
+perf      0.61%  [k] mas_store
+perf      0.57%  [k] free_pgtables
+perf      0.50%  [k] _raw_spin_lock_irqsave
+perf      0.44%  [k] __rb_insert_augmented
+perf      0.40%  [k] rwsem_spin_on_owner
+perf      0.39%  [k] __slab_free
+perf      0.38%  [k] fput_close
+perf      0.38%  [k] __vma_start_write
+perf      0.36%  [k] mas_ascend
+perf      0.36%  [k] __remove_shared_vm_struct
+perf      0.36%  [k] free_pipe_info
+perf      0.35%  [k] __rcu_read_lock
+perf      0.35%  [k] unlink_file_vma_batch_add
+perf      0.34%  [k] unlink_anon_vmas
+perf      0.34%  [k] walk_page_range_mm_unsafe
+perf      0.34%  [k] remove_vma
+perf      0.33%  [k] up_write
+perf      0.33%  [k] evm_inode_alloc_security
+perf      0.31%  [k] apparmor_file_alloc_security
+perf      0.29%  [k] vm_area_free
+perf      0.29%  [k] copy_page_range
+perf      0.28%  [k] unmap_page_range
+perf      0.27%  [k] do_syscall_64
+perf      0.27%  [k] mt_find
+perf      0.26%  [k] __memcg_slab_post_alloc_hook
+perf      0.25%  [k] __percpu_counter_sum
+perf      0.25%  [k] vma_interval_tree_augment_rotate
+perf      0.24%  [k] percpu_counter_add_batch
+perf      0.24%  [k] anon_vma_interval_tree_remove
+perf      0.24%  [k] entry_SYSCALL_64
+perf      0.24%  [k] __rmqueue_pcplist
+perf      0.23%  [k] __fput
+perf      0.23%  [k] apparmor_file_free_security
+perf      0.23%  [k] kmem_cache_free
+perf      0.22%  [k] vma_interval_tree_insert_after
+perf      0.21%  [k] apparmor_sk_alloc_security
+perf      0.20%  [k] its_return_thunk
+perf      0.20%  [k] lockref_put_return
+perf      0.19%  [k] clear_bhb_loop
+perf      0.19%  [k] hook_file_free_security
+perf      0.18%  [k] anon_vma_interval_tree_insert
+perf      0.18%  [k] rcu_cblist_dequeue
+perf      0.18%  [k] apparmor_capable
+perf      0.17%  [k] memcg_list_lru_alloc
+perf      0.16%  [k] mas_copy_node.isra.0
+perf      0.16%  [k] allocate_slab
+perf      0.15%  [k] apparmor_socket_post_create
+perf      0.15%  [k] anon_vma_clone
+perf      0.15%  [k] memcpy
+perf      0.14%  [k] memset
+perf      0.14%  [k] __free_one_page
+perf      0.13%  [k] get_page_from_freelist
+elapsed 7.626 workers 64

@@ -1,0 +1,93 @@
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:15:34-49: WARNING: Return value discarded.
+tracepoint:lock:contention_end { delete(@t, tid); @ends = count(); }
+                                 ~~~~~~~~~~~~~~~
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:19:66-83: WARNING: Return value discarded.
+    if ($o != 0) { @blocked = sum(nsecs - $o); @nblocked = count(); delete(@off, tid); }
+                                                                    ~~~~~~~~~~~~~~~~~
+Attached 5 probes
+
+
+@blocked: 3088950
+@ends: 995
+@nblocked: 4
+perf # Samples: 189K of event 'cpu/cycles/P'
+perf     29.46%  [k] get_futex_key
+perf     22.56%  [k] try_get_folio
+perf     21.51%  [k] try_grab_folio_fast
+perf     11.65%  [k] gup_fast_fallback
+perf      4.32%  [k] gup_fast_folio_allowed
+perf      1.27%  [k] lapic_next_deadline
+perf      0.53%  [k] pvclock_clocksource_read_nowd
+perf      0.36%  [k] switch_mm_irqs_off
+perf      0.28%  [k] entry_SYSCALL_64
+perf      0.28%  [k] reweight_entity
+perf      0.26%  [k] do_syscall_64
+perf      0.25%  [k] clear_bhb_loop
+perf      0.25%  [k] __schedule
+perf      0.22%  [k] psi_group_change
+perf      0.21%  [k] __calc_delta.constprop.0
+perf      0.21%  [k] update_cfs_group
+perf      0.21%  [k] restore_fpregs_from_fpstate
+perf      0.17%  [k] save_fpregs_to_fpstate
+perf      0.16%  [.] syscall
+perf      0.14%  [k] enqueue_task_fair
+perf      0.14%  [k] __update_load_avg_cfs_rq
+perf      0.14%  [k] __switch_to
+perf      0.13%  [k] _raw_spin_lock
+perf      0.11%  [k] pick_task_fair
+perf      0.11%  [k] clockevents_program_event
+perf      0.11%  [k] __update_load_avg_se
+perf      0.10%  [k] update_se
+perf      0.10%  [k] update_curr
+perf      0.10%  [k] asm_sysvec_apic_timer_interrupt
+perf      0.10%  [k] syscall_return_via_sysret
+perf      0.09%  [k] select_task_rq_fair
+perf      0.09%  [k] dequeue_entities
+perf      0.09%  [k] psi_task_switch
+perf      0.09%  [.] stress_futex
+perf      0.09%  [k] fprobe_ftrace_entry
+perf      0.09%  [k] _raw_spin_lock_irqsave
+perf      0.08%  [k] futex_wake
+perf      0.07%  [k] futex_wait_setup
+perf      0.07%  [k] wakeup_preempt_fair
+perf      0.07%  [k] __futex_hash
+perf      0.07%  [.] shim_futex_wake
+perf      0.07%  [k] update_entity_lag
+perf      0.07%  [k] __futex_wait
+perf      0.07%  [k] kprobe_multi_link_handler
+perf      0.06%  [k] __wrgsbase_inactive
+perf      0.06%  [k] place_entity
+perf      0.06%  [k] __rcu_read_lock
+perf      0.06%  [k] avg_vruntime
+perf      0.06%  [k] pick_eevdf
+perf      0.06%  [k] kvm_clock_get_cycles
+perf      0.06%  [k] update_load_avg
+perf      0.06%  [k] switch_fpu_return
+perf      0.05%  [k] futex_wait
+perf      0.05%  [k] perf_trace_sched_switch
+perf      0.05%  [k] its_return_thunk
+perf      0.05%  [k] update_rq_clock
+perf      0.05%  [k] update_cfs_rq_load_avg
+perf      0.05%  [k] cpuacct_charge
+perf      0.05%  [.] shim_futex_wait
+perf      0.05%  [k] __rcu_read_unlock
+perf      0.05%  [k] ktime_get
+perf      0.05%  [k] __x64_sys_futex
+perf      0.05%  [k] entry_SYSCALL_64_safe_stack
+perf      0.05%  [k] psi_task_change
+perf      0.05%  [k] vruntime_eligible
+perf      0.04%  [k] lookup_nulls_elem_raw
+perf      0.04%  [k] tick_program_event
+perf      0.04%  [k] _raw_spin_unlock_irqrestore
+perf      0.04%  [k] set_next_buddy
+perf      0.04%  [k] _copy_from_user
+perf      0.04%  [k] bpf_prog_f2679c1de2764350_kprobe_finish_task_switch__4
+perf      0.04%  [k] dequeue_task_fair
+perf      0.04%  [k] exit_to_user_mode_loop
+perf      0.04%  [k] perf_trace_buf_alloc
+perf      0.04%  [k] futex_do_wait
+perf      0.04%  [k] hrtimer_start_range_ns
+perf      0.04%  [k] __resched_curr
+perf      0.04%  [k] __htab_map_lookup_elem
+perf      0.04%  [k] trace_call_bpf
+elapsed 6.039 workers 64

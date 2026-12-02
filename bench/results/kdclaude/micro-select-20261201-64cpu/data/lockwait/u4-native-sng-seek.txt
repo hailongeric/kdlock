@@ -1,0 +1,93 @@
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:15:34-49: WARNING: Return value discarded.
+tracepoint:lock:contention_end { delete(@t, tid); @ends = count(); }
+                                 ~~~~~~~~~~~~~~~
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:19:66-83: WARNING: Return value discarded.
+    if ($o != 0) { @blocked = sum(nsecs - $o); @nblocked = count(); delete(@off, tid); }
+                                                                    ~~~~~~~~~~~~~~~~~
+Attached 5 probes
+
+
+@blocked: 12740105
+@ends: 11972
+@nblocked: 112
+perf # Samples: 191K of event 'cpu/cycles/P'
+perf     69.94%  [k] mapping_seek_hole_data
+perf     13.12%  [k] xas_find
+perf      4.40%  [k] xas_move_index
+perf      3.01%  [k] __rcu_read_lock
+perf      2.99%  [k] __rcu_read_unlock
+perf      0.91%  [k] entry_SYSCALL_64
+perf      0.78%  [k] do_syscall_64
+perf      0.71%  [k] clear_bhb_loop
+perf      0.39%  [.] llseek
+perf      0.38%  [k] fdget_pos
+perf      0.24%  [k] _copy_to_iter
+perf      0.23%  [k] folio_unlock
+perf      0.22%  [.] stress_shim_lseek
+perf      0.18%  [k] down_write
+perf      0.18%  [k] up_write
+perf      0.15%  [k] native_queued_spin_lock_slowpath
+perf      0.15%  [k] xas_load
+perf      0.12%  [k] syscall_return_via_sysret
+perf      0.12%  [k] entry_SYSCALL_64_safe_stack
+perf      0.11%  [k] get_jiffies_update
+perf      0.09%  [k] entry_SYSCALL_64_after_hwframe
+perf      0.08%  [k] copy_folio_from_iter_atomic
+perf      0.07%  [k] x64_sys_call
+perf      0.07%  [k] shmem_file_llseek
+perf      0.07%  [k] asm_sysvec_apic_timer_interrupt
+perf      0.07%  [k] lapic_next_deadline
+perf      0.06%  [k] fpregs_assert_state_consistent
+perf      0.05%  [k] its_return_thunk
+perf      0.04%  [k] filemap_get_entry
+perf      0.04%  [k] xas_start
+perf      0.04%  [k] __intel_pmu_enable_all.isra.0
+perf      0.03%  [k] shmem_add_to_page_cache
+perf      0.03%  [k] pvclock_clocksource_read_nowd
+perf      0.03%  [k] ksys_lseek
+perf      0.03%  [k] shmem_get_folio_gfp
+perf      0.03%  [.] 0x00000000000a03a6
+perf      0.03%  [k] intel_pmu_disable_all
+perf      0.03%  [.] stress_seek
+perf      0.03%  [k] vfs_read
+perf      0.03%  [k] shmem_file_read_iter
+perf      0.02%  [k] vfs_write
+perf      0.02%  [k] native_apic_msr_eoi
+perf      0.02%  [k] __update_load_avg_se
+perf      0.02%  [k] entry_SYSRETQ_unsafe_stack
+perf      0.02%  [k] update_process_times
+perf      0.02%  [k] begin_current_label_crit_section
+perf      0.02%  [k] ktime_get
+perf      0.02%  [k] ktime_get_update_offsets_now
+perf      0.02%  [k] tick_nohz_handler
+perf      0.02%  [.] stress_mwc64
+perf      0.02%  [k] calc_global_load_tick
+perf      0.02%  [k] vfs_setpos
+perf      0.02%  [k] folio_mark_accessed
+perf      0.02%  [k] __x64_sys_lseek
+perf      0.01%  [.] lseek64@plt
+perf      0.01%  [k] __update_load_avg_cfs_rq
+perf      0.01%  [k] perf_adjust_freq_unthr_context
+perf      0.01%  [k] generic_file_llseek_size
+perf      0.01%  [k] shmem_write_end
+perf      0.01%  [k] update_cfs_group
+perf      0.01%  [k] hrtimer_interrupt
+perf      0.01%  [.] read
+perf      0.01%  [k] task_tick_fair
+perf      0.01%  [k] __rmqueue_pcplist
+perf      0.01%  [k] kvm_clock_get_cycles
+perf      0.01%  [k] update_curr
+perf      0.01%  [k] _raw_spin_lock
+perf      0.01%  [k] current_time
+perf      0.01%  [k] generic_perform_write
+perf      0.01%  [k] __sysvec_apic_timer_interrupt
+perf      0.01%  [k] perf_adjust_freq_unthr_events
+perf      0.01%  [k] balance_dirty_pages_ratelimited_flags
+perf      0.01%  [.] 0x00000000000a03b2
+perf      0.01%  [k] atime_needs_update
+perf      0.01%  [k] apparmor_file_permission
+perf      0.01%  [k] ksys_read
+perf      0.01%  [k] tick_program_event
+perf      0.01%  [k] ktime_get_coarse_real_ts64_mg
+perf      0.01%  [k] folio_mark_dirty
+elapsed 6.052 workers 64

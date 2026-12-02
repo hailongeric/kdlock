@@ -1,0 +1,87 @@
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:15:34-49: WARNING: Return value discarded.
+tracepoint:lock:contention_end { delete(@t, tid); @ends = count(); }
+                                 ~~~~~~~~~~~~~~~
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:19:66-83: WARNING: Return value discarded.
+    if ($o != 0) { @blocked = sum(nsecs - $o); @nblocked = count(); delete(@off, tid); }
+                                                                    ~~~~~~~~~~~~~~~~~
+Attached 5 probes
+
+
+@ends: 99
+perf # Samples: 89  of event 'cpu/cycles/P'
+perf      6.80%  [k] _raw_spin_lock
+perf      6.37%  [k] entry_SYSCALL_64
+perf      5.10%  [k] __kmalloc_cache_noprof
+perf      4.82%  [k] errseq_sample
+perf      4.27%  [k] check_stack_object
+perf      4.25%  [.] shim_strscpy
+perf      4.21%  [k] try_to_unlazy
+perf      3.28%  [.] 0x00000000000720f4
+perf      3.23%  [k] __refill_objects_node
+perf      2.79%  [k] path_openat
+perf      2.75%  [k] __d_lookup
+perf      2.37%  [k] __rcu_read_lock
+perf      2.34%  [k] down_read_killable
+perf      2.01%  [k] next_uptodate_folio
+perf      2.01%  [.] malloc
+perf      1.96%  [k] fput_close_sync
+perf      1.84%  [k] __d_lookup_rcu
+perf      1.70%  [k] mtree_load
+perf      1.67%  [k] clear_bhb_loop
+perf      1.46%  [k] select_task_rq_fair
+perf      1.44%  [k] memset
+perf      1.26%  [k] asm_sysvec_apic_timer_interrupt
+perf      1.23%  [k] x2apic_send_IPI
+perf      1.21%  [k] 0xffffffffc00007b7
+perf      1.12%  [k] __memcg_slab_free_hook
+perf      1.12%  [k] __percpu_counter_sum
+perf      1.12%  [k] __schedule
+perf      1.12%  [k] _nohz_idle_balance.isra.0
+perf      1.12%  [k] _raw_spin_lock_irqsave
+perf      1.12%  [k] aa_dfa_match
+perf      1.12%  [k] begin_new_exec
+perf      1.12%  [k] native_queued_spin_lock_slowpath
+perf      1.12%  [k] rcu_segcblist_enqueue
+perf      1.12%  [k] refresh_cpu_vm_stats
+perf      1.12%  [.] std::_Rb_tree_increment(std::_Rb_tree_node_base*)
+perf      1.12%  [k] unmap_page_range
+perf      1.12%  [.] 0x000000000005c2b9
+perf      1.07%  [k] sync_regs
+perf      1.03%  [.] __libc_calloc
+perf      1.02%  [.] 0x00000000000ff2e8
+perf      1.00%  [k] mas_prev_slot
+perf      1.00%  [k] sched_balance_find_dst_group
+perf      0.93%  [k] copy_mc_enhanced_fast_string
+perf      0.89%  [k] charge_memcg
+perf      0.83%  [k] __cgroup_bpf_check_dev_permission
+perf      0.79%  [k] mas_walk
+perf      0.79%  [.] 0x00000000000b2ebc
+perf      0.68%  [k] mas_wr_store_type
+perf      0.56%  [k] update_rq_clock
+perf      0.55%  [k] __vma_start_exclude_readers
+perf      0.54%  [.] 0x000000000000bdd1
+perf      0.51%  [k] kmem_cache_free
+perf      0.43%  [.] 0x0000000000070a59
+perf      0.36%  [k] kthread_is_per_cpu
+perf      0.36%  [k] next_tgid
+perf      0.29%  [k] tmigr_quick_check
+perf      0.27%  [k] irqentry_exit
+perf      0.25%  [.] 0x00000000000042f4
+perf      0.20%  [k] __switch_to_asm
+perf      0.10%  [k] lapic_next_deadline
+perf      0.08%  [k] folio_remove_rmap_ptes
+perf      0.07%  [k] tick_nohz_handler
+perf      0.06%  [k] handle_softirqs
+perf      0.06%  [k] pv_native_safe_halt
+perf      0.05%  [k] irq_work_run_list
+perf      0.05%  [k] bpf_prog_9c728beab45b90c2_tracepoint_sched_sched_switch_3
+perf      0.04%  [k] wake_up_new_task
+perf      0.04%  [k] hrtimer_interrupt
+perf      0.03%  [k] __radix_tree_lookup
+perf      0.03%  [k] ct_nmi_enter
+perf      0.03%  [k] pvclock_clocksource_read_nowd
+perf      0.03%  [k] intel_pmu_disable_all
+perf      0.02%  [k] __intel_pmu_enable_all.isra.0
+perf      0.02%  [k] __mmdrop
+perf      0.02%  [k] exit_to_user_mode_loop
+elapsed 0.036 workers 64

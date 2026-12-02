@@ -1,0 +1,93 @@
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:15:34-49: WARNING: Return value discarded.
+tracepoint:lock:contention_end { delete(@t, tid); @ends = count(); }
+                                 ~~~~~~~~~~~~~~~
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:19:66-83: WARNING: Return value discarded.
+    if ($o != 0) { @blocked = sum(nsecs - $o); @nblocked = count(); delete(@off, tid); }
+                                                                    ~~~~~~~~~~~~~~~~~
+Attached 5 probes
+
+
+@blocked: 1745269730
+@ends: 436148
+@nblocked: 22118
+perf # Samples: 189K of event 'cpu/cycles/P'
+perf     13.13%  [k] down_read
+perf     12.63%  [k] free_pgd_range
+perf     10.61%  [k] native_flush_tlb_one_user
+perf      8.09%  [k] _raw_spin_lock
+perf      4.69%  [k] mod_memcg_state
+perf      3.43%  [k] __refill_objects_node
+perf      2.90%  [k] native_queued_spin_lock_slowpath
+perf      2.59%  [k] __rmqueue_pcplist
+perf      1.99%  [k] kvfree_call_rcu
+perf      1.66%  [k] mas_leaf_max_gap
+perf      1.58%  [k] lruvec_stat_mod_folio
+perf      1.26%  [k] mod_memcg_lruvec_state
+perf      1.01%  [k] kernel_init_pages
+perf      0.97%  [k] mas_walk
+perf      0.93%  [k] rcu_cblist_dequeue
+perf      0.85%  [k] clear_bhb_loop
+perf      0.77%  [k] mod_node_page_state
+perf      0.75%  [k] do_syscall_64
+perf      0.75%  [k] entry_SYSCALL_64
+perf      0.74%  [k] mas_wr_node_store
+perf      0.74%  [k] tlb_remove_table_rcu
+perf      0.74%  [k] __memcg_slab_free_hook
+perf      0.72%  [.] mremap
+perf      0.72%  [k] kmem_cache_alloc_noprof
+perf      0.69%  [k] __rcu_read_lock
+perf      0.67%  [.] stress_mmapfixed_child
+perf      0.60%  [k] pte_alloc_one
+perf      0.57%  [k] __memcg_kmem_charge_page
+perf      0.51%  [k] syscall_return_via_sysret
+perf      0.50%  [k] page_counter_try_charge
+perf      0.48%  [k] unmap_page_range
+perf      0.48%  [k] get_page_from_freelist
+perf      0.42%  [k] ___free_pages
+perf      0.41%  [k] __pmd_alloc
+perf      0.35%  [k] _raw_spin_lock_irqsave
+perf      0.35%  [k] pmd_install
+perf      0.35%  [k] __rcu_read_unlock
+perf      0.32%  [k] _raw_spin_trylock
+perf      0.32%  [k] mas_store_gfp
+perf      0.31%  [k] flush_tlb_mm_range
+perf      0.31%  [k] __css_rstat_updated
+perf      0.30%  [k] page_counter_uncharge
+perf      0.29%  [k] __next_zones_zonelist
+perf      0.29%  [k] native_flush_tlb_local
+perf      0.28%  [k] __kfree_rcu_sheaf
+perf      0.27%  [k] move_page_tables
+perf      0.26%  [.] stress_madvise_randomize
+perf      0.26%  [k] mas_next_slot
+perf      0.25%  [k] memcpy
+perf      0.23%  [k] memset
+perf      0.23%  [k] alloc_pages_noprof
+perf      0.23%  [k] vms_gather_munmap_vmas
+perf      0.22%  [.] __madvise
+perf      0.22%  [k] down_write_killable
+perf      0.22%  [k] __memcg_slab_post_alloc_hook
+perf      0.22%  [k] mas_find
+perf      0.21%  [k] mt_find
+perf      0.21%  [k] mas_prev_slot
+perf      0.21%  [k] __alloc_frozen_pages_noprof
+perf      0.21%  [k] try_charge_memcg
+perf      0.20%  [k] mas_wr_store_type
+perf      0.20%  [k] mtree_load
+perf      0.20%  [k] __free_one_page
+perf      0.19%  [k] down_write
+perf      0.19%  [k] rcu_segcblist_enqueue
+perf      0.18%  [k] mas_wr_store_entry
+perf      0.16%  [k] do_mremap
+perf      0.16%  [k] _raw_spin_unlock
+perf      0.16%  [k] copy_vma
+perf      0.15%  [k] up_write
+perf      0.15%  [k] kmem_cache_free
+perf      0.15%  [.] mincore
+perf      0.14%  [k] get_old_pud
+perf      0.14%  [k] call_rcu
+perf      0.14%  [k] alloc_pages_mpol
+perf      0.14%  [k] evm_inode_alloc_security
+perf      0.13%  [k] flush_tlb_func
+perf      0.13%  [k] __free_frozen_pages
+perf      0.13%  [k] __vma_start_exclude_readers
+elapsed 6.048 workers 64

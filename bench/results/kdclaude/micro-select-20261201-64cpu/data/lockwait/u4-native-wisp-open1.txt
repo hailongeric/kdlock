@@ -1,0 +1,93 @@
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:15:34-49: WARNING: Return value discarded.
+tracepoint:lock:contention_end { delete(@t, tid); @ends = count(); }
+                                 ~~~~~~~~~~~~~~~
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:19:66-83: WARNING: Return value discarded.
+    if ($o != 0) { @blocked = sum(nsecs - $o); @nblocked = count(); delete(@off, tid); }
+                                                                    ~~~~~~~~~~~~~~~~~
+Attached 5 probes
+
+
+@blocked: 6716
+@ends: 280
+@nblocked: 1
+perf # Samples: 381K of event 'cpu/cycles/P'
+perf     42.11%  [k] apparmor_file_alloc_security
+perf     42.01%  [k] apparmor_file_free_security
+perf      1.24%  [k] entry_SYSCALL_64
+perf      1.13%  [k] do_syscall_64
+perf      0.98%  [k] clear_bhb_loop
+perf      0.61%  [k] kmem_cache_alloc_noprof
+perf      0.53%  [.] 0x00000000000a03a6
+perf      0.47%  [k] __d_lookup_rcu
+perf      0.36%  [k] strncpy_from_user
+perf      0.36%  [k] __fput
+perf      0.33%  [k] _raw_spin_lock
+perf      0.30%  [k] kmem_cache_free
+perf      0.29%  [k] do_dentry_open
+perf      0.28%  [k] lockref_put_return
+perf      0.27%  [k] __memcg_slab_post_alloc_hook
+perf      0.26%  [k] link_path_walk
+perf      0.24%  [k] path_openat
+perf      0.24%  [k] process_measurement
+perf      0.23%  [k] init_file
+perf      0.22%  [k] locks_remove_posix
+perf      0.21%  [k] __memcg_slab_free_hook
+perf      0.20%  [k] syscall_return_via_sysret
+perf      0.19%  [k] entry_SYSCALL_64_safe_stack
+perf      0.18%  [k] do_file_open
+perf      0.18%  [k] build_open_flags
+perf      0.18%  [k] lockref_get_not_dead
+perf      0.18%  [k] mnt_get_write_access
+perf      0.17%  [k] memset
+perf      0.16%  [k] lockref_get
+perf      0.16%  [k] __legitimize_mnt
+perf      0.16%  [k] __virt_addr_valid
+perf      0.15%  [k] __check_heap_object
+perf      0.15%  [k] __rcu_read_unlock
+perf      0.14%  [k] __rcu_read_lock
+perf      0.14%  [k] fput_close_sync
+perf      0.13%  [.] open64
+perf      0.13%  [k] its_return_thunk
+perf      0.12%  [k] entry_SYSCALL_64_after_hwframe
+perf      0.12%  [k] __check_object_size
+perf      0.12%  [k] fd_install
+perf      0.12%  [k] alloc_fd
+perf      0.11%  [.] __close
+perf      0.11%  [k] x64_sys_call
+perf      0.10%  [.] 0x00000000000a03b2
+perf      0.10%  [k] hook_file_free_security
+perf      0.09%  [k] step_into_slowpath
+perf      0.09%  [k] fpregs_assert_state_consistent
+perf      0.09%  [.] testcase
+perf      0.09%  [k] apparmor_current_getlsmprop_subj
+perf      0.08%  [k] do_sys_openat2
+perf      0.08%  [k] do_getname
+perf      0.08%  [k] asm_sysvec_apic_timer_interrupt
+perf      0.08%  [k] mntput
+perf      0.07%  [k] security_inode_permission
+perf      0.07%  [k] lapic_next_deadline
+perf      0.07%  [k] __account_obj_stock
+perf      0.07%  [k] __lookup_mnt
+perf      0.06%  [k] percpu_counter_add_batch
+perf      0.06%  [k] get_unused_fd_flags
+perf      0.06%  [k] dnotify_flush
+perf      0.06%  [k] file_close_fd_locked
+perf      0.06%  [k] evm_file_release
+perf      0.06%  [.] close@plt
+perf      0.06%  [k] refill_obj_stock
+perf      0.05%  [k] lookup_fast
+perf      0.05%  [k] dput.part.0
+perf      0.05%  [k] begin_current_label_crit_section
+perf      0.05%  [k] __x64_sys_openat
+perf      0.05%  [k] alloc_empty_file
+perf      0.05%  [k] security_file_free
+perf      0.05%  [k] _raw_spin_unlock
+perf      0.05%  [k] security_file_alloc
+perf      0.05%  [k] pvclock_clocksource_read_nowd
+perf      0.05%  [k] check_stack_object
+perf      0.05%  [k] inode_permission
+perf      0.04%  [k] mnt_put_write_access
+perf      0.04%  [k] security_current_getlsmprop_subj
+perf      0.04%  [k] path_init
+perf      0.04%  [k] generic_permission
+elapsed 12.095 workers 64

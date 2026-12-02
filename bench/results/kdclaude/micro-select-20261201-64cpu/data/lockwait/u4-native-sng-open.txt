@@ -1,0 +1,93 @@
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:15:34-49: WARNING: Return value discarded.
+tracepoint:lock:contention_end { delete(@t, tid); @ends = count(); }
+                                 ~~~~~~~~~~~~~~~
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:19:66-83: WARNING: Return value discarded.
+    if ($o != 0) { @blocked = sum(nsecs - $o); @nblocked = count(); delete(@off, tid); }
+                                                                    ~~~~~~~~~~~~~~~~~
+Attached 5 probes
+
+
+@blocked: 24303678670
+@ends: 9320550
+@nblocked: 904
+perf # Samples: 258K of event 'cpu/cycles/P'
+perf     86.23%  [k] native_queued_spin_lock_slowpath
+perf      1.16%  [k] osq_lock
+perf      0.95%  [k] _raw_spin_lock
+perf      0.54%  [k] __d_lookup_rcu
+perf      0.35%  [k] rcu_cblist_dequeue
+perf      0.33%  [k] lockref_get_not_dead
+perf      0.32%  [k] lockref_put_return
+perf      0.22%  [k] entry_SYSCALL_64
+perf      0.21%  [k] apparmor_file_alloc_security
+perf      0.21%  [k] do_syscall_64
+perf      0.20%  [k] inode_sb_list_add
+perf      0.18%  [k] __raw_callee_save___kvm_vcpu_is_preempted
+perf      0.18%  [k] clear_bhb_loop
+perf      0.17%  [k] __refill_objects_node
+perf      0.16%  [k] d_alloc_parallel
+perf      0.16%  [k] evict
+perf      0.14%  [k] kmem_cache_alloc_noprof
+perf      0.14%  [k] find_positive_dentry
+perf      0.14%  [k] __slab_free
+perf      0.14%  [k] __memcg_slab_post_alloc_hook
+perf      0.14%  [k] htab_map_delete_elem
+perf      0.13%  [k] apparmor_file_free_security
+perf      0.13%  [k] kernel_init_pages
+perf      0.13%  [k] list_lru_del
+perf      0.13%  [k] __dentry_kill
+perf      0.12%  [k] get_task_pid
+perf      0.12%  [k] _raw_spin_trylock
+perf      0.12%  [k] evm_inode_alloc_security
+perf      0.12%  [k] __fput
+perf      0.12%  [k] __memcg_slab_free_hook
+perf      0.10%  [k] memset
+perf      0.10%  [k] link_path_walk
+perf      0.09%  [k] kmem_cache_free
+perf      0.09%  [k] __d_lookup_unhash
+perf      0.09%  [k] list_lru_add
+perf      0.09%  [k] __rcu_read_lock
+perf      0.08%  [k] rcu_segcblist_enqueue
+perf      0.08%  [k] generic_permission
+perf      0.08%  [k] pvclock_clocksource_read_nowd
+perf      0.07%  [k] ___d_drop
+perf      0.07%  [k] __rcu_read_unlock
+perf      0.07%  [k] drop_nlink
+perf      0.07%  [k] _raw_spin_lock_irqsave
+perf      0.06%  [k] strncpy_from_user
+perf      0.06%  [k] __call_rcu_common
+perf      0.06%  [k] shmem_evict_inode
+perf      0.06%  [k] syscall_return_via_sysret
+perf      0.06%  [k] task_work_run
+perf      0.06%  [k] get_pid_task
+perf      0.06%  [k] its_return_thunk
+perf      0.05%  [k] memcg_list_lru_alloc
+perf      0.05%  [k] number
+perf      0.05%  [k] __virt_addr_valid
+perf      0.05%  [k] _raw_spin_lock_irq
+perf      0.05%  [k] __destroy_inode
+perf      0.05%  [k] allocate_slab
+perf      0.05%  [.] 0x000000000000087b
+perf      0.05%  [k] dnotify_flush
+perf      0.05%  [k] evm_file_release
+perf      0.05%  [k] do_dentry_open
+perf      0.04%  [k] apparmor_inode_free_security
+perf      0.04%  [k] __account_obj_stock
+perf      0.04%  [k] kfree
+perf      0.04%  [k] inode_init_always_gfp
+perf      0.04%  [k] d_walk
+perf      0.04%  [k] proc_evict_inode
+perf      0.04%  [k] x64_sys_call
+perf      0.04%  [k] __legitimize_mnt
+perf      0.04%  [k] iput
+perf      0.04%  [k] get_jiffies_update
+perf      0.04%  [k] format_decode
+perf      0.04%  [k] vsnprintf
+perf      0.04%  [k] shmem_get_inode
+perf      0.04%  [k] lockref_get
+perf      0.04%  [.] 0x00000000000a03a6
+perf      0.04%  [k] __pcpu_freelist_push
+perf      0.04%  [k] mnt_get_write_access
+perf      0.04%  [k] inode_set_ctime_current
+perf      0.03%  [k] obj_cgroup_charge_account
+elapsed 15.353 workers 64

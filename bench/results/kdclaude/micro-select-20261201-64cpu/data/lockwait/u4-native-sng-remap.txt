@@ -1,0 +1,93 @@
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:15:34-49: WARNING: Return value discarded.
+tracepoint:lock:contention_end { delete(@t, tid); @ends = count(); }
+                                 ~~~~~~~~~~~~~~~
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:19:66-83: WARNING: Return value discarded.
+    if ($o != 0) { @blocked = sum(nsecs - $o); @nblocked = count(); delete(@off, tid); }
+                                                                    ~~~~~~~~~~~~~~~~~
+Attached 5 probes
+
+
+@blocked: 711801
+@ends: 2981377
+@nblocked: 21
+perf # Samples: 191K of event 'cpu/cycles/P'
+perf      6.21%  [k] vma_interval_tree_insert
+perf      3.67%  [k] native_flush_tlb_one_user
+perf      3.65%  [k] __get_user_pages
+perf      2.81%  [k] vma_interval_tree_remove
+perf      2.61%  [k] begin_current_label_crit_section
+perf      2.54%  [k] lruvec_stat_mod_folio
+perf      2.52%  [k] mt_find
+perf      2.12%  [.] remap_order
+perf      2.01%  [k] next_uptodate_folio
+perf      1.74%  [k] syscall_return_via_sysret
+perf      1.68%  [k] kmem_cache_alloc_noprof
+perf      1.67%  [k] __memcg_slab_free_hook
+perf      1.64%  [k] mod_memcg_lruvec_state
+perf      1.57%  [k] __mmap_region
+perf      1.50%  [.] remap_file_pages
+perf      1.50%  [k] memset
+perf      1.47%  [.] clock_gettime
+perf      1.44%  [k] __memcg_slab_post_alloc_hook
+perf      1.40%  [k] clear_bhb_loop
+perf      1.38%  [k] down_write
+perf      1.32%  [.] stress_time_now
+perf      1.27%  [k] __kmalloc_cache_noprof
+perf      1.21%  [k] __build_id_parse
+perf      1.19%  [k] xas_load
+perf      1.11%  [k] flush_tlb_mm_range
+perf      1.05%  [k] do_syscall_64
+perf      1.02%  [k] unlink_file_vma_batch_final
+perf      1.02%  [k] unmap_page_range
+perf      1.02%  [k] __refill_objects_node
+perf      0.91%  [.] stress_time_now_timespec
+perf      0.90%  [k] __do_sys_remap_file_pages
+perf      0.90%  [k] perf_event_mmap
+perf      0.88%  [k] mas_walk
+perf      0.86%  [.] 0x000000000000087b
+perf      0.83%  [k] filemap_map_pages
+perf      0.82%  [k] _raw_spin_lock
+perf      0.81%  [k] mtree_load
+perf      0.80%  [k] vms_gather_munmap_vmas
+perf      0.76%  [k] entry_SYSCALL_64
+perf      0.74%  [k] touch_atime
+perf      0.71%  [k] filemap_get_entry
+perf      0.70%  [k] security_mmap_file
+perf      0.66%  [k] mas_prev_slot
+perf      0.65%  [k] xas_start
+perf      0.63%  [k] up_write
+perf      0.62%  [k] __kfree_rcu_sheaf
+perf      0.60%  [k] __rb_erase_color
+perf      0.60%  [k] may_expand_vm
+perf      0.60%  [k] follow_page_pte
+perf      0.60%  [k] __vma_start_exclude_readers
+perf      0.53%  [k] __rb_insert_augmented
+perf      0.53%  [k] mas_preallocate
+perf      0.53%  [k] atime_needs_update
+perf      0.51%  [k] fpregs_assert_state_consistent
+perf      0.50%  [k] kvfree_call_rcu
+perf      0.49%  [k] __rcu_read_lock
+perf      0.48%  [k] __vma_start_write
+perf      0.47%  [k] percpu_counter_add_batch
+perf      0.47%  [k] apparmor_mmap_file
+perf      0.45%  [k] mas_wr_node_store
+perf      0.45%  [k] __rcu_read_unlock
+perf      0.45%  [k] mas_next_slot
+perf      0.44%  [k] free_pages_and_swap_cache
+perf      0.43%  [k] mas_wr_store_type
+perf      0.43%  [k] native_queued_spin_lock_slowpath
+perf      0.42%  [k] fput
+perf      0.41%  [k] mas_find
+perf      0.39%  [k] mas_store_prealloc
+perf      0.37%  [k] mmap_region
+perf      0.37%  [k] folios_put_refs
+perf      0.36%  [k] tlb_gather_mmu
+perf      0.35%  [k] perf_event_mmap_output
+perf      0.34%  [k] up_read
+perf      0.32%  [k] inode_to_bdi
+perf      0.30%  [k] mas_store_gfp
+perf      0.30%  [.] __vdso_clock_gettime
+perf      0.29%  [k] mas_topiary_replace
+perf      0.29%  [k] freader_init_from_file
+perf      0.28%  [k] flush_tlb_func
+elapsed 6.053 workers 64

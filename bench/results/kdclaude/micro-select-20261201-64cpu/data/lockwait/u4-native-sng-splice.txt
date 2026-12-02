@@ -1,0 +1,93 @@
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:15:34-49: WARNING: Return value discarded.
+tracepoint:lock:contention_end { delete(@t, tid); @ends = count(); }
+                                 ~~~~~~~~~~~~~~~
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:19:66-83: WARNING: Return value discarded.
+    if ($o != 0) { @blocked = sum(nsecs - $o); @nblocked = count(); delete(@off, tid); }
+                                                                    ~~~~~~~~~~~~~~~~~
+Attached 5 probes
+
+
+@blocked: 25645224
+@ends: 776
+@nblocked: 53
+perf # Samples: 190K of event 'cpu/cycles/P'
+perf     15.64%  [k] entry_SYSCALL_64
+perf     13.59%  [k] do_syscall_64
+perf     12.82%  [k] clear_bhb_loop
+perf      6.76%  [.] 0x00000000000a03a6
+perf      4.70%  [k] do_splice
+perf      4.38%  [k] fdget
+perf      3.48%  [k] mutex_lock
+perf      3.45%  [k] mutex_unlock
+perf      2.44%  [k] entry_SYSCALL_64_safe_stack
+perf      2.21%  [k] syscall_return_via_sysret
+perf      1.71%  [.] splice
+perf      1.52%  [.] stress_mwc1
+perf      1.52%  [k] entry_SYSCALL_64_after_hwframe
+perf      1.26%  [k] __x64_sys_splice
+perf      1.25%  [k] x64_sys_call
+perf      1.23%  [.] stress_splice
+perf      1.22%  [k] __do_splice
+perf      1.15%  [k] copy_splice_read
+perf      1.11%  [k] fpregs_assert_state_consistent
+perf      1.04%  [k] kernel_init_pages
+perf      1.00%  [k] iov_iter_zero
+perf      0.93%  [k] get_pipe_info
+perf      0.74%  [k] __fsnotify_parent
+perf      0.69%  [k] __kmalloc_noprof
+perf      0.65%  [k] __free_frozen_pages
+perf      0.65%  [k] _raw_spin_trylock
+perf      0.65%  [.] 0x00000000000a038c
+perf      0.62%  [.] 0x00000000000a031f
+perf      0.60%  [.] 0x00000000000a03b2
+perf      0.60%  [k] get_page_from_freelist
+perf      0.59%  [k] __splice_from_pipe
+perf      0.58%  [.] stress_splice_looped_pipe
+perf      0.48%  [k] splice_from_pipe
+perf      0.45%  [k] begin_current_label_crit_section
+perf      0.45%  [.] 0x00000000000a03c0
+perf      0.42%  [k] its_return_thunk
+perf      0.40%  [k] kfree
+perf      0.39%  [k] pipe_double_lock
+perf      0.37%  [.] 0x00000000000a03c2
+perf      0.35%  [k] entry_SYSRETQ_unsafe_stack
+perf      0.32%  [k] kill_fasync
+perf      0.31%  [k] pipe_unlock
+perf      0.30%  [k] splice_file_to_pipe
+perf      0.30%  [k] pipe_clear_nowait
+perf      0.29%  [k] generic_pipe_buf_release
+perf      0.29%  [.] 0x00000000000a0389
+perf      0.26%  [k] __alloc_frozen_pages_noprof
+perf      0.22%  [k] __rmqueue_pcplist
+perf      0.20%  [k] apparmor_file_permission
+perf      0.18%  [.] 0x00000000000a0300
+perf      0.18%  [.] 0x00000000000a0318
+perf      0.18%  [k] free_frozen_page_commit.isra.0
+perf      0.17%  [k] __next_zones_zonelist
+perf      0.17%  [k] memset
+perf      0.17%  [.] splice@plt
+perf      0.17%  [.] 0x00000000000a03a9
+perf      0.17%  [k] alloc_pages_bulk_noprof
+perf      0.16%  [k] rw_verify_area
+perf      0.14%  [k] read_iter_zero
+perf      0.13%  [k] aa_file_perm
+perf      0.12%  [k] security_file_permission
+perf      0.11%  [.] 0x00000000000a03b1
+perf      0.10%  [k] do_splice_read
+perf      0.10%  [k] splice_from_pipe_next
+perf      0.09%  [k] __folio_put
+perf      0.08%  [k] __rcu_read_unlock
+perf      0.07%  [k] pipe_lock
+perf      0.06%  [.] 0x00000000000a0382
+perf      0.06%  [k] __rcu_read_lock
+perf      0.06%  [k] post_alloc_hook
+perf      0.05%  [k] _raw_spin_unlock
+perf      0.05%  [k] __nr_to_section
+perf      0.04%  [k] wait_for_space
+perf      0.04%  [k] __mem_cgroup_uncharge
+perf      0.04%  [k] lapic_next_deadline
+perf      0.04%  [.] 0x00000000000a0326
+perf      0.03%  [k] get_jiffies_update
+perf      0.03%  [k] asm_sysvec_apic_timer_interrupt
+perf      0.03%  [k] pvclock_clocksource_read_nowd
+elapsed 6.040 workers 64

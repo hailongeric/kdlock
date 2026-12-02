@@ -1,0 +1,93 @@
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:15:34-49: WARNING: Return value discarded.
+tracepoint:lock:contention_end { delete(@t, tid); @ends = count(); }
+                                 ~~~~~~~~~~~~~~~
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:19:66-83: WARNING: Return value discarded.
+    if ($o != 0) { @blocked = sum(nsecs - $o); @nblocked = count(); delete(@off, tid); }
+                                                                    ~~~~~~~~~~~~~~~~~
+Attached 5 probes
+
+
+@blocked: 16998768275
+@ends: 8839317
+@nblocked: 2673
+perf # Samples: 190K of event 'cpu/cycles/P'
+perf     73.51%  [k] native_queued_spin_lock_slowpath
+perf      2.88%  [k] established_get_first
+perf      2.46%  [k] proc_reg_read_iter
+perf      1.63%  [k] entry_SYSCALL_64
+perf      1.56%  [k] clear_bhb_loop
+perf      1.52%  [k] do_syscall_64
+perf      1.20%  [k] _copy_to_iter
+perf      1.06%  [k] proc_reg_read
+perf      1.04%  [k] fdget_pos
+perf      0.87%  [k] mutex_lock
+perf      0.76%  [k] mutex_unlock
+perf      0.71%  [.] 0x00000000000ac7c2
+perf      0.41%  [k] fput
+perf      0.40%  [k] vfs_read
+perf      0.34%  [k] _raw_spin_lock
+perf      0.27%  [k] udp_get_first
+perf      0.26%  [k] seq_read_iter
+perf      0.25%  [k] entry_SYSCALL_64_safe_stack
+perf      0.23%  [k] syscall_return_via_sysret
+perf      0.19%  [k] pagetypeinfo_show
+perf      0.17%  [k] __check_object_size
+perf      0.17%  [k] listening_get_first
+perf      0.16%  [k] __virt_addr_valid
+perf      0.16%  [k] fold_vm_zone_numa_events
+perf      0.16%  [k] entry_SYSCALL_64_after_hwframe
+perf      0.16%  [.] 0x00000000000a035c
+perf      0.15%  [.] 0x00000000000a0360
+perf      0.15%  [k] htab_map_delete_elem
+perf      0.14%  [k] ksys_read
+perf      0.14%  [k] x64_sys_call
+perf      0.14%  [k] count_partial_free_approx
+perf      0.14%  [.] read
+perf      0.14%  [k] vsnprintf
+perf      0.13%  [k] smp_call_function_many_cond
+perf      0.13%  [k] __rcu_read_unlock
+perf      0.13%  [k] fpregs_assert_state_consistent
+perf      0.12%  [k] __check_heap_object
+perf      0.12%  [k] rw_verify_area
+perf      0.11%  [k] update_cfs_group
+perf      0.10%  [.] stress_proc_rw
+perf      0.10%  [k] __rcu_read_lock
+perf      0.10%  [k] format_decode
+perf      0.09%  [k] get_jiffies_update
+perf      0.09%  [k] memcpy
+perf      0.09%  [k] aa_file_perm
+perf      0.09%  [k] pvclock_clocksource_read_nowd
+perf      0.09%  [k] its_return_thunk
+perf      0.09%  [k] number
+perf      0.09%  [k] begin_current_label_crit_section
+perf      0.09%  [k] apparmor_file_permission
+perf      0.09%  [k] seq_read
+perf      0.08%  [.] 0x00000000000a036a
+perf      0.08%  [.] 0x000000000000087b
+perf      0.07%  [k] security_file_permission
+perf      0.07%  [k] asm_sysvec_apic_timer_interrupt
+perf      0.07%  [.] 0x00000000000a031f
+perf      0.05%  [k] refresh_cpu_vm_stats
+perf      0.05%  [k] sum_vm_events
+perf      0.05%  [k] lapic_next_deadline
+perf      0.05%  [k] mutex_spin_on_owner
+perf      0.05%  [k] proc_sys_permission
+perf      0.04%  [k] rt_acct_proc_show
+perf      0.04%  [k] filemap_read
+perf      0.04%  [k] __x64_sys_read
+perf      0.04%  [k] lockref_put_return
+perf      0.04%  [k] _raw_spin_lock_irqsave
+perf      0.04%  [k] update_curr
+perf      0.04%  [k] trace_call_bpf
+perf      0.04%  [k] task_tick_fair
+perf      0.04%  [k] memset
+perf      0.04%  [k] native_apic_msr_eoi
+perf      0.04%  [k] __pcpu_freelist_push
+perf      0.04%  [k] intel_pmu_disable_all
+perf      0.03%  [.] __vdso_clock_gettime
+perf      0.03%  [k] entry_SYSRETQ_unsafe_stack
+perf      0.03%  [.] stress_time_now_timespec
+perf      0.03%  [.] stress_time_now
+perf      0.03%  [k] is_vmalloc_addr
+perf      0.03%  [k] _raw_spin_lock_irq
+elapsed 6.065 workers 64

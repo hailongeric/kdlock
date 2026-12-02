@@ -1,0 +1,93 @@
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:15:34-49: WARNING: Return value discarded.
+tracepoint:lock:contention_end { delete(@t, tid); @ends = count(); }
+                                 ~~~~~~~~~~~~~~~
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:19:66-83: WARNING: Return value discarded.
+    if ($o != 0) { @blocked = sum(nsecs - $o); @nblocked = count(); delete(@off, tid); }
+                                                                    ~~~~~~~~~~~~~~~~~
+Attached 5 probes
+
+
+@blocked: 34920
+@ends: 4198567
+@nblocked: 2
+perf # Samples: 223K of event 'cpu/cycles/P'
+perf     96.34%  [k] native_queued_spin_lock_slowpath
+perf      0.60%  [k] __percpu_counter_sum
+perf      0.19%  [k] __legitimize_mnt
+perf      0.17%  [k] _raw_spin_lock
+perf      0.14%  [k] lockref_put_return
+perf      0.13%  [k] shmem_statfs
+perf      0.11%  [k] lockref_get_not_dead
+perf      0.09%  [k] _copy_to_user
+perf      0.09%  [k] _raw_spin_lock_irqsave
+perf      0.09%  [k] htab_map_delete_elem
+perf      0.07%  [k] _find_next_or_bit
+perf      0.06%  [k] __d_lookup_rcu
+perf      0.05%  [k] entry_SYSCALL_64
+perf      0.05%  [k] link_path_walk
+perf      0.05%  [k] do_syscall_64
+perf      0.04%  [k] clear_bhb_loop
+perf      0.04%  [k] strncpy_from_user
+perf      0.04%  [k] __d_lookup
+perf      0.04%  [k] pvclock_clocksource_read_nowd
+perf      0.04%  [k] kmem_cache_alloc_noprof
+perf      0.03%  [k] asm_sysvec_apic_timer_interrupt
+perf      0.03%  [k] lapic_next_deadline
+perf      0.03%  [k] shmem_unlink
+perf      0.02%  [k] mntput
+perf      0.02%  [k] set_root
+perf      0.02%  [k] htab_map_update_elem
+perf      0.02%  [k] __refill_objects_node
+perf      0.02%  [k] __virt_addr_valid
+perf      0.02%  [k] filename_lookup
+perf      0.02%  [k] kmem_cache_free
+perf      0.02%  [k] osq_lock
+perf      0.02%  [k] its_return_thunk
+perf      0.02%  [k] step_into_slowpath
+perf      0.02%  [.] stress_setting_get
+perf      0.02%  [.] statfs64
+perf      0.02%  [k] mnt_drop_write
+perf      0.02%  [k] memset
+perf      0.02%  [k] intel_pmu_disable_all
+perf      0.02%  [k] rwsem_spin_on_owner
+perf      0.01%  [k] __lookup_mnt
+perf      0.01%  [k] down_write
+perf      0.01%  [k] shmem_huge_global_enabled.isra.0
+perf      0.01%  [k] __rcu_read_lock
+perf      0.01%  [k] __memcg_slab_post_alloc_hook
+perf      0.01%  [k] trace_call_bpf
+perf      0.01%  [k] mas_empty_area
+perf      0.01%  [k] generic_permission
+perf      0.01%  [k] ___pcpu_freelist_pop
+perf      0.01%  [k] syscall_return_via_sysret
+perf      0.01%  [k] iput
+perf      0.01%  [k] __check_heap_object
+perf      0.01%  [k] __do_sys_statfs
+perf      0.01%  [k] mas_update_gap.part.0
+perf      0.01%  [.] link
+perf      0.01%  [k] __rcu_read_unlock
+perf      0.01%  [k] mas_topiary_replace
+perf      0.01%  [k] htab_map_hash
+perf      0.01%  [k] check_stack_object
+perf      0.01%  [.] stress_fs_temp_filename
+perf      0.01%  [k] native_apic_msr_eoi
+perf      0.01%  [k] entry_SYSCALL_64_after_hwframe
+perf      0.01%  [.] 0x0000000000063067
+perf      0.01%  [k] shmem_link
+perf      0.01%  [.] 0x00000000001aa25c
+perf      0.01%  [k] memcpy
+perf      0.01%  [k] mnt_get_write_access
+perf      0.01%  [k] security_inode_permission
+perf      0.01%  [.] stress_fs_temp_hash_truncate
+perf      0.01%  [k] path_init
+perf      0.01%  [k] __check_object_size
+perf      0.01%  [.] 0x000000000006dc83
+perf      0.01%  [k] mas_wr_node_store
+perf      0.01%  [k] mas_wr_store_type
+perf      0.01%  [k] __intel_pmu_enable_all.isra.0
+perf      0.01%  [.] statvfs64
+perf      0.01%  [k] __filename_parentat
+perf      0.01%  [k] __memcg_slab_free_hook
+perf      0.01%  [k] do_getname
+perf      0.01%  [k] mas_wr_bnode
+elapsed 7.335 workers 64

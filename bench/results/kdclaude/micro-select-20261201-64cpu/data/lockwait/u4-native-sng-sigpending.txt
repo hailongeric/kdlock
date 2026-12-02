@@ -1,0 +1,93 @@
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:15:34-49: WARNING: Return value discarded.
+tracepoint:lock:contention_end { delete(@t, tid); @ends = count(); }
+                                 ~~~~~~~~~~~~~~~
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:19:66-83: WARNING: Return value discarded.
+    if ($o != 0) { @blocked = sum(nsecs - $o); @nblocked = count(); delete(@off, tid); }
+                                                                    ~~~~~~~~~~~~~~~~~
+Attached 5 probes
+
+
+@blocked: 478742
+@ends: 1134
+@nblocked: 13
+perf # Samples: 189K of event 'cpu/cycles/P'
+perf     20.64%  [k] apparmor_task_kill
+perf     16.79%  [k] inc_rlimit_get_ucounts
+perf     16.29%  [k] dec_rlimit_put_ucounts
+perf      5.94%  [k] entry_SYSCALL_64
+perf      5.11%  [k] do_syscall_64
+perf      4.96%  [k] clear_bhb_loop
+perf      2.37%  [k] __fpu_restore_sig
+perf      2.31%  [k] copy_fpstate_to_sigframe
+perf      1.79%  [.] pthread_sigmask
+perf      1.74%  [k] _copy_from_user
+perf      1.30%  [.] stress_signal_ignore_handler
+perf      1.21%  [k] __get_user_nocheck_8
+perf      1.10%  [k] _raw_spin_lock_irq
+perf      1.02%  [k] fpu__clear_user_states
+perf      0.98%  [k] _copy_to_user
+perf      0.95%  [k] entry_SYSCALL_64_safe_stack
+perf      0.76%  [k] syscall_return_via_sysret
+perf      0.57%  [k] entry_SYSCALL_64_after_hwframe
+perf      0.57%  [.] sigpending
+perf      0.46%  [k] x64_setup_rt_frame
+perf      0.45%  [k] x64_sys_call
+perf      0.45%  [k] fpregs_mark_activate
+perf      0.42%  [k] __put_user_nocheck_4
+perf      0.42%  [k] __put_user_nocheck_8
+perf      0.41%  [k] __x64_sys_rt_sigprocmask
+perf      0.41%  [.] stress_sigpending
+perf      0.40%  [k] fpregs_assert_state_consistent
+perf      0.37%  [k] __rcu_read_lock
+perf      0.36%  [k] get_sigframe
+perf      0.34%  [k] profile_signal_perm
+perf      0.34%  [k] __radix_tree_lookup
+perf      0.34%  [k] get_signal
+perf      0.32%  [k] recalc_sigpending
+perf      0.29%  [k] restore_sigcontext
+perf      0.29%  [.] sigprocmask
+perf      0.29%  [k] _raw_spin_unlock_irq
+perf      0.29%  [.] kill
+perf      0.26%  [k] __get_user_nocheck_4
+perf      0.25%  [.] geteuid
+perf      0.23%  [k] x86_task_fpu
+perf      0.23%  [k] __x64_sys_kill
+perf      0.22%  [.] 0x0000000000045cb0
+perf      0.22%  [k] _raw_spin_lock_irqsave
+perf      0.21%  [k] __rcu_read_unlock
+perf      0.21%  [k] __task_pid_nr_ns
+perf      0.19%  [k] __x64_sys_rt_sigpending
+perf      0.18%  [k] its_return_thunk
+perf      0.18%  [k] __ia32_sys_rt_sigreturn
+perf      0.17%  [k] __local_bh_enable_ip
+perf      0.15%  [k] arch_do_signal_or_restart
+perf      0.15%  [k] aa_may_signal
+perf      0.15%  [k] get_task_cred
+perf      0.13%  [.] shim_kill
+perf      0.13%  [k] xfd_validate_state
+perf      0.12%  [k] __send_signal_locked
+perf      0.12%  [.] sigismember
+perf      0.12%  [k] map_id_range_up
+perf      0.11%  [k] __memcg_slab_free_hook
+perf      0.11%  [k] __memcg_slab_post_alloc_hook
+perf      0.11%  [k] kmem_cache_alloc_noprof
+perf      0.11%  [k] __set_task_blocked
+perf      0.11%  [k] exit_to_user_mode_loop
+perf      0.11%  [k] entry_SYSRETQ_unsafe_stack
+perf      0.09%  [k] restore_altstack
+perf      0.09%  [k] __ia32_sys_geteuid
+perf      0.09%  [.] sigemptyset
+perf      0.08%  [k] kmem_cache_free
+perf      0.08%  [.] sigismember@plt
+perf      0.08%  [k] __check_object_size
+perf      0.07%  [k] dequeue_signal
+perf      0.07%  [k] set_current_blocked
+perf      0.07%  [k] fpu__restore_sig
+perf      0.07%  [.] sigpending@plt
+perf      0.07%  [k] check_stack_object
+perf      0.07%  [k] __account_obj_stock
+perf      0.06%  [k] refill_obj_stock
+perf      0.06%  [k] signal_setup_done
+perf      0.06%  [k] send_signal_locked
+perf      0.06%  [k] kill_pid_info_type
+elapsed 6.092 workers 64

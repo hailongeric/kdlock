@@ -1,0 +1,93 @@
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:15:34-49: WARNING: Return value discarded.
+tracepoint:lock:contention_end { delete(@t, tid); @ends = count(); }
+                                 ~~~~~~~~~~~~~~~
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:19:66-83: WARNING: Return value discarded.
+    if ($o != 0) { @blocked = sum(nsecs - $o); @nblocked = count(); delete(@off, tid); }
+                                                                    ~~~~~~~~~~~~~~~~~
+Attached 5 probes
+
+
+@blocked: 4517659
+@ends: 25792
+@nblocked: 94
+perf # Samples: 190K of event 'cpu/cycles/P'
+perf     70.30%  [.] stress_atomic_lock_acquire_relax
+perf      1.11%  [k] asm_exc_page_fault
+perf      0.89%  [k] page_counter_uncharge
+perf      0.79%  [k] pvclock_clocksource_read_nowd
+perf      0.76%  [.] stress_lock_acquire_relax
+perf      0.75%  [.] stress_userfaultfd_clone
+perf      0.74%  [k] _raw_spin_lock
+perf      0.57%  [k] sync_regs
+perf      0.56%  [k] __handle_mm_fault
+perf      0.53%  [k] do_syscall_64
+perf      0.53%  [k] psi_group_change
+perf      0.51%  [k] fdget
+perf      0.47%  [k] entry_SYSCALL_64
+perf      0.45%  [k] update_cfs_group
+perf      0.43%  [.] ioctl
+perf      0.43%  [.] stress_lock_release
+perf      0.42%  [k] clear_bhb_loop
+perf      0.41%  [k] lruvec_stat_mod_folio
+perf      0.40%  [k] __schedule
+perf      0.39%  [k] fprobe_ftrace_entry
+perf      0.39%  [.] 0x000000000000087b
+perf      0.37%  [k] _copy_from_user
+perf      0.35%  [k] native_flush_tlb_one_user
+perf      0.33%  [k] save_fpregs_to_fpstate
+perf      0.31%  [k] _raw_spin_lock_irqsave
+perf      0.31%  [k] restore_fpregs_from_fpstate
+perf      0.31%  [k] mas_walk
+perf      0.31%  [k] reweight_entity
+perf      0.31%  [k] mod_memcg_lruvec_state
+perf      0.30%  [k] do_sys_poll
+perf      0.28%  [k] __calc_delta.constprop.0
+perf      0.27%  [k] __rmqueue_pcplist
+perf      0.27%  [k] kernel_init_pages
+perf      0.27%  [k] begin_current_label_crit_section
+perf      0.27%  [k] update_se
+perf      0.25%  [.] stress_time_now_timespec
+perf      0.25%  [.] stress_userfaultfd_child
+perf      0.25%  [k] __switch_to
+perf      0.24%  [k] get_mem_cgroup_from_mm
+perf      0.24%  [k] handle_userfault
+perf      0.22%  [.] clock_gettime
+perf      0.21%  [k] trace_call_bpf
+perf      0.20%  [k] enqueue_task_fair
+perf      0.20%  [k] update_curr
+perf      0.19%  [k] dequeue_entities
+perf      0.19%  [k] pick_task_fair
+perf      0.19%  [k] psi_task_switch
+perf      0.17%  [.] stress_metrics_set
+perf      0.17%  [k] set_next_buddy
+perf      0.17%  [k] __update_load_avg_cfs_rq
+perf      0.16%  [k] uclamp_rq_inc_id
+perf      0.16%  [k] lookup_nulls_elem_raw
+perf      0.16%  [k] _raw_spin_lock_irq
+perf      0.16%  [.] stress_time_now
+perf      0.16%  [k] __update_load_avg_se
+perf      0.15%  [k] fput
+perf      0.15%  [k] __rcu_read_lock
+perf      0.15%  [k] syscall_return_via_sysret
+perf      0.15%  [k] userfaultfd_ioctl
+perf      0.14%  [k] irqentry_exit
+perf      0.13%  [k] _raw_spin_trylock
+perf      0.12%  [k] charge_memcg
+perf      0.12%  [k] lru_gen_add_folio
+perf      0.12%  [k] select_task_rq_fair
+perf      0.11%  [k] __next_zones_zonelist
+perf      0.11%  [k] lock_vma_under_rcu
+perf      0.11%  [k] ktime_get_ts64
+perf      0.11%  [k] __rcu_read_unlock
+perf      0.11%  [k] flush_tlb_mm_range
+perf      0.10%  [.] stress_mwc1
+perf      0.10%  [k] kprobe_multi_link_handler
+perf      0.10%  [k] __wrgsbase_inactive
+perf      0.10%  [k] perf_trace_buf_alloc
+perf      0.10%  [k] switch_fpu_return
+perf      0.10%  [k] do_anonymous_page
+perf      0.10%  [.] 0x00000000000a03a6
+perf      0.10%  [.] __vdso_clock_gettime
+perf      0.10%  [k] perf_trace_sched_switch
+perf      0.09%  [k] native_queued_spin_lock_slowpath
+elapsed 6.046 workers 64

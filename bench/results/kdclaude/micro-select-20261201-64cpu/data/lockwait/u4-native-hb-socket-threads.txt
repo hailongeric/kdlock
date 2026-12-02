@@ -1,0 +1,93 @@
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:15:34-49: WARNING: Return value discarded.
+tracepoint:lock:contention_end { delete(@t, tid); @ends = count(); }
+                                 ~~~~~~~~~~~~~~~
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:19:66-83: WARNING: Return value discarded.
+    if ($o != 0) { @blocked = sum(nsecs - $o); @nblocked = count(); delete(@off, tid); }
+                                                                    ~~~~~~~~~~~~~~~~~
+Attached 5 probes
+
+
+@blocked: 7247870
+@ends: 686339
+@nblocked: 912
+perf # Samples: 36K of event 'cpu/cycles/P'
+perf      8.11%  [k] native_queued_spin_lock_slowpath
+perf      5.11%  [k] skb_set_owner_w
+perf      4.91%  [k] _raw_spin_lock
+perf      4.27%  [k] fdget_pos
+perf      4.01%  [k] _copy_to_iter
+perf      3.95%  [k] __memcg_slab_free_hook
+perf      3.12%  [k] unix_stream_read_generic
+perf      2.83%  [k] sock_wfree
+perf      2.73%  [k] entry_SYSCALL_64
+perf      2.71%  [k] do_syscall_64
+perf      2.67%  [k] __memcg_slab_post_alloc_hook
+perf      2.58%  [k] sock_def_readable
+perf      2.36%  [k] clear_bhb_loop
+perf      2.26%  [k] __check_object_size
+perf      2.07%  [k] __slab_free
+perf      1.95%  [k] __refill_objects_node
+perf      1.90%  [k] sock_alloc_send_pskb
+perf      1.59%  [k] kmem_cache_free
+perf      1.11%  [k] _raw_spin_lock_irqsave
+perf      1.11%  [.] 0x00000000000ac7c2
+perf      1.08%  [k] memset
+perf      1.07%  [k] unix_stream_sendmsg
+perf      0.98%  [k] fput
+perf      0.97%  [k] _copy_from_iter
+perf      0.80%  [k] vfs_read
+perf      0.79%  [k] kfree
+perf      0.76%  [k] __account_obj_stock
+perf      0.69%  [k] __switch_to
+perf      0.69%  [k] __kmalloc_node_track_caller_noprof
+perf      0.68%  [k] psi_group_change
+perf      0.67%  [k] enqueue_task_fair
+perf      0.66%  [k] __schedule
+perf      0.65%  [k] __alloc_skb
+perf      0.65%  [k] pvclock_clocksource_read_nowd
+perf      0.63%  [.] 0x00000000000a035c
+perf      0.62%  [k] syscall_return_via_sysret
+perf      0.62%  [k] sock_read_iter
+perf      0.60%  [k] mutex_lock
+perf      0.58%  [k] mutex_unlock
+perf      0.57%  [k] __enqueue_entity
+perf      0.56%  [k] vfs_write
+perf      0.52%  [k] sock_write_iter
+perf      0.51%  [k] __rcu_read_lock
+perf      0.48%  [k] skb_release_data
+perf      0.47%  [k] __rcu_read_unlock
+perf      0.45%  [k] __check_heap_object
+perf      0.41%  [k] barn_replace_empty_sheaf
+perf      0.39%  [k] __skb_datagram_iter
+perf      0.38%  [k] entry_SYSCALL_64_safe_stack
+perf      0.37%  [k] __virt_addr_valid
+perf      0.36%  [k] pick_task_fair
+perf      0.36%  [.] sender
+perf      0.36%  [k] update_rq_clock
+perf      0.36%  [k] dequeue_entities
+perf      0.34%  [k] __update_load_avg_se
+perf      0.33%  [.] 0x00000000000a0360
+perf      0.33%  [k] update_cfs_group
+perf      0.33%  [k] kmem_cache_alloc_node_noprof
+perf      0.32%  [k] obj_cgroup_charge_account
+perf      0.30%  [k] unix_write_space
+perf      0.30%  [.] receiver
+perf      0.30%  [k] reweight_entity
+perf      0.28%  [k] restore_fpregs_from_fpstate
+perf      0.28%  [k] pick_eevdf
+perf      0.28%  [k] refill_obj_stock
+perf      0.27%  [k] select_task_rq_fair
+perf      0.27%  [k] __wake_up_common
+perf      0.27%  [k] psi_task_switch
+perf      0.25%  [k] its_return_thunk
+perf      0.25%  [k] __update_load_avg_cfs_rq
+perf      0.25%  [k] entry_SYSCALL_64_after_hwframe
+perf      0.24%  [k] barn_replace_full_sheaf.part.0
+perf      0.24%  [k] set_next_buddy
+perf      0.24%  [k] update_curr
+perf      0.24%  [k] apparmor_socket_sendmsg
+perf      0.22%  [k] try_to_wake_up
+perf      0.22%  [.] 0x00000000000a036a
+perf      0.21%  [k] update_se
+perf      0.21%  [k] kmalloc_size_roundup
+elapsed 1.260 workers 64

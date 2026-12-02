@@ -1,0 +1,93 @@
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:15:34-49: WARNING: Return value discarded.
+tracepoint:lock:contention_end { delete(@t, tid); @ends = count(); }
+                                 ~~~~~~~~~~~~~~~
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:19:66-83: WARNING: Return value discarded.
+    if ($o != 0) { @blocked = sum(nsecs - $o); @nblocked = count(); delete(@off, tid); }
+                                                                    ~~~~~~~~~~~~~~~~~
+Attached 5 probes
+
+
+@blocked: 4530630909
+@ends: 2719396
+@nblocked: 4430
+perf # Samples: 185K of event 'cpu/cycles/P'
+perf     15.64%  [k] osq_lock
+perf      8.11%  [k] apparmor_sk_free_security
+perf      6.09%  [k] apparmor_socket_post_create
+perf      6.05%  [k] apparmor_file_free_security
+perf      5.77%  [k] apparmor_file_alloc_security
+perf      5.75%  [k] apparmor_sk_alloc_security
+perf      3.17%  [k] unix_connect_peers
+perf      2.75%  [k] _raw_spin_lock
+perf      2.65%  [k] apparmor_unix_stream_connect
+perf      2.28%  [k] __raw_callee_save___kvm_vcpu_is_preempted
+perf      1.68%  [k] entry_SYSCALL_64
+perf      1.61%  [k] do_syscall_64
+perf      1.46%  [k] __refill_objects_node
+perf      1.37%  [k] clear_bhb_loop
+perf      1.30%  [k] skb_set_owner_w
+perf      0.98%  [k] do_epoll_ctl
+perf      0.96%  [k] _raw_spin_lock_irqsave
+perf      0.85%  [k] mutex_spin_on_owner
+perf      0.83%  [k] evm_inode_alloc_security
+perf      0.81%  [k] __memcg_slab_post_alloc_hook
+perf      0.74%  [k] unix_create1
+perf      0.59%  [k] unix_release_sock
+perf      0.58%  [k] __memcg_slab_free_hook
+perf      0.55%  [k] pvclock_clocksource_read_nowd
+perf      0.55%  [k] _copy_from_user
+perf      0.53%  [k] memset
+perf      0.49%  [k] mutex_lock
+perf      0.41%  [k] __account_obj_stock
+perf      0.39%  [k] mutex_unlock
+perf      0.38%  [k] unix_sock_destructor
+perf      0.37%  [k] syscall_return_via_sysret
+perf      0.37%  [.] epoll_ctl
+perf      0.36%  [k] fdget
+perf      0.35%  [k] asm_exc_page_fault
+perf      0.35%  [k] page_counter_uncharge
+perf      0.35%  [k] inc_rlimit_get_ucounts
+perf      0.34%  [k] kmem_cache_alloc_noprof
+perf      0.34%  [k] mod_memcg_state
+perf      0.34%  [k] begin_current_label_crit_section
+perf      0.30%  [k] kmem_cache_free
+perf      0.30%  [k] skb_release_data
+perf      0.30%  [k] _raw_spin_lock_irq
+perf      0.29%  [k] native_queued_spin_lock_slowpath
+perf      0.29%  [k] ep_send_events
+perf      0.27%  [k] get_page_from_freelist
+perf      0.26%  [k] entry_SYSCALL_64_safe_stack
+perf      0.25%  [.] epoll_client
+perf      0.24%  [k] __rcu_read_lock
+perf      0.23%  [k] sock_wfree
+perf      0.23%  [k] __slab_free
+perf      0.23%  [k] sock_poll
+perf      0.22%  [k] __mutex_lock.constprop.0
+perf      0.22%  [k] unix_stream_connect
+perf      0.21%  [.] 0x00000000000a03a6
+perf      0.21%  [.] epoll_server
+perf      0.20%  [k] switch_mm_irqs_off
+perf      0.19%  [k] __alloc_skb
+perf      0.19%  [k] put_pid
+perf      0.19%  [k] __rcu_read_unlock
+perf      0.19%  [k] unix_write_space
+perf      0.19%  [k] lockref_put_return
+perf      0.18%  [k] unix_poll
+perf      0.18%  [k] alloc_skb_with_frags
+perf      0.17%  [k] entry_SYSCALL_64_after_hwframe
+perf      0.17%  [k] _copy_from_iter
+perf      0.17%  [k] _raw_spin_trylock
+perf      0.17%  [k] __kmalloc_noprof
+perf      0.17%  [k] dec_rlimit_put_ucounts
+perf      0.17%  [k] __schedule
+perf      0.17%  [k] its_return_thunk
+perf      0.17%  [k] memcg_list_lru_alloc
+perf      0.16%  [k] x64_sys_call
+perf      0.16%  [k] skb_dequeue
+perf      0.15%  [k] __fput
+perf      0.15%  [k] update_cfs_group
+perf      0.15%  [k] kernel_init_pages
+perf      0.15%  [k] reweight_entity
+perf      0.14%  [k] obj_cgroup_charge_account
+perf      0.14%  [k] pick_task_fair
+elapsed 6.210 workers 64

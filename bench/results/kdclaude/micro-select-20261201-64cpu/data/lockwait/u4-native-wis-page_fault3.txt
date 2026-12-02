@@ -1,0 +1,93 @@
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:15:34-49: WARNING: Return value discarded.
+tracepoint:lock:contention_end { delete(@t, tid); @ends = count(); }
+                                 ~~~~~~~~~~~~~~~
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:19:66-83: WARNING: Return value discarded.
+    if ($o != 0) { @blocked = sum(nsecs - $o); @nblocked = count(); delete(@off, tid); }
+                                                                    ~~~~~~~~~~~~~~~~~
+Attached 5 probes
+
+
+@blocked: 547401037801
+@ends: 2082193
+@nblocked: 3833
+perf # Samples: 128K of event 'cpu/cycles/P'
+perf     47.34%  [k] native_queued_spin_lock_slowpath
+perf     18.22%  [k] asm_exc_page_fault
+perf      6.48%  [k] sync_regs
+perf      6.28%  [.] testcase
+perf      1.45%  [k] __handle_mm_fault
+perf      1.20%  [k] xas_load
+perf      1.16%  [k] irqentry_exit
+perf      1.03%  [k] mas_walk
+perf      0.87%  [k] unmap_page_range
+perf      0.86%  [k] lock_vma_under_rcu
+perf      0.79%  [k] shmem_get_folio_gfp
+perf      0.78%  [k] do_user_addr_fault
+perf      0.63%  [k] filemap_get_entry
+perf      0.58%  [k] finish_fault
+perf      0.52%  [k] error_entry
+perf      0.49%  [k] __rcu_read_lock
+perf      0.49%  [k] handle_mm_fault
+perf      0.48%  [k] folio_remove_rmap_ptes
+perf      0.46%  [k] percpu_counter_add_batch
+perf      0.45%  [k] _raw_spin_lock
+perf      0.44%  [k] folio_add_file_rmap_ptes
+perf      0.43%  [k] folios_put_refs
+perf      0.38%  [k] mod_memcg_lruvec_state
+perf      0.37%  [k] smp_call_function_many_cond
+perf      0.35%  [k] mod_node_page_state
+perf      0.34%  [k] folio_unlock
+perf      0.32%  [k] __rcu_read_unlock
+perf      0.28%  [k] count_memcg_events
+perf      0.27%  [k] __css_rstat_updated
+perf      0.27%  [k] asm_sysvec_call_function
+perf      0.26%  [k] lruvec_stat_mod_folio
+perf      0.24%  [k] __pte_offset_map
+perf      0.24%  [k] shmem_add_to_page_cache
+perf      0.22%  [k] set_pte_range
+perf      0.21%  [k] exc_page_fault
+perf      0.18%  [k] fault_dirty_shared_page
+perf      0.17%  [k] folio_mark_dirty
+perf      0.16%  [k] shmem_fault
+perf      0.15%  [k] xas_start
+perf      0.15%  [k] dquot_add_space
+perf      0.14%  [k] pte_offset_map_lock
+perf      0.14%  [k] native_apic_msr_eoi
+perf      0.14%  [k] its_return_thunk
+perf      0.12%  [k] folio_mapping
+perf      0.12%  [k] __flush_smp_call_function_queue
+perf      0.12%  [k] do_fault
+perf      0.12%  [k] pte_offset_map_rw_nolock
+perf      0.11%  [k] _raw_spin_lock_irqsave
+perf      0.11%  [k] current_time
+perf      0.11%  [k] llist_reverse_order
+perf      0.11%  [k] native_flush_tlb_local
+perf      0.10%  [k] __do_fault
+perf      0.09%  [k] __pkru_allows_pkey
+perf      0.09%  [k] folio_mark_accessed
+perf      0.09%  [k] file_update_time_flags
+perf      0.09%  [k] flush_tlb_func
+perf      0.08%  [k] noop_dirty_folio
+perf      0.08%  [k] free_pages_and_swap_cache
+perf      0.08%  [k] vm_normal_page
+perf      0.07%  [k] htab_map_delete_elem
+perf      0.06%  [k] p4d_offset
+perf      0.06%  [k] irqentry_enter
+perf      0.06%  [k] __srcu_read_unlock
+perf      0.06%  [k] kvm_read_and_reset_apf_flags
+perf      0.06%  [k] __irqentry_text_end
+perf      0.06%  [k] fpregs_assert_state_consistent
+perf      0.05%  [k] __tlb_remove_folio_pages
+perf      0.05%  [k] __kvm_handle_async_pf
+perf      0.05%  [k] ktime_get_coarse_real_ts64_mg
+perf      0.05%  [k] pte_mkwrite
+perf      0.05%  [k] kernel_init_pages
+perf      0.04%  [k] file_update_time
+perf      0.04%  [k] tlb_flush_rmap_batch
+perf      0.04%  [k] free_swap_cache
+perf      0.04%  [k] pvclock_clocksource_read_nowd
+perf      0.04%  [k] shmem_mapping
+perf      0.03%  [k] mem_cgroup_from_task
+perf      0.03%  [k] __dquot_alloc_space
+perf      0.03%  [k] _raw_spin_unlock
+elapsed 13.222 workers 64

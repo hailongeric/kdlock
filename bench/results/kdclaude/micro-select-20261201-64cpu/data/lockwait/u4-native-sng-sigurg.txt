@@ -1,0 +1,93 @@
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:15:34-49: WARNING: Return value discarded.
+tracepoint:lock:contention_end { delete(@t, tid); @ends = count(); }
+                                 ~~~~~~~~~~~~~~~
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:19:66-83: WARNING: Return value discarded.
+    if ($o != 0) { @blocked = sum(nsecs - $o); @nblocked = count(); delete(@off, tid); }
+                                                                    ~~~~~~~~~~~~~~~~~
+Attached 5 probes
+
+
+@blocked: 41271
+@ends: 60832
+@nblocked: 2
+perf # Samples: 190K of event 'cpu/cycles/P'
+perf     10.60%  [k] entry_SYSCALL_64
+perf      9.73%  [k] do_syscall_64
+perf      8.92%  [k] clear_bhb_loop
+perf      5.79%  [.] ioctl
+perf      3.42%  [k] __put_user_4
+perf      3.02%  [k] fdget
+perf      2.71%  [k] native_queued_spin_lock_slowpath
+perf      2.46%  [k] inet_ioctl
+perf      2.18%  [k] tcp_sendmsg_locked
+perf      1.58%  [k] tcp_event_new_data_sent
+perf      1.52%  [k] syscall_return_via_sysret
+perf      1.44%  [k] entry_SYSCALL_64_safe_stack
+perf      1.43%  [k] sk_ioctl
+perf      1.34%  [k] tcp_ack
+perf      1.20%  [k] __alloc_skb
+perf      1.20%  [k] entry_SYSCALL_64_after_hwframe
+perf      1.15%  [k] __refill_objects_node
+perf      1.11%  [k] pvclock_clocksource_read_nowd
+perf      1.02%  [k] sock_ioctl
+perf      0.79%  [k] sock_do_ioctl
+perf      0.78%  [k] fpregs_assert_state_consistent
+perf      0.75%  [k] _raw_spin_lock_irqsave
+perf      0.74%  [k] __x64_sys_ioctl
+perf      0.73%  [k] x64_sys_call
+perf      0.70%  [k] _raw_spin_lock_irq
+perf      0.62%  [k] __tcp_transmit_skb
+perf      0.62%  [k] do_vfs_ioctl
+perf      0.57%  [k] asm_sysvec_reschedule_ipi
+perf      0.53%  [k] x2apic_send_IPI
+perf      0.51%  [k] __sys_sendto
+perf      0.51%  [k] hook_file_ioctl_common
+perf      0.51%  [k] security_file_ioctl
+perf      0.50%  [k] memset
+perf      0.49%  [k] _raw_spin_lock_bh
+perf      0.47%  [k] its_return_thunk
+perf      0.46%  [k] kmem_cache_alloc_node_noprof
+perf      0.45%  [k] _copy_from_iter
+perf      0.44%  [.] stress_sigurg_handler
+perf      0.44%  [k] __rcu_read_unlock
+perf      0.42%  [k] tcp_ioctl
+perf      0.41%  [k] ip_finish_output2
+perf      0.39%  [k] tcp_rearm_rto
+perf      0.39%  [k] sock_def_readable
+perf      0.37%  [k] __fpu_restore_sig
+perf      0.37%  [k] dec_rlimit_put_ucounts
+perf      0.36%  [k] tcp_v4_rcv
+perf      0.35%  [k] __check_object_size
+perf      0.35%  [k] copy_fpstate_to_sigframe
+perf      0.35%  [k] __dev_queue_xmit
+perf      0.35%  [k] net_rx_action
+perf      0.35%  [k] __rcu_read_lock
+perf      0.34%  [.] stress_sigurg_client
+perf      0.33%  [k] _raw_spin_unlock_irq
+perf      0.32%  [.] 0x00000000000a03a6
+perf      0.32%  [k] skb_release_data
+perf      0.32%  [k] _find_next_bit
+perf      0.32%  [k] tcp_validate_incoming
+perf      0.31%  [k] rb_insert_color
+perf      0.31%  [k] _raw_spin_lock
+perf      0.29%  [k] native_apic_msr_eoi
+perf      0.29%  [k] __local_bh_enable_ip
+perf      0.29%  [.] stress_sigurg_server
+perf      0.29%  [k] sock_rfree
+perf      0.26%  [k] tcp_queue_rcv
+perf      0.24%  [k] rb_erase
+perf      0.24%  [k] _raw_read_unlock_irqrestore
+perf      0.24%  [k] __inet_lookup_established
+perf      0.24%  [k] get_signal
+perf      0.22%  [k] kfree_skbmem
+perf      0.22%  [k] handle_softirqs
+perf      0.22%  [k] mod_memcg_state
+perf      0.22%  [k] ip_rcv_finish_core
+perf      0.21%  [k] tcp_recvmsg
+perf      0.21%  [k] skb_defer_free_flush
+perf      0.21%  [k] tcp_current_mss
+perf      0.21%  [k] ip_output
+perf      0.21%  [k] __get_user_nocheck_8
+perf      0.21%  [k] hook_file_ioctl
+perf      0.21%  [.] send
+elapsed 6.047 workers 64

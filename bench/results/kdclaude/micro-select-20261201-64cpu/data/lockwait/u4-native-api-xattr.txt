@@ -1,0 +1,93 @@
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:15:34-49: WARNING: Return value discarded.
+tracepoint:lock:contention_end { delete(@t, tid); @ends = count(); }
+                                 ~~~~~~~~~~~~~~~
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:19:66-83: WARNING: Return value discarded.
+    if ($o != 0) { @blocked = sum(nsecs - $o); @nblocked = count(); delete(@off, tid); }
+                                                                    ~~~~~~~~~~~~~~~~~
+Attached 5 probes
+
+
+@blocked: 83554891820
+@ends: 3712655
+@nblocked: 175053
+perf # Samples: 157K of event 'cpu/cycles/P'
+perf     77.49%  [k] osq_lock
+perf     11.96%  [k] __raw_callee_save___kvm_vcpu_is_preempted
+perf      1.44%  [k] rwsem_spin_on_owner
+perf      0.70%  [k] native_queued_spin_lock_slowpath
+perf      0.53%  [k] queued_read_lock_slowpath
+perf      0.40%  [k] lockref_put_return
+perf      0.39%  [k] lockref_get_not_dead
+perf      0.37%  [k] _raw_read_lock
+perf      0.36%  [k] strcmp
+perf      0.36%  [k] simple_xattr_get
+perf      0.26%  [k] _raw_read_unlock
+perf      0.15%  [k] kfree
+perf      0.15%  [k] queued_write_lock_slowpath
+perf      0.14%  [k] __d_lookup_rcu
+perf      0.14%  [.] xattr_work
+perf      0.14%  [k] do_syscall_64
+perf      0.14%  [k] strncpy_from_user
+perf      0.14%  [k] __memcg_slab_free_hook
+perf      0.13%  [k] entry_SYSCALL_64
+perf      0.12%  [k] rwsem_down_write_slowpath
+perf      0.12%  [k] update_cfs_group
+perf      0.12%  [k] _raw_write_lock
+perf      0.11%  [k] osq_unlock
+perf      0.11%  [k] __slab_free
+perf      0.10%  [k] link_path_walk
+perf      0.09%  [k] simple_xattr_set
+perf      0.09%  [k] htab_map_delete_elem
+perf      0.08%  [k] up_write
+perf      0.08%  [k] memcpy
+perf      0.08%  [k] strlen
+perf      0.08%  [k] clear_bhb_loop
+perf      0.07%  [k] pvclock_clocksource_read_nowd
+perf      0.07%  [k] __memcg_slab_post_alloc_hook
+perf      0.06%  [k] down_write
+perf      0.06%  [k] _raw_spin_lock_irqsave
+perf      0.06%  [k] __kvmalloc_node_noprof
+perf      0.06%  [k] shmem_xattr_handler_set
+perf      0.05%  [k] rb_replace_node
+perf      0.05%  [k] __refill_objects_node
+perf      0.05%  [k] filename_lookup
+perf      0.05%  [k] wake_q_add
+perf      0.05%  [k] _copy_to_user
+perf      0.05%  [k] kmem_cache_alloc_noprof
+perf      0.05%  [k] check_stack_object
+perf      0.05%  [k] __virt_addr_valid
+perf      0.05%  [k] inode_set_ctime_current
+perf      0.05%  [k] get_jiffies_update
+perf      0.04%  [.] getxattr
+perf      0.04%  [k] set_root
+perf      0.04%  [k] _raw_spin_lock
+perf      0.04%  [k] __check_object_size
+perf      0.04%  [k] __check_heap_object
+perf      0.04%  [k] lapic_next_deadline
+perf      0.04%  [k] strncmp
+perf      0.04%  [k] task_tick_fair
+perf      0.04%  [k] memset
+perf      0.04%  [k] xattr_resolve_name
+perf      0.03%  [.] 0x000000000006da92
+perf      0.03%  [k] step_into_slowpath
+perf      0.03%  [k] htab_map_update_elem
+perf      0.03%  [k] asm_sysvec_apic_timer_interrupt
+perf      0.03%  [k] path_getxattrat
+perf      0.03%  [k] __legitimize_mnt
+perf      0.03%  [k] inode_maybe_inc_iversion
+perf      0.03%  [k] syscall_return_via_sysret
+perf      0.03%  [k] evm_protected_xattr_common
+perf      0.03%  [k] pv_native_safe_halt
+perf      0.03%  [k] xattr_permission
+perf      0.03%  [k] __rcu_read_lock
+perf      0.02%  [k] rwsem_mark_wake
+perf      0.02%  [k] trace_call_bpf
+perf      0.02%  [k] lookup_nulls_elem_raw
+perf      0.02%  [k] native_apic_msr_eoi
+perf      0.02%  [k] asm_sysvec_call_function_single
+perf      0.02%  [k] htab_map_hash
+perf      0.02%  [k] __kmalloc_node_track_caller_noprof
+perf      0.02%  [k] __schedule
+perf      0.02%  [k] __rcu_read_unlock
+perf      0.02%  [k] its_return_thunk
+elapsed 6.029 workers 64

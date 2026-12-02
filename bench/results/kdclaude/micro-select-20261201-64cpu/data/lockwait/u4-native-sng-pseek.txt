@@ -1,0 +1,93 @@
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:15:34-49: WARNING: Return value discarded.
+tracepoint:lock:contention_end { delete(@t, tid); @ends = count(); }
+                                 ~~~~~~~~~~~~~~~
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:19:66-83: WARNING: Return value discarded.
+    if ($o != 0) { @blocked = sum(nsecs - $o); @nblocked = count(); delete(@off, tid); }
+                                                                    ~~~~~~~~~~~~~~~~~
+Attached 5 probes
+
+
+@blocked: 109358555
+@ends: 2490
+@nblocked: 473
+perf # Samples: 190K of event 'cpu/cycles/P'
+perf     20.04%  [.] stress_peekio_exercise
+perf      5.37%  [.] pseek_fill_buf.arch_sapphirerapids
+perf      4.01%  [k] entry_SYSCALL_64
+perf      3.62%  [k] do_syscall_64
+perf      3.25%  [k] switch_mm_irqs_off
+perf      2.99%  [k] clear_bhb_loop
+perf      2.76%  [k] fdget
+perf      2.58%  [.] 0x000000000000087b
+perf      2.01%  [k] __schedule
+perf      1.88%  [.] __sched_yield
+perf      1.84%  [k] fdget_pos
+perf      1.77%  [k] __switch_to
+perf      1.70%  [k] pvclock_clocksource_read_nowd
+perf      1.46%  [k] down_write
+perf      1.45%  [k] __enqueue_entity
+perf      1.38%  [k] restore_fpregs_from_fpstate
+perf      1.35%  [k] save_fpregs_to_fpstate
+perf      1.19%  [.] clock_gettime
+perf      1.15%  [k] copy_folio_from_iter_atomic
+perf      0.99%  [k] _copy_to_iter
+perf      0.91%  [.] stress_time_now_timespec
+perf      0.90%  [k] pick_task_fair
+perf      0.87%  [k] aa_file_perm
+perf      0.87%  [k] syscall_return_via_sysret
+perf      0.86%  [.] 0x00000000000ac7c2
+perf      0.83%  [k] filemap_get_entry
+perf      0.79%  [k] vfs_read
+perf      0.78%  [k] _raw_spin_lock
+perf      0.78%  [k] shmem_get_folio_gfp
+perf      0.74%  [k] psi_task_switch
+perf      0.73%  [k] fput
+perf      0.72%  [k] vfs_write
+perf      0.70%  [k] shmem_file_read_iter
+perf      0.70%  [k] pick_eevdf
+perf      0.67%  [k] fprobe_ftrace_entry
+perf      0.64%  [k] current_time
+perf      0.61%  [.] __vdso_clock_gettime
+perf      0.60%  [k] entry_SYSCALL_64_safe_stack
+perf      0.60%  [k] mutex_lock
+perf      0.54%  [.] stress_time_now
+perf      0.52%  [k] rwsem_spin_on_owner
+perf      0.50%  [k] mutex_unlock
+perf      0.48%  [k] osq_lock
+perf      0.48%  [k] __calc_delta.constprop.0
+perf      0.45%  [k] update_se
+perf      0.44%  [k] __wrgsbase_inactive
+perf      0.42%  [k] update_curr
+perf      0.42%  [.] llseek
+perf      0.42%  [k] folio_unlock
+perf      0.40%  [k] up_write
+perf      0.39%  [k] switch_ldt
+perf      0.36%  [k] __rcu_read_lock
+perf      0.35%  [k] entry_SYSCALL_64_after_hwframe
+perf      0.34%  [k] avg_vruntime
+perf      0.32%  [k] lookup_nulls_elem_raw
+perf      0.32%  [k] x64_sys_call
+perf      0.32%  [k] cpuacct_charge
+perf      0.30%  [k] vruntime_eligible
+perf      0.30%  [.] 0x00000000000a0326
+perf      0.29%  [k] __dequeue_entity
+perf      0.27%  [k] perf_trace_sched_switch
+perf      0.27%  [k] __update_load_avg_se
+perf      0.27%  [k] __rcu_read_unlock
+perf      0.27%  [k] rwsem_down_write_slowpath
+perf      0.27%  [k] fpregs_assert_state_consistent
+perf      0.26%  [k] switch_fpu_return
+perf      0.25%  [k] shmem_write_end
+perf      0.25%  [k] folio_mark_accessed
+perf      0.24%  [k] update_rq_clock
+perf      0.24%  [k] update_deadline
+perf      0.23%  [k] set_next_entity
+perf      0.23%  [k] kprobe_multi_link_handler
+perf      0.22%  [k] choose_new_asid
+perf      0.22%  [k] its_return_thunk
+perf      0.22%  [k] __rdgsbase_inactive
+perf      0.21%  [.] 0x00000000000a0360
+perf      0.21%  [k] __update_load_avg_cfs_rq
+perf      0.21%  [k] touch_atime
+perf      0.20%  [k] pick_next_task_fair
+elapsed 6.043 workers 64

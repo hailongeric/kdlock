@@ -1,0 +1,93 @@
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:15:34-49: WARNING: Return value discarded.
+tracepoint:lock:contention_end { delete(@t, tid); @ends = count(); }
+                                 ~~~~~~~~~~~~~~~
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:19:66-83: WARNING: Return value discarded.
+    if ($o != 0) { @blocked = sum(nsecs - $o); @nblocked = count(); delete(@off, tid); }
+                                                                    ~~~~~~~~~~~~~~~~~
+Attached 5 probes
+
+
+@blocked: 35855156
+@ends: 95
+@nblocked: 1453
+perf # Samples: 6K of event 'cpu/cycles/P'
+perf     13.22%  [k] entry_SYSCALL_64
+perf     12.98%  [k] do_syscall_64
+perf     11.97%  [k] _raw_spin_lock
+perf     11.79%  [k] clear_bhb_loop
+perf     11.42%  [k] get_close_on_exec
+perf      7.64%  [k] fdget_raw
+perf      6.07%  [.] 0x0000000000128d37
+perf      3.29%  [k] fput
+perf      2.08%  [k] syscall_return_via_sysret
+perf      1.96%  [k] entry_SYSCALL_64_safe_stack
+perf      1.68%  [.] setfd_work
+perf      1.51%  [k] native_queued_spin_lock_slowpath
+perf      1.46%  [k] entry_SYSCALL_64_after_hwframe
+perf      1.26%  [k] x64_sys_call
+perf      1.19%  [k] __x64_sys_fcntl
+perf      1.13%  [k] fpregs_assert_state_consistent
+perf      1.11%  [.] fcntl64
+perf      0.75%  [k] security_file_fcntl
+perf      0.73%  [k] do_fcntl
+perf      0.65%  [.] 0x0000000000128d4e
+perf      0.61%  [k] set_close_on_exec
+perf      0.60%  [k] __rcu_read_unlock
+perf      0.58%  [k] __rcu_read_lock
+perf      0.50%  [.] 0x0000000000128d43
+perf      0.40%  [k] alloc_fd
+perf      0.33%  [k] entry_SYSRETQ_unsafe_stack
+perf      0.30%  [.] 0x0000000000128d3f
+perf      0.28%  [.] dup
+perf      0.26%  [.] 0x00000000000ac7c2
+perf      0.23%  [.] 0x0000000000128d10
+perf      0.15%  [.] fcntl@plt
+perf      0.15%  [k] __x64_sys_dup
+perf      0.13%  [k] fput_close_sync
+perf      0.12%  [k] its_return_thunk
+perf      0.12%  [k] locks_remove_posix
+perf      0.12%  [k] _raw_spin_unlock
+perf      0.07%  [k] lapic_next_deadline
+perf      0.07%  [.] dup@plt
+perf      0.07%  [.] 0x0000000000128d1c
+perf      0.06%  [k] pvclock_clocksource_read_nowd
+perf      0.05%  [.] 0x00000000000a035c
+perf      0.05%  [.] 0x00000000000a0360
+perf      0.05%  [.] 0x00000000000a031f
+perf      0.05%  [.] 0x0000000000128d30
+perf      0.03%  [.] close@plt
+perf      0.03%  [.] __close
+perf      0.03%  [k] update_sd_lb_stats.constprop.0
+perf      0.03%  [k] asm_sysvec_apic_timer_interrupt
+perf      0.02%  [k] irqentry_enter
+perf      0.02%  [k] rcu_sched_clock_irq
+perf      0.02%  [k] sched_tick
+perf      0.02%  [k] __memcg_slab_post_alloc_hook
+perf      0.02%  [k] _find_next_bit
+perf      0.02%  [k] intel_pmu_disable_all
+perf      0.02%  [k] native_apic_msr_eoi
+perf      0.02%  [k] count_memcg_events
+perf      0.02%  [k] get_jiffies_update
+perf      0.02%  [.] 0x00000000000ac7ab
+perf      0.02%  [k] dnotify_flush
+perf      0.02%  [k] file_close_fd_locked
+perf      0.02%  [k] _raw_spin_lock_irqsave
+perf      0.02%  [.] 0x0000000000072155
+perf      0.02%  [k] proc_pident_lookup
+perf      0.01%  [k] security_file_release
+perf      0.01%  [k] do_task_stat
+perf      0.01%  [.] 0x00000000000721dd
+perf      0.01%  [k] pick_task_fair
+perf      0.01%  [k] exit_to_user_mode_loop
+perf      0.01%  [k] idle_cpu
+perf      0.01%  [k] link_path_walk
+perf      0.01%  [k] number
+perf      0.01%  [k] sysvec_call_function_single
+perf      0.01%  [.] 0x00000000001f217c
+perf      0.01%  [k] __hrtimer_next_event_base
+perf      0.01%  [k] __sched_balance_update_blocked_averages
+perf      0.01%  [k] hrtimer_update_next_event
+perf      0.01%  [k] arch_cpu_idle
+perf      0.01%  [k] check_tsc_unstable
+perf      0.01%  [k] rb_next
+elapsed 6.017 workers 2

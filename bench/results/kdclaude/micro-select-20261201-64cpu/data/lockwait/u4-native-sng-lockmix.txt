@@ -1,0 +1,93 @@
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:15:34-49: WARNING: Return value discarded.
+tracepoint:lock:contention_end { delete(@t, tid); @ends = count(); }
+                                 ~~~~~~~~~~~~~~~
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:19:66-83: WARNING: Return value discarded.
+    if ($o != 0) { @blocked = sum(nsecs - $o); @nblocked = count(); delete(@off, tid); }
+                                                                    ~~~~~~~~~~~~~~~~~
+Attached 5 probes
+
+
+@blocked: 248409
+@ends: 20265
+@nblocked: 20
+perf # Samples: 125K of event 'cpu/cycles/P'
+perf     72.35%  [k] posix_lock_inode
+perf      4.63%  [k] native_queued_spin_lock_slowpath
+perf      2.12%  [k] do_syscall_64
+perf      2.01%  [k] _copy_from_user
+perf      1.99%  [k] entry_SYSCALL_64
+perf      1.59%  [k] clear_bhb_loop
+perf      0.90%  [k] _raw_spin_lock
+perf      0.72%  [k] kmem_cache_alloc_noprof
+perf      0.65%  [k] kmem_cache_free
+perf      0.60%  [.] timer_settime
+perf      0.58%  [k] pvclock_clocksource_read_nowd
+perf      0.51%  [k] begin_current_label_crit_section
+perf      0.45%  [k] lock_timer
+perf      0.44%  [k] syscall_return_via_sysret
+perf      0.42%  [.] stress_lockmix_contention
+perf      0.40%  [k] _raw_spin_lock_irqsave
+perf      0.36%  [.] stress_lockmix_timer_set
+perf      0.33%  [k] fdget_raw
+perf      0.32%  [k] memset
+perf      0.31%  [k] get_itimerspec64
+perf      0.30%  [k] _raw_spin_lock_irq
+perf      0.30%  [k] entry_SYSCALL_64_safe_stack
+perf      0.30%  [.] 0x0000000000128d37
+perf      0.25%  [k] fcntl_setlk
+perf      0.24%  [k] ktime_get
+perf      0.22%  [k] __x64_sys_fcntl
+perf      0.22%  [k] hash_bucket
+perf      0.20%  [k] entry_SYSCALL_64_after_hwframe
+perf      0.19%  [.] stress_mwc64
+perf      0.19%  [k] __hrtimer_setup
+perf      0.17%  [.] fcntl64
+perf      0.16%  [k] idle_cpu
+perf      0.16%  [k] x64_sys_call
+perf      0.16%  [k] lapic_next_deadline
+perf      0.15%  [k] locks_release_private
+perf      0.15%  [k] fpregs_assert_state_consistent
+perf      0.15%  [k] __init_waitqueue_head
+perf      0.14%  [.] stress_mwc16
+perf      0.13%  [k] timerqueue_add
+perf      0.13%  [k] do_timer_settime
+perf      0.11%  [.] 0x0000000000128d87
+perf      0.10%  [k] do_fcntl
+perf      0.10%  [k] update_cfs_group
+perf      0.10%  [k] asm_sysvec_apic_timer_interrupt
+perf      0.09%  [k] __x64_sys_timer_settime
+perf      0.09%  [k] flock64_to_posix_lock
+perf      0.09%  [k] hrtimer_start_range_ns
+perf      0.09%  [k] __sched_balance_update_blocked_averages
+perf      0.09%  [k] pv_native_safe_halt
+perf      0.08%  [k] __rcu_read_lock
+perf      0.08%  [k] _raw_spin_unlock_irq
+perf      0.08%  [k] common_timer_set
+perf      0.08%  [k] rb_erase
+perf      0.07%  [.] stress_lockmix_unlock
+perf      0.07%  [k] _raw_spin_unlock
+perf      0.07%  [k] locks_unlink_lock_ctx
+perf      0.07%  [.] 0x0000000000128d8c
+perf      0.06%  [k] apparmor_file_lock
+perf      0.05%  [k] its_return_thunk
+perf      0.05%  [k] update_load_avg
+perf      0.05%  [k] rb_insert_color
+perf      0.05%  [k] aa_file_perm
+perf      0.05%  [k] __rcu_read_unlock
+perf      0.05%  [k] security_file_fcntl
+perf      0.05%  [k] task_tick_fair
+perf      0.05%  [k] native_apic_msr_eoi
+perf      0.05%  [k] security_file_lock
+perf      0.04%  [k] entry_SYSRETQ_unsafe_stack
+perf      0.04%  [k] enqueue_task_fair
+perf      0.04%  [k] hrtimer_try_to_cancel
+perf      0.04%  [.] 0x0000000000128d80
+perf      0.04%  [k] __update_load_avg_se
+perf      0.04%  [.] 0x0000000000128d43
+perf      0.04%  [k] __locks_delete_block
+perf      0.04%  [k] _raw_spin_unlock_irqrestore
+perf      0.04%  [k] hrtimer_try_to_cancel.part.0
+perf      0.04%  [k] __remove_hrtimer
+perf      0.04%  [k] get_jiffies_update
+perf      0.04%  [k] __intel_pmu_enable_all.isra.0
+elapsed 6.041 workers 64

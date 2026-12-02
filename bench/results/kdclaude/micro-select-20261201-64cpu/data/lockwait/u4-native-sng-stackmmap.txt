@@ -1,0 +1,93 @@
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:15:34-49: WARNING: Return value discarded.
+tracepoint:lock:contention_end { delete(@t, tid); @ends = count(); }
+                                 ~~~~~~~~~~~~~~~
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:19:66-83: WARNING: Return value discarded.
+    if ($o != 0) { @blocked = sum(nsecs - $o); @nblocked = count(); delete(@off, tid); }
+                                                                    ~~~~~~~~~~~~~~~~~
+Attached 5 probes
+
+
+@blocked: 23234184
+@ends: 145025
+@nblocked: 343
+perf # Samples: 187K of event 'cpu/cycles/P'
+perf     79.60%  [.] stress_stackmmap_push_msync
+perf      1.27%  [k] asm_exc_page_fault
+perf      0.99%  [k] unmap_page_range
+perf      0.94%  [k] anon_vma_interval_tree_insert
+perf      0.81%  [k] next_uptodate_folio
+perf      0.58%  [k] sync_regs
+perf      0.52%  [k] folio_remove_rmap_ptes
+perf      0.50%  [k] __vma_start_exclude_readers
+perf      0.48%  [k] copy_page_range
+perf      0.48%  [k] folios_put_refs
+perf      0.35%  [k] anon_vma_interval_tree_remove
+perf      0.34%  [k] _raw_spin_lock
+perf      0.30%  [k] __refill_objects_node
+perf      0.29%  [k] filemap_get_entry
+perf      0.27%  [k] __vma_start_write
+perf      0.26%  [k] rwsem_spin_on_owner
+perf      0.25%  [.] stress_mwc32
+perf      0.24%  [k] __handle_mm_fault
+perf      0.23%  [k] down_write
+perf      0.21%  [k] __memcg_slab_free_hook
+perf      0.21%  [k] filemap_map_pages
+perf      0.20%  [k] up_write
+perf      0.19%  [k] __memcg_slab_post_alloc_hook
+perf      0.18%  [k] lock_vma_under_rcu
+perf      0.18%  [k] free_pages_and_swap_cache
+perf      0.18%  [k] mas_walk
+perf      0.17%  [k] memset
+perf      0.17%  [k] folio_add_file_rmap_ptes
+perf      0.17%  [k] dup_mmap
+perf      0.16%  [k] osq_lock
+perf      0.14%  [k] unlink_anon_vmas
+perf      0.14%  [k] __slab_free
+perf      0.14%  [k] _raw_spin_lock_irqsave
+perf      0.13%  [k] kernel_init_pages
+perf      0.12%  [k] entry_SYSCALL_64
+perf      0.12%  [k] sched_balance_find_dst_group
+perf      0.12%  [k] anon_vma_clone
+perf      0.12%  [k] vma_interval_tree_insert_after
+perf      0.11%  [k] do_syscall_64
+perf      0.10%  [k] irqentry_exit
+perf      0.10%  [k] clear_bhb_loop
+perf      0.10%  [k] fput
+perf      0.10%  [k] __rcu_read_lock
+perf      0.10%  [k] __percpu_counter_sum
+perf      0.09%  [k] lruvec_stat_mod_folio
+perf      0.09%  [k] native_flush_tlb_one_user
+perf      0.09%  [k] native_queued_spin_lock_slowpath
+perf      0.08%  [k] vma_interval_tree_remove
+perf      0.08%  [k] mt_find
+perf      0.08%  [k] rwsem_down_write_slowpath
+perf      0.08%  [k] __rcu_read_unlock
+perf      0.08%  [k] __rb_insert_augmented
+perf      0.08%  [k] kmem_cache_free
+perf      0.08%  [k] __rb_erase_color
+perf      0.08%  [k] vm_area_dup
+perf      0.07%  [k] down_read
+perf      0.07%  [k] smp_call_function_many_cond
+perf      0.07%  [k] mod_memcg_lruvec_state
+perf      0.07%  [k] __rmqueue_pcplist
+perf      0.07%  [k] do_user_addr_fault
+perf      0.07%  [k] copy_mc_enhanced_fast_string
+perf      0.07%  [k] kmem_cache_alloc_noprof
+perf      0.07%  [k] update_cfs_group
+perf      0.07%  [k] pvclock_clocksource_read_nowd
+perf      0.07%  [k] mas_store
+perf      0.07%  [k] set_pte_range
+perf      0.06%  [k] mas_next_slot
+perf      0.06%  [k] error_entry
+perf      0.06%  [k] __schedule
+perf      0.06%  [k] mod_memcg_state
+perf      0.06%  [.] __libc_fork
+perf      0.06%  [k] acct_collect
+perf      0.06%  [k] percpu_counter_add_batch
+perf      0.05%  [k] handle_mm_fault
+perf      0.05%  [k] __account_obj_stock
+perf      0.05%  [k] __anon_vma_interval_tree_augment_rotate
+perf      0.05%  [k] do_wp_page
+perf      0.05%  [k] copy_process
+perf      0.05%  [k] vm_normal_page
+elapsed 6.042 workers 64

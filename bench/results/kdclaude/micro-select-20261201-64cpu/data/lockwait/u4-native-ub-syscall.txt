@@ -1,0 +1,93 @@
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:15:34-49: WARNING: Return value discarded.
+tracepoint:lock:contention_end { delete(@t, tid); @ends = count(); }
+                                 ~~~~~~~~~~~~~~~
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:19:66-83: WARNING: Return value discarded.
+    if ($o != 0) { @blocked = sum(nsecs - $o); @nblocked = count(); delete(@off, tid); }
+                                                                    ~~~~~~~~~~~~~~~~~
+Attached 5 probes
+
+
+@blocked: 19888
+@ends: 732
+@nblocked: 4
+perf # Samples: 319K of event 'cpu/cycles/P'
+perf     22.14%  [k] entry_SYSCALL_64
+perf     19.21%  [k] do_syscall_64
+perf     17.18%  [k] clear_bhb_loop
+perf      3.22%  [k] entry_SYSCALL_64_safe_stack
+perf      3.02%  [k] syscall_return_via_sysret
+perf      2.39%  [.] main
+perf      2.37%  [k] _raw_spin_lock
+perf      2.26%  [k] entry_SYSCALL_64_after_hwframe
+perf      2.18%  [.] syscall
+perf      2.11%  [.] dup
+perf      2.08%  [.] getuid
+perf      2.02%  [.] umask
+perf      1.95%  [.] 0x00000000000a03a6
+perf      1.87%  [k] __x64_sys_dup
+perf      1.67%  [k] x64_sys_call
+perf      1.61%  [k] fpregs_assert_state_consistent
+perf      1.31%  [k] __task_pid_nr_ns
+perf      1.20%  [k] fput_close_sync
+perf      1.18%  [k] locks_remove_posix
+perf      0.87%  [k] __x64_sys_umask
+perf      0.77%  [k] alloc_fd
+perf      0.74%  [.] __close
+perf      0.55%  [k] map_id_range_up
+perf      0.51%  [.] close@plt
+perf      0.50%  [.] getuid@plt
+perf      0.46%  [k] entry_SYSRETQ_unsafe_stack
+perf      0.35%  [k] file_close_fd_locked
+perf      0.30%  [.] 0x00000000000a03b2
+perf      0.28%  [.] umask@plt
+perf      0.27%  [k] filp_flush
+perf      0.26%  [k] fd_install
+perf      0.23%  [.] 0x00000000000a031f
+perf      0.22%  [k] __rcu_read_unlock
+perf      0.20%  [k] _raw_spin_unlock
+perf      0.19%  [k] __rcu_read_lock
+perf      0.19%  [k] its_return_thunk
+perf      0.17%  [k] __ia32_sys_getuid
+perf      0.17%  [k] __x64_sys_close
+perf      0.15%  [.] syscall@plt
+perf      0.14%  [k] file_close_fd
+perf      0.10%  [k] from_kuid_munged
+perf      0.10%  [k] dnotify_flush
+perf      0.09%  [k] lapic_next_deadline
+perf      0.09%  [.] dup@plt
+perf      0.09%  [.] 0x00000000000a0300
+perf      0.09%  [k] __ia32_sys_getpid
+perf      0.08%  [k] get_jiffies_update
+perf      0.07%  [k] asm_sysvec_apic_timer_interrupt
+perf      0.06%  [k] pvclock_clocksource_read_nowd
+perf      0.05%  [.] 0x00000000000a03b1
+perf      0.04%  [.] 0x00000000000a03a0
+perf      0.04%  [.] 0x00000000000a03a9
+perf      0.04%  [k] intel_pmu_disable_all
+perf      0.04%  [k] __intel_pmu_enable_all.isra.0
+perf      0.04%  [.] 0x00000000000a030b
+perf      0.03%  [k] native_apic_msr_eoi
+perf      0.03%  [k] tick_nohz_handler
+perf      0.02%  [k] ktime_get_update_offsets_now
+perf      0.02%  [k] __update_load_avg_se
+perf      0.02%  [k] sync_regs
+perf      0.02%  [k] calc_global_load_tick
+perf      0.02%  [k] __update_load_avg_cfs_rq
+perf      0.02%  [k] perf_adjust_freq_unthr_context
+perf      0.01%  [k] hrtimer_interrupt
+perf      0.01%  [k] ktime_get
+perf      0.01%  [k] update_process_times
+perf      0.01%  [k] task_tick_fair
+perf      0.01%  [k] update_cfs_group
+perf      0.01%  [.] 0x00000000000a0318
+perf      0.01%  [k] kvm_clock_get_cycles
+perf      0.01%  [k] __calc_delta.constprop.0
+perf      0.01%  [k] update_curr
+perf      0.01%  [k] perf_adjust_freq_unthr_events
+perf      0.01%  [k] update_se
+perf      0.01%  [k] _raw_spin_lock_irq
+perf      0.01%  [k] clockevents_program_event
+perf      0.01%  [k] __sysvec_apic_timer_interrupt
+perf      0.01%  [k] tick_program_event
+perf      0.00%  [k] _raw_spin_lock_irqsave
+elapsed 13.282 workers 64

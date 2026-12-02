@@ -1,0 +1,93 @@
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:15:34-49: WARNING: Return value discarded.
+tracepoint:lock:contention_end { delete(@t, tid); @ends = count(); }
+                                 ~~~~~~~~~~~~~~~
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:19:66-83: WARNING: Return value discarded.
+    if ($o != 0) { @blocked = sum(nsecs - $o); @nblocked = count(); delete(@off, tid); }
+                                                                    ~~~~~~~~~~~~~~~~~
+Attached 5 probes
+
+
+@blocked: 216660
+@ends: 2088
+@nblocked: 26
+perf # Samples: 190K of event 'cpu/cycles/P'
+perf     23.89%  [k] _copy_to_iter
+perf     23.80%  [k] _copy_from_iter
+perf      3.98%  [k] _raw_spin_lock
+perf      3.88%  [k] gup_put_folio
+perf      3.70%  [k] try_grab_folio
+perf      3.66%  [k] mod_node_page_state
+perf      3.43%  [k] __get_user_pages
+perf      2.04%  [k] follow_page_pte
+perf      1.55%  [k] do_syscall_64
+perf      1.44%  [k] process_vm_rw_core.constprop.0
+perf      1.28%  [k] pte_offset_map_lock
+perf      1.25%  [k] entry_SYSCALL_64
+perf      0.96%  [k] __pte_offset_map
+perf      0.93%  [k] clear_bhb_loop
+perf      0.90%  [k] copy_page_to_iter
+perf      0.86%  [k] copy_page_from_iter
+perf      0.85%  [.] stress_vm_child
+perf      0.74%  [k] gup_folio_next
+perf      0.65%  [.] stress_vm_parent
+perf      0.62%  [k] vm_normal_page
+perf      0.60%  [k] pvclock_clocksource_read_nowd
+perf      0.59%  [k] its_return_thunk
+perf      0.52%  [k] process_vm_rw
+perf      0.51%  [k] copy_iovec_from_user
+perf      0.48%  [k] folio_mark_accessed
+perf      0.47%  [k] reweight_entity
+perf      0.44%  [k] __radix_tree_lookup
+perf      0.44%  [k] fdget_pos
+perf      0.43%  [k] __rcu_read_lock
+perf      0.41%  [k] __kmalloc_noprof
+perf      0.39%  [k] psi_group_change
+perf      0.38%  [k] restore_fpregs_from_fpstate
+perf      0.37%  [k] syscall_return_via_sysret
+perf      0.36%  [k] _raw_spin_unlock
+perf      0.36%  [k] __calc_delta.constprop.0
+perf      0.35%  [k] __rcu_read_unlock
+perf      0.34%  [k] __schedule
+perf      0.31%  [k] enqueue_task_fair
+perf      0.30%  [.] process_vm_readv
+perf      0.30%  [k] save_fpregs_to_fpstate
+perf      0.27%  [k] update_cfs_group
+perf      0.27%  [k] _raw_spin_lock_irqsave
+perf      0.27%  [k] __switch_to
+perf      0.27%  [k] find_get_task_by_vpid
+perf      0.24%  [.] process_vm_writev
+perf      0.24%  [k] entry_SYSCALL_64_safe_stack
+perf      0.23%  [k] unpin_user_pages
+perf      0.22%  [k] pick_task_fair
+perf      0.21%  [k] fprobe_ftrace_entry
+perf      0.20%  [k] __update_load_avg_cfs_rq
+perf      0.19%  [.] 0x00000000000a03a6
+perf      0.19%  [k] mutex_lock
+perf      0.18%  [k] __update_load_avg_se
+perf      0.18%  [k] unpin_user_pages_dirty_lock
+perf      0.18%  [k] update_se
+perf      0.17%  [k] vfs_read
+perf      0.17%  [k] vfs_write
+perf      0.17%  [k] mutex_unlock
+perf      0.17%  [k] anon_pipe_write
+perf      0.16%  [k] vma_pgtable_walk_begin
+perf      0.16%  [k] entry_SYSCALL_64_after_hwframe
+perf      0.16%  [k] kfree
+perf      0.16%  [k] vma_pgtable_walk_end
+perf      0.15%  [k] update_curr
+perf      0.15%  [k] anon_pipe_read
+perf      0.14%  [k] psi_task_switch
+perf      0.14%  [k] uclamp_rq_inc_id
+perf      0.14%  [k] memset
+perf      0.13%  [k] mt_find
+perf      0.13%  [k] fpregs_assert_state_consistent
+perf      0.13%  [k] dequeue_entities
+perf      0.12%  [k] select_task_rq_fair
+perf      0.12%  [k] x64_sys_call
+perf      0.11%  [k] up_read
+perf      0.11%  [k] down_read_killable
+perf      0.11%  [k] __wrgsbase_inactive
+perf      0.11%  [.] write
+perf      0.11%  [k] update_entity_lag
+perf      0.10%  [k] trace_call_bpf
+elapsed 6.041 workers 64

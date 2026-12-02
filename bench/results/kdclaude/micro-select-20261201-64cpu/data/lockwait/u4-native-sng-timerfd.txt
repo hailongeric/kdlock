@@ -1,0 +1,93 @@
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:15:34-49: WARNING: Return value discarded.
+tracepoint:lock:contention_end { delete(@t, tid); @ends = count(); }
+                                 ~~~~~~~~~~~~~~~
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:19:66-83: WARNING: Return value discarded.
+    if ($o != 0) { @blocked = sum(nsecs - $o); @nblocked = count(); delete(@off, tid); }
+                                                                    ~~~~~~~~~~~~~~~~~
+Attached 5 probes
+
+
+@blocked: 1109955
+@ends: 130895
+@nblocked: 28
+perf # Samples: 191K of event 'cpu/cycles/P'
+perf     29.16%  [k] lapic_next_deadline
+perf     11.86%  [k] asm_sysvec_apic_timer_interrupt
+perf      5.92%  [k] _raw_spin_unlock_irq
+perf      5.55%  [k] pvclock_clocksource_read_nowd
+perf      5.32%  [k] native_apic_msr_eoi
+perf      2.69%  [k] native_queued_spin_lock_slowpath
+perf      2.62%  [k] _raw_spin_lock_irqsave
+perf      2.35%  [k] clockevents_program_event
+perf      1.79%  [k] do_syscall_64
+perf      1.77%  [k] entry_SYSCALL_64
+perf      1.64%  [k] hrtimer_interrupt
+perf      1.58%  [k] kvm_clock_get_cycles
+perf      1.51%  [k] fdget_pos
+perf      1.48%  [k] timerfd_read_iter
+perf      1.41%  [k] _raw_spin_lock_irq
+perf      1.30%  [k] clear_bhb_loop
+perf      1.26%  [k] _copy_to_iter
+perf      0.98%  [.] read
+perf      0.97%  [k] tick_program_event
+perf      0.96%  [k] vfs_read
+perf      0.92%  [k] hrtimer_start_range_ns
+perf      0.88%  [k] __hrtimer_run_queues
+perf      0.85%  [k] ktime_get
+perf      0.75%  [k] hrtimer_reprogram.constprop.0
+perf      0.72%  [k] syscall_return_via_sysret
+perf      0.67%  [.] 0x00000000000a03a6
+perf      0.65%  [k] _raw_spin_unlock_irqrestore
+perf      0.65%  [.] stress_timerfd
+perf      0.63%  [k] __sysvec_apic_timer_interrupt
+perf      0.55%  [k] __irq_exit_rcu
+perf      0.51%  [k] ksys_read
+perf      0.51%  [k] timerfd_tmrproc
+perf      0.50%  [k] sched_core_idle_cpu
+perf      0.46%  [k] hrtimer_forward
+perf      0.44%  [k] __hrtimer_next_event_base
+perf      0.42%  [k] error_entry
+perf      0.39%  [k] x64_sys_call
+perf      0.34%  [k] ktime_get_update_offsets_now
+perf      0.32%  [k] irqentry_enter
+perf      0.31%  [k] sysvec_apic_timer_interrupt
+perf      0.26%  [k] hrtimer_cb_get_time
+perf      0.24%  [k] entry_SYSCALL_64_safe_stack
+perf      0.24%  [k] fdget
+perf      0.22%  [k] timerqueue_add
+perf      0.22%  [.] 0x00000000000a0318
+perf      0.21%  [k] entry_SYSCALL_64_after_hwframe
+perf      0.19%  [k] fpregs_assert_state_consistent
+perf      0.18%  [k] kvm_guest_apic_eoi_write
+perf      0.18%  [.] 0x00000000000a03a9
+perf      0.17%  [k] do_sys_poll
+perf      0.17%  [k] __x64_sys_read
+perf      0.16%  [k] ktime_get_with_offset
+perf      0.15%  [k] __remove_hrtimer
+perf      0.14%  [.] 0x00000000000a0305
+perf      0.14%  [k] its_return_thunk
+perf      0.13%  [k] get_jiffies_update
+perf      0.13%  [k] irq_exit_rcu
+perf      0.13%  [k] rw_verify_area
+perf      0.13%  [k] rb_next
+perf      0.12%  [k] timerqueue_del
+perf      0.12%  [k] 0xffffffffc0000d6f
+perf      0.12%  [k] hrtimer_update_next_event
+perf      0.11%  [.] 0x00000000000a03b2
+perf      0.11%  [k] error_return
+perf      0.10%  [k] aa_file_perm
+perf      0.09%  [k] rb_erase
+perf      0.09%  [k] 0xffffffffc0000d39
+perf      0.09%  [.] 0x00000000000a03b1
+perf      0.08%  [k] get_nohz_timer_target
+perf      0.08%  [k] timerfd_poll
+perf      0.08%  [k] apparmor_file_permission
+perf      0.08%  [k] security_file_permission
+perf      0.08%  [.] 0x00000000000a031f
+perf      0.07%  [k] irqentry_exit
+perf      0.07%  [k] enqueue_hrtimer
+perf      0.07%  [k] irq_enter_rcu
+perf      0.07%  [k] restore_regs_and_return_to_kernel
+perf      0.07%  [k] __wake_up_common
+perf      0.06%  [k] __intel_pmu_enable_all.isra.0
+elapsed 6.094 workers 64

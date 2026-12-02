@@ -1,0 +1,93 @@
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:15:34-49: WARNING: Return value discarded.
+tracepoint:lock:contention_end { delete(@t, tid); @ends = count(); }
+                                 ~~~~~~~~~~~~~~~
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:19:66-83: WARNING: Return value discarded.
+    if ($o != 0) { @blocked = sum(nsecs - $o); @nblocked = count(); delete(@off, tid); }
+                                                                    ~~~~~~~~~~~~~~~~~
+Attached 5 probes
+
+
+@blocked: 29523038
+@ends: 12537
+@nblocked: 1627
+perf # Samples: 93K of event 'cpu/cycles/P'
+perf      9.80%  [k] __do_sys_getpriority
+perf      3.36%  [k] entry_SYSCALL_64
+perf      3.09%  [k] do_syscall_64
+perf      2.86%  [k] clear_bhb_loop
+perf      2.57%  [k] __task_pid_nr_ns
+perf      1.59%  [.] dns_label_unescape
+perf      1.23%  [.] 0x0000000000275189
+perf      1.22%  [k] _raw_spin_lock_irqsave
+perf      0.95%  [k] _copy_to_user
+perf      0.94%  [k] pv_native_safe_halt
+perf      0.94%  [k] pvclock_clocksource_read_nowd
+perf      0.90%  [k] _raw_spin_lock
+perf      0.80%  [k] __rcu_read_lock
+perf      0.74%  [.] siphash24_compress
+perf      0.73%  [k] blake2s_compress_avx512
+perf      0.66%  [k] syscall_return_via_sysret
+perf      0.62%  [k] memset
+perf      0.60%  [k] __d_lookup_rcu
+perf      0.57%  [k] __udp4_lib_lookup
+perf      0.57%  [k] __seccomp_filter
+perf      0.55%  [.] siphash24_finalize
+perf      0.53%  [k] _copy_from_user
+perf      0.51%  [k] native_queued_spin_lock_slowpath
+perf      0.50%  [k] entry_SYSCALL_64_safe_stack
+perf      0.49%  [k] __rcu_read_unlock
+perf      0.48%  [k] __percpu_counter_sum
+perf      0.46%  [k] _copy_to_iter
+perf      0.46%  [k] __radix_tree_lookup
+perf      0.42%  [k] skb_defer_free_flush
+perf      0.42%  [k] fdget
+perf      0.40%  [k] _raw_spin_lock_bh
+perf      0.40%  [k] x2apic_send_IPI
+perf      0.40%  [k] lapic_next_deadline
+perf      0.39%  [k] asm_sysvec_call_function_single
+perf      0.39%  [k] asm_sysvec_apic_timer_interrupt
+perf      0.38%  [.] malloc
+perf      0.38%  [k] __udp_enqueue_schedule_skb
+perf      0.37%  [.] getpid_cached
+perf      0.37%  [k] __alloc_skb
+perf      0.36%  [k] kmem_cache_alloc_noprof
+perf      0.36%  [k] __do_sys_listns
+perf      0.36%  [k] do_sys_poll
+perf      0.33%  [k] x64_sys_call
+perf      0.33%  [k] asm_exc_page_fault
+perf      0.32%  [k] native_apic_msr_eoi
+perf      0.32%  [k] entry_SYSCALL_64_after_hwframe
+perf      0.31%  [k] __memcg_slab_post_alloc_hook
+perf      0.31%  [.] __res_context_send
+perf      0.30%  [.] 0x00000000000a03a6
+perf      0.29%  [.] 0x000000000000087b
+perf      0.29%  [k] __x64_sys_sysfs
+perf      0.29%  [k] lockref_get_not_dead
+perf      0.29%  [k] __do_sys_newuname
+perf      0.28%  [k] ip_finish_output2
+perf      0.28%  [k] fpregs_assert_state_consistent
+perf      0.27%  [.] dns_name_endswith
+perf      0.27%  [k] link_path_walk
+perf      0.26%  [.] 0x00000000002751a3
+perf      0.26%  [k] its_return_thunk
+perf      0.25%  [k] __schedule
+perf      0.25%  [k] down_read
+perf      0.25%  [k] kmem_cache_free
+perf      0.25%  [.] stress_get
+perf      0.25%  [k] strncpy_from_user
+perf      0.24%  [k] fib_table_lookup
+perf      0.24%  [k] ktime_get
+perf      0.24%  [k] __fput
+perf      0.24%  [k] udp_sendmsg
+perf      0.23%  [k] __skb_try_recv_from_queue
+perf      0.23%  [k] kfree
+perf      0.23%  [k] update_load_avg
+perf      0.23%  [k] netlink_dump
+perf      0.23%  [k] skb_attempt_defer_free
+perf      0.22%  [k] psi_group_change
+perf      0.22%  [.] 0x00000000002751d7
+perf      0.21%  [.] syscall
+perf      0.21%  [k] __memcg_slab_free_hook
+perf      0.21%  [k] ttwu_queue_wakelist
+perf      0.20%  [k] restore_fpregs_from_fpstate
+elapsed 6.043 workers 64

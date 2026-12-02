@@ -1,0 +1,89 @@
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:15:34-49: WARNING: Return value discarded.
+tracepoint:lock:contention_end { delete(@t, tid); @ends = count(); }
+                                 ~~~~~~~~~~~~~~~
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:19:66-83: WARNING: Return value discarded.
+    if ($o != 0) { @blocked = sum(nsecs - $o); @nblocked = count(); delete(@off, tid); }
+                                                                    ~~~~~~~~~~~~~~~~~
+Attached 5 probes
+
+
+@blocked: 6961592
+@ends: 25
+@nblocked: 40
+perf # Samples: 90  of event 'cpu/cycles/P'
+perf      4.40%  [k] _raw_spin_lock_irqsave
+perf      4.37%  [k] do_task_stat
+perf      4.34%  [k] number
+perf      4.32%  [k] file_close_fd
+perf      4.29%  [.] stress_cpu_cache_details_get
+perf      4.26%  [k] obj_cgroup_uncharge_pages
+perf      4.25%  [k] __rcu_read_lock
+perf      4.20%  [.] 0x000000000007119c
+perf      4.13%  [k] dput.part.0
+perf      3.33%  [k] entry_SYSCALL_64
+perf      3.30%  [k] _copy_to_iter
+perf      3.11%  [k] unmap_page_range
+perf      2.84%  [k] __legitimize_mnt
+perf      2.77%  [k] filp_flush
+perf      2.48%  [k] lapic_next_deadline
+perf      2.41%  [k] locks_remove_posix
+perf      2.36%  [.] __close
+perf      2.04%  [k] do_sys_openat2
+perf      2.00%  [.] __isoc23_strtol
+perf      1.73%  [k] its_return_thunk
+perf      1.69%  [k] down_read
+perf      1.49%  [k] __dentry_kill
+perf      1.43%  [k] __d_lookup
+perf      1.35%  [k] asm_sysvec_apic_timer_interrupt
+perf      1.19%  [k] may_open
+perf      1.17%  [k] psi_task_switch
+perf      1.14%  [k] __d_lookup_rcu
+perf      1.14%  [k] drm_vblank_timer_function
+perf      1.14%  [k] free_pcppages_bulk
+perf      1.14%  [k] lru_gen_del_folio.constprop.0
+perf      1.14%  [k] sched_balance_find_dst_group
+perf      1.14%  [k] step_into_slowpath
+perf      1.14%  [k] update_se
+perf      1.14%  [k] vma_interval_tree_remove
+perf      1.04%  [k] pid_nr_ns
+perf      1.01%  [k] check_stack_object
+perf      0.93%  [.] 0x00000000001a7433
+perf      0.91%  [k] __memcg_slab_post_alloc_hook
+perf      0.86%  [k] set_nlink
+perf      0.77%  [k] next_uptodate_folio
+perf      0.72%  [k] sync_regs
+perf      0.70%  [k] get_mem_cgroup_from_mm
+perf      0.69%  [k] do_syscall_64
+perf      0.66%  [k] lock_vma_under_rcu
+perf      0.65%  [k] copy_mc_enhanced_fast_string
+perf      0.63%  [.] 0x00000000001eaffe
+perf      0.62%  [k] sched_balance_rq
+perf      0.58%  [k] _raw_spin_trylock
+perf      0.55%  [k] clear_bhb_loop
+perf      0.51%  [k] _raw_spin_lock
+perf      0.45%  [k] console_flush_one_record
+perf      0.42%  [k] mas_empty_area_rev
+perf      0.37%  [k] mem_cgroup_stat_aggregate
+perf      0.33%  [k] ct_nmi_exit
+perf      0.31%  [k] link_path_walk
+perf      0.30%  [.] 0x00000000001aa262
+perf      0.26%  [.] affinity__set
+perf      0.23%  [k] sched_autogroup_exit
+perf      0.21%  [k] asm_exc_page_fault
+perf      0.15%  [k] update_curr_dl_se
+perf      0.12%  [.] 0x0000000000346275
+perf      0.11%  [.] 0x0000000000072136
+perf      0.07%  [k] switch_mm_irqs_off
+perf      0.06%  [k] update_sd_lb_stats.constprop.0
+perf      0.06%  [k] kvm_clock_get_cycles
+perf      0.05%  [k] tick_nohz_idle_got_tick
+perf      0.04%  [k] kernel_init_pages
+perf      0.04%  [k] native_write_cr4
+perf      0.04%  [k] uprobe_deny_signal
+perf      0.04%  [k] ktime_get_update_offsets_now
+perf      0.04%  [k] begin_current_label_crit_section
+perf      0.03%  [k] pv_native_safe_halt
+perf      0.03%  [k] apparmor_inode_free_security
+perf      0.03%  [k] kvm_sched_clock_read
+perf      0.03%  [k] kvm_steal_clock
+elapsed 0.035 workers 64

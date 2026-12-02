@@ -1,0 +1,93 @@
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:15:34-49: WARNING: Return value discarded.
+tracepoint:lock:contention_end { delete(@t, tid); @ends = count(); }
+                                 ~~~~~~~~~~~~~~~
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:19:66-83: WARNING: Return value discarded.
+    if ($o != 0) { @blocked = sum(nsecs - $o); @nblocked = count(); delete(@off, tid); }
+                                                                    ~~~~~~~~~~~~~~~~~
+Attached 5 probes
+
+
+@blocked: 1890408609
+@ends: 1610443
+@nblocked: 177
+perf # Samples: 379K of event 'cpu/cycles/P'
+perf     79.96%  [k] smp_call_function_many_cond
+perf      6.33%  [k] native_queued_spin_lock_slowpath
+perf      3.44%  [k] llist_reverse_order
+perf      1.38%  [k] __flush_smp_call_function_queue
+perf      0.98%  [k] asm_sysvec_call_function
+perf      0.97%  [k] flush_tlb_func
+perf      0.53%  [k] flush_tlb_mm_range
+perf      0.49%  [k] native_apic_msr_eoi
+perf      0.41%  [k] _find_next_bit
+perf      0.32%  [k] native_flush_tlb_local
+perf      0.31%  [k] asm_exc_page_fault
+perf      0.27%  [k] tlb_finish_mmu
+perf      0.27%  [k] memcpy
+perf      0.24%  [k] kvm_flush_tlb_multi
+perf      0.19%  [k] tlb_gather_mmu
+perf      0.17%  [k] next_uptodate_folio
+perf      0.17%  [k] do_wp_page
+perf      0.16%  [k] copy_mc_enhanced_fast_string
+perf      0.16%  [k] zap_page_range_single_batched
+perf      0.16%  [.] testcase
+perf      0.16%  [k] sync_regs
+perf      0.15%  [k] shmem_add_to_page_cache
+perf      0.15%  [k] kvm_hypercall4.constprop.0
+perf      0.13%  [k] dquot_add_space
+perf      0.11%  [k] filemap_map_pages
+perf      0.09%  [k] _raw_spin_lock
+perf      0.08%  [k] should_flush_tlb
+perf      0.08%  [k] xas_load
+perf      0.08%  [k] __send_ipi_mask
+perf      0.06%  [k] x2apic_send_IPI
+perf      0.06%  [k] __rcu_read_lock
+perf      0.06%  [k] error_entry
+perf      0.05%  [k] mm_needs_global_asid
+perf      0.04%  [.] __madvise
+perf      0.04%  [k] __handle_mm_fault
+perf      0.04%  [k] flush_tlb_batched_pending
+perf      0.04%  [k] mod_memcg_lruvec_state
+perf      0.04%  [k] irqentry_exit
+perf      0.04%  [k] idle_cpu
+perf      0.04%  [k] asm_sysvec_call_function_single
+perf      0.04%  [k] __rcu_read_unlock
+perf      0.04%  [k] mas_walk
+perf      0.03%  [k] kernel_init_pages
+perf      0.03%  [k] unmap_page_range
+perf      0.03%  [k] htab_map_update_elem
+perf      0.03%  [k] do_user_addr_fault
+perf      0.03%  [k] irqentry_enter
+perf      0.03%  [k] lock_vma_under_rcu
+perf      0.03%  [k] __folio_throttle_swaprate
+perf      0.03%  [k] charge_memcg
+perf      0.02%  [k] handle_mm_fault
+perf      0.02%  [k] __srcu_read_unlock
+perf      0.02%  [k] get_mem_cgroup_from_mm
+perf      0.02%  [k] filemap_get_entry
+perf      0.02%  [k] lru_gen_del_folio.constprop.0
+perf      0.02%  [k] lruvec_stat_mod_folio
+perf      0.02%  [k] do_syscall_64
+perf      0.02%  [k] lru_gen_add_folio
+perf      0.02%  [k] __sysvec_call_function
+perf      0.02%  [k] pvclock_clocksource_read_nowd
+perf      0.02%  [k] __rmqueue_pcplist
+perf      0.02%  [k] folios_put_refs
+perf      0.02%  [k] kvm_guest_apic_eoi_write
+perf      0.02%  [k] asm_sysvec_apic_timer_interrupt
+perf      0.02%  [k] htab_map_delete_elem
+perf      0.02%  [k] lapic_next_deadline
+perf      0.02%  [k] __irq_exit_rcu
+perf      0.02%  [k] entry_SYSCALL_64
+perf      0.02%  [k] shmem_get_folio_gfp
+perf      0.02%  [k] get_page_from_freelist
+perf      0.02%  [k] clear_bhb_loop
+perf      0.02%  [k] __next_zones_zonelist
+perf      0.02%  [k] sched_core_idle_cpu
+perf      0.01%  [k] sysvec_call_function
+perf      0.01%  [k] mod_node_page_state
+perf      0.01%  [k] __css_rstat_updated
+perf      0.01%  [k] its_return_thunk
+perf      0.01%  [k] do_madvise
+perf      0.01%  [k] get_jiffies_update
+elapsed 12.838 workers 64

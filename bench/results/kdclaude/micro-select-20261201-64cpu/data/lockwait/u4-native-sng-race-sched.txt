@@ -1,0 +1,93 @@
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:15:34-49: WARNING: Return value discarded.
+tracepoint:lock:contention_end { delete(@t, tid); @ends = count(); }
+                                 ~~~~~~~~~~~~~~~
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:19:66-83: WARNING: Return value discarded.
+    if ($o != 0) { @blocked = sum(nsecs - $o); @nblocked = count(); delete(@off, tid); }
+                                                                    ~~~~~~~~~~~~~~~~~
+Attached 5 probes
+
+
+@blocked: 223299682015
+@ends: 1548717
+@nblocked: 7192
+perf # Samples: 127K of event 'cpu/cycles/P'
+perf     14.37%  [k] native_queued_spin_lock_slowpath
+perf      5.63%  [k] _raw_spin_lock_irqsave
+perf      2.22%  [k] do_syscall_64
+perf      2.12%  [k] entry_SYSCALL_64
+perf      2.05%  [k] _raw_spin_lock
+perf      1.97%  [k] update_rq_clock
+perf      1.83%  [k] unmap_page_range
+perf      1.67%  [k] clear_bhb_loop
+perf      1.63%  [k] pvclock_clocksource_read_nowd
+perf      1.38%  [k] __radix_tree_lookup
+perf      1.27%  [k] anon_vma_interval_tree_insert
+perf      1.18%  [k] next_uptodate_folio
+perf      1.11%  [k] kfree
+perf      1.07%  [k] find_get_task
+perf      1.07%  [k] __kmalloc_node_noprof
+perf      1.03%  [.] stress_race_sched_exercise
+perf      1.02%  [k] __schedule
+perf      1.02%  [k] asm_exc_page_fault
+perf      1.02%  [k] copy_page_range
+perf      1.00%  [.] stress_race_sched_setaffinity
+perf      0.98%  [k] enqueue_task_fair
+perf      0.87%  [k] __sched_setscheduler
+perf      0.85%  [k] __refill_objects_node
+perf      0.76%  [k] find_task_by_vpid
+perf      0.75%  [k] __slab_free
+perf      0.72%  [k] memset
+perf      0.71%  [k] smp_call_function_many_cond
+perf      0.69%  [k] dequeue_entities
+perf      0.68%  [k] reweight_entity
+perf      0.67%  [k] folio_remove_rmap_ptes
+perf      0.66%  [k] update_load_avg
+perf      0.64%  [k] pv_native_safe_halt
+perf      0.63%  [k] _copy_from_user
+perf      0.61%  [k] psi_group_change
+perf      0.60%  [k] __enqueue_entity
+perf      0.53%  [k] anon_vma_interval_tree_remove
+perf      0.52%  [k] __vma_start_exclude_readers
+perf      0.50%  [k] sched_setaffinity
+perf      0.50%  [k] pick_task_fair
+perf      0.47%  [k] update_curr
+perf      0.46%  [k] sync_regs
+perf      0.45%  [k] do_sched_setscheduler
+perf      0.44%  [.] sched_setaffinity
+perf      0.44%  [.] stress_call_race_sched_method_idx
+perf      0.43%  [k] __memcg_slab_free_hook
+perf      0.43%  [k] down_write
+perf      0.42%  [.] sched_getaffinity
+perf      0.42%  [k] __vma_start_write
+perf      0.38%  [k] anon_vma_clone
+perf      0.38%  [k] up_write
+perf      0.38%  [k] __memcg_slab_post_alloc_hook
+perf      0.37%  [k] affine_move_task
+perf      0.36%  [k] switch_mm_irqs_off
+perf      0.36%  [k] exit_to_user_mode_loop
+perf      0.35%  [k] syscall_return_via_sysret
+perf      0.35%  [k] update_cfs_group
+perf      0.35%  [k] __update_load_avg_se
+perf      0.35%  [k] __rcu_read_lock
+perf      0.35%  [k] _raw_spin_unlock_irqrestore
+perf      0.35%  [k] filemap_map_pages
+perf      0.34%  [k] copy_mc_enhanced_fast_string
+perf      0.33%  [k] htab_map_delete_elem
+perf      0.32%  [k] restore_fpregs_from_fpstate
+perf      0.32%  [k] _raw_spin_lock_irq
+perf      0.32%  [k] x2apic_send_IPI
+perf      0.31%  [k] __dequeue_entity
+perf      0.30%  [k] dup_mmap
+perf      0.30%  [k] lookup_nulls_elem_raw
+perf      0.30%  [k] __update_load_avg_cfs_rq
+perf      0.29%  [k] __rcu_read_unlock
+perf      0.29%  [k] x64_sys_call
+perf      0.29%  [k] entry_SYSCALL_64_safe_stack
+perf      0.29%  [k] folios_put_refs
+perf      0.28%  [k] entry_SYSCALL_64_after_hwframe
+perf      0.28%  [k] native_apic_msr_eoi
+perf      0.28%  [k] __rb_insert_augmented
+perf      0.28%  [.] __sched_setscheduler
+perf      0.28%  [k] __switch_to
+perf      0.28%  [k] lapic_next_deadline
+elapsed 6.055 workers 64

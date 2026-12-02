@@ -1,0 +1,93 @@
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:15:34-49: WARNING: Return value discarded.
+tracepoint:lock:contention_end { delete(@t, tid); @ends = count(); }
+                                 ~~~~~~~~~~~~~~~
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:19:66-83: WARNING: Return value discarded.
+    if ($o != 0) { @blocked = sum(nsecs - $o); @nblocked = count(); delete(@off, tid); }
+                                                                    ~~~~~~~~~~~~~~~~~
+Attached 5 probes
+
+
+@blocked: 280616108657
+@ends: 1127199
+@nblocked: 306892
+perf # Samples: 167K of event 'cpu/cycles/P'
+perf     12.77%  [k] native_queued_spin_lock_slowpath
+perf      6.06%  [k] ipc_obtain_object_check
+perf      5.95%  [k] percpu_counter_add_batch
+perf      4.92%  [k] __slab_free
+perf      4.01%  [k] do_syscall_64
+perf      3.95%  [k] entry_SYSCALL_64
+perf      3.84%  [k] _copy_to_user
+perf      3.59%  [k] do_msgrcv
+perf      3.35%  [k] clear_bhb_loop
+perf      3.35%  [.] stress_msg_receiver
+perf      3.20%  [k] _raw_spin_lock
+perf      2.99%  [k] __refill_objects_node
+perf      2.82%  [.] stress_msg_sender
+perf      2.82%  [k] kfree
+perf      2.03%  [k] obj_cgroup_charge_account
+perf      1.87%  [k] __memcg_slab_free_hook
+perf      1.84%  [k] __memcg_slab_post_alloc_hook
+perf      1.77%  [k] do_msgsnd
+perf      1.63%  [.] 0x00000000000a03a6
+perf      1.61%  [k] idr_find
+perf      1.28%  [k] __check_object_size
+perf      1.24%  [k] _copy_from_user
+perf      1.17%  [k] __kmalloc_node_noprof
+perf      1.00%  [k] __kmalloc_noprof
+perf      0.92%  [k] __radix_tree_lookup
+perf      0.86%  [k] __percpu_counter_sum
+perf      0.80%  [k] __check_heap_object
+perf      0.73%  [k] __get_user_8
+perf      0.72%  [k] refill_obj_stock
+perf      0.70%  [k] syscall_return_via_sysret
+perf      0.69%  [k] __put_user_8
+perf      0.58%  [k] __virt_addr_valid
+perf      0.56%  [k] entry_SYSCALL_64_safe_stack
+perf      0.53%  [k] memset
+perf      0.45%  [k] _raw_spin_lock_irqsave
+perf      0.40%  [k] load_msg
+perf      0.39%  [k] __rcu_read_lock
+perf      0.39%  [k] entry_SYSCALL_64_after_hwframe
+perf      0.36%  [k] __account_obj_stock
+perf      0.35%  [k] ipcperms
+perf      0.34%  [k] x64_sys_call
+perf      0.32%  [k] ss_wakeup
+perf      0.30%  [.] __libc_msgrcv
+perf      0.30%  [k] fpregs_assert_state_consistent
+perf      0.27%  [k] do_msg_fill
+perf      0.27%  [.] __libc_msgsnd
+perf      0.26%  [.] 0x00000000000a03b2
+perf      0.25%  [k] barn_replace_empty_sheaf
+perf      0.24%  [k] store_msg
+perf      0.21%  [k] pvclock_clocksource_read_nowd
+perf      0.20%  [k] __rcu_read_unlock
+perf      0.18%  [k] its_return_thunk
+perf      0.18%  [k] __x64_sys_msgsnd
+perf      0.16%  [k] security_ipc_permission
+perf      0.15%  [k] pv_native_safe_halt
+perf      0.15%  [k] barn_replace_full_sheaf.part.0
+perf      0.15%  [k] check_stack_object
+perf      0.15%  [k] update_sd_lb_stats.constprop.0
+perf      0.14%  [k] wake_up_q
+perf      0.13%  [k] update_cfs_group
+perf      0.13%  [k] _raw_spin_unlock
+perf      0.12%  [k] security_msg_msg_alloc
+perf      0.12%  [k] number
+perf      0.12%  [k] update_load_avg
+perf      0.12%  [k] asm_sysvec_call_function_single
+perf      0.12%  [k] rwsem_down_write_slowpath
+perf      0.12%  [k] __schedule
+perf      0.12%  [k] security_msg_queue_msgrcv
+perf      0.12%  [k] __pcs_replace_full_main
+perf      0.11%  [k] dequeue_entities
+perf      0.11%  [k] format_decode
+perf      0.11%  [k] radix_tree_lookup
+perf      0.11%  [k] x2apic_send_IPI
+perf      0.11%  [k] vsnprintf
+perf      0.10%  [k] lapic_next_deadline
+perf      0.10%  [k] enqueue_task_fair
+perf      0.10%  [k] free_msg
+perf      0.10%  [k] htab_map_delete_elem
+perf      0.09%  [k] osq_lock
+elapsed 6.041 workers 64

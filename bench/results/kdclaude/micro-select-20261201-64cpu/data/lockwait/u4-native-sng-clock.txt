@@ -1,0 +1,93 @@
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:15:34-49: WARNING: Return value discarded.
+tracepoint:lock:contention_end { delete(@t, tid); @ends = count(); }
+                                 ~~~~~~~~~~~~~~~
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:19:66-83: WARNING: Return value discarded.
+    if ($o != 0) { @blocked = sum(nsecs - $o); @nblocked = count(); delete(@off, tid); }
+                                                                    ~~~~~~~~~~~~~~~~~
+Attached 5 probes
+
+
+@blocked: 22224
+@ends: 12099133
+@nblocked: 3
+perf # Samples: 190K of event 'cpu/cycles/P'
+perf     70.98%  [k] native_queued_spin_lock_slowpath
+perf      9.61%  [k] ktime_get_update_offsets_now
+perf      3.84%  [k] _raw_spin_lock_irqsave
+perf      3.16%  [k] smp_call_function_many_cond
+perf      1.43%  [k] ktime_get
+perf      1.23%  [k] clock_was_set
+perf      0.81%  [k] pvclock_clocksource_read_nowd
+perf      0.52%  [.] __vdso_clock_gettime
+perf      0.51%  [k] entry_SYSCALL_64
+perf      0.45%  [k] do_syscall_64
+perf      0.42%  [k] lapic_next_deadline
+perf      0.39%  [k] clear_bhb_loop
+perf      0.31%  [k] htab_map_delete_elem
+perf      0.30%  [k] blake2s_compress_avx512
+perf      0.24%  [k] timekeeping_update_from_shadow
+perf      0.23%  [k] ktime_get_real_ts64
+perf      0.23%  [k] _raw_spin_lock
+perf      0.18%  [k] asm_sysvec_apic_timer_interrupt
+perf      0.17%  [k] _raw_spin_unlock_irqrestore
+perf      0.17%  [k] blake2s_update
+perf      0.14%  [k] _copy_from_user
+perf      0.12%  [k] _copy_to_user
+perf      0.11%  [k] _raw_spin_lock_irq
+perf      0.10%  [.] syscall
+perf      0.10%  [k] ktime_get_mono_fast_ns
+perf      0.09%  [k] __memcg_slab_free_hook
+perf      0.09%  [k] ntp_get_next_leap
+perf      0.09%  [k] hrtimer_interrupt
+perf      0.09%  [.] clock_adjtime
+perf      0.08%  [k] apparmor_capable
+perf      0.08%  [k] syscall_return_via_sysret
+perf      0.08%  [k] native_apic_msr_eoi
+perf      0.07%  [k] entry_SYSCALL_64_safe_stack
+perf      0.07%  [k] inc_rlimit_get_ucounts
+perf      0.07%  [k] ktime_get_boot_fast_ns
+perf      0.07%  [.] stress_clock
+perf      0.06%  [k] __do_adjtimex
+perf      0.06%  [k] kernel_fpu_begin_mask
+perf      0.06%  [k] timekeeping_forward_now
+perf      0.06%  [k] hrtimer_start_range_ns
+perf      0.06%  [k] trace_call_bpf
+perf      0.05%  [k] _find_next_bit
+perf      0.05%  [k] __d_lookup_rcu
+perf      0.05%  [k] x64_sys_call
+perf      0.05%  [k] htab_map_update_elem
+perf      0.05%  [k] __refill_objects_node
+perf      0.05%  [k] entry_SYSCALL_64_after_hwframe
+perf      0.05%  [k] dec_rlimit_put_ucounts
+perf      0.05%  [k] hrtimer_active
+perf      0.05%  [.] 0x000000000000087b
+perf      0.05%  [k] __do_sys_clock_adjtime
+perf      0.04%  [k] ___pcpu_freelist_pop
+perf      0.04%  [k] update_vsyscall
+perf      0.04%  [k] kvm_clock_get_cycles
+perf      0.04%  [k] htab_map_hash
+perf      0.04%  [k] __memcg_slab_post_alloc_hook
+perf      0.04%  [k] lockref_get_not_dead
+perf      0.04%  [k] __rcu_read_lock
+perf      0.04%  [k] d_alloc_parallel
+perf      0.04%  [k] lockref_put_return
+perf      0.04%  [k] fpregs_assert_state_consistent
+perf      0.04%  [k] memcpy
+perf      0.03%  [k] hash_bucket
+perf      0.03%  [k] clockevents_program_event
+perf      0.03%  [k] __hrtimer_run_queues
+perf      0.03%  [k] lzma_main
+perf      0.03%  [k] lookup_nulls_elem_raw
+perf      0.03%  [k] __pcpu_freelist_push
+perf      0.03%  [k] do_timer_create
+perf      0.03%  [k] its_return_thunk
+perf      0.03%  [k] restore_fpregs_from_fpstate
+perf      0.03%  [.] clock_gettime
+perf      0.03%  [k] asm_sysvec_call_function_single
+perf      0.02%  [k] __rcu_read_unlock
+perf      0.02%  [k] perf_trace_buf_alloc
+perf      0.02%  [k] kmem_cache_alloc_noprof
+perf      0.02%  [k] __hrtimer_setup
+perf      0.02%  [k] x2apic_send_IPI
+perf      0.02%  [k] perf_swevent_get_recursion_context
+elapsed 6.040 workers 64

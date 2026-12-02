@@ -1,0 +1,93 @@
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:15:34-49: WARNING: Return value discarded.
+tracepoint:lock:contention_end { delete(@t, tid); @ends = count(); }
+                                 ~~~~~~~~~~~~~~~
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:19:66-83: WARNING: Return value discarded.
+    if ($o != 0) { @blocked = sum(nsecs - $o); @nblocked = count(); delete(@off, tid); }
+                                                                    ~~~~~~~~~~~~~~~~~
+Attached 5 probes
+
+
+@blocked: 6503817
+@ends: 1228
+@nblocked: 51
+perf # Samples: 190K of event 'cpu/cycles/P'
+perf     45.59%  [k] __ip_select_ident
+perf     15.21%  [k] icmp_out_count
+perf      4.48%  [k] icmp_rcv
+perf      1.08%  [k] __alloc_skb
+perf      1.05%  [k] pvclock_clocksource_read_nowd
+perf      1.03%  [k] fib_table_lookup
+perf      0.97%  [k] ping_v4_sendmsg
+perf      0.94%  [k] __rcu_read_lock
+perf      0.93%  [k] kmem_cache_alloc_node_noprof
+perf      0.81%  [k] __ip_append_data
+perf      0.75%  [k] ip_route_output_key_hash_rcu
+perf      0.69%  [k] __rcu_read_unlock
+perf      0.67%  [k] memset
+perf      0.66%  [k] entry_SYSCALL_64
+perf      0.59%  [k] do_syscall_64
+perf      0.55%  [k] __sys_sendto
+perf      0.55%  [k] siphash_3u32
+perf      0.54%  [k] __local_bh_enable_ip
+perf      0.53%  [k] _raw_spin_lock_irq
+perf      0.52%  [k] __netif_receive_skb_core.constprop.0
+perf      0.52%  [k] net_rx_action
+perf      0.51%  [k] __ip_make_skb
+perf      0.41%  [k] ip_send_check
+perf      0.40%  [k] skb_set_owner_w
+perf      0.39%  [k] icmp_reply
+perf      0.39%  [k] dst_release
+perf      0.39%  [k] _find_next_bit
+perf      0.38%  [k] sock_wfree
+perf      0.37%  [k] handle_softirqs
+perf      0.36%  [k] clear_bhb_loop
+perf      0.35%  [k] _raw_spin_lock_bh
+perf      0.35%  [k] kfree
+perf      0.34%  [k] enqueue_to_backlog
+perf      0.33%  [k] _raw_spin_lock
+perf      0.33%  [k] _copy_from_iter
+perf      0.33%  [k] ip_rcv_core
+perf      0.33%  [k] ip_finish_output2
+perf      0.32%  [k] __dev_queue_xmit
+perf      0.30%  [k] csum_and_copy_from_user
+perf      0.30%  [k] ip_output
+perf      0.30%  [k] _copy_from_user
+perf      0.28%  [.] sendto
+perf      0.28%  [k] fib_lookup_good_nhc
+perf      0.27%  [k] aa_inet_msg_perm
+perf      0.27%  [.] stress_ping_sock
+perf      0.27%  [k] ip_rcv_finish_core
+perf      0.26%  [k] kmem_cache_free
+perf      0.26%  [k] fdget
+perf      0.25%  [k] ip_route_output_flow
+perf      0.25%  [.] 0x00000000000a03a6
+perf      0.25%  [k] __ip_local_out
+perf      0.25%  [k] skb_defer_free_flush
+perf      0.24%  [k] syscall_return_via_sysret
+perf      0.23%  [k] __skb_checksum_complete
+perf      0.23%  [k] validate_xmit_skb
+perf      0.23%  [k] raw_local_deliver
+perf      0.22%  [k] its_return_thunk
+perf      0.21%  [k] ip_protocol_deliver_rcu
+perf      0.21%  [k] do_softirq
+perf      0.21%  [k] csum_partial_copy_generic
+perf      0.20%  [k] ip_rcv
+perf      0.20%  [k] ktime_get_with_offset
+perf      0.20%  [k] process_backlog
+perf      0.19%  [k] __netif_receive_skb_one_core
+perf      0.19%  [k] icmp_push_reply
+perf      0.18%  [k] kmalloc_reserve
+perf      0.18%  [k] __ip_dev_find
+perf      0.17%  [k] ip_local_deliver
+perf      0.17%  [k] begin_current_label_crit_section
+perf      0.17%  [k] ipv4_mtu
+perf      0.17%  [k] check_stack_object
+perf      0.16%  [k] nf_hook_slow
+perf      0.16%  [k] ip_push_pending_frames
+perf      0.16%  [k] netif_skb_features
+perf      0.16%  [k] dev_hard_start_xmit
+perf      0.15%  [k] ip_append_data
+perf      0.15%  [k] ip_setup_cork.constprop.0
+perf      0.14%  [k] _raw_spin_trylock
+perf      0.14%  [k] ip_finish_output
+elapsed 6.042 workers 64

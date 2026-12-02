@@ -1,0 +1,93 @@
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:15:34-49: WARNING: Return value discarded.
+tracepoint:lock:contention_end { delete(@t, tid); @ends = count(); }
+                                 ~~~~~~~~~~~~~~~
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:19:66-83: WARNING: Return value discarded.
+    if ($o != 0) { @blocked = sum(nsecs - $o); @nblocked = count(); delete(@off, tid); }
+                                                                    ~~~~~~~~~~~~~~~~~
+Attached 5 probes
+
+
+@blocked: 1201718
+@ends: 2036100
+@nblocked: 38
+perf # Samples: 191K of event 'cpu/cycles/P'
+perf     35.44%  [k] apparmor_file_free_security
+perf     35.26%  [k] apparmor_file_alloc_security
+perf      4.12%  [k] native_queued_spin_lock_slowpath
+perf      1.50%  [k] _raw_spin_lock
+perf      1.47%  [k] entry_SYSCALL_64
+perf      1.27%  [k] do_syscall_64
+perf      1.07%  [k] clear_bhb_loop
+perf      1.05%  [k] __d_lookup_rcu
+perf      0.91%  [k] kmem_cache_alloc_noprof
+perf      0.70%  [k] do_dentry_open
+perf      0.48%  [k] link_path_walk
+perf      0.45%  [k] kmem_cache_free
+perf      0.42%  [k] strncpy_from_user
+perf      0.40%  [k] lockref_put_return
+perf      0.37%  [k] lockref_get_not_dead
+perf      0.37%  [k] __memcg_slab_post_alloc_hook
+perf      0.36%  [k] memset
+perf      0.33%  [.] 0x00000000000a03a6
+perf      0.28%  [k] syscall_return_via_sysret
+perf      0.24%  [k] __break_lease
+perf      0.23%  [k] init_file
+perf      0.22%  [.] stress_lease
+perf      0.22%  [.] 0x0000000000128d37
+perf      0.20%  [k] its_return_thunk
+perf      0.20%  [k] lockref_get
+perf      0.20%  [k] __virt_addr_valid
+perf      0.19%  [k] entry_SYSCALL_64_safe_stack
+perf      0.19%  [k] begin_current_label_crit_section
+perf      0.19%  [k] __fput
+perf      0.18%  [k] step_into_slowpath
+perf      0.17%  [k] mnt_get_write_access
+perf      0.17%  [k] path_openat
+perf      0.16%  [k] time_out_leases
+perf      0.16%  [k] build_open_flags
+perf      0.16%  [k] _raw_write_lock_irq
+perf      0.15%  [k] __memcg_slab_free_hook
+perf      0.15%  [k] __legitimize_mnt
+perf      0.15%  [k] locks_remove_posix
+perf      0.15%  [k] generic_permission
+perf      0.14%  [k] entry_SYSCALL_64_after_hwframe
+perf      0.14%  [k] do_file_open
+perf      0.14%  [k] __check_heap_object
+perf      0.14%  [k] _raw_spin_lock_irq
+perf      0.13%  [k] generic_setlease
+perf      0.13%  [k] pvclock_clocksource_read_nowd
+perf      0.13%  [k] __rcu_read_unlock
+perf      0.13%  [k] security_inode_permission
+perf      0.13%  [k] __refill_objects_node
+perf      0.13%  [.] stress_try_lease
+perf      0.13%  [k] __srcu_read_lock
+perf      0.13%  [k] __fput_deferred
+perf      0.13%  [k] __rcu_read_lock
+perf      0.12%  [k] x64_sys_call
+perf      0.12%  [k] put_pid
+perf      0.12%  [k] fdget_raw
+perf      0.12%  [k] fput_close
+perf      0.12%  [k] dput.part.0
+perf      0.11%  [k] inode_permission
+perf      0.11%  [k] __x64_sys_fcntl
+perf      0.11%  [k] __check_object_size
+perf      0.11%  [k] copy_fpstate_to_sigframe
+perf      0.11%  [k] lookup_fast
+perf      0.10%  [k] __account_obj_stock
+perf      0.10%  [k] kill_fasync
+perf      0.10%  [k] locks_remove_flock
+perf      0.10%  [k] fpregs_assert_state_consistent
+perf      0.09%  [k] apparmor_file_open
+perf      0.09%  [k] switch_mm_irqs_off
+perf      0.09%  [k] _raw_spin_lock_irqsave
+perf      0.09%  [k] alloc_fd
+perf      0.08%  [k] do_sys_openat2
+perf      0.08%  [k] mntput
+perf      0.08%  [k] __srcu_read_unlock
+perf      0.08%  [k] get_jiffies_update
+perf      0.08%  [.] fcntl64
+perf      0.08%  [k] refill_obj_stock
+perf      0.08%  [k] x2apic_send_IPI
+perf      0.08%  [k] _raw_read_lock_irqsave
+perf      0.08%  [k] _raw_spin_unlock
+elapsed 6.042 workers 64

@@ -1,0 +1,93 @@
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:15:34-49: WARNING: Return value discarded.
+tracepoint:lock:contention_end { delete(@t, tid); @ends = count(); }
+                                 ~~~~~~~~~~~~~~~
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:19:66-83: WARNING: Return value discarded.
+    if ($o != 0) { @blocked = sum(nsecs - $o); @nblocked = count(); delete(@off, tid); }
+                                                                    ~~~~~~~~~~~~~~~~~
+Attached 5 probes
+
+
+@blocked: 2237503484
+@ends: 3786530
+@nblocked: 320
+perf # Samples: 200K of event 'cpu/cycles/P'
+perf     95.80%  [k] native_queued_spin_lock_slowpath
+perf      0.67%  [k] __percpu_counter_sum
+perf      0.18%  [k] __legitimize_mnt
+perf      0.15%  [k] lockref_put_return
+perf      0.14%  [k] shmem_statfs
+perf      0.13%  [k] __d_lookup_rcu
+perf      0.12%  [k] _raw_spin_lock_irqsave
+perf      0.11%  [k] lockref_get_not_dead
+perf      0.11%  [k] _raw_spin_lock
+perf      0.10%  [k] htab_map_delete_elem
+perf      0.09%  [k] _find_next_or_bit
+perf      0.08%  [k] _copy_to_user
+perf      0.07%  [k] do_syscall_64
+perf      0.06%  [k] entry_SYSCALL_64
+perf      0.06%  [k] clear_bhb_loop
+perf      0.04%  [k] pvclock_clocksource_read_nowd
+perf      0.04%  [k] link_path_walk
+perf      0.04%  [k] generic_permission
+perf      0.03%  [k] strncpy_from_user
+perf      0.03%  [k] asm_sysvec_apic_timer_interrupt
+perf      0.03%  [k] lapic_next_deadline
+perf      0.03%  [k] shmem_add_to_page_cache
+perf      0.03%  [k] kmem_cache_alloc_noprof
+perf      0.03%  [k] d_alloc_parallel
+perf      0.03%  [k] mntput
+perf      0.02%  [k] __virt_addr_valid
+perf      0.02%  [k] __rcu_read_lock
+perf      0.02%  [k] kmem_cache_free
+perf      0.02%  [k] memcg_list_lru_alloc
+perf      0.02%  [.] stress_setting_get
+perf      0.02%  [k] apparmor_file_alloc_security
+perf      0.02%  [k] shmem_evict_inode
+perf      0.02%  [k] apparmor_file_free_security
+perf      0.02%  [k] filename_lookup
+perf      0.02%  [k] htab_map_update_elem
+perf      0.02%  [k] mnt_get_write_access
+perf      0.02%  [k] _raw_spin_lock_irq
+perf      0.02%  [k] __memcg_slab_post_alloc_hook
+perf      0.02%  [k] set_root
+perf      0.01%  [k] __pcpu_freelist_push
+perf      0.01%  [k] memset
+perf      0.01%  [k] its_return_thunk
+perf      0.01%  [k] shmem_inode_unacct_blocks
+perf      0.01%  [k] syscall_return_via_sysret
+perf      0.01%  [k] trace_call_bpf
+perf      0.01%  [k] native_apic_msr_eoi
+perf      0.01%  [.] statvfs64
+perf      0.01%  [k] inode_sb_list_add
+perf      0.01%  [k] __refill_objects_node
+perf      0.01%  [k] intel_pmu_disable_all
+perf      0.01%  [k] shmem_inode_acct_blocks
+perf      0.01%  [k] _copy_to_iter
+perf      0.01%  [k] __memcg_slab_free_hook
+perf      0.01%  [k] x64_sys_call
+perf      0.01%  [k] __check_object_size
+perf      0.01%  [k] shmem_get_inode
+perf      0.01%  [.] 0x000000000000087b
+perf      0.01%  [k] __intel_pmu_enable_all.isra.0
+perf      0.01%  [.] stress_fs_temp_hash_truncate
+perf      0.01%  [k] mnt_drop_write
+perf      0.01%  [k] entry_SYSCALL_64_after_hwframe
+perf      0.01%  [.] 0x00000000001aa277
+perf      0.01%  [k] inode_maybe_inc_iversion
+perf      0.01%  [k] __check_heap_object
+perf      0.01%  [k] ___pcpu_freelist_pop
+perf      0.01%  [k] __lookup_mnt
+perf      0.01%  [k] lookup_nulls_elem_raw
+perf      0.01%  [k] security_inode_permission
+perf      0.01%  [k] __rcu_read_unlock
+perf      0.01%  [k] step_into_slowpath
+perf      0.01%  [k] kernel_init_pages
+perf      0.01%  [.] 0x00000000000a03a6
+perf      0.01%  [k] mas_empty_area
+perf      0.01%  [k] page_counter_uncharge
+perf      0.01%  [k] __call_rcu_common
+perf      0.01%  [.] statfs64
+perf      0.01%  [k] lookup_fast
+perf      0.01%  [k] perf_adjust_freq_unthr_context
+perf      0.01%  [.] 0x00000000001aa25c
+elapsed 6.536 workers 64

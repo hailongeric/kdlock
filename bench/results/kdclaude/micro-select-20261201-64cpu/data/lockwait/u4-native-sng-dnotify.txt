@@ -1,0 +1,93 @@
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:15:34-49: WARNING: Return value discarded.
+tracepoint:lock:contention_end { delete(@t, tid); @ends = count(); }
+                                 ~~~~~~~~~~~~~~~
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:19:66-83: WARNING: Return value discarded.
+    if ($o != 0) { @blocked = sum(nsecs - $o); @nblocked = count(); delete(@off, tid); }
+                                                                    ~~~~~~~~~~~~~~~~~
+Attached 5 probes
+
+
+@blocked: 28452472126
+@ends: 2938450
+@nblocked: 25916
+perf # Samples: 183K of event 'cpu/cycles/P'
+perf     76.84%  [k] osq_lock
+perf     11.56%  [k] __raw_callee_save___kvm_vcpu_is_preempted
+perf      0.99%  [k] mutex_spin_on_owner
+perf      0.63%  [k] _raw_spin_lock
+perf      0.60%  [k] native_queued_spin_lock_slowpath
+perf      0.36%  [k] __mutex_lock.constprop.0
+perf      0.25%  [k] do_syscall_64
+perf      0.22%  [k] entry_SYSCALL_64
+perf      0.21%  [k] mutex_unlock
+perf      0.18%  [k] clear_bhb_loop
+perf      0.16%  [k] kmem_cache_alloc_noprof
+perf      0.15%  [k] fsnotify
+perf      0.13%  [k] apparmor_file_free_security
+perf      0.13%  [k] __srcu_read_lock
+perf      0.13%  [k] mutex_lock
+perf      0.12%  [k] generic_permission
+perf      0.12%  [k] __d_lookup_rcu
+perf      0.12%  [k] __refill_objects_node
+perf      0.11%  [k] __fput
+perf      0.11%  [k] lockref_put_return
+perf      0.11%  [k] fsnotify_add_mark_locked
+perf      0.11%  [k] apparmor_file_alloc_security
+perf      0.11%  [k] _raw_spin_lock_irqsave
+perf      0.10%  [k] htab_map_delete_elem
+perf      0.10%  [k] link_path_walk
+perf      0.09%  [k] __memcg_slab_post_alloc_hook
+perf      0.08%  [k] osq_unlock
+perf      0.08%  [k] fsnotify_open_perm_and_set_mode
+perf      0.08%  [k] evict
+perf      0.08%  [k] lockref_get_not_dead
+perf      0.08%  [k] __destroy_inode
+perf      0.08%  [k] path_openat
+perf      0.08%  [k] copy_fpstate_to_sigframe
+perf      0.08%  [k] __fpu_restore_sig
+perf      0.08%  [k] fsnotify_get_group
+perf      0.07%  [k] fsnotify_update_sb_watchers
+perf      0.07%  [k] drop_nlink
+perf      0.07%  [k] fsnotify_get_mark
+perf      0.07%  [k] __mutex_unlock_slowpath.isra.0
+perf      0.06%  [k] page_counter_uncharge
+perf      0.06%  [k] strncpy_from_user
+perf      0.06%  [k] __rcu_read_lock
+perf      0.06%  [k] queue_work_on
+perf      0.06%  [k] dnotify_flush
+perf      0.06%  [k] iput
+perf      0.06%  [k] inc_rlimit_get_ucounts
+perf      0.06%  [k] _raw_spin_lock_irq
+perf      0.06%  [k] vfs_write
+perf      0.06%  [k] mutex_is_locked
+perf      0.06%  [k] its_return_thunk
+perf      0.06%  [k] kmem_cache_free
+perf      0.05%  [k] memcg_list_lru_alloc
+perf      0.05%  [k] fcntl_dirnotify
+perf      0.05%  [k] inode_sb_list_add
+perf      0.05%  [k] syscall_return_via_sysret
+perf      0.05%  [k] lru_gen_add_folio
+perf      0.05%  [k] fsnotify_put_mark
+perf      0.05%  [.] 0x00000000000a03a6
+perf      0.05%  [.] dnotify_handler
+perf      0.05%  [k] __call_rcu_common
+perf      0.05%  [k] memset
+perf      0.05%  [k] vfs_unlink
+perf      0.04%  [k] path_init
+perf      0.04%  [k] shmem_get_inode
+perf      0.04%  [k] fsnotify_detach_mark
+perf      0.04%  [.] shim_strlcat
+perf      0.04%  [k] shmem_inode_unacct_blocks
+perf      0.04%  [k] fpu__clear_user_states
+perf      0.04%  [k] __legitimize_mnt
+perf      0.04%  [k] __slab_free
+perf      0.03%  [k] begin_current_label_crit_section
+perf      0.03%  [k] __srcu_read_unlock
+perf      0.03%  [k] shmem_inode_acct_blocks
+perf      0.03%  [k] __virt_addr_valid
+perf      0.03%  [k] entry_SYSCALL_64_safe_stack
+perf      0.03%  [k] pvclock_clocksource_read_nowd
+perf      0.03%  [k] __rcu_read_unlock
+perf      0.03%  [k] refcount_dec_and_lock
+perf      0.03%  [k] __memcg_slab_free_hook
+elapsed 6.040 workers 64

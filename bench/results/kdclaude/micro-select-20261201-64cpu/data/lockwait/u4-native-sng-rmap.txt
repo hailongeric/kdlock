@@ -1,0 +1,93 @@
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:15:34-49: WARNING: Return value discarded.
+tracepoint:lock:contention_end { delete(@t, tid); @ends = count(); }
+                                 ~~~~~~~~~~~~~~~
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:19:66-83: WARNING: Return value discarded.
+    if ($o != 0) { @blocked = sum(nsecs - $o); @nblocked = count(); delete(@off, tid); }
+                                                                    ~~~~~~~~~~~~~~~~~
+Attached 5 probes
+
+
+@blocked: 6230843
+@ends: 5073
+@nblocked: 69
+perf # Samples: 191K of event 'cpu/cycles/P'
+perf     46.21%  [.] stress_rmap_touch
+perf     39.23%  [.] stress_atomic_lock_acquire_relax
+perf      2.92%  [.] stress_lock_acquire
+perf      1.97%  [.] stress_atomic_lock_acquire
+perf      1.29%  [k] mt_find
+perf      0.99%  [k] do_syscall_64
+perf      0.90%  [k] entry_SYSCALL_64
+perf      0.75%  [k] __do_sys_msync
+perf      0.60%  [.] 0x000000000000087b
+perf      0.52%  [k] clear_bhb_loop
+perf      0.37%  [.] 0x00000000000a03a6
+perf      0.32%  [k] down_read
+perf      0.24%  [k] entry_SYSCALL_64_safe_stack
+perf      0.23%  [k] up_read
+perf      0.19%  [.] stress_rmap
+perf      0.16%  [.] stress_time_now_timespec
+perf      0.15%  [k] syscall_return_via_sysret
+perf      0.14%  [k] fput
+perf      0.14%  [.] msync
+perf      0.12%  [.] __vdso_clock_gettime
+perf      0.12%  [k] entry_SYSCALL_64_after_hwframe
+perf      0.10%  [k] find_vma
+perf      0.10%  [k] asm_exc_page_fault
+perf      0.09%  [k] lapic_next_deadline
+perf      0.09%  [k] asm_sysvec_apic_timer_interrupt
+perf      0.08%  [k] sync_regs
+perf      0.08%  [.] stress_lock_release
+perf      0.07%  [k] __rcu_read_unlock
+perf      0.07%  [k] x64_sys_call
+perf      0.07%  [k] pvclock_clocksource_read_nowd
+perf      0.07%  [k] fpregs_assert_state_consistent
+perf      0.06%  [.] 0x00000000000a03b2
+perf      0.06%  [.] 0x00000000000a031f
+perf      0.05%  [k] intel_pmu_disable_all
+perf      0.05%  [k] __intel_pmu_enable_all.isra.0
+perf      0.04%  [.] stress_mwc64
+perf      0.04%  [k] native_apic_msr_eoi
+perf      0.04%  [.] stress_time_now
+perf      0.04%  [.] clock_gettime
+perf      0.04%  [.] stress_mwc32
+perf      0.03%  [.] 0x00000000000008ae
+perf      0.03%  [k] native_queued_spin_lock_slowpath
+perf      0.03%  [k] __rcu_read_lock
+perf      0.03%  [.] 0x00000000000008b3
+perf      0.03%  [k] __update_load_avg_se
+perf      0.02%  [k] perf_adjust_freq_unthr_context
+perf      0.02%  [k] update_cfs_group
+perf      0.02%  [.] 0x0000000000000899
+perf      0.02%  [k] __enqueue_entity
+perf      0.02%  [k] irqentry_exit
+perf      0.02%  [.] 0x0000000000000860
+perf      0.02%  [k] switch_mm_irqs_off
+perf      0.02%  [k] ktime_get
+perf      0.02%  [k] unmap_page_range
+perf      0.02%  [k] __update_load_avg_cfs_rq
+perf      0.02%  [.] 0x00000000000a0326
+perf      0.02%  [k] entry_SYSRETQ_unsafe_stack
+perf      0.02%  [k] __x64_sys_msync
+perf      0.02%  [k] update_curr
+perf      0.02%  [.] 0x00000000000a0318
+perf      0.02%  [k] hrtimer_interrupt
+perf      0.02%  [k] task_tick_fair
+perf      0.02%  [k] _raw_spin_lock
+perf      0.01%  [k] __schedule
+perf      0.01%  [k] ktime_get_update_offsets_now
+perf      0.01%  [.] shim_msync
+perf      0.01%  [k] vfs_fsync_range
+perf      0.01%  [k] tick_nohz_handler
+perf      0.01%  [k] __calc_delta.constprop.0
+perf      0.01%  [.] 0x0000000000000881
+perf      0.01%  [.] 0x000000000000089e
+perf      0.01%  [k] its_return_thunk
+perf      0.01%  [k] folios_put_refs
+perf      0.01%  [.] 0x00000000000008b9
+perf      0.01%  [.] 0x000000000000088f
+perf      0.01%  [k] filemap_get_entry
+perf      0.01%  [k] perf_adjust_freq_unthr_events
+perf      0.01%  [k] lookup_nulls_elem_raw
+perf      0.01%  [k] kvm_clock_get_cycles
+elapsed 6.069 workers 64

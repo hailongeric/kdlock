@@ -1,0 +1,93 @@
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:15:34-49: WARNING: Return value discarded.
+tracepoint:lock:contention_end { delete(@t, tid); @ends = count(); }
+                                 ~~~~~~~~~~~~~~~
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:19:66-83: WARNING: Return value discarded.
+    if ($o != 0) { @blocked = sum(nsecs - $o); @nblocked = count(); delete(@off, tid); }
+                                                                    ~~~~~~~~~~~~~~~~~
+Attached 5 probes
+
+
+@blocked: 3915699
+@ends: 2182130
+@nblocked: 26
+perf # Samples: 383K of event 'cpu/cycles/P'
+perf     15.57%  [k] native_queued_spin_lock_slowpath
+perf     11.38%  [k] next_uptodate_folio
+perf     10.84%  [k] asm_exc_page_fault
+perf      6.78%  [k] filemap_map_pages
+perf      4.98%  [.] testcase
+perf      4.93%  [k] sync_regs
+perf      4.76%  [k] native_flush_tlb_one_user
+perf      2.74%  [k] __handle_mm_fault
+perf      2.59%  [k] lruvec_stat_mod_folio
+perf      2.41%  [k] mod_memcg_lruvec_state
+perf      1.96%  [.] __madvise
+perf      1.94%  [k] syscall_return_via_sysret
+perf      1.93%  [k] mas_walk
+perf      1.85%  [k] unmap_page_range
+perf      1.24%  [k] xas_load
+perf      1.18%  [k] do_syscall_64
+perf      1.08%  [k] entry_SYSCALL_64
+perf      0.98%  [k] lock_vma_under_rcu
+perf      0.91%  [k] flush_tlb_mm_range
+perf      0.90%  [k] clear_bhb_loop
+perf      0.76%  [k] __rcu_read_lock
+perf      0.74%  [k] tlb_flush_rmap_batch
+perf      0.74%  [k] do_madvise
+perf      0.73%  [k] irqentry_exit
+perf      0.72%  [k] __rcu_read_unlock
+perf      0.72%  [k] percpu_counter_add_batch
+perf      0.65%  [k] kvm_read_and_reset_apf_flags
+perf      0.59%  [k] tlb_gather_mmu
+perf      0.58%  [k] _raw_spin_lock
+perf      0.58%  [k] folio_remove_rmap_ptes
+perf      0.56%  [k] folios_put_refs
+perf      0.54%  [k] fpregs_assert_state_consistent
+perf      0.53%  [k] folio_add_file_rmap_ptes
+perf      0.47%  [k] uprobe_munmap
+perf      0.45%  [k] flush_tlb_func
+perf      0.45%  [k] do_user_addr_fault
+perf      0.45%  [k] error_entry
+perf      0.43%  [k] userfaultfd_remove
+perf      0.43%  [k] handle_mm_fault
+perf      0.37%  [k] mod_node_page_state
+perf      0.37%  [k] free_pages_and_swap_cache
+perf      0.32%  [k] __css_rstat_updated
+perf      0.29%  [k] madvise_walk_vmas
+perf      0.28%  [k] madvise_do_behavior
+perf      0.27%  [k] tlb_finish_mmu
+perf      0.26%  [k] irqentry_enter
+perf      0.25%  [k] mem_cgroup_from_task
+perf      0.23%  [k] zap_page_range_single_batched
+perf      0.21%  [k] set_pte_range
+perf      0.20%  [k] xas_start
+perf      0.19%  [k] pte_offset_map_lock
+perf      0.19%  [k] count_memcg_events
+perf      0.19%  [k] __pte_offset_map
+perf      0.17%  [k] entry_SYSCALL_64_safe_stack
+perf      0.16%  [k] xas_find
+perf      0.15%  [k] madvise_vma_behavior
+perf      0.15%  [k] exc_page_fault
+perf      0.13%  [k] tlb_flush_mmu_tlbonly
+perf      0.13%  [k] its_return_thunk
+perf      0.13%  [k] do_fault
+perf      0.12%  [k] madvise_lock
+perf      0.10%  [k] folio_mark_dirty
+perf      0.10%  [k] entry_SYSCALL_64_after_hwframe
+perf      0.09%  [k] _find_next_bit
+perf      0.08%  [k] unmap_single_vma
+perf      0.08%  [k] folio_mark_accessed
+perf      0.08%  [k] shmem_add_to_page_cache
+perf      0.08%  [k] vm_normal_page
+perf      0.08%  [k] x64_sys_call
+perf      0.07%  [k] pte_offset_map_rw_nolock
+perf      0.07%  [k] get_jiffies_update
+perf      0.06%  [k] _raw_spin_unlock
+perf      0.06%  [k] __blk_flush_plug
+perf      0.06%  [k] ktime_get_coarse_real_ts64_mg
+perf      0.06%  [k] blk_start_plug
+perf      0.06%  [k] p4d_offset
+perf      0.06%  [k] folio_mapping
+perf      0.06%  [k] __tlb_batch_free_encoded_pages
+perf      0.06%  [k] tlb_flush_mmu_tlbonly
+elapsed 12.195 workers 64

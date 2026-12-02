@@ -1,0 +1,93 @@
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:15:34-49: WARNING: Return value discarded.
+tracepoint:lock:contention_end { delete(@t, tid); @ends = count(); }
+                                 ~~~~~~~~~~~~~~~
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:19:66-83: WARNING: Return value discarded.
+    if ($o != 0) { @blocked = sum(nsecs - $o); @nblocked = count(); delete(@off, tid); }
+                                                                    ~~~~~~~~~~~~~~~~~
+Attached 5 probes
+
+
+@blocked: 281919112
+@ends: 1855345
+@nblocked: 142
+perf # Samples: 189K of event 'cpu/cycles/P'
+perf     18.98%  [k] asm_exc_page_fault
+perf     15.37%  [k] native_queued_spin_lock_slowpath
+perf     14.34%  [k] _raw_spin_lock
+perf      9.48%  [.] 0x00000000001b0dd2
+perf      9.25%  [k] charge_memcg
+perf      7.24%  [.] 0x00000000001aaae7
+perf      5.71%  [.] 0x00000000001aaaf5
+perf      3.50%  [k] pte_offset_map_lock
+perf      1.78%  [k] __pte_offset_map
+perf      1.64%  [k] __rmqueue_pcplist
+perf      0.95%  [k] sync_regs
+perf      0.72%  [k] kernel_init_pages
+perf      0.62%  [k] do_anonymous_page
+perf      0.60%  [k] change_protection
+perf      0.57%  [k] __rcu_read_lock
+perf      0.56%  [k] page_counter_try_charge
+perf      0.56%  [.] stress_rndstr
+perf      0.30%  [k] unmap_page_range
+perf      0.27%  [k] mod_memcg_lruvec_state
+perf      0.24%  [k] lruvec_stat_mod_folio
+perf      0.24%  [k] get_mem_cgroup_from_mm
+perf      0.24%  [k] __handle_mm_fault
+perf      0.24%  [k] get_page_from_freelist
+perf      0.21%  [k] lru_gen_add_folio
+perf      0.21%  [k] __free_one_page
+perf      0.21%  [.] 0x00000000001ac045
+perf      0.20%  [k] lru_gen_del_folio.constprop.0
+perf      0.17%  [k] lzma_main
+perf      0.17%  [k] mod_node_page_state
+perf      0.16%  [k] irqentry_exit
+perf      0.15%  [k] lock_vma_under_rcu
+perf      0.14%  [k] __folio_throttle_swaprate
+perf      0.14%  [k] pte_mkwrite
+perf      0.14%  [k] mas_walk
+perf      0.13%  [k] try_charge_memcg
+perf      0.13%  [.] 0x00000000001aa268
+perf      0.11%  [k] folios_put_refs
+perf      0.10%  [k] do_user_addr_fault
+perf      0.10%  [k] folio_add_new_anon_rmap
+perf      0.10%  [k] folio_remove_rmap_ptes
+perf      0.10%  [k] lru_add
+perf      0.10%  [.] __tfind
+perf      0.10%  [k] folio_batch_move_lru
+perf      0.09%  [k] alloc_pages_mpol
+perf      0.08%  [k] error_entry
+perf      0.08%  [k] __alloc_frozen_pages_noprof
+perf      0.08%  [k] _raw_spin_trylock
+perf      0.07%  [k] free_pcppages_bulk
+perf      0.07%  [k] __rcu_read_unlock
+perf      0.07%  [k] vma_alloc_folio_noprof
+perf      0.06%  [k] __folio_batch_add_and_move
+perf      0.06%  [k] handle_mm_fault
+perf      0.06%  [.] 0x00000000001aaaee
+perf      0.06%  [.] 0x00000000001aaafc
+perf      0.06%  [k] __next_zones_zonelist
+perf      0.06%  [k] _raw_spin_lock_irqsave
+perf      0.06%  [k] free_unref_folios
+perf      0.06%  [k] its_return_thunk
+perf      0.06%  [k] __css_rstat_updated
+perf      0.05%  [k] page_counter_uncharge
+perf      0.05%  [k] free_pages_and_swap_cache
+perf      0.05%  [k] folio_add_lru
+perf      0.05%  [k] free_frozen_page_commit.isra.0
+perf      0.05%  [k] __mod_zone_page_state
+perf      0.04%  [.] runtime.procyield.abi0
+perf      0.04%  [k] count_memcg_events
+perf      0.04%  [k] msg_add_ext_text
+perf      0.04%  [k] propagate_protected_usage
+perf      0.03%  [k] get_vma_policy
+perf      0.03%  [.] 0x00000000001aab11
+perf      0.03%  [k] mutex_spin_on_owner
+perf      0.03%  [k] memcpy
+perf      0.03%  [k] vsnprintf
+perf      0.03%  [k] exc_page_fault
+perf      0.03%  [k] desc_read
+perf      0.03%  [.] stress_env_child
+perf      0.03%  [.] malloc
+perf      0.03%  [k] htab_map_delete_elem
+perf      0.02%  [k] uncharge_folio
+elapsed 6.138 workers 64

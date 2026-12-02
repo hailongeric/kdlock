@@ -1,0 +1,93 @@
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:15:34-49: WARNING: Return value discarded.
+tracepoint:lock:contention_end { delete(@t, tid); @ends = count(); }
+                                 ~~~~~~~~~~~~~~~
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:19:66-83: WARNING: Return value discarded.
+    if ($o != 0) { @blocked = sum(nsecs - $o); @nblocked = count(); delete(@off, tid); }
+                                                                    ~~~~~~~~~~~~~~~~~
+Attached 5 probes
+
+
+@blocked: 2943948317
+@ends: 698
+@nblocked: 3
+perf # Samples: 381K of event 'cpu/cycles/P'
+perf      7.23%  [k] entry_SYSCALL_64
+perf      6.49%  [k] do_syscall_64
+perf      6.28%  [k] clear_bhb_loop
+perf      4.13%  [k] __memcg_slab_post_alloc_hook
+perf      3.78%  [k] _raw_spin_lock
+perf      3.08%  [.] 0x00000000000a03a6
+perf      2.64%  [k] __alloc_skb
+perf      2.63%  [k] fdget_pos
+perf      2.48%  [k] _copy_from_iter
+perf      2.33%  [k] _copy_to_iter
+perf      2.24%  [k] vfs_write
+perf      2.05%  [k] sock_write_iter
+perf      2.03%  [k] vfs_read
+perf      1.99%  [k] sock_wfree
+perf      1.95%  [k] __memcg_slab_free_hook
+perf      1.90%  [k] unix_stream_sendmsg
+perf      1.86%  [k] sock_read_iter
+perf      1.80%  [k] __check_heap_object
+perf      1.78%  [k] memset
+perf      1.66%  [k] unix_stream_read_generic
+perf      1.64%  [k] __kmalloc_node_track_caller_noprof
+perf      1.50%  [k] skb_set_owner_w
+perf      1.46%  [.] testcase
+perf      1.38%  [k] syscall_return_via_sysret
+perf      1.31%  [k] __check_object_size
+perf      1.25%  [k] kmem_cache_alloc_node_noprof
+perf      1.25%  [k] kmem_cache_free
+perf      1.24%  [k] __virt_addr_valid
+perf      1.24%  [.] read
+perf      1.19%  [k] unix_write_space
+perf      1.19%  [k] sock_def_readable
+perf      1.16%  [k] entry_SYSCALL_64_safe_stack
+perf      1.04%  [k] mutex_lock
+perf      0.84%  [k] __rcu_read_unlock
+perf      0.80%  [k] kmalloc_size_roundup
+perf      0.77%  [k] mutex_unlock
+perf      0.76%  [k] __account_obj_stock
+perf      0.72%  [k] __rcu_read_lock
+perf      0.69%  [k] entry_SYSCALL_64_after_hwframe
+perf      0.66%  [k] kfree
+perf      0.66%  [k] refill_obj_stock
+perf      0.62%  [k] its_return_thunk
+perf      0.60%  [.] write
+perf      0.56%  [k] fpregs_assert_state_consistent
+perf      0.56%  [k] kmalloc_reserve
+perf      0.56%  [k] x64_sys_call
+perf      0.53%  [k] apparmor_file_permission
+perf      0.51%  [.] 0x00000000000a03b2
+perf      0.51%  [k] __skb_datagram_iter
+perf      0.50%  [k] obj_cgroup_charge_account
+perf      0.47%  [k] rw_verify_area
+perf      0.44%  [k] skb_copy_datagram_from_iter
+perf      0.43%  [k] __local_bh_enable_ip
+perf      0.43%  [k] sock_recvmsg
+perf      0.39%  [k] aa_file_perm
+perf      0.37%  [k] security_file_permission
+perf      0.35%  [k] alloc_skb_with_frags
+perf      0.33%  [k] begin_current_label_crit_section
+perf      0.33%  [k] _raw_spin_unlock
+perf      0.32%  [k] security_socket_getpeersec_dgram
+perf      0.32%  [k] static_key_count
+perf      0.31%  [k] apparmor_socket_sendmsg
+perf      0.31%  [k] apparmor_socket_recvmsg
+perf      0.30%  [k] check_stack_object
+perf      0.29%  [k] sock_alloc_send_pskb
+perf      0.29%  [k] simple_copy_to_iter
+perf      0.28%  [k] unix_stream_read_actor
+perf      0.28%  [k] unix_destruct_scm
+perf      0.26%  [k] skb_copy_datagram_iter
+perf      0.24%  [k] __scm_recv_common.isra.0
+perf      0.24%  [k] unix_stream_recvmsg
+perf      0.23%  [k] ksys_write
+perf      0.23%  [k] skb_release_data
+perf      0.22%  [k] security_socket_sendmsg
+perf      0.21%  [k] skb_release_head_state
+perf      0.21%  [k] ksys_read
+perf      0.20%  [k] security_socket_recvmsg
+perf      0.20%  [.] 0x00000000000a031f
+perf      0.19%  [k] unix_maybe_add_creds
+elapsed 12.092 workers 64

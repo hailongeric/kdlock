@@ -1,0 +1,93 @@
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:15:34-49: WARNING: Return value discarded.
+tracepoint:lock:contention_end { delete(@t, tid); @ends = count(); }
+                                 ~~~~~~~~~~~~~~~
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:19:66-83: WARNING: Return value discarded.
+    if ($o != 0) { @blocked = sum(nsecs - $o); @nblocked = count(); delete(@off, tid); }
+                                                                    ~~~~~~~~~~~~~~~~~
+Attached 5 probes
+
+
+@blocked: 410982613
+@ends: 8857656
+@nblocked: 81
+perf # Samples: 186K of event 'cpu/cycles/P'
+perf     92.29%  [k] native_queued_spin_lock_slowpath
+perf      0.57%  [k] _raw_spin_lock_irqsave
+perf      0.32%  [k] pvclock_clocksource_read_nowd
+perf      0.26%  [k] __schedule
+perf      0.26%  [k] htab_map_delete_elem
+perf      0.24%  [.] stress_affinity_child
+perf      0.23%  [k] enqueue_task_fair
+perf      0.20%  [k] exit_to_user_mode_loop
+perf      0.19%  [k] psi_group_change
+perf      0.17%  [k] dequeue_entities
+perf      0.13%  [k] update_rq_clock
+perf      0.12%  [k] restore_fpregs_from_fpstate
+perf      0.12%  [k] entry_SYSCALL_64
+perf      0.12%  [k] update_cfs_group
+perf      0.11%  [k] __enqueue_entity
+perf      0.11%  [k] do_syscall_64
+perf      0.11%  [k] __switch_to_asm
+perf      0.10%  [k] __kmalloc_node_noprof
+perf      0.10%  [k] clear_bhb_loop
+perf      0.09%  [k] __switch_to
+perf      0.09%  [k] _raw_spin_lock
+perf      0.09%  [k] sched_setaffinity
+perf      0.09%  [k] _copy_from_user
+perf      0.08%  [.] stress_lock_acquire
+perf      0.08%  [k] propagate_entity_load_avg
+perf      0.08%  [k] switch_mm_irqs_off
+perf      0.08%  [k] psi_task_change
+perf      0.08%  [k] update_se
+perf      0.07%  [k] pick_task_fair
+perf      0.07%  [k] reweight_entity
+perf      0.07%  [.] sched_setaffinity
+perf      0.07%  [.] sched_getaffinity
+perf      0.07%  [k] __bitmap_and
+perf      0.07%  [k] __update_load_avg_se
+perf      0.07%  [k] kfree
+perf      0.07%  [k] find_task_by_vpid
+perf      0.07%  [k] update_load_avg
+perf      0.07%  [k] trace_call_bpf
+perf      0.07%  [k] __update_load_avg_cfs_rq
+perf      0.06%  [k] update_curr
+perf      0.05%  [k] __pcpu_freelist_push
+perf      0.05%  [k] psi_task_switch
+perf      0.05%  [k] __dequeue_entity
+perf      0.05%  [k] lookup_nulls_elem_raw
+perf      0.05%  [k] __calc_delta.constprop.0
+perf      0.04%  [k] update_entity_lag
+perf      0.04%  [k] htab_map_update_elem
+perf      0.04%  [k] put_prev_entity
+perf      0.04%  [k] htab_map_hash
+perf      0.04%  [.] stress_atomic_lock_acquire_relax
+perf      0.04%  [k] ___pcpu_freelist_pop
+perf      0.04%  [k] set_next_task_fair
+perf      0.04%  [k] set_task_cpu
+perf      0.04%  [k] pick_eevdf
+perf      0.04%  [k] memcpy
+perf      0.04%  [k] memset
+perf      0.03%  [.] stress_time_now_timespec
+perf      0.03%  [k] pv_native_safe_halt
+perf      0.03%  [.] __vdso_clock_gettime
+perf      0.03%  [k] cpuacct_charge
+perf      0.03%  [k] psi_flags_change
+perf      0.03%  [k] switch_fpu_return
+perf      0.03%  [.] 0x00000000001b12c0
+perf      0.03%  [k] find_get_task
+perf      0.03%  [k] fprobe_ftrace_entry
+perf      0.03%  [k] __bitmap_subset
+perf      0.03%  [k] _raw_spin_unlock_irqrestore
+perf      0.03%  [k] update_cfs_rq_load_avg
+perf      0.03%  [k] wakeup_preempt
+perf      0.03%  [k] save_fpregs_to_fpstate
+perf      0.02%  [.] clock_gettime
+perf      0.02%  [k] finish_task_switch.isra.0
+perf      0.02%  [k] _raw_spin_lock_irq
+perf      0.02%  [k] smpboot_thread_fn
+perf      0.02%  [k] set_next_entity
+perf      0.02%  [k] syscall_return_via_sysret
+perf      0.02%  [k] __wrgsbase_inactive
+perf      0.02%  [k] __slab_free
+perf      0.02%  [k] kprobe_multi_link_handler
+elapsed 6.179 workers 64

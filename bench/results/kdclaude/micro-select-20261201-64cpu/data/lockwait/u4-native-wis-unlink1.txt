@@ -1,0 +1,93 @@
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:15:34-49: WARNING: Return value discarded.
+tracepoint:lock:contention_end { delete(@t, tid); @ends = count(); }
+                                 ~~~~~~~~~~~~~~~
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:19:66-83: WARNING: Return value discarded.
+    if ($o != 0) { @blocked = sum(nsecs - $o); @nblocked = count(); delete(@off, tid); }
+                                                                    ~~~~~~~~~~~~~~~~~
+Attached 5 probes
+
+
+@blocked: 122141032605
+@ends: 238164
+@nblocked: 466126
+perf # Samples: 355K of event 'cpu/cycles/P'
+perf     81.75%  [k] osq_lock
+perf     12.38%  [k] __raw_callee_save___kvm_vcpu_is_preempted
+perf      1.28%  [k] rwsem_spin_on_owner
+perf      0.47%  [k] native_queued_spin_lock_slowpath
+perf      0.42%  [k] _raw_spin_lock
+perf      0.12%  [k] osq_unlock
+perf      0.10%  [k] lockref_put_return
+perf      0.08%  [k] rwsem_down_write_slowpath
+perf      0.08%  [k] link_path_walk
+perf      0.07%  [k] inode_maybe_inc_iversion
+perf      0.07%  [k] mas_empty_area
+perf      0.07%  [k] down_write
+perf      0.07%  [k] mas_erase
+perf      0.07%  [k] do_syscall_64
+perf      0.07%  [k] _raw_spin_lock_irqsave
+perf      0.06%  [k] up_write
+perf      0.06%  [k] __refill_objects_node
+perf      0.06%  [k] __destroy_inode
+perf      0.05%  [k] init_file
+perf      0.05%  [k] mas_topiary_replace
+perf      0.05%  [k] wake_q_add
+perf      0.05%  [k] drop_nlink
+perf      0.05%  [k] update_cfs_group
+perf      0.04%  [k] pvclock_clocksource_read_nowd
+perf      0.04%  [k] entry_SYSCALL_64
+perf      0.04%  [k] d_alloc_parallel
+perf      0.04%  [k] clear_bhb_loop
+perf      0.03%  [k] shmem_evict_inode
+perf      0.03%  [k] evict
+perf      0.03%  [k] pv_native_safe_halt
+perf      0.03%  [k] inode_sb_list_add
+perf      0.03%  [k] memcpy
+perf      0.03%  [k] timestamp_truncate
+perf      0.03%  [k] inode_set_ctime_current
+perf      0.03%  [k] task_tick_fair
+perf      0.03%  [k] mas_wr_store_type
+perf      0.03%  [k] kmem_cache_alloc_noprof
+perf      0.03%  [k] mtree_alloc_cyclic
+perf      0.03%  [k] lockref_get_not_dead
+perf      0.03%  [k] apparmor_file_free_security
+perf      0.02%  [k] get_jiffies_update
+perf      0.02%  [k] iput
+perf      0.02%  [k] __schedule
+perf      0.02%  [k] asm_sysvec_call_function_single
+perf      0.02%  [k] evm_inode_alloc_security
+perf      0.02%  [k] xa_load
+perf      0.02%  [k] rwsem_mark_wake
+perf      0.02%  [k] __memcg_slab_post_alloc_hook
+perf      0.02%  [k] shmem_get_inode
+perf      0.02%  [k] lapic_next_deadline
+perf      0.02%  [k] asm_sysvec_apic_timer_interrupt
+perf      0.02%  [k] x2apic_send_IPI
+perf      0.02%  [k] __fput
+perf      0.02%  [k] __check_sticky
+perf      0.02%  [k] native_apic_msr_eoi
+perf      0.02%  [k] try_to_wake_up
+perf      0.02%  [k] mas_spanning_rebalance
+perf      0.02%  [k] __slab_free
+perf      0.02%  [k] apparmor_file_alloc_security
+perf      0.02%  [k] alloc_fd
+perf      0.02%  [k] __update_load_avg_se
+perf      0.02%  [k] its_return_thunk
+perf      0.02%  [k] mas_wr_spanning_store
+perf      0.02%  [k] __rcu_read_lock
+perf      0.02%  [k] __d_alloc
+perf      0.02%  [k] syscall_return_via_sysret
+perf      0.02%  [k] path_openat
+perf      0.02%  [k] kmem_cache_free
+perf      0.02%  [k] kvfree_call_rcu
+perf      0.02%  [k] memset
+perf      0.02%  [k] dqget
+perf      0.02%  [k] mas_leaf_max_gap
+perf      0.02%  [k] rcu_segcblist_enqueue
+perf      0.02%  [k] psi_group_change
+perf      0.02%  [k] __call_rcu_common
+perf      0.01%  [k] kmem_cache_alloc_lru_noprof
+perf      0.01%  [k] _raw_spin_lock_irq
+perf      0.01%  [k] __srcu_read_lock
+perf      0.01%  [k] memcg_list_lru_alloc
+elapsed 12.083 workers 64

@@ -1,0 +1,93 @@
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:15:34-49: WARNING: Return value discarded.
+tracepoint:lock:contention_end { delete(@t, tid); @ends = count(); }
+                                 ~~~~~~~~~~~~~~~
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:19:66-83: WARNING: Return value discarded.
+    if ($o != 0) { @blocked = sum(nsecs - $o); @nblocked = count(); delete(@off, tid); }
+                                                                    ~~~~~~~~~~~~~~~~~
+Attached 5 probes
+
+
+@blocked: 1324464325
+@ends: 610673
+@nblocked: 216
+perf # Samples: 4K of event 'cpu/cycles/P'
+perf     61.40%  [k] native_queued_spin_lock_slowpath
+perf      5.81%  [k] fanotify_merge
+perf      5.48%  [k] fsnotify
+perf      3.15%  [k] put_pid
+perf      2.95%  [k] _raw_spin_lock
+perf      1.63%  [k] fsnotify_insert_event
+perf      1.50%  [k] fanotify_handle_event
+perf      1.47%  [k] apparmor_capable
+perf      0.78%  [k] htab_map_delete_elem
+perf      0.61%  [k] _raw_spin_lock_irqsave
+perf      0.56%  [k] osq_lock
+perf      0.55%  [k] fsnotify_destroy_event
+perf      0.47%  [k] lockref_put_return
+perf      0.43%  [k] __percpu_counter_sum
+perf      0.37%  [k] down_read
+perf      0.31%  [k] lockref_get
+perf      0.29%  [k] htab_map_update_elem
+perf      0.26%  [k] pvclock_clocksource_read_nowd
+perf      0.26%  [k] __refill_objects_node
+perf      0.24%  [k] entry_SYSCALL_64
+perf      0.24%  [k] __account_obj_stock
+perf      0.23%  [k] __rcu_read_lock
+perf      0.23%  [k] clear_bhb_loop
+perf      0.23%  [k] kmem_cache_free
+perf      0.22%  [k] __memcg_slab_post_alloc_hook
+perf      0.22%  [k] do_syscall_64
+perf      0.21%  [k] __slab_free
+perf      0.21%  [k] __wake_up_common
+perf      0.21%  [k] _find_next_or_bit
+perf      0.19%  [k] ___pcpu_freelist_pop
+perf      0.19%  [k] lockref_get_not_dead
+perf      0.18%  [k] kmem_cache_alloc_noprof
+perf      0.18%  [k] up_read
+perf      0.17%  [k] fsnotify_find_mark
+perf      0.17%  [.] fanotify_mark
+perf      0.16%  [k] trace_call_bpf
+perf      0.16%  [k] inode_permission
+perf      0.16%  [k] __srcu_read_unlock
+perf      0.16%  [k] fsnotify_remove_queued_event
+perf      0.15%  [k] perf_trace_buf_alloc
+perf      0.15%  [k] obj_cgroup_charge_account
+perf      0.15%  [k] __memcg_slab_free_hook
+perf      0.14%  [k] fanotify_insert_event
+perf      0.12%  [k] link_path_walk
+perf      0.12%  [k] generic_permission
+perf      0.12%  [k] its_return_thunk
+perf      0.11%  [k] path_init
+perf      0.11%  [k] memset
+perf      0.11%  [k] strncpy_from_user
+perf      0.10%  [k] __rcu_read_unlock
+perf      0.10%  [k] mutex_lock
+perf      0.10%  [k] refill_obj_stock
+perf      0.10%  [k] pcpu_freelist_push
+perf      0.10%  [k] __srcu_read_lock
+perf      0.09%  [k] htab_map_hash
+perf      0.09%  [k] apparmor_file_free_security
+perf      0.08%  [k] path_get
+perf      0.08%  [k] lruvec_stat_mod_folio
+perf      0.08%  [k] dput.part.0
+perf      0.08%  [k] fanotify_free_event
+perf      0.08%  [k] do_fanotify_mark
+perf      0.08%  [k] __fsnotify_recalc_mask
+perf      0.07%  [k] __kmalloc_noprof
+perf      0.07%  [k] fpregs_assert_state_consistent
+perf      0.07%  [k] sync_regs
+perf      0.07%  [k] kernel_init_pages
+perf      0.07%  [k] drop_nlink
+perf      0.07%  [k] build_detached_freelist
+perf      0.06%  [k] memcmp
+perf      0.06%  [k] alloc_htab_elem
+perf      0.06%  [k] shmem_statfs
+perf      0.06%  [k] refill_objects
+perf      0.06%  [k] perf_trace_contention_end
+perf      0.06%  [k] statfs_by_dentry
+perf      0.06%  [k] __check_object_size
+perf      0.06%  [k] mntput
+perf      0.06%  [k] fsnotify_get_mark
+perf      0.06%  [k] unmap_page_range
+perf      0.06%  [k] next_uptodate_folio
+elapsed 0.197 workers 64

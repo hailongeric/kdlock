@@ -1,0 +1,93 @@
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:15:34-49: WARNING: Return value discarded.
+tracepoint:lock:contention_end { delete(@t, tid); @ends = count(); }
+                                 ~~~~~~~~~~~~~~~
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:19:66-83: WARNING: Return value discarded.
+    if ($o != 0) { @blocked = sum(nsecs - $o); @nblocked = count(); delete(@off, tid); }
+                                                                    ~~~~~~~~~~~~~~~~~
+Attached 5 probes
+
+
+@blocked: 36627
+@ends: 807
+@nblocked: 5
+perf # Samples: 190K of event 'cpu/cycles/P'
+perf     12.52%  [k] entry_SYSCALL_64
+perf     10.72%  [k] do_syscall_64
+perf      9.58%  [k] clear_bhb_loop
+perf      6.80%  [k] mas_walk
+perf      3.48%  [k] down_write_killable
+perf      3.39%  [.] 0x000000000000087b
+perf      3.29%  [.] syscall
+perf      3.22%  [k] do_mprotect_pkey
+perf      2.84%  [k] up_write
+perf      2.67%  [k] do_mseal
+perf      1.96%  [.] __mprotect
+perf      1.92%  [k] mas_find
+perf      1.89%  [k] entry_SYSCALL_64_safe_stack
+perf      1.86%  [k] userfaultfd_unmap_complete
+perf      1.71%  [k] syscall_return_via_sysret
+perf      1.55%  [k] __mmap_region
+perf      1.46%  [.] mremap
+perf      1.39%  [k] mas_next_slot
+perf      1.37%  [k] ima_file_mprotect
+perf      1.19%  [k] entry_SYSCALL_64_after_hwframe
+perf      1.18%  [k] tlb_gather_mmu
+perf      1.11%  [k] tlb_finish_mmu
+perf      0.99%  [k] x64_sys_call
+perf      0.97%  [k] do_mremap
+perf      0.97%  [k] fpregs_assert_state_consistent
+perf      0.93%  [k] mas_prev_slot
+perf      0.92%  [.] stress_time_now_timespec
+perf      0.81%  [.] mmap
+perf      0.79%  [.] __vdso_clock_gettime
+perf      0.78%  [k] do_vmi_align_munmap
+perf      0.70%  [k] do_madvise
+perf      0.68%  [k] __do_sys_mremap
+perf      0.68%  [.] __munmap
+perf      0.64%  [k] mtree_load
+perf      0.64%  [k] lock_vma_under_rcu
+perf      0.63%  [.] __madvise
+perf      0.48%  [.] stress_time_now
+perf      0.47%  [.] shim_mseal
+perf      0.44%  [k] mas_prev
+perf      0.43%  [k] __vm_munmap
+perf      0.40%  [.] __errno_location
+perf      0.33%  [k] do_mmap
+perf      0.33%  [k] arch_get_unmapped_area_topdown
+perf      0.29%  [k] vms_gather_munmap_vmas
+perf      0.29%  [.] clock_gettime
+perf      0.27%  [k] mas_prev_setup.constprop.0
+perf      0.26%  [k] entry_SYSRETQ_unsafe_stack
+perf      0.26%  [k] vm_mmap_pgoff
+perf      0.26%  [k] madvise_do_behavior
+perf      0.26%  [k] mprotect_fixup
+perf      0.25%  [k] madvise_walk_vmas
+perf      0.24%  [.] stress_mseal_mapped_first_page
+perf      0.23%  [k] security_mmap_file
+perf      0.22%  [.] 0x00000000000008ae
+perf      0.20%  [k] __rcu_read_lock
+perf      0.18%  [k] security_file_mprotect
+perf      0.18%  [.] 0x00000000000008b3
+perf      0.18%  [k] check_prep_vma
+perf      0.17%  [.] stress_mseal_unmapped_last_page
+perf      0.16%  [.] stress_mseal_mremap_size
+perf      0.16%  [.] stress_mseal
+perf      0.15%  [.] stress_mseal_mapped_pages
+perf      0.15%  [.] stress_mseal_mapped_last_page
+perf      0.15%  [k] mmap_region
+perf      0.14%  [k] __x64_sys_mseal
+perf      0.14%  [.] __errno_location@plt
+perf      0.13%  [.] stress_mseal_unmapped_pages
+perf      0.13%  [k] its_return_thunk
+perf      0.13%  [.] stress_mseal_mprotect_ro
+perf      0.13%  [k] __mt_destroy
+perf      0.13%  [k] __get_unmapped_area
+perf      0.12%  [k] do_vmi_munmap
+perf      0.12%  [.] 0x0000000000000899
+perf      0.12%  [k] tlb_flush_mmu_tlbonly
+perf      0.12%  [.] syscall@plt
+perf      0.11%  [.] stress_mseal_mprotect_none
+perf      0.11%  [k] madvise_lock
+perf      0.10%  [.] stress_mseal_mmap_fixed
+perf      0.10%  [k] mremap_userfaultfd_fail
+elapsed 6.040 workers 64

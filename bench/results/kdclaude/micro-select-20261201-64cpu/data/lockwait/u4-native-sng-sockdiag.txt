@@ -1,0 +1,93 @@
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:15:34-49: WARNING: Return value discarded.
+tracepoint:lock:contention_end { delete(@t, tid); @ends = count(); }
+                                 ~~~~~~~~~~~~~~~
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:19:66-83: WARNING: Return value discarded.
+    if ($o != 0) { @blocked = sum(nsecs - $o); @nblocked = count(); delete(@off, tid); }
+                                                                    ~~~~~~~~~~~~~~~~~
+Attached 5 probes
+
+
+@blocked: 288764893
+@ends: 15769654
+@nblocked: 22
+perf # Samples: 190K of event 'cpu/cycles/P'
+perf     68.64%  [k] native_queued_spin_lock_slowpath
+perf     20.55%  [k] _raw_spin_lock
+perf      0.69%  [k] htab_map_delete_elem
+perf      0.68%  [k] memcpy
+perf      0.43%  [k] memset
+perf      0.33%  [k] kernel_init_pages
+perf      0.30%  [.] stress_sockdiag
+perf      0.24%  [k] netlink_release
+perf      0.24%  [k] _raw_spin_lock_irqsave
+perf      0.22%  [k] __nla_reserve
+perf      0.20%  [k] its_return_thunk
+perf      0.20%  [k] _raw_spin_unlock
+perf      0.17%  [k] netlink_unicast
+perf      0.16%  [k] queued_write_lock_slowpath
+perf      0.15%  [k] __netlink_sendskb
+perf      0.15%  [k] __nlmsg_put
+perf      0.15%  [k] pvclock_clocksource_read_nowd
+perf      0.13%  [k] skb_put
+perf      0.13%  [k] nla_put
+perf      0.13%  [k] netlink_insert
+perf      0.12%  [k] entry_SYSCALL_64
+perf      0.12%  [k] __nla_put
+perf      0.12%  [k] __netlink_lookup
+perf      0.12%  [k] do_syscall_64
+perf      0.11%  [k] _raw_write_lock_irq
+perf      0.11%  [k] apparmor_sk_alloc_security
+perf      0.11%  [k] queued_read_lock_slowpath
+perf      0.10%  [k] _raw_read_lock_irqsave
+perf      0.10%  [k] mutex_unlock
+perf      0.10%  [k] htab_map_update_elem
+perf      0.10%  [k] netlink_dump
+perf      0.09%  [k] module_put
+perf      0.09%  [k] netlink_create
+perf      0.09%  [k] 0x000000000000464b
+perf      0.08%  [k] clear_bhb_loop
+perf      0.08%  [k] sock_diag_save_cookie
+perf      0.08%  [k] apparmor_sk_free_security
+perf      0.07%  [k] __refill_objects_node
+perf      0.07%  [k] trace_call_bpf
+perf      0.07%  [k] ___pcpu_freelist_pop
+perf      0.07%  [k] _copy_to_iter
+perf      0.07%  [k] 0x0000000000004566
+perf      0.06%  [k] try_module_get
+perf      0.06%  [k] __alloc_skb
+perf      0.06%  [k] get_jiffies_update
+perf      0.06%  [k] htab_map_hash
+perf      0.06%  [k] __pcpu_freelist_push
+perf      0.05%  [k] apparmor_file_free_security
+perf      0.05%  [k] aa_sk_perm
+perf      0.05%  [k] apparmor_socket_post_create
+perf      0.05%  [k] sock_rfree
+perf      0.05%  [k] 0x0000000000004638
+perf      0.05%  [k] __free_frozen_pages
+perf      0.05%  [k] _copy_from_user
+perf      0.04%  [k] move_addr_to_user
+perf      0.04%  [k] fdget
+perf      0.04%  [k] netlink_recvmsg
+perf      0.04%  [k] lapic_next_deadline
+perf      0.04%  [k] __rcu_read_lock
+perf      0.04%  [k] kmem_cache_free
+perf      0.04%  [k] evm_inode_alloc_security
+perf      0.04%  [.] 0x00000000000a03a6
+perf      0.04%  [k] lookup_nulls_elem_raw
+perf      0.04%  [k] asm_sysvec_apic_timer_interrupt
+perf      0.04%  [k] syscall_return_via_sysret
+perf      0.04%  [k] __kmalloc_node_track_caller_noprof
+perf      0.03%  [k] pcpu_freelist_push
+perf      0.03%  [k] copy_iovec_from_user
+perf      0.03%  [k] __rcu_read_unlock
+perf      0.03%  [k] netlink_sendmsg
+perf      0.03%  [k] kmem_cache_alloc_node_noprof
+perf      0.03%  [k] __memcg_slab_post_alloc_hook
+perf      0.03%  [k] _raw_spin_trylock
+perf      0.03%  [k] 0x0000000000004088
+perf      0.03%  [k] __memcg_slab_free_hook
+perf      0.03%  [k] ____sys_recvmsg
+perf      0.03%  [k] prep_compound_page
+perf      0.03%  [k] __call_rcu_common
+perf      0.03%  [k] 0x0000000000004220
+elapsed 6.042 workers 64

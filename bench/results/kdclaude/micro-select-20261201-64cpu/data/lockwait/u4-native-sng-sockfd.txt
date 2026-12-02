@@ -1,0 +1,93 @@
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:15:34-49: WARNING: Return value discarded.
+tracepoint:lock:contention_end { delete(@t, tid); @ends = count(); }
+                                 ~~~~~~~~~~~~~~~
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:19:66-83: WARNING: Return value discarded.
+    if ($o != 0) { @blocked = sum(nsecs - $o); @nblocked = count(); delete(@off, tid); }
+                                                                    ~~~~~~~~~~~~~~~~~
+Attached 5 probes
+
+
+@blocked: 668906
+@ends: 8587141
+@nblocked: 19
+perf # Samples: 190K of event 'cpu/cycles/P'
+perf     94.71%  [k] native_queued_spin_lock_slowpath
+perf      0.46%  [k] _raw_spin_lock
+perf      0.14%  [k] entry_SYSCALL_64
+perf      0.12%  [k] do_syscall_64
+perf      0.12%  [k] htab_map_delete_elem
+perf      0.12%  [k] __scm_send
+perf      0.12%  [k] lockref_put_return
+perf      0.11%  [k] clear_bhb_loop
+perf      0.10%  [k] memset
+perf      0.09%  [k] __memcg_slab_post_alloc_hook
+perf      0.09%  [k] __refill_objects_node
+perf      0.09%  [k] pvclock_clocksource_read_nowd
+perf      0.09%  [k] refcount_dec_and_lock_irqsave
+perf      0.08%  [k] kobject_put
+perf      0.08%  [k] lockref_get_not_dead
+perf      0.07%  [k] _copy_from_user
+perf      0.07%  [k] __memcg_slab_free_hook
+perf      0.06%  [k] apparmor_file_alloc_security
+perf      0.06%  [k] skb_set_owner_w
+perf      0.06%  [k] get_jiffies_update
+perf      0.05%  [k] unix_add_edges
+perf      0.05%  [k] unix_del_edges
+perf      0.05%  [k] apparmor_file_free_security
+perf      0.05%  [k] lapic_next_deadline
+perf      0.05%  [k] __account_obj_stock
+perf      0.04%  [k] fdget
+perf      0.04%  [.] 0x00000000000a03a6
+perf      0.04%  [k] unix_stream_read_generic
+perf      0.04%  [k] unix_scm_to_skb
+perf      0.04%  [k] syscall_return_via_sysret
+perf      0.04%  [k] update_cfs_group
+perf      0.04%  [k] __rcu_read_lock
+perf      0.03%  [k] lockref_get
+perf      0.03%  [k] asm_sysvec_apic_timer_interrupt
+perf      0.03%  [k] __fsnotify_parent
+perf      0.03%  [k] __kmalloc_cache_noprof
+perf      0.03%  [k] __rcu_read_unlock
+perf      0.03%  [k] refill_obj_stock
+perf      0.03%  [k] barn_replace_empty_sheaf
+perf      0.03%  [k] copy_msghdr_from_user
+perf      0.03%  [k] kfree
+perf      0.03%  [k] copy_iovec_from_user
+perf      0.03%  [k] init_file
+perf      0.03%  [k] trace_call_bpf
+perf      0.03%  [k] ___pcpu_freelist_pop
+perf      0.03%  [k] switch_mm_irqs_off
+perf      0.03%  [k] htab_map_update_elem
+perf      0.03%  [k] kobject_get_unless_zero
+perf      0.03%  [k] __d_lookup_rcu
+perf      0.03%  [k] kmem_cache_alloc_noprof
+perf      0.03%  [k] _raw_spin_lock_irqsave
+perf      0.03%  [k] __update_load_avg_se
+perf      0.02%  [k] kmem_cache_free
+perf      0.02%  [k] hook_file_free_security
+perf      0.02%  [k] its_return_thunk
+perf      0.02%  [k] __pcpu_freelist_push
+perf      0.02%  [.] stress_socket_server
+perf      0.02%  [k] obj_cgroup_charge_account
+perf      0.02%  [k] mod_memcg_state
+perf      0.02%  [k] established_get_first
+perf      0.02%  [k] _copy_from_iter
+perf      0.02%  [k] __fput
+perf      0.02%  [k] alloc_empty_file
+perf      0.02%  [k] entry_SYSCALL_64_safe_stack
+perf      0.02%  [k] _copy_to_iter
+perf      0.02%  [k] fget_raw
+perf      0.02%  [k] task_tick_fair
+perf      0.02%  [k] __sys_sendmsg
+perf      0.02%  [k] __put_user_4
+perf      0.02%  [k] __virt_addr_valid
+perf      0.02%  [k] __check_heap_object
+perf      0.02%  [k] __slab_free
+perf      0.02%  [k] lookup_nulls_elem_raw
+perf      0.02%  [k] __kmalloc_node_track_caller_noprof
+perf      0.02%  [k] __check_object_size
+perf      0.02%  [k] __schedule
+perf      0.02%  [k] entry_SYSCALL_64_after_hwframe
+perf      0.02%  [k] begin_current_label_crit_section
+perf      0.02%  [k] x64_sys_call
+elapsed 6.043 workers 64

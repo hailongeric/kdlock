@@ -1,0 +1,93 @@
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:15:34-49: WARNING: Return value discarded.
+tracepoint:lock:contention_end { delete(@t, tid); @ends = count(); }
+                                 ~~~~~~~~~~~~~~~
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:19:66-83: WARNING: Return value discarded.
+    if ($o != 0) { @blocked = sum(nsecs - $o); @nblocked = count(); delete(@off, tid); }
+                                                                    ~~~~~~~~~~~~~~~~~
+Attached 5 probes
+
+
+@blocked: 6751632
+@ends: 621
+@nblocked: 25
+perf # Samples: 194K of event 'cpu/cycles/P'
+perf     21.61%  [k] entry_SYSCALL_64
+perf     18.80%  [k] do_syscall_64
+perf     16.92%  [k] clear_bhb_loop
+perf      3.35%  [k] entry_SYSCALL_64_safe_stack
+perf      3.14%  [k] __put_user_8
+perf      2.88%  [k] syscall_return_via_sysret
+perf      2.83%  [.] stress_x86syscall
+perf      2.43%  [k] pvclock_clocksource_read_nowd
+perf      2.16%  [k] __put_user_4
+perf      2.01%  [k] entry_SYSCALL_64_after_hwframe
+perf      1.72%  [k] x64_sys_call
+perf      1.65%  [.] wrap_getpid
+perf      1.62%  [.] wrap_getgid
+perf      1.60%  [k] fpregs_assert_state_consistent
+perf      1.51%  [.] wrap_geteuid
+perf      1.45%  [.] wrap_getuid
+perf      1.45%  [.] x86_64_syscall2.constprop.0
+perf      1.42%  [.] x86_64_syscall1.constprop.0
+perf      1.41%  [.] x86_64_syscall3.constprop.0
+perf      1.13%  [.] wrap_time
+perf      1.10%  [.] wrap_gettimeofday
+perf      1.09%  [k] map_id_range_up
+perf      0.86%  [k] __task_pid_nr_ns
+perf      0.84%  [.] wrap_dummy
+perf      0.81%  [k] __x64_sys_gettimeofday
+perf      0.70%  [.] wrap_getcpu
+perf      0.54%  [k] __x64_sys_getcpu
+perf      0.44%  [k] entry_SYSRETQ_unsafe_stack
+perf      0.36%  [k] ktime_get_real_ts64
+perf      0.26%  [k] its_return_thunk
+perf      0.23%  [k] __x64_sys_time
+perf      0.13%  [k] __ia32_sys_getuid
+perf      0.11%  [k] from_kuid_munged
+perf      0.10%  [k] kvm_clock_get_cycles
+perf      0.09%  [k] lapic_next_deadline
+perf      0.09%  [k] __ia32_sys_getgid
+perf      0.09%  [k] asm_sysvec_apic_timer_interrupt
+perf      0.09%  [k] __ia32_sys_geteuid
+perf      0.08%  [k] get_jiffies_update
+perf      0.07%  [k] __rcu_read_lock
+perf      0.07%  [k] from_kgid_munged
+perf      0.07%  [k] __ia32_sys_getpid
+perf      0.07%  [k] __rcu_read_unlock
+perf      0.06%  [k] ktime_get_real_seconds
+perf      0.04%  [k] intel_pmu_disable_all
+perf      0.04%  [k] __intel_pmu_enable_all.isra.0
+perf      0.03%  [k] native_apic_msr_eoi
+perf      0.03%  [k] tick_nohz_handler
+perf      0.03%  [k] ktime_get_update_offsets_now
+perf      0.02%  [k] __update_load_avg_se
+perf      0.02%  [k] perf_adjust_freq_unthr_context
+perf      0.02%  [k] __update_load_avg_cfs_rq
+perf      0.02%  [k] update_cfs_group
+perf      0.02%  [k] calc_global_load_tick
+perf      0.02%  [k] sync_regs
+perf      0.02%  [k] hrtimer_interrupt
+perf      0.02%  [k] update_process_times
+perf      0.02%  [k] ktime_get
+perf      0.01%  [k] task_tick_fair
+perf      0.01%  [k] update_curr
+perf      0.01%  [k] _raw_spin_lock
+perf      0.01%  [k] perf_adjust_freq_unthr_events
+perf      0.01%  [k] update_se
+perf      0.01%  [k] tick_program_event
+perf      0.01%  [k] clockevents_program_event
+perf      0.01%  [k] __calc_delta.constprop.0
+perf      0.01%  [k] __sysvec_apic_timer_interrupt
+perf      0.00%  [k] perf_swevent_stop
+perf      0.00%  [k] irq_exit_rcu
+perf      0.00%  [k] __hrtimer_next_event_base
+perf      0.00%  [k] sched_core_idle_cpu
+perf      0.00%  [k] __hrtimer_run_queues
+perf      0.00%  [k] _raw_spin_lock_irqsave
+perf      0.00%  [k] hrtimer_update_next_event
+perf      0.00%  [k] perf_swevent_start
+perf      0.00%  [k] update_deadline
+perf      0.00%  [k] x86_pmu_enable
+perf      0.00%  [k] sysvec_apic_timer_interrupt
+perf      0.00%  [k] perf_event_task_tick
+elapsed 6.148 workers 64

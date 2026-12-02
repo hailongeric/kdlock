@@ -1,0 +1,93 @@
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:15:34-49: WARNING: Return value discarded.
+tracepoint:lock:contention_end { delete(@t, tid); @ends = count(); }
+                                 ~~~~~~~~~~~~~~~
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:19:66-83: WARNING: Return value discarded.
+    if ($o != 0) { @blocked = sum(nsecs - $o); @nblocked = count(); delete(@off, tid); }
+                                                                    ~~~~~~~~~~~~~~~~~
+Attached 5 probes
+
+
+@blocked: 179889
+@ends: 615
+@nblocked: 13
+perf # Samples: 127K of event 'cpu/cycles/P'
+perf     26.37%  [.] 0x000000000000087b
+perf      7.10%  [.] stress_time_now_timespec
+perf      6.56%  [.] stress_syncload_rdrand
+perf      6.25%  [.] stress_syncload_atomic
+perf      5.30%  [.] __vdso_clock_gettime
+perf      5.06%  [.] stress_syncload_pause
+perf      5.04%  [.] stress_syncload_spinwrite
+perf      4.96%  [.] stress_syncload_loop
+perf      3.22%  [.] stress_syncload_mfence
+perf      2.67%  [.] stress_syncload
+perf      2.29%  [k] entry_SYSCALL_64
+perf      1.98%  [k] do_syscall_64
+perf      1.97%  [k] clear_bhb_loop
+perf      1.89%  [.] stress_time_now
+perf      1.48%  [.] 0x00000000000008ae
+perf      1.28%  [.] 0x00000000000008b3
+perf      1.03%  [.] 0x0000000000000899
+perf      0.95%  [.] clock_gettime
+perf      0.86%  [.] 0x0000000000000860
+perf      0.84%  [.] stress_syncload_vecmath.arch_sapphirerapids
+perf      0.74%  [k] pvclock_clocksource_read_nowd
+perf      0.60%  [k] pick_task_fair
+perf      0.51%  [k] _raw_spin_lock
+perf      0.47%  [.] __sched_yield
+perf      0.45%  [k] __schedule
+perf      0.44%  [.] 0x0000000000000881
+perf      0.44%  [.] 0x000000000000088f
+perf      0.43%  [.] stress_syncload_sqrt.arch_sapphirerapids
+perf      0.43%  [.] getpriority
+perf      0.42%  [.] clock_gettime@plt
+perf      0.42%  [.] 0x000000000000089e
+perf      0.40%  [.] 0x00000000000008b9
+perf      0.40%  [k] __calc_delta.constprop.0
+perf      0.40%  [.] 0x0000000000000884
+perf      0.40%  [.] 0x00000000000008c1
+perf      0.35%  [k] syscall_return_via_sysret
+perf      0.32%  [k] update_se
+perf      0.31%  [k] entry_SYSCALL_64_safe_stack
+perf      0.31%  [k] update_curr
+perf      0.31%  [.] stress_syncload_fma.arch_sapphirerapids
+perf      0.27%  [.] stress_mwc32
+perf      0.26%  [k] pick_eevdf
+perf      0.25%  [k] entry_SYSCALL_64_after_hwframe
+perf      0.24%  [k] update_rq_clock
+perf      0.22%  [.] setpriority
+perf      0.19%  [.] shim_nice
+perf      0.19%  [k] fpregs_assert_state_consistent
+perf      0.17%  [k] x64_sys_call
+perf      0.16%  [k] update_curr_dl_se
+perf      0.15%  [k] update_deadline
+perf      0.14%  [k] pick_next_task_fair
+perf      0.13%  [.] stress_syncload_nop
+perf      0.10%  [k] do_sched_yield
+perf      0.10%  [k] cpuacct_charge
+perf      0.08%  [k] rcu_note_context_switch
+perf      0.08%  [k] __cgroup_account_cputime
+perf      0.08%  [.] stress_syncload_none
+perf      0.07%  [k] raw_spin_rq_lock_nested
+perf      0.07%  [k] schedule
+perf      0.07%  [k] __rcu_read_unlock
+perf      0.07%  [k] migrate_disable_switch.isra.0
+perf      0.06%  [.] stress_syncload_sched_yield
+perf      0.06%  [k] __do_sys_getpriority
+perf      0.06%  [.] stress_syncload_mb
+perf      0.05%  [k] raw_spin_rq_unlock
+perf      0.05%  [k] __css_rstat_updated
+perf      0.05%  [.] __errno_location@plt
+perf      0.05%  [k] entry_SYSRETQ_unsafe_stack
+perf      0.05%  [.] sched_yield@plt
+perf      0.05%  [k] its_return_thunk
+perf      0.04%  [k] __rcu_read_lock
+perf      0.04%  [k] __pick_next_task
+perf      0.04%  [k] set_one_prio
+perf      0.04%  [k] sched_clock_cpu
+perf      0.04%  [k] _raw_spin_unlock
+perf      0.04%  [.] __errno_location
+perf      0.03%  [k] __do_sys_setpriority
+perf      0.03%  [k] dl_server_update
+perf      0.03%  [k] set_user_nice
+elapsed 6.210 workers 64

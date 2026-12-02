@@ -1,0 +1,93 @@
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:15:34-49: WARNING: Return value discarded.
+tracepoint:lock:contention_end { delete(@t, tid); @ends = count(); }
+                                 ~~~~~~~~~~~~~~~
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:19:66-83: WARNING: Return value discarded.
+    if ($o != 0) { @blocked = sum(nsecs - $o); @nblocked = count(); delete(@off, tid); }
+                                                                    ~~~~~~~~~~~~~~~~~
+Attached 5 probes
+
+
+@blocked: 24811894
+@ends: 608
+@nblocked: 98
+perf # Samples: 190K of event 'cpu/cycles/P'
+perf     42.55%  [k] lockref_get
+perf     40.91%  [k] lockref_put_return
+perf      2.56%  [k] down_read
+perf      2.43%  [k] up_read
+perf      2.42%  [k] grab_requested_mnt_ns
+perf      2.41%  [k] mnt_ns_release
+perf      0.53%  [.] 0x000000000000087b
+perf      0.41%  [k] entry_SYSCALL_64
+perf      0.40%  [k] _copy_to_user
+perf      0.38%  [k] do_syscall_64
+perf      0.35%  [k] clear_bhb_loop
+perf      0.34%  [k] copy_mnt_id_req
+perf      0.33%  [k] __do_sys_statmount
+perf      0.21%  [k] _copy_from_user
+perf      0.20%  [.] stress_statmount_listroot
+perf      0.18%  [.] syscall
+perf      0.18%  [k] __memcg_slab_free_hook
+perf      0.16%  [k] grab_requested_root
+perf      0.16%  [.] stress_time_now_timespec
+perf      0.13%  [.] __vdso_clock_gettime
+perf      0.13%  [k] __get_user_4
+perf      0.12%  [k] _raw_spin_lock
+perf      0.09%  [k] kfree
+perf      0.09%  [k] check_stack_object
+perf      0.09%  [k] memset
+perf      0.09%  [k] __check_object_size
+perf      0.08%  [.] stress_time_now
+perf      0.08%  [k] syscall_return_via_sysret
+perf      0.08%  [k] __memcg_slab_post_alloc_hook
+perf      0.08%  [k] __rcu_read_lock
+perf      0.08%  [k] __rcu_read_unlock
+perf      0.07%  [k] asm_sysvec_apic_timer_interrupt
+perf      0.06%  [k] lapic_next_deadline
+perf      0.06%  [k] __kmalloc_cache_noprof
+perf      0.06%  [k] is_subdir
+perf      0.06%  [k] entry_SYSCALL_64_safe_stack
+perf      0.04%  [k] __account_obj_stock
+perf      0.04%  [.] clock_gettime
+perf      0.04%  [k] pvclock_clocksource_read_nowd
+perf      0.04%  [k] refill_obj_stock
+perf      0.04%  [k] get_jiffies_update
+perf      0.04%  [k] is_vmalloc_addr
+perf      0.04%  [k] obj_cgroup_charge_account
+perf      0.04%  [k] path_put
+perf      0.03%  [k] x64_sys_call
+perf      0.03%  [k] ktime_get_update_offsets_now
+perf      0.03%  [k] kvfree
+perf      0.03%  [k] entry_SYSCALL_64_after_hwframe
+perf      0.03%  [k] __virt_addr_valid
+perf      0.03%  [k] intel_pmu_disable_all
+perf      0.03%  [k] __intel_pmu_enable_all.isra.0
+perf      0.03%  [k] fpregs_assert_state_consistent
+perf      0.03%  [k] its_return_thunk
+perf      0.03%  [k] rb_next
+perf      0.03%  [k] __check_heap_object
+perf      0.03%  [.] 0x00000000000008ae
+perf      0.03%  [.] 0x00000000000008b3
+perf      0.03%  [k] native_apic_msr_eoi
+perf      0.03%  [k] security_sb_statfs
+perf      0.02%  [k] dput.part.0
+perf      0.02%  [k] mntput
+perf      0.02%  [k] __do_sys_listmount
+perf      0.02%  [k] mod_memcg_state
+perf      0.02%  [.] 0x0000000000000899
+perf      0.02%  [k] path_get
+perf      0.02%  [.] 0x000000000000089e
+perf      0.02%  [.] 0x000000000000088f
+perf      0.02%  [k] perf_adjust_freq_unthr_context
+perf      0.02%  [k] tick_nohz_handler
+perf      0.01%  [k] mntget
+perf      0.01%  [k] hrtimer_interrupt
+perf      0.01%  [k] __update_load_avg_se
+perf      0.01%  [k] try_charge_memcg
+perf      0.01%  [k] _raw_spin_unlock
+perf      0.01%  [k] calc_global_load_tick
+perf      0.01%  [k] entry_SYSRETQ_unsafe_stack
+perf      0.01%  [k] ktime_get
+perf      0.01%  [.] 0x00000000000008c1
+perf      0.01%  [k] task_tick_fair
+elapsed 6.040 workers 64

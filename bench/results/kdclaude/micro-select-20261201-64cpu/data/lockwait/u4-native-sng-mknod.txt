@@ -1,0 +1,93 @@
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:15:34-49: WARNING: Return value discarded.
+tracepoint:lock:contention_end { delete(@t, tid); @ends = count(); }
+                                 ~~~~~~~~~~~~~~~
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:19:66-83: WARNING: Return value discarded.
+    if ($o != 0) { @blocked = sum(nsecs - $o); @nblocked = count(); delete(@off, tid); }
+                                                                    ~~~~~~~~~~~~~~~~~
+Attached 5 probes
+
+
+@blocked: 3212894266
+@ends: 8080526
+@nblocked: 991
+perf # Samples: 180K of event 'cpu/cycles/P'
+perf     97.16%  [k] native_queued_spin_lock_slowpath
+perf      0.32%  [k] _raw_spin_lock
+perf      0.26%  [k] htab_map_delete_elem
+perf      0.23%  [k] down_read
+perf      0.21%  [k] __iterate_supers
+perf      0.10%  [k] __percpu_counter_sum
+perf      0.07%  [k] pvclock_clocksource_read_nowd
+perf      0.04%  [k] htab_map_update_elem
+perf      0.04%  [k] __pcpu_freelist_push
+perf      0.04%  [k] _raw_spin_lock_irqsave
+perf      0.04%  [k] flush_workqueue_prep_pwqs
+perf      0.03%  [k] htab_map_hash
+perf      0.03%  [k] ___pcpu_freelist_pop
+perf      0.03%  [k] trace_call_bpf
+perf      0.02%  [k] do_syscall_64
+perf      0.02%  [k] __d_lookup_rcu
+perf      0.02%  [k] kmem_cache_alloc_noprof
+perf      0.02%  [k] lockref_put_return
+perf      0.02%  [k] _raw_spin_lock_irq
+perf      0.02%  [k] _find_next_or_bit
+perf      0.02%  [k] up_read
+perf      0.02%  [k] entry_SYSCALL_64
+perf      0.02%  [k] shmem_statfs
+perf      0.02%  [k] update_sd_lb_stats.constprop.0
+perf      0.02%  [k] get_jiffies_update
+perf      0.02%  [k] pcpu_freelist_push
+perf      0.02%  [k] strncpy_from_user
+perf      0.02%  [k] __rcu_read_lock
+perf      0.02%  [k] link_path_walk
+perf      0.02%  [k] update_cfs_group
+perf      0.02%  [k] lockref_get_not_dead
+perf      0.02%  [k] blk_mq_run_hw_queues
+perf      0.02%  [k] pv_native_safe_halt
+perf      0.01%  [k] generic_permission
+perf      0.01%  [k] lapic_next_deadline
+perf      0.01%  [k] lookup_nulls_elem_raw
+perf      0.01%  [k] clear_bhb_loop
+perf      0.01%  [k] __rcu_read_unlock
+perf      0.01%  [k] memcpy
+perf      0.01%  [k] kmem_cache_free
+perf      0.01%  [k] __memcg_slab_post_alloc_hook
+perf      0.01%  [k] perf_trace_run_bpf_submit
+perf      0.01%  [k] blk_mq_run_hw_queue
+perf      0.01%  [k] perf_trace_contention_end
+perf      0.01%  [k] d_alloc_parallel
+perf      0.01%  [k] asm_sysvec_apic_timer_interrupt
+perf      0.01%  [k] its_return_thunk
+perf      0.01%  [k] free_htab_elem
+perf      0.01%  [k] lookup_elem_raw
+perf      0.01%  [k] __virt_addr_valid
+perf      0.01%  [k] memset
+perf      0.01%  [k] set_root
+perf      0.01%  [k] ktime_get_mono_fast_ns
+perf      0.01%  [k] alloc_htab_elem
+perf      0.01%  [k] perf_swevent_get_recursion_context
+perf      0.01%  [k] native_apic_msr_eoi
+perf      0.01%  [k] sbitmap_any_bit_set
+perf      0.01%  [k] perf_trace_buf_alloc
+perf      0.01%  [k] __intel_pmu_enable_all.isra.0
+perf      0.01%  [k] mutex_lock
+perf      0.01%  [k] iput
+perf      0.01%  [k] _raw_spin_unlock
+perf      0.01%  [k] __htab_map_lookup_elem
+perf      0.01%  [k] bpf_prog_195acd0bf4eaf124_tracepoint_lock_contention_end_2
+perf      0.01%  [k] iowrite16
+perf      0.01%  [k] update_curr
+perf      0.01%  [k] wakeup_flusher_threads
+perf      0.01%  [k] __update_load_avg_cfs_rq
+perf      0.01%  [k] memcg_list_lru_alloc
+perf      0.01%  [k] perf_trace_contention_begin
+perf      0.01%  [k] __call_rcu_common
+perf      0.01%  [k] __destroy_inode
+perf      0.01%  [k] __legitimize_mnt
+perf      0.01%  [k] __schedule
+perf      0.01%  [k] super_lock
+perf      0.01%  [k] syscall_return_via_sysret
+perf      0.01%  [k] update_load_avg
+perf      0.01%  [k] inode_sb_list_add
+perf      0.01%  [k] asm_sysvec_call_function_single
+elapsed 6.078 workers 64

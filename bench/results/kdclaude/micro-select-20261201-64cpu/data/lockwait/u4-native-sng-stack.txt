@@ -1,0 +1,93 @@
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:15:34-49: WARNING: Return value discarded.
+tracepoint:lock:contention_end { delete(@t, tid); @ends = count(); }
+                                 ~~~~~~~~~~~~~~~
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:19:66-83: WARNING: Return value discarded.
+    if ($o != 0) { @blocked = sum(nsecs - $o); @nblocked = count(); delete(@off, tid); }
+                                                                    ~~~~~~~~~~~~~~~~~
+Attached 5 probes
+
+
+@blocked: 39333798
+@ends: 828
+@nblocked: 55
+perf # Samples: 190K of event 'cpu/cycles/P'
+perf     28.94%  [k] inc_rlimit_get_ucounts
+perf     27.49%  [k] dec_rlimit_put_ucounts
+perf      6.54%  [k] asm_exc_page_fault
+perf      4.01%  [.] stress_stack_alloc
+perf      2.56%  [k] sync_regs
+perf      2.49%  [k] entry_SYSCALL_64
+perf      2.47%  [k] copy_fpstate_to_sigframe
+perf      2.10%  [k] do_syscall_64
+perf      2.03%  [k] clear_bhb_loop
+perf      1.57%  [.] stress_mwc32
+perf      1.50%  [.] stress_segvhandler
+perf      1.12%  [k] _copy_from_user
+perf      0.97%  [.] __libc_sigaction
+perf      0.91%  [k] fpu__clear_user_states
+perf      0.83%  [k] _raw_spin_lock_irq
+perf      0.70%  [.] pthread_sigmask
+perf      0.63%  [k] __get_user_nocheck_8
+perf      0.54%  [k] x64_setup_rt_frame
+perf      0.51%  [k] irqentry_exit
+perf      0.46%  [k] mt_find
+perf      0.44%  [k] __put_user_nocheck_4
+perf      0.43%  [k] __put_user_nocheck_8
+perf      0.40%  [k] syscall_return_via_sysret
+perf      0.40%  [k] get_sigframe
+perf      0.38%  [k] entry_SYSCALL_64_safe_stack
+perf      0.38%  [k] get_signal
+perf      0.37%  [k] mas_walk
+perf      0.36%  [k] _copy_to_user
+perf      0.30%  [.] stress_stack_child
+perf      0.29%  [k] fpregs_mark_activate
+perf      0.28%  [k] __rseq_signal_deliver
+perf      0.24%  [k] entry_SYSCALL_64_after_hwframe
+perf      0.24%  [k] do_sigaction
+perf      0.24%  [k] _raw_spin_unlock_irq
+perf      0.23%  [k] complete_signal
+perf      0.21%  [k] error_entry
+perf      0.21%  [k] _raw_spin_lock_irqsave
+perf      0.20%  [k] fpregs_assert_state_consistent
+perf      0.20%  [k] down_read_trylock
+perf      0.19%  [k] __rcu_read_lock
+perf      0.18%  [k] x64_sys_call
+perf      0.18%  [k] up_read
+perf      0.18%  [k] __local_bh_enable_ip
+perf      0.18%  [k] arch_do_signal_or_restart
+perf      0.17%  [k] __x64_sys_rt_sigprocmask
+perf      0.17%  [k] recalc_sigpending
+perf      0.16%  [.] __sigsetjmp
+perf      0.15%  [k] lock_vma_under_rcu
+perf      0.15%  [k] prepare_signal
+perf      0.15%  [k] fixup_vdso_exception
+perf      0.14%  [k] its_return_thunk
+perf      0.13%  [k] __rcu_read_unlock
+perf      0.13%  [k] __x64_sys_rt_sigaction
+perf      0.13%  [.] __sigaction
+perf      0.12%  [k] force_sig_fault
+perf      0.12%  [k] __send_signal_locked
+perf      0.11%  [k] do_user_addr_fault
+perf      0.11%  [k] __memcg_slab_free_hook
+perf      0.11%  [k] __memcg_slab_post_alloc_hook
+perf      0.11%  [k] __bad_area_nosemaphore
+perf      0.09%  [k] kmem_cache_alloc_noprof
+perf      0.09%  [k] kmem_cache_free
+perf      0.08%  [k] x86_task_fpu
+perf      0.08%  [k] force_sig_info_to_task
+perf      0.08%  [k] xfd_validate_state
+perf      0.07%  [.] 0x00000000000a263c
+perf      0.07%  [.] __longjmp_chk
+perf      0.07%  [k] signal_setup_done
+perf      0.07%  [k] get_xsave_addr_user
+perf      0.07%  [k] fpu__alloc_mathframe
+perf      0.07%  [k] asm_sysvec_apic_timer_interrupt
+perf      0.06%  [k] exc_page_fault
+perf      0.06%  [k] _raw_spin_unlock_irqrestore
+perf      0.06%  [k] lapic_next_deadline
+perf      0.06%  [k] __account_obj_stock
+perf      0.06%  [k] find_vma
+perf      0.06%  [k] __set_task_blocked
+perf      0.06%  [k] refill_obj_stock
+perf      0.06%  [k] sig_get_ucounts
+elapsed 6.042 workers 64

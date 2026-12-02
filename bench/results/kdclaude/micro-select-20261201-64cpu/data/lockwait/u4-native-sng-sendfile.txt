@@ -1,0 +1,93 @@
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:15:34-49: WARNING: Return value discarded.
+tracepoint:lock:contention_end { delete(@t, tid); @ends = count(); }
+                                 ~~~~~~~~~~~~~~~
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:19:66-83: WARNING: Return value discarded.
+    if ($o != 0) { @blocked = sum(nsecs - $o); @nblocked = count(); delete(@off, tid); }
+                                                                    ~~~~~~~~~~~~~~~~~
+Attached 5 probes
+
+
+@blocked: 6649423
+@ends: 3352
+@nblocked: 101
+perf # Samples: 190K of event 'cpu/cycles/P'
+perf     34.55%  [k] shmem_get_folio_gfp
+perf     25.35%  [k] filemap_get_entry
+perf     10.62%  [k] folio_unlock
+perf      5.79%  [k] shmem_file_splice_read
+perf      5.56%  [k] xas_load
+perf      4.19%  [k] __splice_from_pipe
+perf      2.81%  [k] xas_start
+perf      2.60%  [k] __rcu_read_unlock
+perf      2.16%  [k] __rcu_read_lock
+perf      1.13%  [k] its_return_thunk
+perf      1.06%  [k] 0xffffffffc000222c
+perf      0.58%  [k] 0xffffffffc000222f
+perf      0.54%  [k] splice_from_pipe
+perf      0.30%  [k] do_splice_read
+perf      0.26%  [k] atime_needs_update
+perf      0.21%  [k] current_time
+perf      0.20%  [k] splice_from_pipe_next
+perf      0.15%  [k] direct_splice_actor
+perf      0.15%  [k] splice_direct_to_actor
+perf      0.15%  [k] touch_atime
+perf      0.10%  [k] pipe_to_null
+perf      0.10%  [k] get_jiffies_update
+perf      0.09%  [k] ktime_get_coarse_real_ts64_mg
+perf      0.06%  [k] make_vfsuid
+perf      0.06%  [k] do_syscall_64
+perf      0.06%  [k] entry_SYSCALL_64
+perf      0.06%  [k] pipe_lock
+perf      0.06%  [k] splice_write_null
+perf      0.06%  [k] do_sendfile
+perf      0.05%  [k] lapic_next_deadline
+perf      0.05%  [k] clear_bhb_loop
+perf      0.05%  [k] native_queued_spin_lock_slowpath
+perf      0.05%  [k] _copy_from_user
+perf      0.04%  [k] asm_sysvec_apic_timer_interrupt
+perf      0.04%  [k] make_vfsgid
+perf      0.04%  [k] fdget
+perf      0.04%  [k] 0xffffffffc00021fc
+perf      0.03%  [k] pipe_unlock
+perf      0.03%  [k] pvclock_clocksource_read_nowd
+perf      0.03%  [k] 0xffffffffc00021f8
+perf      0.03%  [k] zero_pipe_buf_release
+perf      0.03%  [k] __intel_pmu_enable_all.isra.0
+perf      0.03%  [k] intel_pmu_disable_all
+perf      0.03%  [.] sendfile64
+perf      0.02%  [k] __put_user_8
+perf      0.02%  [k] native_apic_msr_eoi
+perf      0.02%  [k] __fsnotify_parent
+perf      0.02%  [.] stress_sendfile
+perf      0.01%  [k] ktime_get
+perf      0.01%  [k] update_process_times
+perf      0.01%  [k] __update_load_avg_se
+perf      0.01%  [k] tick_nohz_handler
+perf      0.01%  [k] __x64_sys_sendfile64
+perf      0.01%  [k] __update_load_avg_cfs_rq
+perf      0.01%  [k] ktime_get_update_offsets_now
+perf      0.01%  [k] calc_global_load_tick
+perf      0.01%  [k] syscall_return_via_sysret
+perf      0.01%  [k] perf_adjust_freq_unthr_context
+perf      0.01%  [k] security_file_permission
+perf      0.01%  [k] update_cfs_group
+perf      0.01%  [k] update_curr
+perf      0.01%  [k] kvm_clock_get_cycles
+perf      0.01%  [k] begin_current_label_crit_section
+perf      0.01%  [k] rw_verify_area
+perf      0.01%  [k] hrtimer_interrupt
+perf      0.01%  [k] entry_SYSCALL_64_after_hwframe
+perf      0.01%  [k] apparmor_file_permission
+perf      0.01%  [k] x64_sys_call
+perf      0.01%  [k] shmem_add_to_page_cache
+perf      0.01%  [k] task_tick_fair
+perf      0.01%  [k] fpregs_assert_state_consistent
+perf      0.01%  [k] update_deadline
+perf      0.00%  [k] aa_file_perm
+perf      0.00%  [k] entry_SYSCALL_64_safe_stack
+perf      0.00%  [k] __calc_delta.constprop.0
+perf      0.00%  [k] update_se
+perf      0.00%  [k] do_splice_direct
+perf      0.00%  [k] _raw_spin_unlock
+perf      0.00%  [k] profile_tick
+elapsed 6.043 workers 64

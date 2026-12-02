@@ -1,0 +1,93 @@
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:15:34-49: WARNING: Return value discarded.
+tracepoint:lock:contention_end { delete(@t, tid); @ends = count(); }
+                                 ~~~~~~~~~~~~~~~
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:19:66-83: WARNING: Return value discarded.
+    if ($o != 0) { @blocked = sum(nsecs - $o); @nblocked = count(); delete(@off, tid); }
+                                                                    ~~~~~~~~~~~~~~~~~
+Attached 5 probes
+
+
+@blocked: 4663816
+@ends: 401
+@nblocked: 45
+perf # Samples: 189K of event 'cpu/cycles/P'
+perf      5.33%  [.] 0x0000000000001708
+perf      4.87%  [.] 0x00000000000016ba
+perf      4.78%  [.] 0x0000000000001691
+perf      4.76%  [.] 0x00000000000016ee
+perf      4.47%  [.] 0x0000000000001643
+perf      4.43%  [.] 0x00000000000016d4
+perf      4.23%  [.] 0x0000000000001677
+perf      3.96%  [.] 0x000000000000165d
+perf      3.71%  [.] 0x00000000000016b1
+perf      2.79%  [.] 0x000000000000163a
+perf      2.46%  [.] 0x000000000000166a
+perf      2.41%  [.] 0x00000000000016cb
+perf      2.38%  [.] 0x00000000000016e1
+perf      2.35%  [.] 0x0000000000001684
+perf      2.32%  [.] 0x00000000000016c7
+perf      2.31%  [.] 0x00000000000016fb
+perf      2.28%  [.] 0x0000000000001636
+perf      2.19%  [.] 0x0000000000001650
+perf      2.12%  [.] 0x00000000000016e5
+perf      2.01%  [.] 0x0000000000001688
+perf      1.96%  [.] 0x00000000000016ad
+perf      1.88%  [.] 0x000000000000166e
+perf      1.84%  [.] 0x00000000000016ff
+perf      1.82%  [.] 0x0000000000001654
+perf      1.63%  [.] 0x0000000000001716
+perf      1.39%  [.] 0x000000000000169f
+perf      1.33%  [.] 0x00000000000016c3
+perf      1.32%  [.] 0x000000000000164c
+perf      1.32%  [.] 0x0000000000001666
+perf      1.28%  [.] 0x00000000000016dd
+perf      1.20%  [.] 0x00000000000016f7
+perf      1.13%  [.] 0x0000000000001711
+perf      1.12%  [.] 0x00000000000016f3
+perf      1.11%  [.] 0x00000000000016d9
+perf      1.10%  [.] 0x0000000000001662
+perf      1.08%  [.] 0x000000000000170d
+perf      1.07%  [.] 0x0000000000001680
+perf      1.02%  [.] 0x0000000000001696
+perf      1.02%  [.] 0x0000000000001648
+perf      0.99%  [.] 0x00000000000016bf
+perf      0.98%  [.] 0x000000000000169a
+perf      0.96%  [.] 0x000000000000167c
+perf      0.84%  [k] chacha_permute
+perf      0.29%  [.] 0x0000000000001733
+perf      0.25%  [.] 0x00000000000016a9
+perf      0.23%  [k] get_random_bytes_user
+perf      0.22%  [k] entry_SYSCALL_64
+perf      0.21%  [.] 0x000000000000171b
+perf      0.20%  [k] clear_bhb_loop
+perf      0.20%  [k] do_syscall_64
+perf      0.18%  [k] _copy_to_iter
+perf      0.17%  [.] 0x00000000000016a4
+perf      0.15%  [k] chacha_block_generic
+perf      0.15%  [.] 0x000000000000161f
+perf      0.14%  [.] 0x000000000000163e
+perf      0.13%  [k] crng_fast_key_erasure
+perf      0.10%  [.] __vdso_getrandom
+perf      0.10%  [.] getentropy
+perf      0.10%  [.] 0x000000000000168c
+perf      0.08%  [.] 0x000000000000173b
+perf      0.08%  [.] 0x0000000000001720
+perf      0.08%  [.] 0x0000000000001627
+perf      0.07%  [k] get_jiffies_update
+perf      0.07%  [.] stress_getrandom
+perf      0.06%  [k] asm_sysvec_apic_timer_interrupt
+perf      0.06%  [k] lapic_next_deadline
+perf      0.05%  [.] 0x000000000000172f
+perf      0.05%  [k] crng_make_state
+perf      0.05%  [.] 0x0000000000001737
+perf      0.04%  [k] pvclock_clocksource_read_nowd
+perf      0.04%  [.] 0x0000000000001623
+perf      0.04%  [k] ktime_get_update_offsets_now
+perf      0.04%  [.] 0x000000000000087b
+perf      0.04%  [k] memcpy
+perf      0.03%  [k] entry_SYSCALL_64_safe_stack
+perf      0.03%  [.] 0x00000000000016cf
+perf      0.03%  [k] __intel_pmu_enable_all.isra.0
+perf      0.03%  [k] sync_regs
+perf      0.03%  [k] intel_pmu_disable_all
+elapsed 6.040 workers 64

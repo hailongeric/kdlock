@@ -1,0 +1,93 @@
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:15:34-49: WARNING: Return value discarded.
+tracepoint:lock:contention_end { delete(@t, tid); @ends = count(); }
+                                 ~~~~~~~~~~~~~~~
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:19:66-83: WARNING: Return value discarded.
+    if ($o != 0) { @blocked = sum(nsecs - $o); @nblocked = count(); delete(@off, tid); }
+                                                                    ~~~~~~~~~~~~~~~~~
+Attached 5 probes
+
+
+@blocked: 5128443219
+@ends: 10744415
+@nblocked: 3926
+perf # Samples: 188K of event 'cpu/cycles/P'
+perf     70.50%  [k] native_queued_spin_lock_slowpath
+perf      2.65%  [k] _raw_spin_lock_irqsave
+perf      2.53%  [k] sock_rfree
+perf      1.82%  [k] sock_def_readable
+perf      1.71%  [k] __refill_objects_node
+perf      1.55%  [k] raw_local_deliver
+perf      1.38%  [k] __sock_queue_rcv_skb
+perf      1.24%  [k] raw_icmp_error
+perf      1.20%  [k] __slab_free
+perf      0.88%  [k] skb_release_data
+perf      0.75%  [k] sk_skb_reason_drop
+perf      0.59%  [k] _copy_to_iter
+perf      0.58%  [k] skb_clone
+perf      0.54%  [k] inet_sock_destruct
+perf      0.49%  [k] kmem_cache_free
+perf      0.48%  [k] __copy_skb_header
+perf      0.42%  [k] sk_filter_trim_cap
+perf      0.38%  [k] __skb_try_recv_from_queue
+perf      0.28%  [k] entry_SYSCALL_64
+perf      0.27%  [k] skb_release_head_state
+perf      0.24%  [k] do_syscall_64
+perf      0.23%  [k] clear_bhb_loop
+perf      0.23%  [k] raw_recvmsg
+perf      0.23%  [k] htab_map_delete_elem
+perf      0.20%  [k] raw_rcv
+perf      0.20%  [k] dst_release
+perf      0.18%  [k] skb_set_owner_w
+perf      0.17%  [k] apparmor_socket_post_create
+perf      0.17%  [k] _raw_spin_lock
+perf      0.16%  [k] pvclock_clocksource_read_nowd
+perf      0.16%  [k] rcu_cblist_dequeue
+perf      0.16%  [k] memset
+perf      0.15%  [k] __sys_recvfrom
+perf      0.14%  [k] allocate_slab
+perf      0.14%  [k] kmem_cache_alloc_noprof
+perf      0.14%  [k] kernel_init_pages
+perf      0.13%  [k] raw_unhash_sk
+perf      0.13%  [k] evm_inode_alloc_security
+perf      0.12%  [k] __check_object_size
+perf      0.11%  [k] build_detached_freelist
+perf      0.10%  [k] __rcu_read_lock
+perf      0.10%  [.] 0x00000000000a03a6
+perf      0.10%  [k] fdget
+perf      0.09%  [k] ipv4_pktinfo_prepare
+perf      0.08%  [k] _raw_spin_unlock_irqrestore
+perf      0.08%  [k] dst_destroy
+perf      0.08%  [k] osq_lock
+perf      0.08%  [k] fib_table_lookup
+perf      0.08%  [k] apparmor_sk_alloc_security
+perf      0.08%  [k] __rcu_read_unlock
+perf      0.08%  [k] _raw_spin_lock_bh
+perf      0.07%  [k] mutex_lock
+perf      0.07%  [k] alloc_from_new_slab
+perf      0.06%  [k] fib_lookup_good_nhc
+perf      0.06%  [k] refill_objects
+perf      0.06%  [k] trace_call_bpf
+perf      0.06%  [k] apparmor_sk_free_security
+perf      0.06%  [k] setup_object
+perf      0.06%  [k] aa_inet_msg_perm
+perf      0.06%  [k] lookup_nulls_elem_raw
+perf      0.06%  [k] __skb_datagram_iter
+perf      0.06%  [k] __sk_destruct
+perf      0.06%  [k] ___pcpu_freelist_pop
+perf      0.06%  [k] syscall_return_via_sysret
+perf      0.05%  [k] __ip_select_ident
+perf      0.05%  [k] __free_one_page
+perf      0.05%  [k] raw_sendmsg
+perf      0.05%  [.] stress_rawudp_server
+perf      0.05%  [k] __pcpu_freelist_push
+perf      0.05%  [k] htab_map_update_elem
+perf      0.05%  [k] __memcg_slab_post_alloc_hook
+perf      0.05%  [k] update_cfs_group
+perf      0.05%  [k] ip_finish_output2
+perf      0.05%  [k] __schedule
+perf      0.04%  [k] its_return_thunk
+perf      0.04%  [k] ip_rcv_finish_core
+perf      0.04%  [k] __rmqueue_pcplist
+perf      0.04%  [.] recv
+perf      0.04%  [k] apparmor_capable
+elapsed 6.049 workers 64

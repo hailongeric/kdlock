@@ -1,0 +1,93 @@
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:15:34-49: WARNING: Return value discarded.
+tracepoint:lock:contention_end { delete(@t, tid); @ends = count(); }
+                                 ~~~~~~~~~~~~~~~
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:19:66-83: WARNING: Return value discarded.
+    if ($o != 0) { @blocked = sum(nsecs - $o); @nblocked = count(); delete(@off, tid); }
+                                                                    ~~~~~~~~~~~~~~~~~
+Attached 5 probes
+
+
+@blocked: 41496217531
+@ends: 859169
+@nblocked: 26335
+perf # Samples: 177K of event 'cpu/cycles/P'
+perf     80.38%  [k] osq_lock
+perf     12.36%  [k] __raw_callee_save___kvm_vcpu_is_preempted
+perf      1.56%  [k] mutex_spin_on_owner
+perf      0.76%  [k] native_queued_spin_lock_slowpath
+perf      0.68%  [k] klist_next
+perf      0.27%  [k] _raw_spin_lock_irqsave
+perf      0.16%  [k] lzma_main
+perf      0.15%  [k] _raw_spin_lock
+perf      0.10%  [k] entry_SYSCALL_64
+perf      0.09%  [k] do_syscall_64
+perf      0.08%  [k] insert_vmap_area
+perf      0.08%  [k] clear_bhb_loop
+perf      0.08%  [k] __mutex_lock.constprop.0
+perf      0.06%  [k] kernel_init_pages
+perf      0.06%  [k] find_unlink_vmap_area
+perf      0.06%  [k] tty_ioctl
+perf      0.05%  [k] mutex_lock
+perf      0.05%  [k] __vmalloc_node_range_noprof
+perf      0.04%  [.] ioctl
+perf      0.04%  [k] __refill_objects_node
+perf      0.04%  [k] __d_lookup_rcu
+perf      0.04%  [k] lockref_put_return
+perf      0.04%  [k] _raw_spin_unlock_irqrestore
+perf      0.04%  [k] _raw_spin_trylock
+perf      0.03%  [k] memset
+perf      0.03%  [k] alloc_vmap_area
+perf      0.03%  [k] __memcg_slab_post_alloc_hook
+perf      0.03%  [k] htab_map_delete_elem
+perf      0.03%  [k] pvclock_clocksource_read_nowd
+perf      0.03%  [k] n_tty_set_termios
+perf      0.03%  [k] __mutex_unlock_slowpath.isra.0
+perf      0.03%  [k] mutex_unlock
+perf      0.03%  [k] fdget
+perf      0.03%  [k] lockref_get_not_dead
+perf      0.03%  [k] kfree
+perf      0.03%  [k] apparmor_file_alloc_security
+perf      0.03%  [k] up_write
+perf      0.03%  [k] rb_erase
+perf      0.03%  [k] update_cfs_group
+perf      0.02%  [k] osq_unlock
+perf      0.02%  [k] __memcg_slab_free_hook
+perf      0.02%  [k] lapic_next_deadline
+perf      0.02%  [k] __rmqueue_pcplist
+perf      0.02%  [k] syscall_return_via_sysret
+perf      0.02%  [k] class_find_device
+perf      0.02%  [k] lzma_len
+perf      0.02%  [k] apparmor_file_free_security
+perf      0.02%  [k] vfree.part.0
+perf      0.02%  [k] __schedule
+perf      0.02%  [k] kmem_cache_alloc_noprof
+perf      0.02%  [k] ldsem_down_read
+perf      0.02%  [k] __alloc_frozen_pages_noprof
+perf      0.02%  [k] down_read
+perf      0.02%  [k] get_page_from_freelist
+perf      0.02%  [k] __rcu_read_unlock
+perf      0.02%  [k] __vunmap_range_noflush
+perf      0.02%  [k] __slab_free
+perf      0.02%  [k] reset_buffer_flags
+perf      0.02%  [k] tty_mode_ioctl
+perf      0.02%  [k] _raw_spin_lock_irq
+perf      0.02%  [k] get_jiffies_update
+perf      0.02%  [k] __rcu_read_lock
+perf      0.01%  [k] __account_obj_stock
+perf      0.01%  [k] __kmalloc_cache_noprof
+perf      0.01%  [k] hook_file_ioctl_common
+perf      0.01%  [k] __update_load_avg_se
+perf      0.01%  [k] tty_buffer_flush
+perf      0.01%  [k] __tty_buffer_request_room
+perf      0.01%  [k] do_dentry_open
+perf      0.01%  [k] tty_show_fdinfo
+perf      0.01%  [k] __pcpu_freelist_push
+perf      0.01%  [k] rb_insert_color
+perf      0.01%  [k] its_return_thunk
+perf      0.01%  [k] n_tty_receive_buf_common
+perf      0.01%  [k] pty_unix98_install
+perf      0.01%  [k] __next_zones_zonelist
+perf      0.01%  [k] pv_native_safe_halt
+perf      0.01%  [k] down_write
+perf      0.01%  [k] vsnprintf
+elapsed 6.077 workers 64

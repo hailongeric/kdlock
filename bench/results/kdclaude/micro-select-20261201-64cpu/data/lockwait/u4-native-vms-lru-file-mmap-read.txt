@@ -1,0 +1,93 @@
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:15:34-49: WARNING: Return value discarded.
+tracepoint:lock:contention_end { delete(@t, tid); @ends = count(); }
+                                 ~~~~~~~~~~~~~~~
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:19:66-83: WARNING: Return value discarded.
+    if ($o != 0) { @blocked = sum(nsecs - $o); @nblocked = count(); delete(@off, tid); }
+                                                                    ~~~~~~~~~~~~~~~~~
+Attached 5 probes
+
+
+@blocked: 115428752
+@ends: 2185081
+@nblocked: 69
+perf # Samples: 201K of event 'cpu/cycles/P'
+perf     52.90%  [k] native_queued_spin_lock_slowpath
+perf     18.47%  [k] kernel_init_pages
+perf      4.11%  [k] smp_call_function_many_cond
+perf      3.70%  [.] do_rw_once
+perf      2.63%  [.] do_access
+perf      2.62%  [k] compact_zone
+perf      1.47%  [k] get_pfnblock_bit
+perf      1.20%  [k] __pageblock_pfn_to_page
+perf      0.75%  [k] get_page_from_freelist
+perf      0.62%  [k] prep_compound_page
+perf      0.49%  [k] __nr_to_section
+perf      0.46%  [k] isolate_migratepages_block
+perf      0.44%  [k] _raw_spin_lock_irqsave
+perf      0.42%  [k] folio_remove_rmap_ptes
+perf      0.41%  [k] memset
+perf      0.29%  [k] get_pte_pfn.isra.0
+perf      0.28%  [k] __filemap_add_folio
+perf      0.25%  [k] folio_alloc_noprof
+perf      0.23%  [k] __mod_zone_page_state
+perf      0.22%  [k] shrink_slab
+perf      0.21%  [k] migrate_pages_batch
+perf      0.20%  [k] __rmqueue_pcplist
+perf      0.20%  [k] __free_one_page
+perf      0.19%  [k] copy_mc_enhanced_fast_string
+perf      0.18%  [k] its_return_thunk
+perf      0.17%  [k] xas_create
+perf      0.16%  [k] lru_gen_look_around
+perf      0.16%  [k] update_cached_migrate
+perf      0.16%  [k] unmap_page_range
+perf      0.16%  [k] mod_node_page_state
+perf      0.15%  [k] get_pfn_folio
+perf      0.15%  [k] page_vma_mapped_walk
+perf      0.15%  [k] pageblock_skip_persistent
+perf      0.15%  [k] free_pcppages_bulk
+perf      0.14%  [k] _raw_spin_lock
+perf      0.14%  [k] try_charge_memcg
+perf      0.13%  [k] htab_map_delete_elem
+perf      0.13%  [k] xas_store
+perf      0.13%  [k] folio_add_file_rmap_ptes
+perf      0.12%  [k] isolate_folios
+perf      0.11%  [k] free_tail_page_prepare
+perf      0.11%  [k] _raw_spin_lock_irq
+perf      0.10%  [k] pfn_to_online_page
+perf      0.09%  [k] lru_gen_del_folio
+perf      0.09%  [k] __zone_watermark_ok
+perf      0.09%  [k] __nr_to_section
+perf      0.08%  [k] try_to_unmap_one
+perf      0.08%  [k] asm_sysvec_call_function
+perf      0.07%  [k] zone_reclaimable_pages
+perf      0.07%  [k] lru_gen_add_folio
+perf      0.07%  [k] shrink_folio_list
+perf      0.06%  [k] filemap_map_pages
+perf      0.06%  [k] mod_memcg_lruvec_state
+perf      0.06%  [k] ifs_free
+perf      0.06%  [k] _find_next_bit
+perf      0.06%  [k] page_counter_try_charge
+perf      0.06%  [k] try_to_claim_block
+perf      0.06%  [k] ptep_test_and_clear_young
+perf      0.06%  [k] asm_exc_page_fault
+perf      0.05%  [k] next_uptodate_folio
+perf      0.05%  [k] free_unref_folios
+perf      0.05%  [k] find_kallsyms_symbol
+perf      0.05%  [k] __mem_cgroup_charge
+perf      0.05%  [k] __alloc_frozen_pages_noprof
+perf      0.05%  [k] ifs_alloc
+perf      0.04%  [k] __reset_isolation_pfn
+perf      0.04%  [k] folio_batch_move_lru
+perf      0.04%  [k] __rcu_read_lock
+perf      0.04%  [k] __refill_objects_node
+perf      0.04%  [k] __nr_to_section
+perf      0.04%  [k] sync_regs
+perf      0.04%  [k] compact_zone_order
+perf      0.04%  [k] pvclock_clocksource_read_nowd
+perf      0.04%  [k] fragmentation_index
+perf      0.04%  [k] lruvec_stat_mod_folio
+perf      0.04%  [k] __rcu_read_unlock
+perf      0.03%  [k] mutex_spin_on_owner
+perf      0.03%  [k] folio_unlock
+perf      0.03%  [k] lock_vma_under_rcu
+elapsed 8.386 workers 64

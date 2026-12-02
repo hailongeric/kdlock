@@ -1,0 +1,93 @@
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:15:34-49: WARNING: Return value discarded.
+tracepoint:lock:contention_end { delete(@t, tid); @ends = count(); }
+                                 ~~~~~~~~~~~~~~~
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:19:66-83: WARNING: Return value discarded.
+    if ($o != 0) { @blocked = sum(nsecs - $o); @nblocked = count(); delete(@off, tid); }
+                                                                    ~~~~~~~~~~~~~~~~~
+Attached 5 probes
+
+
+@blocked: 18690872548
+@ends: 3982388
+@nblocked: 847
+perf # Samples: 191K of event 'cpu/cycles/P'
+perf      7.92%  [k] inc_rlimit_get_ucounts
+perf      7.78%  [k] dec_rlimit_put_ucounts
+perf      5.24%  [k] do_mprotect_pkey
+perf      4.31%  [k] entry_SYSCALL_64
+perf      3.98%  [k] asm_exc_page_fault
+perf      3.78%  [k] do_syscall_64
+perf      3.37%  [k] clear_bhb_loop
+perf      2.85%  [.] stress_mprotect_mem.constprop.0
+perf      2.68%  [.] __mprotect
+perf      2.09%  [k] native_queued_spin_lock_slowpath
+perf      2.08%  [k] mas_walk
+perf      1.98%  [k] sync_regs
+perf      1.78%  [k] copy_fpstate_to_sigframe
+perf      1.71%  [k] vma_interval_tree_insert
+perf      1.39%  [k] __refill_objects_node
+perf      1.35%  [k] vma_interval_tree_remove
+perf      1.30%  [k] perf_event_mmap_output
+perf      1.11%  [.] stress_sig_handler
+perf      1.09%  [k] up_write
+perf      1.07%  [k] memset
+perf      1.06%  [k] perf_event_mmap
+perf      1.03%  [k] change_protection
+perf      0.91%  [k] __vma_start_exclude_readers
+perf      0.85%  [k] down_write_killable
+perf      0.82%  [k] syscall_return_via_sysret
+perf      0.81%  [k] down_write
+perf      0.80%  [k] vma_modify_flags
+perf      0.75%  [k] rwsem_spin_on_owner
+perf      0.69%  [k] __build_id_parse
+perf      0.68%  [k] entry_SYSCALL_64_safe_stack
+perf      0.67%  [k] mas_wr_node_store
+perf      0.66%  [k] __split_vma
+perf      0.63%  [k] __vma_start_write
+perf      0.63%  [k] fpu__clear_user_states
+perf      0.53%  [k] mas_find
+perf      0.53%  [k] mas_prev_slot
+perf      0.52%  [k] mprotect_fixup
+perf      0.50%  [k] freader_fetch
+perf      0.50%  [k] vm_area_dup
+perf      0.49%  [k] ima_file_mprotect
+perf      0.49%  [k] __kmalloc_cache_noprof
+perf      0.48%  [.] stress_mwc64
+perf      0.48%  [k] kfree
+perf      0.48%  [k] __get_user_nocheck_8
+perf      0.47%  [k] vma_modify
+perf      0.46%  [k] apparmor_file_mprotect
+perf      0.46%  [k] freader_init_from_file
+perf      0.44%  [k] perf_iterate_sb.constprop.0
+perf      0.43%  [k] lock_vma_under_rcu
+perf      0.42%  [k] kmem_cache_alloc_noprof
+perf      0.42%  [k] mas_next_slot
+perf      0.41%  [k] irqentry_exit
+perf      0.41%  [k] entry_SYSCALL_64_after_hwframe
+perf      0.41%  [k] _raw_spin_lock_irq
+perf      0.39%  [k] x64_setup_rt_frame
+perf      0.39%  [k] mas_store_prealloc
+perf      0.39%  [k] __rcu_read_lock
+perf      0.38%  [k] tlb_gather_mmu
+perf      0.37%  [k] vma_wants_writenotify
+perf      0.36%  [k] mas_preallocate
+perf      0.36%  [k] fpregs_assert_state_consistent
+perf      0.34%  [k] _raw_spin_lock
+perf      0.34%  [k] mas_wr_store_type
+perf      0.33%  [k] copy_from_kernel_nofault
+perf      0.33%  [k] x64_sys_call
+perf      0.32%  [k] __put_user_nocheck_4
+perf      0.31%  [k] can_vma_merge_right
+perf      0.31%  [k] _raw_spin_lock_irqsave
+perf      0.30%  [k] _copy_from_user
+perf      0.30%  [k] begin_current_label_crit_section
+perf      0.30%  [k] get_sigframe
+perf      0.30%  [k] memcpy
+perf      0.30%  [k] __put_user_nocheck_8
+perf      0.28%  [k] vma_prepare
+perf      0.28%  [k] get_signal
+perf      0.28%  [k] __memcg_slab_post_alloc_hook
+perf      0.28%  [k] osq_lock
+perf      0.27%  [.] pthread_sigmask
+perf      0.27%  [k] tlb_finish_mmu
+elapsed 6.050 workers 64

@@ -1,0 +1,93 @@
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:15:34-49: WARNING: Return value discarded.
+tracepoint:lock:contention_end { delete(@t, tid); @ends = count(); }
+                                 ~~~~~~~~~~~~~~~
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:19:66-83: WARNING: Return value discarded.
+    if ($o != 0) { @blocked = sum(nsecs - $o); @nblocked = count(); delete(@off, tid); }
+                                                                    ~~~~~~~~~~~~~~~~~
+Attached 5 probes
+
+
+@blocked: 290948934
+@ends: 7877867
+@nblocked: 73573
+perf # Samples: 185K of event 'cpu/cycles/P'
+perf     79.57%  [k] native_queued_spin_lock_slowpath
+perf      1.01%  [k] sched_balance_find_dst_group
+perf      0.97%  [k] queued_write_lock_slowpath
+perf      0.89%  [.] 0x00000000001b1398
+perf      0.71%  [k] _raw_spin_lock_irqsave
+perf      0.62%  [k] _raw_spin_lock
+perf      0.42%  [k] pvclock_clocksource_read_nowd
+perf      0.37%  [k] __schedule
+perf      0.36%  [k] enqueue_task_fair
+perf      0.34%  [k] queued_read_lock_slowpath
+perf      0.32%  [k] kernel_init_pages
+perf      0.31%  [k] _raw_spin_lock_irq
+perf      0.25%  [k] htab_map_delete_elem
+perf      0.24%  [k] copy_process
+perf      0.24%  [k] dequeue_entities
+perf      0.23%  [k] update_load_avg
+perf      0.22%  [k] psi_group_change
+perf      0.21%  [k] _raw_write_lock_irq
+perf      0.19%  [k] memset
+perf      0.19%  [k] insert_vmap_area
+perf      0.19%  [k] __vmalloc_node_range_noprof
+perf      0.18%  [k] pick_task_fair
+perf      0.17%  [.] __vfork
+perf      0.17%  [k] pv_native_safe_halt
+perf      0.17%  [k] psi_task_switch
+perf      0.16%  [k] select_task_rq_fair
+perf      0.16%  [k] switch_mm_irqs_off
+perf      0.15%  [k] __update_load_avg_se
+perf      0.15%  [k] x2apic_send_IPI
+perf      0.15%  [k] update_rq_clock
+perf      0.14%  [k] lookup_nulls_elem_raw
+perf      0.13%  [k] __task_pid_nr_ns
+perf      0.13%  [k] __radix_tree_lookup
+perf      0.13%  [k] __update_load_avg_cfs_rq
+perf      0.13%  [k] restore_fpregs_from_fpstate
+perf      0.13%  [k] update_cfs_group
+perf      0.12%  [k] __switch_to
+perf      0.12%  [k] acct_collect
+perf      0.12%  [k] __memcg_slab_post_alloc_hook
+perf      0.11%  [k] psi_task_change
+perf      0.11%  [k] update_se
+perf      0.11%  [k] update_curr
+perf      0.11%  [k] propagate_entity_load_avg
+perf      0.11%  [k] dup_fd
+perf      0.11%  [k] __memcg_slab_free_hook
+perf      0.11%  [.] stress_fork_fn
+perf      0.11%  [k] memcpy
+perf      0.11%  [k] alloc_vmap_area
+perf      0.10%  [k] __refill_objects_node
+perf      0.10%  [k] mutex_lock
+perf      0.10%  [k] __switch_to_asm
+perf      0.10%  [k] reweight_entity
+perf      0.10%  [k] prepare_creds
+perf      0.09%  [k] _raw_read_lock
+perf      0.09%  [k] __slab_free
+perf      0.09%  [k] _find_next_and_bit
+perf      0.09%  [k] mas_next_slot
+perf      0.09%  [k] __rcu_read_lock
+perf      0.08%  [k] pidfs_add_pid
+perf      0.08%  [k] account_kernel_stack.isra.0
+perf      0.08%  [k] trace_call_bpf
+perf      0.08%  [k] __resched_curr
+perf      0.08%  [k] __account_obj_stock
+perf      0.08%  [k] do_exit
+perf      0.08%  [k] cpu_util
+perf      0.08%  [k] finish_task_switch.isra.0
+perf      0.08%  [k] put_task_stack
+perf      0.07%  [k] update_sd_lb_stats.constprop.0
+perf      0.07%  [k] asm_sysvec_call_function_single
+perf      0.07%  [k] idr_get_free
+perf      0.07%  [k] __enqueue_entity
+perf      0.07%  [k] asm_sysvec_reschedule_ipi
+perf      0.07%  [k] its_return_thunk
+perf      0.06%  [k] task_h_load
+perf      0.06%  [k] native_apic_msr_eoi
+perf      0.06%  [k] dequeue_task_fair
+perf      0.06%  [k] hrtimer_active
+perf      0.06%  [k] wait_consider_task
+perf      0.06%  [k] _raw_read_unlock
+elapsed 6.041 workers 64

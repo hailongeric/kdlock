@@ -217,3 +217,48 @@ offered sleepable waiter spins pinned until its section is resumed
 
 The kd-on pass of the curves is therefore not usable; kd off (535 points)
 and native are.
+
+## 6. Lock time including sleeping waits (u4, kdnat26, `u4_lockwait.sh`)
+
+The CPU lock share (section 2) counts spinning only: a task asleep on a
+lock adds no samples, and cases that ran before the profile window had
+none (hackbench, perf bench futex wake and requeue, sched messaging). u4
+measures each case's whole run at 64 workers: spinning from a flat perf
+profile started before the run (cycles, NMI-driven, so it also sees
+spinning with interrupts off, which a bpftrace profile probe attributes to
+the instruction that turns them on again), and the time tasks spend off
+the CPU between their first `contention_begin` and their
+`contention_end` (`lockwait.bt`; tracepoints without arguments, the guest
+kernels have no BTF; `sched_switch` and `finish_task_switch*`).
+
+lock time share = (spinning CPU time + time asleep in lock waits) /
+(64 workers x the run's wall time), capped at 100%.
+
+| suite | with a value | >= 20% | >= 50% | >= 80% |
+|---|---|---|---|---|
+| real API | 5 | 5 | 5 | 5 |
+| will-it-scale, threads | 58 | 28 | 28 | 25 |
+| will-it-scale, processes | 58 | 19 | 14 | 12 |
+| stress-ng | 225 | 109 | 83 | 57 |
+| vm-scalability | 19 | 12 | 6 | 2 |
+| perf bench epoll | 2 | 2 | 2 | 2 |
+| perf bench futex, sched | 7 | 0 | 0 | 0 |
+| hackbench | 4 | 1 | 0 | 0 |
+| UnixBench | 7 | 3 | 2 | 1 |
+| ebizzy, tlbflush | 2 | 0 | 0 | 0 |
+| **all** | **387** | **179** | **140** | **104** |
+
+At 50%: 140 cases (`data/u4-ids50.txt`, `data/u4-all.md`), 104 of the 107
+of section 2 and 36 more: the page fault cases of will-it-scale
+(page_fault1-3: 45-65% of the thread time asleep in lock waits),
+`wisp-brk1/2`, and stress-ng stressors that sleep on locks (msg, shm-sysv,
+acct, race-sched, set, mmaptorture, ramfs, fd-fork, ...). Out: sng-chdir,
+sng-open and vms-lru-file-mmap-read-rand, whose whole run (setup included)
+is less lock-bound than its middle.
+
+Limit of this measure: the time asleep is summed over every task, and some
+stressors run far more tasks than 64 workers. For 10 cases it exceeds the
+denominator (sng-unshare 204x, ub-shell8 13x, sng-madvise 5.3x, sng-clone
+3.8x, sng-filerace 2.5x, sng-mmapfork, sng-cpu-sched, sng-seccomp,
+sng-pipeherd, sng-vma 1.0-1.7x) and is capped; whether those are limited by
+lock waits or merely have many waiting tasks is not decided by it.

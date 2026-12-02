@@ -1,0 +1,93 @@
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:15:34-49: WARNING: Return value discarded.
+tracepoint:lock:contention_end { delete(@t, tid); @ends = count(); }
+                                 ~~~~~~~~~~~~~~~
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:19:66-83: WARNING: Return value discarded.
+    if ($o != 0) { @blocked = sum(nsecs - $o); @nblocked = count(); delete(@off, tid); }
+                                                                    ~~~~~~~~~~~~~~~~~
+Attached 5 probes
+
+
+@blocked: 7193260282
+@ends: 53960
+@nblocked: 382
+perf # Samples: 1M of event 'cpu/cycles/P'
+perf     24.15%  [k] _copy_to_iter
+perf     12.53%  [k] mark_buffer_dirty
+perf      5.20%  [k] entry_SYSCALL_64
+perf      4.47%  [k] do_syscall_64
+perf      4.34%  [k] filemap_get_read_batch
+perf      3.98%  [k] clear_bhb_loop
+perf      3.52%  [k] copy_folio_from_iter_atomic
+perf      2.75%  [k] filemap_get_entry
+perf      2.21%  [.] 0x00000000000a03a6
+perf      2.17%  [k] filemap_read
+perf      2.06%  [k] fdget_pos
+perf      1.88%  [k] ext4_block_write_begin
+perf      1.83%  [k] vfs_read
+perf      1.76%  [k] __fsnotify_parent
+perf      1.35%  [k] vfs_write
+perf      1.34%  [k] xas_load
+perf      1.01%  [k] __filemap_get_folio_mpol
+perf      0.94%  [k] block_commit_write
+perf      0.89%  [k] balance_dirty_pages_ratelimited_flags
+perf      0.78%  [k] entry_SYSCALL_64_safe_stack
+perf      0.75%  [k] ext4_da_write_end
+perf      0.73%  [k] down_write
+perf      0.73%  [.] read
+perf      0.72%  [k] syscall_return_via_sysret
+perf      0.67%  [k] ext4_file_read_iter
+perf      0.65%  [k] filemap_get_pages
+perf      0.64%  [k] xas_start
+perf      0.62%  [k] __rcu_read_unlock
+perf      0.61%  [k] ext4_da_write_begin
+perf      0.61%  [k] generic_perform_write
+perf      0.60%  [k] ext4_file_write_iter
+perf      0.60%  [k] up_write
+perf      0.59%  [k] __radix_tree_lookup
+perf      0.59%  [k] __rcu_read_lock
+perf      0.51%  [k] folio_unlock
+perf      0.49%  [k] entry_SYSCALL_64_after_hwframe
+perf      0.44%  [k] fpregs_assert_state_consistent
+perf      0.44%  [k] x64_sys_call
+perf      0.42%  [.] write
+perf      0.37%  [k] rw_verify_area
+perf      0.35%  [k] current_time
+perf      0.33%  [.] 0x00000000000a03b2
+perf      0.33%  [.] c_test
+perf      0.33%  [k] apparmor_file_permission
+perf      0.32%  [k] get_jiffies_update
+perf      0.30%  [k] its_return_thunk
+perf      0.29%  [k] security_file_permission
+perf      0.28%  [k] ext4_nonda_switch
+perf      0.28%  [k] aa_file_perm
+perf      0.27%  [k] copy_page_to_iter
+perf      0.26%  [.] 0x00000000000a031f
+perf      0.22%  [k] ksys_read
+perf      0.21%  [k] ext4_buffered_write_iter
+perf      0.20%  [k] begin_current_label_crit_section
+perf      0.19%  [k] atime_needs_update
+perf      0.17%  [k] ksys_write
+perf      0.17%  [k] ktime_get_coarse_real_ts64_mg
+perf      0.17%  [k] generic_write_checks
+perf      0.15%  [k] start_this_handle
+perf      0.15%  [k] block_write_end
+perf      0.15%  [k] file_update_time_flags
+perf      0.13%  [k] inode_to_bdi
+perf      0.13%  [k] tick_nohz_handler
+perf      0.12%  [k] ext4_inode_journal_mode
+perf      0.12%  [k] generic_file_read_iter
+perf      0.11%  [k] update_curr
+perf      0.11%  [k] touch_atime
+perf      0.11%  [k] generic_write_check_limits
+perf      0.11%  [k] file_remove_privs_flags
+perf      0.11%  [k] entry_SYSRETQ_unsafe_stack
+perf      0.10%  [k] ext4_generic_write_checks
+perf      0.09%  [k] asm_sysvec_apic_timer_interrupt
+perf      0.08%  [k] __xas_next
+perf      0.08%  [.] 0x00000000000a0318
+perf      0.08%  [k] file_modified
+perf      0.08%  [k] native_queued_spin_lock_slowpath
+perf      0.07%  [.] 0x00000000000a0300
+perf      0.07%  [k] folio_mapping
+perf      0.07%  [k] lapic_next_deadline
+elapsed 48.483 workers 64

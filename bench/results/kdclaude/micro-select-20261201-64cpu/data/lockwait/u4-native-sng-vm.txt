@@ -1,0 +1,93 @@
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:15:34-49: WARNING: Return value discarded.
+tracepoint:lock:contention_end { delete(@t, tid); @ends = count(); }
+                                 ~~~~~~~~~~~~~~~
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:19:66-83: WARNING: Return value discarded.
+    if ($o != 0) { @blocked = sum(nsecs - $o); @nblocked = count(); delete(@off, tid); }
+                                                                    ~~~~~~~~~~~~~~~~~
+Attached 5 probes
+
+
+@blocked: 12079
+@ends: 419090
+@nblocked: 2
+perf # Samples: 191K of event 'cpu/cycles/P'
+perf     38.28%  [.] stress_vm_rowhammer.arch_sapphirerapids
+perf     18.05%  [.] stress_vm_walking_flush_data.arch_sapphirerapids
+perf      6.07%  [.] stress_vm_write64ds
+perf      4.67%  [.] stress_vm_modulo_x.arch_sapphirerapids
+perf      3.29%  [k] asm_exc_page_fault
+perf      2.31%  [.] stress_vm_mscan.arch_sapphirerapids
+perf      2.06%  [k] native_queued_spin_lock_slowpath
+perf      1.92%  [.] stress_mwc64
+perf      1.46%  [.] stress_vm_flip.arch_sapphirerapids
+perf      1.40%  [k] _raw_spin_lock
+perf      1.13%  [.] stress_vm_swap.arch_sapphirerapids
+perf      0.91%  [.] stress_vm_incdec.arch_sapphirerapids
+perf      0.81%  [.] stress_vm_walking_one_data.arch_sapphirerapids
+perf      0.79%  [.] stress_vm_walking_zero_data.arch_sapphirerapids
+perf      0.72%  [.] stress_vm_inc_nybble.arch_sapphirerapids
+perf      0.67%  [k] apparmor_capable
+perf      0.66%  [k] sync_regs
+perf      0.65%  [.] stress_vm_moving_inversion.arch_sapphirerapids
+perf      0.59%  [.] stress_vm_prime_incdec.arch_sapphirerapids
+perf      0.56%  [.] stress_vm_gray.arch_sapphirerapids
+perf      0.51%  [.] stress_vm_ror.arch_sapphirerapids
+perf      0.43%  [.] stress_vm_fwdrev.arch_sapphirerapids
+perf      0.43%  [k] charge_memcg
+perf      0.41%  [.] stress_vm_grayflip.arch_sapphirerapids
+perf      0.41%  [.] stress_mwc8
+perf      0.34%  [.] stress_vm_cache_stripe.arch_sapphirerapids
+perf      0.33%  [k] entry_SYSCALL_64
+perf      0.31%  [k] clear_bhb_loop
+perf      0.27%  [k] do_syscall_64
+perf      0.27%  [.] stress_vm_rand_set.arch_sapphirerapids
+perf      0.25%  [.] shim_clflush_op
+perf      0.25%  [k] kernel_init_pages
+perf      0.23%  [.] stress_vm_prime_one.arch_sapphirerapids
+perf      0.21%  [.] 0x00000000001b1398
+perf      0.21%  [k] pte_offset_map_lock
+perf      0.21%  [.] stress_vm_prime_gray_one.arch_sapphirerapids
+perf      0.21%  [.] stress_vm_prime_zero.arch_sapphirerapids
+perf      0.20%  [.] stress_vm_prime_gray_zero.arch_sapphirerapids
+perf      0.20%  [k] __handle_mm_fault
+perf      0.19%  [k] pagemap_pmd_range
+perf      0.17%  [k] mt_find
+perf      0.16%  [k] up_read
+perf      0.16%  [k] __pte_offset_map
+perf      0.15%  [.] stress_vm_checkerboard.arch_sapphirerapids
+perf      0.15%  [k] lru_gen_add_folio
+perf      0.14%  [k] lruvec_stat_mod_folio
+perf      0.14%  [.] stress_vm_lfsr32
+perf      0.14%  [k] __rcu_read_lock
+perf      0.13%  [k] down_read_killable
+perf      0.13%  [k] lru_gen_del_folio.constprop.0
+perf      0.13%  [k] mod_memcg_lruvec_state
+perf      0.13%  [k] pagemap_read
+perf      0.13%  [k] down_read
+perf      0.13%  [.] stress_vm_wrrd128nt.arch_sapphirerapids
+perf      0.12%  [k] mas_walk
+perf      0.12%  [.] stress_vm_one_zero.arch_sapphirerapids
+perf      0.12%  [k] irqentry_exit
+perf      0.11%  [.] stress_vm_walking_zero_addr.arch_sapphirerapids
+perf      0.11%  [k] fdget_pos
+perf      0.11%  [k] __rcu_read_unlock
+perf      0.10%  [k] walk_pgd_range
+perf      0.10%  [.] stress_vm_walking_one_addr.arch_sapphirerapids
+perf      0.10%  [k] mod_node_page_state
+perf      0.09%  [.] stress_vm_galpat_one.arch_sapphirerapids
+perf      0.09%  [k] get_mem_cgroup_from_mm
+perf      0.09%  [k] folios_put_refs
+perf      0.09%  [k] __rmqueue_pcplist
+perf      0.08%  [k] do_anonymous_page
+perf      0.08%  [k] native_flush_tlb_one_user
+perf      0.08%  [k] get_page_from_freelist
+perf      0.08%  [k] do_user_addr_fault
+perf      0.08%  [k] unmap_page_range
+perf      0.08%  [k] memset
+perf      0.08%  [k] _copy_to_user
+perf      0.08%  [.] llseek
+perf      0.07%  [.] stress_vm_galpat_zero.arch_sapphirerapids
+perf      0.07%  [k] folio_add_new_anon_rmap
+perf      0.07%  [k] lru_add
+perf      0.07%  [.] stress_vm_cache_lines.arch_sapphirerapids
+elapsed 6.140 workers 64

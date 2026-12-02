@@ -1,0 +1,93 @@
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:15:34-49: WARNING: Return value discarded.
+tracepoint:lock:contention_end { delete(@t, tid); @ends = count(); }
+                                 ~~~~~~~~~~~~~~~
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:19:66-83: WARNING: Return value discarded.
+    if ($o != 0) { @blocked = sum(nsecs - $o); @nblocked = count(); delete(@off, tid); }
+                                                                    ~~~~~~~~~~~~~~~~~
+Attached 5 probes
+
+
+@blocked: 604614927073
+@ends: 6389138
+@nblocked: 4509
+perf # Samples: 163K of event 'cpu/cycles/P'
+perf     76.18%  [k] native_queued_spin_lock_slowpath
+perf      2.04%  [k] lapic_next_deadline
+perf      1.69%  [k] osq_lock
+perf      0.82%  [k] asm_sysvec_apic_timer_interrupt
+perf      0.81%  [k] pvclock_clocksource_read_nowd
+perf      0.75%  [k] cpupri_set
+perf      0.71%  [k] _raw_spin_lock_irqsave
+perf      0.67%  [k] __schedule
+perf      0.57%  [.] stress_cpu_sched_child
+perf      0.41%  [k] psi_group_change
+perf      0.41%  [k] _raw_spin_unlock_irqrestore
+perf      0.40%  [k] native_apic_msr_eoi
+perf      0.37%  [k] entry_SYSCALL_64
+perf      0.37%  [k] do_syscall_64
+perf      0.35%  [k] _raw_spin_lock
+perf      0.35%  [k] switch_mm_irqs_off
+perf      0.34%  [k] restore_fpregs_from_fpstate
+perf      0.31%  [k] clear_bhb_loop
+perf      0.26%  [k] __raw_callee_save___kvm_vcpu_is_preempted
+perf      0.22%  [k] update_rq_clock
+perf      0.21%  [k] __switch_to
+perf      0.21%  [.] 0x000000000000087b
+perf      0.21%  [k] htab_map_delete_elem
+perf      0.20%  [k] exit_to_user_mode_loop
+perf      0.19%  [.] stress_cpu_sched_setaffinity.isra.0
+perf      0.18%  [k] __slab_free
+perf      0.18%  [.] __vdso_clock_gettime
+perf      0.17%  [k] psi_task_switch
+perf      0.16%  [.] clock_gettime
+perf      0.15%  [k] smp_call_function_many_cond
+perf      0.15%  [k] clockevents_program_event
+perf      0.15%  [.] stress_time_now_timespec
+perf      0.15%  [k] fprobe_ftrace_entry
+perf      0.14%  [k] __radix_tree_lookup
+perf      0.14%  [k] kfree
+perf      0.13%  [k] __refill_objects_node
+perf      0.13%  [k] kvm_clock_get_cycles
+perf      0.12%  [k] hrtimer_interrupt
+perf      0.12%  [k] __kmalloc_node_noprof
+perf      0.12%  [k] update_se
+perf      0.12%  [k] lookup_nulls_elem_raw
+perf      0.11%  [k] trace_call_bpf
+perf      0.11%  [k] _copy_from_user
+perf      0.11%  [k] save_fpregs_to_fpstate
+perf      0.11%  [k] __switch_to_asm
+perf      0.10%  [k] syscall_return_via_sysret
+perf      0.10%  [k] __pick_next_task
+perf      0.10%  [k] asm_sysvec_reschedule_ipi
+perf      0.10%  [k] x2apic_send_IPI
+perf      0.10%  [k] hrtimer_nanosleep
+perf      0.09%  [k] do_nanosleep
+perf      0.09%  [.] sleep
+perf      0.09%  [k] psi_task_change
+perf      0.09%  [k] _raw_spin_lock_irq
+perf      0.09%  [k] finish_task_switch.isra.0
+perf      0.09%  [k] pv_native_safe_halt
+perf      0.09%  [k] kprobe_multi_link_handler
+perf      0.08%  [k] find_task_by_vpid
+perf      0.08%  [k] x64_sys_call
+perf      0.08%  [k] timerqueue_add
+perf      0.08%  [.] stress_mwc8
+perf      0.08%  [k] enqueue_task_fair
+perf      0.08%  [k] hrtimer_start_range_ns
+perf      0.07%  [.] __sched_yield
+perf      0.07%  [k] ktime_get
+perf      0.07%  [k] __x64_sys_clock_nanosleep
+perf      0.07%  [.] sched_setaffinity
+perf      0.07%  [.] __nanosleep
+perf      0.06%  [k] perf_trace_sched_switch
+perf      0.06%  [k] sched_setaffinity
+perf      0.06%  [k] try_to_wake_up
+perf      0.06%  [k] tick_program_event
+perf      0.06%  [.] 0x00000000000a02ef
+perf      0.06%  [.] clock_nanosleep
+perf      0.06%  [k] rwsem_down_write_slowpath
+perf      0.06%  [.] 0x00000000001b12c0
+perf      0.06%  [k] enqueue_task_rt
+perf      0.06%  [k] do_set_mempolicy
+perf      0.06%  [k] cpuacct_charge
+elapsed 6.335 workers 64

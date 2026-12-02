@@ -1,0 +1,93 @@
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:15:34-49: WARNING: Return value discarded.
+tracepoint:lock:contention_end { delete(@t, tid); @ends = count(); }
+                                 ~~~~~~~~~~~~~~~
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:19:66-83: WARNING: Return value discarded.
+    if ($o != 0) { @blocked = sum(nsecs - $o); @nblocked = count(); delete(@off, tid); }
+                                                                    ~~~~~~~~~~~~~~~~~
+Attached 5 probes
+
+
+@blocked: 86110
+@ends: 13918499
+@nblocked: 8
+perf # Samples: 375K of event 'cpu/cycles/P'
+perf     95.54%  [k] native_queued_spin_lock_slowpath
+perf      0.58%  [k] filemap_get_entry
+perf      0.50%  [k] shmem_file_read_iter
+perf      0.27%  [k] folio_wait_bit_common
+perf      0.26%  [k] shmem_get_folio_gfp
+perf      0.16%  [k] htab_map_delete_elem
+perf      0.16%  [k] entry_SYSCALL_64
+perf      0.15%  [k] do_syscall_64
+perf      0.14%  [k] folio_wake_bit
+perf      0.13%  [k] _raw_spin_lock_irqsave
+perf      0.13%  [k] folio_unlock
+perf      0.13%  [k] clear_bhb_loop
+perf      0.12%  [k] _copy_to_iter
+perf      0.12%  [k] fdget_pos
+perf      0.09%  [k] _raw_spin_lock_irq
+perf      0.07%  [k] pvclock_clocksource_read_nowd
+perf      0.06%  [k] __wake_up_common
+perf      0.04%  [k] folio_mark_accessed
+perf      0.04%  [k] mutex_lock
+perf      0.04%  [k] fput
+perf      0.04%  [.] llseek
+perf      0.04%  [k] mutex_unlock
+perf      0.03%  [k] vfs_read
+perf      0.03%  [.] 0x00000000000ac7c2
+perf      0.03%  [k] asm_sysvec_apic_timer_interrupt
+perf      0.03%  [k] pv_native_safe_halt
+perf      0.03%  [k] trace_call_bpf
+perf      0.03%  [k] __rcu_read_lock
+perf      0.03%  [k] syscall_return_via_sysret
+perf      0.03%  [k] htab_map_update_elem
+perf      0.03%  [k] entry_SYSCALL_64_safe_stack
+perf      0.02%  [k] ___pcpu_freelist_pop
+perf      0.02%  [k] x64_sys_call
+perf      0.02%  [k] asm_sysvec_call_function_single
+perf      0.02%  [k] lapic_next_deadline
+perf      0.02%  [.] testcase
+perf      0.02%  [k] htab_map_hash
+perf      0.02%  [k] entry_SYSCALL_64_after_hwframe
+perf      0.02%  [.] read
+perf      0.02%  [k] native_apic_msr_eoi
+perf      0.02%  [k] __pcpu_freelist_push
+perf      0.02%  [k] __schedule
+perf      0.02%  [.] 0x00000000000a035c
+perf      0.01%  [k] intel_pmu_disable_all
+perf      0.01%  [k] x2apic_send_IPI
+perf      0.01%  [k] enqueue_task_fair
+perf      0.01%  [k] lookup_nulls_elem_raw
+perf      0.01%  [k] __rcu_read_unlock
+perf      0.01%  [k] __intel_pmu_enable_all.isra.0
+perf      0.01%  [k] fpregs_assert_state_consistent
+perf      0.01%  [k] finish_task_switch.isra.0
+perf      0.01%  [.] 0x00000000000a0360
+perf      0.01%  [k] memcpy
+perf      0.01%  [k] perf_trace_contention_end
+perf      0.01%  [k] __resched_curr
+perf      0.01%  [k] its_return_thunk
+perf      0.01%  [k] perf_trace_buf_alloc
+perf      0.01%  [k] ksys_read
+perf      0.01%  [k] rw_verify_area
+perf      0.01%  [k] update_rq_clock
+perf      0.01%  [k] __flush_smp_call_function_queue
+perf      0.01%  [k] perf_trace_run_bpf_submit
+perf      0.01%  [k] __htab_map_lookup_elem
+perf      0.01%  [k] __update_load_avg_se
+perf      0.01%  [k] xas_start
+perf      0.01%  [k] irqentry_enter
+perf      0.01%  [k] ttwu_queue_wakelist
+perf      0.01%  [k] psi_group_change
+perf      0.01%  [k] current_time
+perf      0.01%  [k] __update_load_avg_cfs_rq
+perf      0.01%  [k] wake_page_function
+perf      0.01%  [k] update_curr
+perf      0.01%  [k] copy_page_to_iter
+perf      0.01%  [k] pick_next_task_fair
+perf      0.01%  [k] do_idle
+perf      0.01%  [k] perf_swevent_get_recursion_context
+perf      0.01%  [k] _raw_spin_lock
+perf      0.01%  [k] __calc_delta.constprop.0
+perf      0.01%  [.] read@plt
+elapsed 12.084 workers 64

@@ -1,0 +1,88 @@
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:15:34-49: WARNING: Return value discarded.
+tracepoint:lock:contention_end { delete(@t, tid); @ends = count(); }
+                                 ~~~~~~~~~~~~~~~
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:19:66-83: WARNING: Return value discarded.
+    if ($o != 0) { @blocked = sum(nsecs - $o); @nblocked = count(); delete(@off, tid); }
+                                                                    ~~~~~~~~~~~~~~~~~
+Attached 5 probes
+
+
+@blocked: 30530300
+@ends: 54
+@nblocked: 1319
+perf # Samples: 89  of event 'cpu/cycles/P'
+perf      6.81%  [k] __d_lookup
+perf      5.53%  [k] up_read
+perf      4.30%  [k] memset
+perf      4.18%  [k] kernfs_iop_permission
+perf      4.16%  [k] __refill_objects_node
+perf      4.12%  [k] mod_memcg_state
+perf      4.10%  [.] malloc
+perf      3.98%  [k] apparmor_ptrace_access_check
+perf      3.97%  [k] do_syscall_64
+perf      3.49%  [k] do_task_stat
+perf      3.33%  [k] _raw_spin_lock
+perf      3.19%  [k] __d_lookup_rcu
+perf      3.18%  [k] may_open
+perf      2.72%  [.] cfree
+perf      2.46%  [k] __memcg_slab_post_alloc_hook
+perf      2.04%  [k] asm_exc_page_fault
+perf      1.96%  [.] 0x00000000001a7425
+perf      1.90%  [k] __d_alloc
+perf      1.89%  [k] kmem_cache_alloc_noprof
+perf      1.66%  [.] 0x00000000000a0389
+perf      1.65%  [k] __memcg_slab_free_hook
+perf      1.47%  [k] filldir64
+perf      1.18%  [k] do_idle
+perf      1.03%  [k] __kmalloc_noprof
+perf      1.03%  [k] __mod_zone_page_state
+perf      1.03%  [k] __sysvec_apic_timer_interrupt
+perf      1.03%  [k] __wake_up
+perf      1.03%  [.] alloc_word_desc
+perf      1.03%  [k] apparmor_socket_sendmsg
+perf      1.03%  [k] irqentry_enter
+perf      1.03%  [k] lock_vma_under_rcu
+perf      1.03%  [k] mod_memcg_lruvec_state
+perf      1.03%  [k] native_flush_tlb_one_user
+perf      1.03%  [k] psi_group_change
+perf      1.03%  [k] sched_balance_trigger
+perf      1.03%  [k] vma_interval_tree_remove
+perf      1.01%  [k] iowrite16
+perf      0.94%  [k] lru_gen_add_folio
+perf      0.94%  [.] stress_chyperbolic_ccosh.resolver
+perf      0.92%  [k] seq_putc
+perf      0.85%  [.] 0x0000000000291d96
+perf      0.82%  [.] 0x000000000004ea10
+perf      0.82%  [k] error_entry
+perf      0.74%  [k] charge_memcg
+perf      0.72%  [k] init_file
+perf      0.62%  [k] __rmqueue_pcplist
+perf      0.58%  [.] 0x00000000000b2f58
+perf      0.57%  [k] kfree
+perf      0.55%  [k] mas_empty_area_rev
+perf      0.46%  [k] __virt_addr_valid
+perf      0.42%  [k] _perf_ioctl
+perf      0.37%  [k] mas_spanning_rebalance
+perf      0.36%  [k] down_write
+perf      0.28%  [k] pvclock_clocksource_read_nowd
+perf      0.27%  [k] aa_dfa_leftmatch
+perf      0.23%  [k] __put_task_struct
+perf      0.19%  [.] 0x000000000004c690
+perf      0.13%  [k] pv_native_safe_halt
+perf      0.10%  [k] native_apic_msr_eoi
+perf      0.06%  [k] update_load_avg
+perf      0.05%  [k] asm_sysvec_apic_timer_interrupt
+perf      0.04%  [k] default_idle
+perf      0.03%  [k] psi_task_switch
+perf      0.03%  [k] sched_balance_rq
+perf      0.03%  [k] perf_pmu_nop_void
+perf      0.03%  [k] timerqueue_add
+perf      0.03%  [k] ct_kernel_enter_state
+perf      0.03%  [k] rcu_segcblist_accelerate
+perf      0.03%  [k] __call_rcu_common
+perf      0.03%  [k] ktime_get_update_offsets_now
+perf      0.03%  [k] rcu_segcblist_enqueue
+perf      0.03%  [k] exit_to_user_mode_loop
+perf      0.02%  [k] flush_smp_call_function_queue
+perf      0.02%  [k] apparmor_task_free
+elapsed 0.037 workers 64

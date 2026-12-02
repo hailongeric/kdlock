@@ -1,0 +1,93 @@
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:15:34-49: WARNING: Return value discarded.
+tracepoint:lock:contention_end { delete(@t, tid); @ends = count(); }
+                                 ~~~~~~~~~~~~~~~
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:19:66-83: WARNING: Return value discarded.
+    if ($o != 0) { @blocked = sum(nsecs - $o); @nblocked = count(); delete(@off, tid); }
+                                                                    ~~~~~~~~~~~~~~~~~
+Attached 5 probes
+
+
+@blocked: 2388545390
+@ends: 21743100
+@nblocked: 1038
+perf # Samples: 191K of event 'cpu/cycles/P'
+perf     51.33%  [k] native_queued_spin_lock_slowpath
+perf     17.77%  [k] rwsem_spin_on_owner
+perf      2.08%  [k] do_syscall_64
+perf      2.06%  [k] osq_lock
+perf      2.04%  [k] __raw_callee_save___kvm_vcpu_is_preempted
+perf      1.77%  [k] entry_SYSCALL_64
+perf      1.31%  [k] clear_bhb_loop
+perf      1.14%  [k] down_write
+perf      1.05%  [k] _raw_spin_lock
+perf      0.82%  [k] copy_folio_from_iter_atomic
+perf      0.76%  [k] rwsem_down_write_slowpath
+perf      0.74%  [k] up_write
+perf      0.63%  [.] 0x00000000000a03a6
+perf      0.59%  [k] filemap_get_entry
+perf      0.58%  [k] vfs_fallocate
+perf      0.52%  [k] fdget
+perf      0.47%  [k] vfs_write
+perf      0.47%  [k] shmem_fallocate
+perf      0.47%  [k] _raw_spin_lock_irqsave
+perf      0.45%  [k] shmem_get_folio_gfp
+perf      0.35%  [k] page_counter_uncharge
+perf      0.33%  [k] xas_load
+perf      0.32%  [k] xas_start
+perf      0.31%  [k] folio_unlock
+perf      0.31%  [k] osq_unlock
+perf      0.30%  [.] stress_punch_action
+perf      0.29%  [k] __refill_objects_node
+perf      0.28%  [k] entry_SYSCALL_64_safe_stack
+perf      0.28%  [k] syscall_return_via_sysret
+perf      0.28%  [k] folio_mark_accessed
+perf      0.27%  [k] current_time
+perf      0.27%  [k] xas_find
+perf      0.23%  [k] lru_gen_add_folio
+perf      0.21%  [k] inode_maybe_inc_iversion
+perf      0.20%  [k] xas_move_index
+perf      0.20%  [k] shmem_undo_range
+perf      0.18%  [k] __rcu_read_unlock
+perf      0.17%  [k] __rcu_read_lock
+perf      0.17%  [k] htab_map_delete_elem
+perf      0.17%  [k] entry_SYSCALL_64_after_hwframe
+perf      0.17%  [k] shmem_write_end
+perf      0.17%  [k] generic_perform_write
+perf      0.16%  [k] lru_gen_del_folio.constprop.0
+perf      0.15%  [k] file_update_time_flags
+perf      0.15%  [k] shmem_file_write_iter
+perf      0.15%  [k] pvclock_clocksource_read_nowd
+perf      0.14%  [k] folios_put_refs
+perf      0.14%  [k] apparmor_file_permission
+perf      0.14%  [k] x64_sys_call
+perf      0.13%  [.] shim_fallocate
+perf      0.12%  [k] xas_create
+perf      0.12%  [.] syscall
+perf      0.12%  [.] __libc_pwrite
+perf      0.11%  [k] filemap_remove_folio
+perf      0.11%  [k] fpregs_assert_state_consistent
+perf      0.11%  [k] begin_current_label_crit_section
+perf      0.11%  [k] inode_set_ctime_current
+perf      0.11%  [k] security_file_permission
+perf      0.11%  [.] fallocate64
+perf      0.10%  [k] __page_cache_release.part.0
+perf      0.10%  [.] stress_fpunch
+perf      0.10%  [k] ktime_get_coarse_real_ts64_mg
+perf      0.09%  [k] its_return_thunk
+perf      0.09%  [k] mod_memcg_lruvec_state
+perf      0.09%  [k] ___pcpu_freelist_pop
+perf      0.08%  [k] shmem_write_begin
+perf      0.08%  [k] find_lock_entries
+perf      0.08%  [k] generic_write_check_limits
+perf      0.08%  [k] aa_file_perm
+perf      0.08%  [k] htab_map_update_elem
+perf      0.08%  [.] 0x00000000000a03b2
+perf      0.08%  [k] _raw_spin_lock_irq
+perf      0.08%  [k] trace_call_bpf
+perf      0.08%  [k] folio_mark_dirty
+perf      0.08%  [k] __pcpu_freelist_push
+perf      0.07%  [k] folio_mapping
+perf      0.07%  [k] memset
+perf      0.06%  [k] file_remove_privs_flags
+perf      0.06%  [k] balance_dirty_pages_ratelimited_flags
+elapsed 6.059 workers 64

@@ -1,0 +1,93 @@
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:15:34-49: WARNING: Return value discarded.
+tracepoint:lock:contention_end { delete(@t, tid); @ends = count(); }
+                                 ~~~~~~~~~~~~~~~
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:19:66-83: WARNING: Return value discarded.
+    if ($o != 0) { @blocked = sum(nsecs - $o); @nblocked = count(); delete(@off, tid); }
+                                                                    ~~~~~~~~~~~~~~~~~
+Attached 5 probes
+
+
+@blocked: 6771804041
+@ends: 6918
+@nblocked: 184
+perf # Samples: 103K of event 'cpu/cycles/P'
+perf     56.70%  [.] nrand48_r
+perf     22.27%  [.] lrand48_r
+perf      9.31%  [.] do_access
+perf      2.12%  [k] _raw_spin_lock
+perf      1.85%  [.] do_rw_once
+perf      0.97%  [k] charge_memcg
+perf      0.80%  [k] asm_exc_page_fault
+perf      0.37%  [.] 0x00000000000482c0
+perf      0.32%  [k] pte_offset_map_lock
+perf      0.29%  [k] native_queued_spin_lock_slowpath
+perf      0.28%  [k] do_anonymous_page
+perf      0.25%  [k] copy_mc_enhanced_fast_string
+perf      0.24%  [k] sync_regs
+perf      0.24%  [.] 0x00000000000482de
+perf      0.24%  [k] __rmqueue_pcplist
+perf      0.22%  [.] lrand48_r@plt
+perf      0.17%  [.] 0x00000000000482f8
+perf      0.16%  [k] __pte_offset_map
+perf      0.15%  [k] percpu_counter_add_batch
+perf      0.14%  [k] kernel_init_pages
+perf      0.11%  [.] 0x00000000000482f4
+perf      0.10%  [k] migrate_pages_batch
+perf      0.09%  [k] asm_sysvec_apic_timer_interrupt
+perf      0.09%  [k] pte_mkwrite
+perf      0.09%  [k] page_counter_try_charge
+perf      0.08%  [k] can_change_pte_writable
+perf      0.08%  [.] 0x00000000000482ef
+perf      0.07%  [k] unmap_page_range
+perf      0.07%  [k] __free_one_page
+perf      0.07%  [k] native_flush_tlb_local
+perf      0.07%  [k] pvclock_clocksource_read_nowd
+perf      0.07%  [k] __rcu_read_lock
+perf      0.06%  [k] lru_gen_del_folio.constprop.0
+perf      0.06%  [k] lru_gen_del_folio
+perf      0.06%  [k] mod_memcg_lruvec_state
+perf      0.05%  [k] lapic_next_deadline
+perf      0.05%  [k] change_protection
+perf      0.04%  [k] smp_call_function_many_cond
+perf      0.04%  [k] get_mem_cgroup_from_mm
+perf      0.04%  [.] 0x00000000000482fc
+perf      0.04%  [.] 0x00000000000482f2
+perf      0.04%  [k] irqentry_exit
+perf      0.04%  [k] lru_gen_add_folio
+perf      0.04%  [k] lock_vma_under_rcu
+perf      0.04%  [k] get_page_from_freelist
+perf      0.04%  [.] 0x00000000000482cf
+perf      0.03%  [k] lruvec_stat_mod_folio
+perf      0.03%  [k] __handle_mm_fault
+perf      0.03%  [k] native_apic_msr_eoi
+perf      0.03%  [k] intel_pmu_disable_all
+perf      0.03%  [k] update_cfs_group
+perf      0.03%  [k] mod_node_page_state
+perf      0.03%  [.] 0x00000000000482eb
+perf      0.03%  [k] mas_walk
+perf      0.03%  [k] folios_put_refs
+perf      0.03%  [k] free_pcppages_bulk
+perf      0.03%  [k] __intel_pmu_enable_all.isra.0
+perf      0.02%  [.] 0x00000000000482c9
+perf      0.02%  [k] asm_sysvec_call_function
+perf      0.02%  [.] 0x00000000000482cb
+perf      0.02%  [k] flush_tlb_func
+perf      0.02%  [.] 0x00000000000482e8
+perf      0.02%  [k] task_tick_fair
+perf      0.02%  [k] update_curr
+perf      0.02%  [k] lru_add
+perf      0.02%  [.] 0x00000000000482da
+perf      0.02%  [k] do_user_addr_fault
+perf      0.02%  [k] try_charge_memcg
+perf      0.02%  [k] perf_adjust_freq_unthr_context
+perf      0.02%  [k] __rcu_read_unlock
+perf      0.02%  [k] __update_load_avg_se
+perf      0.02%  [k] error_entry
+perf      0.01%  [k] folio_add_new_anon_rmap
+perf      0.01%  [k] __flush_smp_call_function_queue
+perf      0.01%  [k] sched_balance_trigger
+perf      0.01%  [k] vma_alloc_folio_noprof
+perf      0.01%  [k] alloc_pages_mpol
+perf      0.01%  [k] folio_remove_rmap_ptes
+perf      0.01%  [k] __alloc_frozen_pages_noprof
+elapsed 4.333 workers 64

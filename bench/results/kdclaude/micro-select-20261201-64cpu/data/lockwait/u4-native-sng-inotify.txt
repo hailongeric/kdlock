@@ -1,0 +1,93 @@
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:15:34-49: WARNING: Return value discarded.
+tracepoint:lock:contention_end { delete(@t, tid); @ends = count(); }
+                                 ~~~~~~~~~~~~~~~
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:19:66-83: WARNING: Return value discarded.
+    if ($o != 0) { @blocked = sum(nsecs - $o); @nblocked = count(); delete(@off, tid); }
+                                                                    ~~~~~~~~~~~~~~~~~
+Attached 5 probes
+
+
+@blocked: 6722815
+@ends: 128356
+@nblocked: 137
+perf # Samples: 136K of event 'cpu/cycles/P'
+perf     13.60%  [k] native_queued_spin_lock_slowpath
+perf      5.90%  [k] ktime_get
+perf      5.49%  [k] pv_native_safe_halt
+perf      4.45%  [k] lapic_next_deadline
+perf      3.61%  [k] pvclock_clocksource_read_nowd
+perf      3.24%  [k] asm_sysvec_apic_timer_interrupt
+perf      3.11%  [k] _raw_spin_lock
+perf      1.85%  [k] native_apic_msr_eoi
+perf      1.83%  [k] __intel_pmu_enable_all.isra.0
+perf      1.75%  [k] intel_pmu_disable_all
+perf      1.43%  [k] ktime_get_update_offsets_now
+perf      1.28%  [k] update_load_avg
+perf      1.21%  [k] get_jiffies_update
+perf      1.13%  [k] enqueue_task_fair
+perf      1.09%  [k] asm_sysvec_call_function_single
+perf      1.04%  [k] kvm_clock_get_cycles
+perf      0.91%  [k] ct_kernel_enter_state
+perf      0.85%  [k] _raw_spin_lock_irq
+perf      0.81%  [k] perf_adjust_freq_unthr_context
+perf      0.78%  [k] update_sd_lb_stats.constprop.0
+perf      0.76%  [k] resilient_queued_spin_lock_slowpath
+perf      0.72%  [k] tick_nohz_handler
+perf      0.67%  [k] _raw_spin_lock_irqsave
+perf      0.67%  [k] __update_load_avg_se
+perf      0.66%  [k] finish_task_switch.isra.0
+perf      0.60%  [k] do_idle
+perf      0.59%  [k] irqentry_enter
+perf      0.58%  [k] hrtimer_interrupt
+perf      0.56%  [k] __resched_curr
+perf      0.55%  [k] default_idle
+perf      0.52%  [k] update_rq_clock
+perf      0.51%  [k] __fput
+perf      0.50%  [k] __rcu_read_lock
+perf      0.48%  [k] irq_enter_rcu
+perf      0.47%  [k] llist_reverse_order
+perf      0.46%  [k] __memcg_slab_free_hook
+perf      0.45%  [k] psi_group_change
+perf      0.44%  [k] __flush_smp_call_function_queue
+perf      0.44%  [k] dec_ucount
+perf      0.43%  [k] update_cfs_group
+perf      0.43%  [k] irq_work_tick
+perf      0.42%  [k] iput
+perf      0.41%  [k] pick_next_task_fair
+perf      0.41%  [k] idle_cpu
+perf      0.41%  [k] x2apic_send_IPI
+perf      0.38%  [k] default_idle_call
+perf      0.37%  [k] apparmor_file_free_security
+perf      0.35%  [k] rcu_sched_clock_irq
+perf      0.34%  [k] __schedule
+perf      0.34%  [k] __update_load_avg_cfs_rq
+perf      0.33%  [k] perf_adjust_freq_unthr_events
+perf      0.32%  [k] try_check_zero
+perf      0.32%  [k] do_syscall_64
+perf      0.31%  [k] __memcg_slab_post_alloc_hook
+perf      0.30%  [k] _raw_spin_trylock
+perf      0.30%  [k] __sched_balance_update_blocked_averages
+perf      0.30%  [k] entry_SYSCALL_64
+perf      0.30%  [k] clockevents_program_event
+perf      0.30%  [k] tick_nohz_next_event
+perf      0.28%  [k] clear_bhb_loop
+perf      0.28%  [k] place_entity
+perf      0.27%  [k] kmem_cache_free
+perf      0.26%  [k] task_tick_idle
+perf      0.26%  [k] tick_program_event
+perf      0.26%  [k] __refill_objects_node
+perf      0.25%  [k] arch_cpu_idle
+perf      0.24%  [k] kfree
+perf      0.24%  [k] its_return_thunk
+perf      0.24%  [k] __sysvec_apic_timer_interrupt
+perf      0.23%  [k] psi_task_change
+perf      0.23%  [k] complete
+perf      0.23%  [k] __irq_exit_rcu
+perf      0.22%  [k] note_gp_changes
+perf      0.22%  [k] tick_check_oneshot_broadcast_this_cpu
+perf      0.22%  [k] lookup_nulls_elem_raw
+perf      0.22%  [k] process_one_work
+perf      0.21%  [k] x86_pmu_enable
+perf      0.21%  [k] sched_tick
+perf      0.21%  [k] _raw_spin_unlock
+elapsed 7.049 workers 64

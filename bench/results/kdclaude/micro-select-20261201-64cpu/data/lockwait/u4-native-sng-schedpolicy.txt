@@ -1,0 +1,93 @@
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:15:34-49: WARNING: Return value discarded.
+tracepoint:lock:contention_end { delete(@t, tid); @ends = count(); }
+                                 ~~~~~~~~~~~~~~~
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:19:66-83: WARNING: Return value discarded.
+    if ($o != 0) { @blocked = sum(nsecs - $o); @nblocked = count(); delete(@off, tid); }
+                                                                    ~~~~~~~~~~~~~~~~~
+Attached 5 probes
+
+
+@blocked: 41640606857
+@ends: 2134168
+@nblocked: 27913
+perf # Samples: 168K of event 'cpu/cycles/P'
+perf     77.63%  [k] osq_lock
+perf     11.86%  [k] __raw_callee_save___kvm_vcpu_is_preempted
+perf      1.18%  [k] mutex_spin_on_owner
+perf      0.74%  [k] entry_SYSCALL_64
+perf      0.67%  [k] clear_bhb_loop
+perf      0.65%  [k] do_syscall_64
+perf      0.33%  [k] cpupri_set
+perf      0.33%  [k] native_queued_spin_lock_slowpath
+perf      0.26%  [k] __mutex_lock.constprop.0
+perf      0.26%  [k] __radix_tree_lookup
+perf      0.23%  [k] pvclock_clocksource_read_nowd
+perf      0.22%  [.] syscall
+perf      0.20%  [k] sched_dl_overflow
+perf      0.19%  [k] task_non_contending
+perf      0.15%  [k] _raw_spin_lock_irqsave
+perf      0.14%  [k] apparmor_capable
+perf      0.14%  [k] update_cfs_group
+perf      0.12%  [k] __sched_setscheduler
+perf      0.12%  [.] stress_schedpolicy
+perf      0.11%  [k] entry_SYSCALL_64_safe_stack
+perf      0.11%  [k] __x64_sys_sched_setattr
+perf      0.10%  [k] _raw_spin_lock
+perf      0.10%  [k] __do_sys_sched_getattr
+perf      0.10%  [k] syscall_return_via_sysret
+perf      0.09%  [k] update_load_avg
+perf      0.09%  [k] htab_map_delete_elem
+perf      0.09%  [k] __calc_delta.constprop.0
+perf      0.09%  [k] mutex_unlock
+perf      0.08%  [.] __sched_getscheduler
+perf      0.08%  [k] _copy_from_user
+perf      0.08%  [k] x64_sys_call
+perf      0.07%  [k] propagate_entity_load_avg
+perf      0.07%  [k] __schedule
+perf      0.07%  [k] __mutex_unlock_slowpath.isra.0
+perf      0.07%  [k] enqueue_task_fair
+perf      0.07%  [k] entry_SYSCALL_64_after_hwframe
+perf      0.07%  [k] __update_load_avg_cfs_rq
+perf      0.07%  [k] find_task_by_vpid
+perf      0.06%  [k] __update_load_avg_se
+perf      0.06%  [k] __rcu_read_lock
+perf      0.06%  [k] dequeue_entities
+perf      0.06%  [k] osq_unlock
+perf      0.06%  [k] fpregs_assert_state_consistent
+perf      0.05%  [.] kill
+perf      0.05%  [k] mutex_lock
+perf      0.05%  [k] reweight_entity
+perf      0.05%  [.] __sched_setscheduler
+perf      0.05%  [k] propagate_entity_cfs_rq
+perf      0.05%  [k] uclamp_rq_inc_id
+perf      0.05%  [.] 0x00000000001b1398
+perf      0.04%  [k] update_curr
+perf      0.04%  [k] do_sched_setscheduler
+perf      0.04%  [k] update_rq_clock
+perf      0.04%  [k] dequeue_task
+perf      0.04%  [k] update_se
+perf      0.04%  [k] _find_next_and_bit
+perf      0.04%  [k] _copy_to_user
+perf      0.04%  [k] sched_copy_attr
+perf      0.03%  [k] __x64_sys_kill
+perf      0.03%  [k] __rcu_read_unlock
+perf      0.03%  [k] find_get_task
+perf      0.03%  [k] update_cfs_rq_load_avg
+perf      0.03%  [k] cpudl_heapify
+perf      0.03%  [.] sched_setparam
+perf      0.03%  [k] __resched_curr
+perf      0.03%  [k] idr_find
+perf      0.03%  [k] sched_change_begin
+perf      0.03%  [k] set_next_entity
+perf      0.03%  [k] update_entity_lag
+perf      0.03%  [k] __pcpu_freelist_push
+perf      0.03%  [k] __dequeue_entity
+perf      0.03%  [k] __get_user_4
+perf      0.03%  [k] set_load_weight
+perf      0.03%  [k] its_return_thunk
+perf      0.02%  [k] cpudl_set
+perf      0.02%  [k] __task_pid_nr_ns
+perf      0.02%  [k] update_sd_lb_stats.constprop.0
+perf      0.02%  [k] __enqueue_entity
+perf      0.02%  [k] _task_rq_lock
+elapsed 6.042 workers 64

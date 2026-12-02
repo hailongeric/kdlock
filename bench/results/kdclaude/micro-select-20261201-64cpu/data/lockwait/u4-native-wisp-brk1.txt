@@ -1,0 +1,93 @@
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:15:34-49: WARNING: Return value discarded.
+tracepoint:lock:contention_end { delete(@t, tid); @ends = count(); }
+                                 ~~~~~~~~~~~~~~~
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:19:66-83: WARNING: Return value discarded.
+    if ($o != 0) { @blocked = sum(nsecs - $o); @nblocked = count(); delete(@off, tid); }
+                                                                    ~~~~~~~~~~~~~~~~~
+Attached 5 probes
+
+
+@blocked: 2573479
+@ends: 38565030
+@nblocked: 39
+perf # Samples: 381K of event 'cpu/cycles/P'
+perf     56.79%  [k] native_queued_spin_lock_slowpath
+perf      2.12%  [k] mas_wr_node_store
+perf      1.80%  [k] entry_SYSCALL_64
+perf      1.66%  [k] __refill_objects_node
+perf      1.59%  [k] do_syscall_64
+perf      1.48%  [k] mas_store_gfp
+perf      1.37%  [k] clear_bhb_loop
+perf      1.25%  [k] mas_prev_slot
+perf      1.20%  [k] __do_sys_brk
+perf      1.15%  [.] brk
+perf      1.15%  [k] perf_event_mmap_output
+perf      1.14%  [k] mas_next_slot
+perf      1.00%  [k] kmem_cache_alloc_noprof
+perf      0.79%  [k] mas_walk
+perf      0.77%  [k] memcpy
+perf      0.74%  [k] mas_wr_store_type
+perf      0.71%  [k] do_brk_flags
+perf      0.70%  [k] unmap_page_range
+perf      0.68%  [k] down_write_killable
+perf      0.65%  [k] mas_ascend
+perf      0.65%  [k] do_vmi_align_munmap
+perf      0.62%  [k] mas_find
+perf      0.62%  [k] userfaultfd_unmap_complete
+perf      0.61%  [k] vms_gather_munmap_vmas
+perf      0.60%  [k] mas_leaf_max_gap
+perf      0.60%  [k] static_key_count
+perf      0.59%  [k] perf_event_mmap
+perf      0.58%  [k] __vma_start_exclude_readers
+perf      0.53%  [k] __kfree_rcu_sheaf
+perf      0.45%  [k] __memcg_slab_post_alloc_hook
+perf      0.42%  [k] tlb_gather_mmu
+perf      0.41%  [k] mas_wr_store_entry
+perf      0.40%  [k] kvfree_call_rcu
+perf      0.40%  [k] _raw_spin_lock_irqsave
+perf      0.39%  [k] kmem_cache_free
+perf      0.38%  [k] perf_iterate_sb.constprop.0
+perf      0.38%  [k] memset
+perf      0.37%  [k] __memcg_slab_free_hook
+perf      0.37%  [k] free_pgtables
+perf      0.36%  [k] __slab_free
+perf      0.34%  [k] syscall_return_via_sysret
+perf      0.33%  [k] arch_get_unmapped_area_topdown
+perf      0.32%  [k] allocate_slab
+perf      0.30%  [k] tlb_finish_mmu
+perf      0.30%  [k] mas_update_gap.part.0
+perf      0.29%  [k] __vma_start_write
+perf      0.29%  [k] downgrade_write
+perf      0.27%  [k] vm_area_alloc
+perf      0.26%  [k] entry_SYSCALL_64_safe_stack
+perf      0.25%  [k] vms_complete_munmap_vmas
+perf      0.25%  [k] unmap_region
+perf      0.25%  [k] its_return_thunk
+perf      0.24%  [k] kfree
+perf      0.23%  [k] _raw_spin_lock
+perf      0.22%  [k] up_write
+perf      0.22%  [k] up_read
+perf      0.22%  [k] free_pgd_range
+perf      0.18%  [k] __rcu_read_lock
+perf      0.17%  [k] security_vm_enough_memory_mm
+perf      0.17%  [.] testcase
+perf      0.17%  [k] entry_SYSCALL_64_after_hwframe
+perf      0.17%  [k] percpu_counter_add_batch
+perf      0.16%  [k] check_brk_limits
+perf      0.15%  [k] fpregs_assert_state_consistent
+perf      0.15%  [k] x64_sys_call
+perf      0.14%  [k] sized_strscpy
+perf      0.14%  [k] vm_get_page_prot
+perf      0.14%  [k] mas_prev_range
+perf      0.13%  [k] barn_replace_empty_sheaf
+perf      0.13%  [k] is_mergeable_anon_vma
+perf      0.12%  [k] __rcu_free_sheaf_prepare
+perf      0.12%  [k] mas_prev_setup.constprop.0
+perf      0.12%  [k] vma_merge_new_range
+perf      0.12%  [k] htab_map_delete_elem
+perf      0.11%  [k] strnlen
+perf      0.11%  [k] unmap_vmas
+perf      0.11%  [k] __rcu_read_unlock
+perf      0.11%  [k] __get_unmapped_area
+perf      0.11%  [k] alloc_from_new_slab
+elapsed 12.117 workers 64

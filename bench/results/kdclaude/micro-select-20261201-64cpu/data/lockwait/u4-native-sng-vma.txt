@@ -1,0 +1,93 @@
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:15:34-49: WARNING: Return value discarded.
+tracepoint:lock:contention_end { delete(@t, tid); @ends = count(); }
+                                 ~~~~~~~~~~~~~~~
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:19:66-83: WARNING: Return value discarded.
+    if ($o != 0) { @blocked = sum(nsecs - $o); @nblocked = count(); delete(@off, tid); }
+                                                                    ~~~~~~~~~~~~~~~~~
+Attached 5 probes
+
+
+@blocked: 411850576750
+@ends: 4755614
+@nblocked: 5534
+perf # Samples: 201K of event 'cpu/cycles/P'
+perf     14.13%  [k] inc_rlimit_get_ucounts
+perf     13.28%  [k] dec_rlimit_put_ucounts
+perf      8.42%  [k] native_queued_spin_lock_slowpath
+perf      4.86%  [k] mas_empty_area_rev
+perf      4.50%  [k] entry_SYSCALL_64
+perf      3.85%  [k] do_syscall_64
+perf      3.67%  [k] clear_bhb_loop
+perf      3.14%  [k] asm_exc_general_protection
+perf      2.07%  [k] __fpu_restore_sig
+perf      1.94%  [k] copy_fpstate_to_sigframe
+perf      1.68%  [k] sync_regs
+perf      1.67%  [.] stress_vm_handle_sigsegv
+perf      1.53%  [k] mas_walk
+perf      1.20%  [k] _copy_from_user
+perf      1.08%  [k] _raw_spin_lock_irq
+perf      1.03%  [k] mt_find
+perf      1.03%  [k] __get_user_nocheck_8
+perf      1.03%  [.] stress_vma_access
+perf      0.88%  [k] fpu__clear_user_states
+perf      0.77%  [.] stress_mwc8
+perf      0.72%  [k] down_write_killable
+perf      0.66%  [k] entry_SYSCALL_64_safe_stack
+perf      0.62%  [k] _raw_spin_lock_irqsave
+perf      0.61%  [k] mas_next_slot
+perf      0.59%  [k] up_write
+perf      0.54%  [.] mincore
+perf      0.54%  [k] syscall_return_via_sysret
+perf      0.51%  [k] seq_put_hex_ll
+perf      0.48%  [k] entry_SYSCALL_64_after_hwframe
+perf      0.48%  [k] unmapped_area_topdown
+perf      0.47%  [k] get_signal
+perf      0.43%  [k] x64_setup_rt_frame
+perf      0.41%  [.] __munmap
+perf      0.41%  [k] irqentry_exit
+perf      0.39%  [k] do_mprotect_pkey
+perf      0.37%  [k] fpregs_mark_activate
+perf      0.37%  [k] __put_user_nocheck_8
+perf      0.36%  [k] fpregs_assert_state_consistent
+perf      0.33%  [k] lock_next_vma
+perf      0.33%  [.] __mprotect
+perf      0.32%  [k] __put_user_nocheck_4
+perf      0.32%  [.] munlock
+perf      0.31%  [k] x64_sys_call
+perf      0.31%  [k] get_sigframe
+perf      0.27%  [k] __send_signal_locked
+perf      0.26%  [k] osq_lock
+perf      0.26%  [.] __madvise
+perf      0.25%  [k] __rcu_read_lock
+perf      0.25%  [k] do_madvise
+perf      0.25%  [k] restore_sigcontext
+perf      0.24%  [k] apply_vma_lock_flags
+perf      0.24%  [k] __get_user_nocheck_4
+perf      0.23%  [k] up_read
+perf      0.23%  [k] mas_find
+perf      0.22%  [k] __rseq_signal_deliver
+perf      0.21%  [.] 0x00000000000ac7c2
+perf      0.20%  [k] show_map_vma
+perf      0.20%  [.] stress_vma_pagemap
+perf      0.19%  [.] syscall
+perf      0.19%  [k] x86_task_fpu
+perf      0.19%  [k] down_read
+perf      0.19%  [k] mas_ascend
+perf      0.18%  [k] get_jiffies_update
+perf      0.18%  [k] __vm_munmap
+perf      0.17%  [k] recalc_sigpending
+perf      0.17%  [k] complete_signal
+perf      0.17%  [k] mangle_path
+perf      0.17%  [k] __rcu_read_unlock
+perf      0.17%  [.] mlock
+perf      0.17%  [k] _copy_to_user
+perf      0.17%  [k] its_return_thunk
+perf      0.17%  [k] __local_bh_enable_ip
+perf      0.16%  [k] proc_get_vma.isra.0
+perf      0.16%  [k] userfaultfd_unmap_complete
+perf      0.16%  [k] do_pagemap_scan
+perf      0.16%  [.] ioctl
+perf      0.16%  [k] string
+perf      0.15%  [k] arch_do_signal_or_restart
+perf      0.15%  [k] __ia32_sys_rt_sigreturn
+elapsed 6.354 workers 64

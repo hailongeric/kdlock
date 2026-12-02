@@ -1,0 +1,93 @@
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:15:34-49: WARNING: Return value discarded.
+tracepoint:lock:contention_end { delete(@t, tid); @ends = count(); }
+                                 ~~~~~~~~~~~~~~~
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:19:66-83: WARNING: Return value discarded.
+    if ($o != 0) { @blocked = sum(nsecs - $o); @nblocked = count(); delete(@off, tid); }
+                                                                    ~~~~~~~~~~~~~~~~~
+Attached 5 probes
+
+
+@blocked: 1748002
+@ends: 2735313
+@nblocked: 252
+perf # Samples: 204K of event 'cpu/cycles/P'
+perf     55.31%  [k] native_queued_spin_lock_slowpath
+perf      7.40%  [.] do_rw_once
+perf      4.54%  [.] do_access
+perf      1.46%  [k] pv_native_safe_halt
+perf      1.32%  [k] next_uptodate_folio
+perf      1.11%  [k] folio_wait_bit_common
+perf      1.07%  [k] pvclock_clocksource_read_nowd
+perf      1.07%  [k] x2apic_send_IPI
+perf      1.00%  [k] asm_sysvec_call_function_single
+perf      0.97%  [k] __schedule
+perf      0.78%  [k] enqueue_task_fair
+perf      0.78%  [k] finish_task_switch.isra.0
+perf      0.74%  [k] wake_page_function
+perf      0.71%  [k] _raw_spin_lock_irqsave
+perf      0.66%  [k] _raw_spin_lock
+perf      0.54%  [k] psi_group_change
+perf      0.50%  [k] asm_exc_page_fault
+perf      0.48%  [k] ttwu_queue_wakelist
+perf      0.45%  [k] native_apic_msr_eoi
+perf      0.43%  [k] __resched_curr
+perf      0.42%  [k] _raw_spin_lock_irq
+perf      0.40%  [k] irqentry_enter
+perf      0.39%  [k] __flush_smp_call_function_queue
+perf      0.39%  [k] __rcu_read_lock
+perf      0.39%  [k] lapic_next_deadline
+perf      0.39%  [k] wake_affine
+perf      0.38%  [k] filemap_map_pages
+perf      0.37%  [k] update_rq_clock
+perf      0.35%  [k] llist_reverse_order
+perf      0.35%  [k] __wake_up_common
+perf      0.34%  [k] pick_next_task_fair
+perf      0.30%  [k] __update_load_avg_se
+perf      0.28%  [k] htab_map_delete_elem
+perf      0.28%  [k] sync_regs
+perf      0.26%  [k] lock_vma_under_rcu
+perf      0.26%  [k] update_load_avg
+perf      0.26%  [k] update_cfs_group
+perf      0.25%  [k] uclamp_rq_inc_id
+perf      0.24%  [k] do_idle
+perf      0.23%  [k] lookup_nulls_elem_raw
+perf      0.22%  [k] finish_fault
+perf      0.22%  [k] __update_load_avg_cfs_rq
+perf      0.21%  [k] xas_load
+perf      0.21%  [k] ktime_get
+perf      0.20%  [k] dequeue_entities
+perf      0.20%  [k] do_user_addr_fault
+perf      0.19%  [k] do_fault
+perf      0.18%  [k] __calc_delta.constprop.0
+perf      0.18%  [k] try_to_wake_up
+perf      0.17%  [k] trace_call_bpf
+perf      0.17%  [k] __switch_to
+perf      0.17%  [k] update_curr
+perf      0.17%  [k] psi_task_switch
+perf      0.16%  [k] filemap_get_entry
+perf      0.16%  [k] __smp_call_single_queue
+perf      0.16%  [k] asm_sysvec_apic_timer_interrupt
+perf      0.15%  [k] fprobe_ftrace_entry
+perf      0.15%  [k] default_idle_call
+perf      0.14%  [k] folio_unlock
+perf      0.14%  [k] perf_trace_buf_alloc
+perf      0.14%  [k] update_se
+perf      0.14%  [k] psi_task_change
+perf      0.13%  [k] irqentry_exit
+perf      0.12%  [k] __dequeue_entity
+perf      0.12%  [k] mas_walk
+perf      0.12%  [k] __enqueue_entity
+perf      0.12%  [k] place_entity
+perf      0.12%  [k] default_idle
+perf      0.12%  [k] get_jiffies_update
+perf      0.11%  [k] select_task_rq_fair
+perf      0.11%  [k] switch_mm_irqs_off
+perf      0.11%  [k] kvm_clock_get_cycles
+perf      0.11%  [k] shmem_get_folio_gfp
+perf      0.10%  [k] ttwu_do_activate
+perf      0.10%  [k] htab_map_update_elem
+perf      0.10%  [k] __wrgsbase_inactive
+perf      0.10%  [k] ___pcpu_freelist_pop
+perf      0.10%  [k] set_next_entity
+perf      0.10%  [k] __htab_map_lookup_elem
+elapsed 7.132 workers 64

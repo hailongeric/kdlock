@@ -1,0 +1,93 @@
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:15:34-49: WARNING: Return value discarded.
+tracepoint:lock:contention_end { delete(@t, tid); @ends = count(); }
+                                 ~~~~~~~~~~~~~~~
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:19:66-83: WARNING: Return value discarded.
+    if ($o != 0) { @blocked = sum(nsecs - $o); @nblocked = count(); delete(@off, tid); }
+                                                                    ~~~~~~~~~~~~~~~~~
+Attached 5 probes
+
+
+@blocked: 122664734
+@ends: 7839045
+@nblocked: 125
+perf # Samples: 192K of event 'cpu/cycles/P'
+perf     16.10%  [k] native_queued_spin_lock_slowpath
+perf     11.33%  [k] entry_SYSCALL_64
+perf     10.02%  [k] do_syscall_64
+perf      9.81%  [.] stress_mwc8
+perf      9.60%  [k] clear_bhb_loop
+perf      4.00%  [.] stress_fd_race_current
+perf      2.66%  [k] fdget
+perf      1.75%  [k] entry_SYSCALL_64_safe_stack
+perf      1.68%  [k] do_sys_poll
+perf      1.61%  [k] x64_sys_call
+perf      1.53%  [.] 0x00000000000ac7c2
+perf      1.53%  [k] syscall_return_via_sysret
+perf      1.27%  [k] fdget_raw
+perf      1.06%  [k] entry_SYSCALL_64_after_hwframe
+perf      0.99%  [.] stress_mwc1
+perf      0.91%  [.] dup
+perf      0.90%  [.] __fstat64
+perf      0.89%  [.] llseek
+perf      0.88%  [.] flock
+perf      0.84%  [.] ioctl
+perf      0.84%  [k] fpregs_assert_state_consistent
+perf      0.69%  [k] _copy_from_user
+perf      0.62%  [.] posix_fadvise
+perf      0.61%  [k] _raw_spin_lock
+perf      0.59%  [k] fdget_pos
+perf      0.53%  [k] apparmor_file_free_security
+perf      0.48%  [k] __do_sys_flock
+perf      0.45%  [.] 0x0000000000128d37
+perf      0.45%  [k] __rcu_read_lock
+perf      0.41%  [k] ktime_get_coarse_real_ts64_mg
+perf      0.35%  [k] __do_sys_newfstat
+perf      0.34%  [.] 0x00000000000a0360
+perf      0.34%  [k] __x64_sys_dup
+perf      0.33%  [k] ktime_get_real_ts64_mg
+perf      0.33%  [k] pvclock_clocksource_read_nowd
+perf      0.32%  [k] update_cfs_group
+perf      0.32%  [.] 0x00000000000a035c
+perf      0.29%  [k] __rcu_read_unlock
+perf      0.24%  [k] entry_SYSRETQ_unsafe_stack
+perf      0.22%  [k] get_jiffies_update
+perf      0.22%  [k] fput
+perf      0.22%  [k] check_stack_object
+perf      0.20%  [k] __x64_sys_poll
+perf      0.20%  [.] 0x00000000000a036a
+perf      0.18%  [.] 0x00000000000a038c
+perf      0.18%  [k] _copy_to_user
+perf      0.18%  [k] htab_map_delete_elem
+perf      0.16%  [k] __x64_sys_fcntl
+perf      0.15%  [.] 0x00000000000a031f
+perf      0.14%  [k] rwsem_spin_on_owner
+perf      0.14%  [k] task_tick_fair
+perf      0.14%  [k] vfs_fstat
+perf      0.13%  [k] __refill_objects_node
+perf      0.13%  [k] do_fsync
+perf      0.12%  [k] __memcg_slab_post_alloc_hook
+perf      0.12%  [k] refcount_dec_and_lock_irqsave
+perf      0.11%  [k] copy_folio_from_iter_atomic
+perf      0.11%  [.] fcntl64
+perf      0.11%  [.] __poll
+perf      0.10%  [k] __scm_send
+perf      0.10%  [k] fget_raw
+perf      0.10%  [.] 0x0000000000128d87
+perf      0.10%  [k] __check_object_size
+perf      0.10%  [k] memset
+perf      0.09%  [k] __x64_sys_newfstat
+perf      0.09%  [k] __x64_sys_ioctl
+perf      0.09%  [.] fdatasync
+perf      0.09%  [.] dup@plt
+perf      0.09%  [k] lapic_next_deadline
+perf      0.09%  [k] unix_del_edges
+perf      0.09%  [k] unix_add_edges
+perf      0.08%  [k] asm_sysvec_apic_timer_interrupt
+perf      0.08%  [.] 0x0000000000128d80
+perf      0.08%  [.] fsync
+perf      0.08%  [k] apparmor_file_alloc_security
+perf      0.08%  [.] stress_race_fd_server
+perf      0.08%  [.] 0x0000000000128d8c
+perf      0.08%  [k] down_write
+perf      0.08%  [k] vfs_write
+elapsed 6.104 workers 64

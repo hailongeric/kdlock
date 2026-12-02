@@ -1,0 +1,93 @@
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:15:34-49: WARNING: Return value discarded.
+tracepoint:lock:contention_end { delete(@t, tid); @ends = count(); }
+                                 ~~~~~~~~~~~~~~~
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:19:66-83: WARNING: Return value discarded.
+    if ($o != 0) { @blocked = sum(nsecs - $o); @nblocked = count(); delete(@off, tid); }
+                                                                    ~~~~~~~~~~~~~~~~~
+Attached 5 probes
+
+
+@blocked: 38511791
+@ends: 31301009
+@nblocked: 1406
+perf # Samples: 191K of event 'cpu/cycles/P'
+perf     64.59%  [k] native_queued_spin_lock_slowpath
+perf     15.05%  [k] _raw_spin_lock
+perf      5.17%  [k] __do_sys_ioprio_get
+perf      1.02%  [k] __task_pid_nr_ns
+perf      0.93%  [k] copy_folio_from_iter_atomic
+perf      0.81%  [k] entry_SYSCALL_64
+perf      0.76%  [k] folio_unlock
+perf      0.76%  [k] clear_bhb_loop
+perf      0.73%  [k] do_syscall_64
+perf      0.58%  [k] do_pwritev
+perf      0.48%  [k] htab_map_delete_elem
+perf      0.45%  [k] __rcu_read_lock
+perf      0.43%  [k] security_task_getioprio
+perf      0.43%  [k] apparmor_capable
+perf      0.31%  [k] filemap_get_entry
+perf      0.31%  [k] xas_load
+perf      0.28%  [k] do_iter_readv_writev
+perf      0.28%  [k] __rcu_read_unlock
+perf      0.28%  [k] copy_iovec_from_user
+perf      0.24%  [k] pvclock_clocksource_read_nowd
+perf      0.24%  [k] __do_sys_ioprio_set
+perf      0.22%  [.] syscall
+perf      0.22%  [k] _raw_spin_unlock
+perf      0.21%  [.] 0x00000000000a03a6
+perf      0.17%  [k] fdget
+perf      0.15%  [k] perf_swevent_get_recursion_context
+perf      0.15%  [k] its_return_thunk
+perf      0.14%  [k] entry_SYSCALL_64_safe_stack
+perf      0.14%  [k] htab_map_update_elem
+perf      0.14%  [k] trace_call_bpf
+perf      0.13%  [k] syscall_return_via_sysret
+perf      0.13%  [k] __radix_tree_lookup
+perf      0.13%  [k] shmem_add_to_page_cache
+perf      0.12%  [k] vfs_writev
+perf      0.12%  [k] _raw_read_lock
+perf      0.11%  [k] begin_current_label_crit_section
+perf      0.11%  [k] __import_iovec
+perf      0.10%  [k] set_task_ioprio
+perf      0.09%  [k] shmem_get_folio_gfp
+perf      0.09%  [k] ___pcpu_freelist_pop
+perf      0.08%  [k] x64_sys_call
+perf      0.08%  [k] down_write
+perf      0.08%  [k] get_jiffies_update
+perf      0.07%  [.] stress_ioprio
+perf      0.07%  [k] bpf_get_current_pid_tgid
+perf      0.07%  [k] shmem_write_end
+perf      0.07%  [k] entry_SYSCALL_64_after_hwframe
+perf      0.07%  [.] stress_mwc16
+perf      0.06%  [k] up_write
+perf      0.06%  [k] htab_map_hash
+perf      0.06%  [k] asm_sysvec_apic_timer_interrupt
+perf      0.06%  [k] lapic_next_deadline
+perf      0.06%  [k] fpregs_assert_state_consistent
+perf      0.06%  [k] folio_mark_accessed
+perf      0.05%  [k] generic_perform_write
+perf      0.05%  [k] lookup_nulls_elem_raw
+perf      0.05%  [k] find_task_by_vpid
+perf      0.05%  [k] __pcpu_freelist_push
+perf      0.05%  [.] fsync
+perf      0.05%  [k] perf_trace_buf_alloc
+perf      0.04%  [k] perf_trace_contention_begin
+perf      0.04%  [.] pwritev64
+perf      0.04%  [k] _raw_spin_lock_irqsave
+perf      0.04%  [.] shim_ioprio_set
+perf      0.04%  [k] _raw_read_unlock
+perf      0.04%  [k] do_fsync
+perf      0.04%  [k] pcpu_freelist_push
+perf      0.03%  [k] perf_trace_run_bpf_submit
+perf      0.03%  [k] intel_pmu_disable_all
+perf      0.03%  [k] __intel_pmu_enable_all.isra.0
+perf      0.03%  [.] 0x00000000000a03b2
+perf      0.03%  [k] perf_adjust_freq_unthr_context
+perf      0.03%  [k] task_tick_fair
+perf      0.03%  [k] perf_trace_contention_end
+perf      0.03%  [k] memcpy
+perf      0.03%  [k] folio_mark_dirty
+perf      0.03%  [k] xas_start
+perf      0.03%  [k] __rmqueue_pcplist
+perf      0.02%  [k] ktime_get_mono_fast_ns
+elapsed 6.066 workers 64

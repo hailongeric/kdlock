@@ -1,0 +1,93 @@
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:15:34-49: WARNING: Return value discarded.
+tracepoint:lock:contention_end { delete(@t, tid); @ends = count(); }
+                                 ~~~~~~~~~~~~~~~
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:19:66-83: WARNING: Return value discarded.
+    if ($o != 0) { @blocked = sum(nsecs - $o); @nblocked = count(); delete(@off, tid); }
+                                                                    ~~~~~~~~~~~~~~~~~
+Attached 5 probes
+
+
+@blocked: 1230031766
+@ends: 6396015
+@nblocked: 10358
+perf # Samples: 202K of event 'cpu/cycles/P'
+perf     46.65%  [k] native_queued_spin_lock_slowpath
+perf      2.90%  [k] osq_lock
+perf      2.12%  [k] vma_interval_tree_insert
+perf      1.48%  [k] __refill_objects_node
+perf      1.31%  [k] vma_migratable
+perf      1.30%  [k] apparmor_file_free_security
+perf      1.15%  [k] __fput
+perf      1.14%  [k] __d_lookup_rcu
+perf      0.98%  [k] mas_empty_area_rev
+perf      0.95%  [k] down_write
+perf      0.93%  [k] unlink_file_vma_batch_final
+perf      0.92%  [k] rwsem_spin_on_owner
+perf      0.86%  [k] vma_interval_tree_remove
+perf      0.80%  [k] up_write
+perf      0.78%  [k] do_syscall_64
+perf      0.78%  [k] entry_SYSCALL_64
+perf      0.67%  [k] __vma_start_exclude_readers
+perf      0.66%  [k] vms_gather_munmap_vmas
+perf      0.66%  [k] clear_bhb_loop
+perf      0.64%  [k] __slab_free
+perf      0.52%  [k] __raw_callee_save___kvm_vcpu_is_preempted
+perf      0.47%  [k] __rb_erase_color
+perf      0.46%  [k] lockref_get_not_dead
+perf      0.46%  [k] apparmor_file_alloc_security
+perf      0.45%  [k] mas_topiary_replace
+perf      0.44%  [k] _raw_spin_lock_irqsave
+perf      0.42%  [k] __rb_insert_augmented
+perf      0.42%  [k] hook_file_free_security
+perf      0.40%  [k] _raw_spin_lock
+perf      0.40%  [k] lockref_put_return
+perf      0.38%  [k] mas_walk
+perf      0.36%  [k] mas_leaf_max_gap
+perf      0.35%  [k] kmem_cache_alloc_noprof
+perf      0.34%  [k] do_dentry_open
+perf      0.34%  [k] fput
+perf      0.33%  [k] mab_mas_cp
+perf      0.32%  [.] 0x000000000000087b
+perf      0.32%  [k] resilient_queued_spin_lock_slowpath
+perf      0.32%  [k] htab_map_delete_elem
+perf      0.32%  [k] __fsnotify_parent
+perf      0.30%  [k] __mmap_region
+perf      0.30%  [k] vma_interval_tree_augment_rotate
+perf      0.29%  [k] rwsem_down_write_slowpath
+perf      0.29%  [k] __memcg_slab_free_hook
+perf      0.28%  [k] find_get_block_common
+perf      0.28%  [k] link_path_walk
+perf      0.28%  [k] mas_spanning_rebalance
+perf      0.28%  [k] mas_next_slot
+perf      0.25%  [k] mas_wr_node_store
+perf      0.25%  [k] memcpy
+perf      0.25%  [k] memset
+perf      0.24%  [k] mas_prev_slot
+perf      0.24%  [k] pvclock_clocksource_read_nowd
+perf      0.23%  [k] mas_ascend
+perf      0.23%  [k] unmap_single_vma
+perf      0.23%  [k] syscall_return_via_sysret
+perf      0.21%  [.] readdir64
+perf      0.21%  [k] mas_preallocate
+perf      0.21%  [k] apparmor_inode_getattr
+perf      0.19%  [k] mas_wr_bnode
+perf      0.19%  [k] __ext4fs_dirhash
+perf      0.19%  [k] filldir64
+perf      0.19%  [k] pv_native_safe_halt
+perf      0.19%  [k] kfree
+perf      0.18%  [k] unmapped_area_topdown
+perf      0.17%  [.] stress_mmapfiles_dir
+perf      0.17%  [k] kvfree_call_rcu
+perf      0.17%  [k] mas_wr_store_type
+perf      0.17%  [k] kmem_cache_free
+perf      0.17%  [k] lockref_get
+perf      0.16%  [k] __vma_start_write
+perf      0.16%  [k] mas_store_gfp
+perf      0.16%  [k] copy_from_kernel_nofault
+perf      0.16%  [k] __memcg_slab_post_alloc_hook
+perf      0.16%  [k] ext4_htree_store_dirent
+perf      0.15%  [k] ext4_file_mmap_prepare
+perf      0.15%  [k] build_detached_freelist
+perf      0.15%  [k] do_vmi_align_munmap
+perf      0.15%  [k] allocate_slab
+elapsed 6.927 workers 64

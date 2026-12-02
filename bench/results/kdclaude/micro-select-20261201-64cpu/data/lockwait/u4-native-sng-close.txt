@@ -1,0 +1,93 @@
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:15:34-49: WARNING: Return value discarded.
+tracepoint:lock:contention_end { delete(@t, tid); @ends = count(); }
+                                 ~~~~~~~~~~~~~~~
+/root/host_fs/kdlock/bench/results/kdclaude/micro-select-20261201-64cpu/lockwait.bt:19:66-83: WARNING: Return value discarded.
+    if ($o != 0) { @blocked = sum(nsecs - $o); @nblocked = count(); delete(@off, tid); }
+                                                                    ~~~~~~~~~~~~~~~~~
+Attached 5 probes
+
+
+@blocked: 39129069521
+@ends: 327129
+@nblocked: 40662
+perf # Samples: 190K of event 'cpu/cycles/P'
+perf     24.48%  [k] do_dup2
+perf     17.97%  [k] filp_flush
+perf     10.57%  [k] fput_close
+perf      1.56%  [k] asm_exc_page_fault
+perf      1.56%  [k] entry_SYSCALL_64
+perf      1.34%  [k] do_syscall_64
+perf      1.34%  [k] clear_bhb_loop
+perf      1.14%  [k] __x64_sys_dup
+perf      1.05%  [k] next_uptodate_folio
+perf      0.98%  [k] fput_close_sync
+perf      0.87%  [k] aa_dfa_leftmatch
+perf      0.84%  [k] _raw_spin_lock
+perf      0.81%  [k] vma_interval_tree_insert
+perf      0.79%  [k] sync_regs
+perf      0.65%  [k] unmap_page_range
+perf      0.64%  [k] lapic_next_deadline
+perf      0.59%  [k] filemap_get_entry
+perf      0.45%  [k] folio_remove_rmap_ptes
+perf      0.40%  [k] pvclock_clocksource_read_nowd
+perf      0.39%  [k] folios_put_refs
+perf      0.35%  [.] stress_close_func
+perf      0.35%  [k] rwsem_spin_on_owner
+perf      0.31%  [k] asm_sysvec_apic_timer_interrupt
+perf      0.31%  [k] kernel_init_pages
+perf      0.30%  [k] syscall_return_via_sysret
+perf      0.29%  [k] memset
+perf      0.28%  [k] __schedule
+perf      0.27%  [k] osq_lock
+perf      0.26%  [k] filemap_map_pages
+perf      0.26%  [.] 0x0000000000010e01
+perf      0.25%  [k] switch_mm_irqs_off
+perf      0.25%  [k] mas_walk
+perf      0.25%  [.] 0x0000000000010e05
+perf      0.25%  [k] entry_SYSCALL_64_safe_stack
+perf      0.25%  [k] kmem_cache_alloc_noprof
+perf      0.25%  [k] native_queued_spin_lock_slowpath
+perf      0.24%  [.] __dup2
+perf      0.24%  [k] psi_group_change
+perf      0.22%  [k] lock_vma_under_rcu
+perf      0.22%  [k] x64_sys_call
+perf      0.21%  [k] _raw_spin_lock_irqsave
+perf      0.20%  [k] folio_add_file_rmap_ptes
+perf      0.20%  [k] vma_interval_tree_remove
+perf      0.20%  [k] native_flush_tlb_one_user
+perf      0.20%  [k] free_pages_and_swap_cache
+perf      0.19%  [k] __switch_to
+perf      0.19%  [k] __handle_mm_fault
+perf      0.19%  [k] __d_lookup_rcu
+perf      0.18%  [.] 0x00000000000ac7c2
+perf      0.18%  [k] find_attach
+perf      0.18%  [k] __rmqueue_pcplist
+perf      0.17%  [k] copy_mc_enhanced_fast_string
+perf      0.17%  [.] stress_mwc32
+perf      0.15%  [.] cfree
+perf      0.15%  [k] sched_balance_find_dst_group
+perf      0.15%  [k] irqentry_exit
+perf      0.15%  [k] xas_load
+perf      0.15%  [k] dequeue_entities
+perf      0.14%  [.] 0x0000000000010de3
+perf      0.14%  [k] entry_SYSCALL_64_after_hwframe
+perf      0.14%  [k] __rcu_read_lock
+perf      0.13%  [k] kmem_cache_free
+perf      0.13%  [k] locks_remove_posix
+perf      0.13%  [k] restore_fpregs_from_fpstate
+perf      0.13%  [k] up_write
+perf      0.12%  [k] native_apic_msr_eoi
+perf      0.12%  [.] 0x00000000000a02cc
+perf      0.12%  [k] update_cfs_group
+perf      0.12%  [k] __memcg_slab_free_hook
+perf      0.12%  [k] lruvec_stat_mod_folio
+perf      0.12%  [k] apparmor_file_free_security
+perf      0.12%  [k] pick_next_task_fair
+perf      0.11%  [k] down_write
+perf      0.11%  [k] enqueue_task_fair
+perf      0.11%  [.] close_range
+perf      0.11%  [k] fpregs_assert_state_consistent
+perf      0.11%  [.] 0x000000000000b888
+perf      0.11%  [k] lockref_get_not_dead
+perf      0.10%  [.] shim_usleep_interruptible
+elapsed 6.053 workers 64
