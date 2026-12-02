@@ -1,0 +1,50 @@
+samples 192232, lost records 0
+| node | samples | copy | combining | wait | kernel | user |
+|---|---|---|---|---|---|---|
+| 0 | 96128 | 0.0 % | 0.3 % | 97.2 % | 2.4 % | 0.0 % |
+| 1 | 96104 | 0.0 % | 0.3 % | 97.2 % | 2.5 % | 0.0 % |
+
+copy samples 0: page allocator 0 (0 %), slab 0 (0 %), other 0 (0 %), stubs 0 (0 %)
+
+| share | function |
+|---|---|
+| 48.83 % | kd_wait_sleepable |
+| 47.33 % | kd_rw_era_wait |
+| 0.96 % | kd_rwsem_spin_for |
+| 0.70 % | pvclock_clocksource_read_nowd |
+| 0.10 % | kd_down_write_killable |
+| 0.09 % | mas_walk |
+| 0.09 % | __do_sys_brk |
+| 0.08 % | kd_down_write_slow_killable |
+| 0.07 % | kd_up_write |
+| 0.06 % | __vma_start_exclude_readers |
+| 0.05 % | anon_vma_clone |
+| 0.05 % | vms_gather_munmap_vmas |
+| 0.05 % | __memcg_slab_free_hook |
+| 0.05 % | kd_mutex_can_spin |
+| 0.04 % | [user] |
+| 0.04 % | clear_bhb_loop |
+| 0.04 % | entry_SYSCALL_64 |
+| 0.04 % | do_syscall_64 |
+| 0.04 % | vma_prepare |
+| 0.04 % | do_brk_flags |
+| 0.03 % | __refill_objects_node |
+| 0.03 % | memcpy |
+| 0.03 % | local_clock_noinstr |
+| 0.03 % | mas_wr_node_store |
+| 0.03 % | get_jiffies_update |
+| 0.03 % | anon_vma_name |
+| 0.03 % | kd_rwsem_post |
+| 0.03 % | lapic_next_deadline |
+| 0.02 % | anon_vma_interval_tree_remove |
+| 0.02 % | mas_wr_store_type |
+| 0.02 % | anon_vma_interval_tree_insert |
+| 0.02 % | kvm_sched_clock_read |
+| 0.02 % | kd_down_write |
+| 0.02 % | vms_complete_munmap_vmas |
+| 0.02 % | its_return_thunk |
+| 0.02 % | vm_area_dup |
+| 0.02 % | mas_leaf_max_gap |
+| 0.02 % | local_clock |
+| 0.02 % | kmem_cache_alloc_noprof |
+| 0.02 % | kd_mutex_unlock |

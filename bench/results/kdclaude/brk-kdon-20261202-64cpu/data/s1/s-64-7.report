@@ -1,0 +1,50 @@
+samples 192284, lost records 0
+| node | samples | copy | combining | wait | kernel | user |
+|---|---|---|---|---|---|---|
+| 0 | 96175 | 0.0 % | 0.3 % | 97.2 % | 2.5 % | 0.0 % |
+| 1 | 96109 | 0.0 % | 0.2 % | 97.3 % | 2.5 % | 0.0 % |
+
+copy samples 0: page allocator 0 (0 %), slab 0 (0 %), other 0 (0 %), stubs 0 (0 %)
+
+| share | function |
+|---|---|
+| 49.59 % | kd_wait_sleepable |
+| 46.37 % | kd_rw_era_wait |
+| 1.13 % | kd_rwsem_spin_for |
+| 0.71 % | pvclock_clocksource_read_nowd |
+| 0.14 % | __refill_objects_node |
+| 0.11 % | mas_walk |
+| 0.10 % | kd_q_lock_slow |
+| 0.09 % | mas_topiary_replace |
+| 0.08 % | kd_down_write_slow_killable |
+| 0.07 % | memcpy |
+| 0.06 % | __do_sys_brk |
+| 0.05 % | kd_down_write_killable |
+| 0.05 % | __slab_free |
+| 0.04 % | kd_up_write |
+| 0.04 % | kd_mutex_can_spin |
+| 0.04 % | __vma_start_exclude_readers |
+| 0.04 % | mas_spanning_rebalance |
+| 0.03 % | [user] |
+| 0.03 % | entry_SYSCALL_64 |
+| 0.03 % | mas_mab_cp |
+| 0.03 % | mas_wr_bnode |
+| 0.03 % | kd_down_write |
+| 0.03 % | mab_mas_cp |
+| 0.03 % | clear_bhb_loop |
+| 0.03 % | do_brk_flags |
+| 0.03 % | kvfree_call_rcu |
+| 0.03 % | __memcg_slab_free_hook |
+| 0.03 % | local_clock_noinstr |
+| 0.03 % | do_syscall_64 |
+| 0.02 % | lapic_next_deadline |
+| 0.02 % | get_jiffies_update |
+| 0.02 % | vms_gather_munmap_vmas |
+| 0.02 % | kvm_sched_clock_read |
+| 0.02 % | kd_rwsem_post |
+| 0.02 % | anon_vma_clone |
+| 0.02 % | mas_next_sibling |
+| 0.02 % | mas_wr_spanning_store |
+| 0.02 % | asm_sysvec_apic_timer_interrupt |
+| 0.02 % | build_detached_freelist |
+| 0.02 % | its_return_thunk |

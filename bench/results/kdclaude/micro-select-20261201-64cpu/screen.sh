@@ -138,6 +138,14 @@ point() {
 	fi
 	v=$(tail -1 $O/tmp/out)
 	echo "$TAG $MODE $id $n ${v:-0} $unit | $s0| $(st)" >> $OUT
+	# REPS > 1: the point again, each run its own line (not with the profile).
+	local k
+	for k in $(seq 2 ${REPS:-1}); do
+		s0=$(st)
+		"$@" > $O/tmp/out 2>&1
+		v=$(tail -1 $O/tmp/out)
+		echo "$TAG $MODE $id $n ${v:-0} $unit | $s0| $(st)" >> $OUT
+	done
 	if [ $MODE = discover ]; then
 		d_stop
 		sed -n '/^refused/,$p' $O/tmp/kdd.log > $O/discover/$TAG-$id.txt
@@ -157,7 +165,11 @@ g_api() {
 
 # will-it-scale: thread (wis) and process (wisp) models.
 W=$B/wis-upstream
-wis1() { cd $O/tmp && timeout $((DUR + 30)) $W/$1 -t $2 -s $DUR | grep "^average:" | cut -d: -f2; }
+# NORAND set: without address-space randomisation (setarch -R), so that
+# every kernel and run sees one layout: brk1's sections cost twice as much
+# in about a third of the randomised layouts (maple tree spanning stores;
+# ../brk-kdon-20261202-64cpu README).
+wis1() { cd $O/tmp && timeout $((DUR + 30)) ${NORAND:+setarch x86_64 -R} $W/$1 -t $2 -s $DUR | grep "^average:" | cut -d: -f2; }
 g_wis() {
 	local t n
 	for t in brk1 brk2 mmap1 mmap2 page_fault1 page_fault2 page_fault3 \
