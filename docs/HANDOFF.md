@@ -277,6 +277,21 @@ result READMEs it points to are the maintained record.
    without address-space randomisation since then (`screen.sh` NORAND):
    brk1's two rates were layouts whose maple tree needs spanning stores in
    every brk, not kd (`brk-kdon-20261202-64cpu`).
+   **kdall45 (2026-12-02, ABI 9): user copies run in the copy of a
+   sleepable-class section** (`3ef6ceee`; TRANSLATOR.md has the mechanism
+   and the argument, `pipe-deleg-20261202-64cpu` the checks): a fault the
+   native kernel would handle sends the section back at the faulting
+   instruction (restart stubs, `kd_user_fault_restarts()`, counter
+   `user_restart`); `rdpkru` and an AC-setting `popfq` are guarded,
+   `wrpkru` is a frontier. Standard check clean, 129 forced-fault runs ok,
+   3.9 M restarts in the stress. The pipe mutex no longer loses (0.76 ->
+   1.01-1.08 of kd off). `fdget_pos` and `shmem_file_write_iter` are out
+   of the allow lists (the user's decision): their sections now complete
+   in the copy and lose 7-23%. The daemon also works with ABI 8 kernels.
+   The reduced micro set is being measured again on kdall45 (f1).
+   The guest also has a second session's untracked work
+   (`futex-guard-control/`, `jit-cold-control/` under bench/results):
+   not this session's, left alone.
    **Container start storm** (2026-11-27, `analysis-20261125-60cpu` 13;
    runc 1.4 and crun 1.21 added with apt, no units): kd at 0.98-1.03 of
    native. The contention (36 % at 60 crun launchers) is `namespace_sem`,
